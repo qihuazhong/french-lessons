@@ -70,17 +70,42 @@ def inject(lessons, entry):
     print('nav injected: %s (+%d other lessons)' % (path, len(others)))
 
 
-def build_index(lessons):
-    cards = []
-    for x in lessons:
-        cards.append('''      <a class="card" href="{file}">
+CAT_DESCS = {
+    'Vidéos YouTube': "Des vidéos et des chansons authentiques : transcription complète, parcours par niveau et extraits audio — la vidéo saute au passage choisi.",
+    'Dialogues audio': "Des dialogues courts à écouter ligne par ligne, comprendre et réciter : audio officiel, transcription cliquable, mode récitation et exercices.",
+}
+
+
+def card_html(x):
+    return '''      <a class="card" href="{file}">
         <div class="ep">{ep}</div>
         <h2>{title}</h2>
         <p>{desc}</p>
         <div class="meta"><span class="chip">{levels}</span><span class="go">Ouvrir la leçon →</span></div>
       </a>'''.format(file=x['file'], ep=esc(x['ep']), title=esc(x['title']),
-                     desc=esc(x['desc']), levels=esc(x.get('levels', ''))))
-    cards = '\n'.join(cards)
+                       desc=esc(x['desc']), levels=esc(x.get('levels', '')))
+
+
+def build_index(lessons):
+    groups, by_cat = [], {}
+    for x in lessons:
+        cat = x.get('cat') or 'Leçons'
+        if cat not in by_cat:
+            by_cat[cat] = []
+            groups.append(cat)
+        by_cat[cat].append(x)
+    sections = []
+    for i, cat in enumerate(groups):
+        cards = '\n'.join(card_html(x) for x in by_cat[cat])
+        desc = CAT_DESCS.get(cat, '')
+        desc_html = '    <p class="cat-desc">%s</p>\n' % esc(desc) if desc else ''
+        sections.append('''  <section class="cat" aria-labelledby="cat-%d">
+    <h2 class="cat-title" id="cat-%d">%s</h2>
+%s    <div class="grid">
+%s
+    </div>
+  </section>''' % (i, i, esc(cat), desc_html, cards))
+    sections = '\n'.join(sections)
     doc = '''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -102,8 +127,13 @@ def build_index(lessons):
             color: #bcd0f7; margin: 0 0 .6rem; }
   header h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 4vw, 2.5rem);
               margin: 0 0 .6rem; line-height: 1.15; }
-  header p { margin: 0; color: #dbe5fa; max-width: 66ch; }
+  header p { margin: 0; color: #dbe5fa; max-width: 68ch; }
   main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  section.cat { margin: 1.7rem 0 2.2rem; }
+  #cat-0 { margin-top: 0; }
+  .cat-title { font-family: Georgia, "Times New Roman", serif; color: var(--bleu);
+               font-size: 1.5rem; margin: 0 0 .25rem; line-height: 1.2; }
+  .cat-desc { margin: 0 0 1rem; color: var(--gris); font-size: .93rem; max-width: 78ch; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
   .review-banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     background: #eef3ff; border: 1px solid #c9d6f2; border-radius: 14px; padding: .9rem 1.2rem;
@@ -133,11 +163,11 @@ def build_index(lessons):
 <header>
   <div class="head-inner">
     <p class="kicker">Français avec un tuteur · Leçons guidées</p>
-    <h1>Leçons de français à partir de vraies vidéos</h1>
-    <p>Chaque leçon suit la même recette : transcription complète, parcours par niveau
-    (A2 · B1 · B2), vocabulaire et expressions avec les <strong>extraits audio de la vidéo</strong>,
-    grammaire, français parlé, exercices corrigés — et la vidéo intégrée qui saute au bon passage
-    à chaque clic.</p>
+    <h1>Leçons de français à partir de vraies vidéos et de vrais dialogues</h1>
+    <p>Chaque leçon suit la même recette : transcription complète, vocabulaire et expressions avec les
+    <strong>extraits audio</strong>, grammaire, français parlé, exercices corrigés et révisions espacées.
+    Les leçons vidéo embarquent la vidéo qui saute au bon passage ; les dialogues audio se travaillent
+    ligne par ligne, jusqu’à la récitation.</p>
   </div>
 </header>
 <main>
@@ -146,22 +176,20 @@ def build_index(lessons):
     <strong>Mes progrès →</strong>
   </a>
   <a class="review-banner" href="parcours.html">
-    <span>Le parcours de grammaire, du A1 au C2 : ce qu'il faut maîtriser à chaque niveau, et où l'étudier.</span>
+    <span>Le parcours de grammaire, du A1 au C2 : ce qu’il faut maîtriser à chaque niveau, et où l’étudier.</span>
     <strong>Parcours A1 → C2 →</strong>
   </a>
-  <div class="grid">
-{cards}
-  </div>
+{sections}
 </main>
 <footer>
-  Vidéos : chaîne <em>Easy French</em> · Ce fichier est généré (voir <code>lessons.json</code>) —
+  Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json</code>) —
   ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py</code>.
 </footer>
 </body>
 </html>
-'''.replace('{cards}', cards)
+'''.replace('{sections}', sections)
     open('index.html', 'w', encoding='utf-8').write(doc)
-    print('wrote index.html (%d lessons)' % len(lessons))
+    print('wrote index.html (%d lessons, %d categories)' % (len(lessons), len(groups)))
 
 
 def main():

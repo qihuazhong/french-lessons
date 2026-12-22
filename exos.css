@@ -27,7 +27,7 @@
   background: #fff;
   color: inherit;
 }
-.exo-input { min-width: 9ch; }
+.exo-input { min-width: 9ch; max-width: 100%; }
 .exo-input:focus, .exo-select:focus { outline: 2px solid #9db8ef; outline-offset: 1px; }
 .exo-actions { display: flex; gap: .6rem; align-items: center; margin-top: .85rem; flex-wrap: wrap; }
 .exo-btn {

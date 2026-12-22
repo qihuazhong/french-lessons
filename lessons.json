@@ -1,5 +1,6 @@
 [
  {
+  "cat": "Vidéos YouTube",
   "file": "lecon-opinions-impopulaires.html",
   "nav": "259 · Les opinions impopulaires",
   "ep": "Easy French 259",
@@ -9,6 +10,7 @@
   "video": "https://www.youtube.com/watch?v=-VWMMfdLw0U"
  },
  {
+  "cat": "Vidéos YouTube",
   "file": "lecon-ai.html",
   "nav": "199 · L'IA au quotidien",
   "ep": "Easy French 199",
@@ -18,6 +20,7 @@
   "video": "https://www.youtube.com/watch?v=6xrRoIYZ6A0"
  },
  {
+  "cat": "Vidéos YouTube",
   "file": "lecon-dommage.html",
   "nav": "Dommage · Bigflo & Oli",
   "ep": "Chanson · Bigflo & Oli",
@@ -27,6 +30,7 @@
   "video": "https://www.youtube.com/watch?v=8AF-Sm8d8yk"
  },
  {
+  "cat": "Vidéos YouTube",
   "file": "lecon-france.html",
   "nav": "Actualité · La colère des lycéens",
   "ep": "Français avec Nelly",
@@ -34,5 +38,15 @@
   "desc": "Pourquoi les lycéens français manifestent, ce qui s'est vraiment passé — et comment lire l'actualité avec un esprit critique. Quatre parcours, du A2 au C1.",
   "levels": "A2 · B1 · B2 · C1",
   "video": "https://www.youtube.com/watch?v=f9THA1UELmQ"
+ },
+ {
+  "cat": "Dialogues audio",
+  "file": "lecon-accueil-client.html",
+  "nav": "Dialogue · Accueil client 1/7",
+  "ep": "Podcast Français Facile · B1",
+  "title": "La mission — Accueil client 1/7",
+  "desc": "Sébastien est à son poste de travail quand la directrice lui confie une mission : organiser le séjour d'un client japonais. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.",
+  "levels": "B1",
+  "video": ""
  }
 ]

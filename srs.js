@@ -805,7 +805,7 @@
 
   var STYLE = '.add-deck{background:#fff;border:1.5px solid #c9d6f2;color:#16357a;border-radius:999px;' +
     'padding:.12rem .65rem;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;margin-left:.35rem;' +
-    'white-space:nowrap}.add-deck:hover{background:#e8eefb}' +
+    'white-space:normal;line-height:1.35;text-align:left;max-width:100%;vertical-align:middle}.add-deck:hover{background:#e8eefb}' +
     '.add-deck:disabled{opacity:.85;cursor:default;background:#f0f7f1;border-color:#bfe0cb;color:#1e7a46}' +
     '.pick{margin-right:.45rem;accent-color:#16357a;cursor:pointer}' +
     '.add-deck-cancel{background:none;border:none;color:#5a6b8c;font:inherit;font-size:.82rem;' +

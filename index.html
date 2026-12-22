@@ -19,8 +19,13 @@
             color: #bcd0f7; margin: 0 0 .6rem; }
   header h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 4vw, 2.5rem);
               margin: 0 0 .6rem; line-height: 1.15; }
-  header p { margin: 0; color: #dbe5fa; max-width: 66ch; }
+  header p { margin: 0; color: #dbe5fa; max-width: 68ch; }
   main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  section.cat { margin: 1.7rem 0 2.2rem; }
+  #cat-0 { margin-top: 0; }
+  .cat-title { font-family: Georgia, "Times New Roman", serif; color: var(--bleu);
+               font-size: 1.5rem; margin: 0 0 .25rem; line-height: 1.2; }
+  .cat-desc { margin: 0 0 1rem; color: var(--gris); font-size: .93rem; max-width: 78ch; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
   .review-banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     background: #eef3ff; border: 1px solid #c9d6f2; border-radius: 14px; padding: .9rem 1.2rem;
@@ -50,11 +55,11 @@
 <header>
   <div class="head-inner">
     <p class="kicker">Français avec un tuteur · Leçons guidées</p>
-    <h1>Leçons de français à partir de vraies vidéos</h1>
-    <p>Chaque leçon suit la même recette : transcription complète, parcours par niveau
-    (A2 · B1 · B2), vocabulaire et expressions avec les <strong>extraits audio de la vidéo</strong>,
-    grammaire, français parlé, exercices corrigés — et la vidéo intégrée qui saute au bon passage
-    à chaque clic.</p>
+    <h1>Leçons de français à partir de vraies vidéos et de vrais dialogues</h1>
+    <p>Chaque leçon suit la même recette : transcription complète, vocabulaire et expressions avec les
+    <strong>extraits audio</strong>, grammaire, français parlé, exercices corrigés et révisions espacées.
+    Les leçons vidéo embarquent la vidéo qui saute au bon passage ; les dialogues audio se travaillent
+    ligne par ligne, jusqu’à la récitation.</p>
   </div>
 </header>
 <main>
@@ -63,10 +68,13 @@
     <strong>Mes progrès →</strong>
   </a>
   <a class="review-banner" href="parcours.html">
-    <span>Le parcours de grammaire, du A1 au C2 : ce qu'il faut maîtriser à chaque niveau, et où l'étudier.</span>
+    <span>Le parcours de grammaire, du A1 au C2 : ce qu’il faut maîtriser à chaque niveau, et où l’étudier.</span>
     <strong>Parcours A1 → C2 →</strong>
   </a>
-  <div class="grid">
+  <section class="cat" aria-labelledby="cat-0">
+    <h2 class="cat-title" id="cat-0">Vidéos YouTube</h2>
+    <p class="cat-desc">Des vidéos et des chansons authentiques : transcription complète, parcours par niveau et extraits audio — la vidéo saute au passage choisi.</p>
+    <div class="grid">
       <a class="card" href="lecon-opinions-impopulaires.html">
         <div class="ep">Easy French 259</div>
         <h2>Les opinions impopulaires</h2>
@@ -91,10 +99,23 @@
         <p>Pourquoi les lycéens français manifestent, ce qui s'est vraiment passé — et comment lire l'actualité avec un esprit critique. Quatre parcours, du A2 au C1.</p>
         <div class="meta"><span class="chip">A2 · B1 · B2 · C1</span><span class="go">Ouvrir la leçon →</span></div>
       </a>
-  </div>
+    </div>
+  </section>
+  <section class="cat" aria-labelledby="cat-1">
+    <h2 class="cat-title" id="cat-1">Dialogues audio</h2>
+    <p class="cat-desc">Des dialogues courts à écouter ligne par ligne, comprendre et réciter : audio officiel, transcription cliquable, mode récitation et exercices.</p>
+    <div class="grid">
+      <a class="card" href="lecon-accueil-client.html">
+        <div class="ep">Podcast Français Facile · B1</div>
+        <h2>La mission — Accueil client 1/7</h2>
+        <p>Sébastien est à son poste de travail quand la directrice lui confie une mission : organiser le séjour d'un client japonais. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
+        <div class="meta"><span class="chip">B1</span><span class="go">Ouvrir la leçon →</span></div>
+      </a>
+    </div>
+  </section>
 </main>
 <footer>
-  Vidéos : chaîne <em>Easy French</em> · Ce fichier est généré (voir <code>lessons.json</code>) —
+  Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json</code>) —
   ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py</code>.
 </footer>
 </body>

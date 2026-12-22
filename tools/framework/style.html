@@ -291,6 +291,67 @@
   .verb .conj .c-grid > span { padding: .16rem 0; border-bottom: 1px solid #f0f3f9; }
   .verb .conj .c-h { font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--bleu); border-bottom: 1px solid var(--bleu-clair); }
   .verb .conj .c-p { color: var(--gris); font-weight: 700; padding-right: .2rem; }
+  /* Dialogue audio: player ligne par ligne, mode récitation, audio officiel */
+  .dlg {
+    background: #fbfcfe;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: 1rem 1.1rem 1.1rem;
+    margin-top: 1rem;
+  }
+  .dlg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .dlg-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    background: var(--bleu); color: #fff; border: 1.5px solid var(--bleu);
+    border-radius: 999px; padding: .45rem .95rem; font: inherit; font-size: .88rem;
+    font-weight: 700; cursor: pointer; line-height: 1.3;
+  }
+  .dlg-btn:hover { background: #102a63; border-color: #102a63; }
+  .dlg-btn svg { width: 1rem; height: 1rem; }
+  .dlg-btn .ic-pause { display: none; }
+  .dlg.is-playing .dlg-btn .ic-play { display: none; }
+  .dlg.is-playing .dlg-btn .ic-pause { display: inline; }
+  .dlg-seek { flex: 1 1 10rem; min-width: 8rem; accent-color: var(--bleu); cursor: pointer; }
+  .dlg-time { font-size: .78rem; color: var(--gris); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dlg-chip {
+    font: inherit; font-size: .78rem; font-weight: 700; color: var(--bleu);
+    background: #fff; border: 1.5px solid #c9d6f2; border-radius: 999px;
+    padding: .2rem .7rem; cursor: pointer; white-space: nowrap; line-height: 1.45;
+  }
+  .dlg-chip:hover { background: var(--bleu-clair); }
+  .dlg-chip[aria-pressed="true"] { background: var(--bleu); color: #fff; border-color: var(--bleu); }
+  .dlg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .7rem 0 .2rem; }
+  .dlg-lbl { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); }
+  .dlg-lines { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .dlg-item { margin: 0; scroll-margin-top: 90px; }
+  .dlg-line {
+    display: grid; grid-template-columns: 5.2rem 1fr; align-items: baseline; gap: .5rem;
+    width: 100%; text-align: left; font: inherit; color: var(--texte);
+    background: #fff; border: 1px solid var(--bordure); border-left: 4px solid transparent;
+    border-radius: 9px; padding: .48rem .7rem; cursor: pointer; line-height: 1.5;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .dlg-line:hover { background: #f4f8ff; border-color: #c9d6f2; border-left-color: #9db8ef; }
+  .dlg-who { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); }
+  .dlg-item[data-speaker="directrice"] .dlg-who { color: var(--violet); }
+  .dlg-item[data-speaker="sebastien"] .dlg-who { color: var(--bleu); }
+  .dlg-text { font-size: .97rem; }
+  .dlg-item.playing .dlg-line { background: var(--bleu-clair); border-color: #9db8ef; border-left-color: var(--bleu); }
+  .dlg-item.playing .dlg-text { color: #102a63; }
+  .dlg-item.masked .dlg-text { visibility: hidden; }
+  .dlg-item.masked .dlg-line {
+    background: repeating-linear-gradient(135deg, #f7f9fd, #f7f9fd 8px, #eef3fb 8px, #eef3fb 16px);
+  }
+  .dlg-hint { margin: .65rem 0 0; font-size: .8rem; color: var(--gris); }
+  .dlg-error {
+    margin: .6rem 0 0; padding: .5rem .7rem; background: #fdf1f2;
+    border-left: 4px solid var(--rouge); border-radius: 8px; font-size: .85rem;
+  }
+  .ext-audio { display: block; width: 100%; max-width: 520px; margin: .3rem 0 .7rem; }
+  @media (max-width: 540px) {
+    .dlg-line { grid-template-columns: 1fr; gap: .05rem; }
+    .dlg-who { font-size: .64rem; }
+  }
   .sidepanel {
     position: fixed;
     top: var(--panel-top, 84px);
@@ -486,6 +547,7 @@
   }
   @media (max-width: 620px) {
     td:first-child { white-space: normal; }
+    table { display: block; max-width: 100%; overflow-x: auto; }
     section { padding: 1.2rem 1rem 1.4rem; }
     .levelbar .lbl { display: none; }
     .seg { padding: .35rem .7rem; font-size: .9rem; }

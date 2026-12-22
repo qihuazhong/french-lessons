@@ -75,7 +75,7 @@ lessons.forEach(l => {
   const unknown = [].concat(...tags.map(t => t.ids)).filter(id => !byId[id]);
   ok(unknown.length === 0, l.file + ' : identifiants connus' + (unknown.length ? ' — ' + unknown.join(', ') : ''));
   tags.forEach(t => t.ids.forEach(id => { (coverage[id] = coverage[id] || []).push(l.file); }));
-  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france' }[l.file];
+  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france', 'lecon-accueil-client.html': 'accueil-client' }[l.file];
   const src = slug && path.join(PROJ, 'content', slug, 'src', 'part4.html');
   if (src && fs.existsSync(src)) {
     const same = JSON.stringify(grammarTags(fs.readFileSync(src, 'utf8'))) === JSON.stringify(tags);
@@ -132,7 +132,7 @@ lessons.forEach(l => {
     if (x.concepts && x.concepts.length) nExoGram++;
     (x.concepts || []).forEach(c => { (exoCov[c] = exoCov[c] || []).push(l.file + '|' + x.id); });
   });
-  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france' }[l.file];
+  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france', 'lecon-accueil-client.html': 'accueil-client' }[l.file];
   const src = slug && path.join(PROJ, 'content', slug, 'src', 'part5.html');
   if (src && fs.existsSync(src)) {
     const pick = a => JSON.stringify(a.map(x => [x.id, x.concepts]));

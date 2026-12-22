@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil client 1/7 — La mission · Podcast Français Facile · B1</title>
+<style>
+  :root {
+    --bleu: #16357a;
+    --bleu-clair: #e8eefb;
+    --rouge: #c8102e;
+    --vert: #1e7a46;
+    --violet: #6b3fa0;
+    --teal: #0e6b62;
+    --texte: #22262e;
+    --gris: #5c6470;
+    --fond: #f6f7fb;
+    --carte: #ffffff;
+    --bordure: #dde3ee;
+    --accent: #16357a;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.65;
+    font-size: 16.5px;
+  }
+  body[data-niveau="a2"] { --accent: var(--vert); }
+  body[data-niveau="b1"] { --accent: var(--bleu); }
+  body[data-niveau="b2"] { --accent: var(--violet); }
+  body[data-niveau="c1"] { --accent: var(--teal); }
+  header {
+    background: linear-gradient(135deg, #16357a 0%, #1d4aa3 60%, #2a5cc4 100%);
+    color: #fff;
+    padding: 2.4rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--bleu) 0 33%, #fff 33% 66%, var(--rouge) 66% 100%);
+    opacity: .9;
+  }
+  .header-inner { max-width: 900px; margin-left: max(0px, calc(50% - 450px - var(--shift, 0px))); margin-right: auto; position: relative; z-index: 1; }
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .78rem;
+    font-weight: 700;
+    color: #bcd0f7;
+    margin: 0 0 .6rem;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+    margin: 0 0 .7rem;
+    line-height: 1.15;
+  }
+  header p.sub { margin: 0; color: #dbe5fa; max-width: 62ch; }
+  .levelbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bordure);
+    box-shadow: 0 2px 10px rgba(20,40,90,.06);
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: .65rem 1rem;
+    padding-right: calc(1rem + 2 * var(--shift, 0px));
+  }
+  .levelbar .lbl {
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .seg {
+    position: relative;
+    border: 2px solid var(--bordure);
+    border-radius: 12px;
+    padding: .4rem .95rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--gris);
+    display: inline-flex;
+    gap: .5rem;
+    align-items: baseline;
+    transition: all .15s ease;
+    background: #fff;
+    user-select: none;
+  }
+  .seg small { font-weight: 500; font-size: .74rem; opacity: .85; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg:has(input:checked) { color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(20,40,90,.18); }
+  .seg[data-n="a2"]:has(input:checked) { background: var(--vert); }
+  .seg[data-n="b1"]:has(input:checked) { background: var(--bleu); }
+  .seg[data-n="b2"]:has(input:checked) { background: var(--violet); }
+  .seg[data-n="c1"]:has(input:checked) { background: var(--teal); }
+  .seg:has(input:focus-visible) { outline: 3px solid #9db8ef; outline-offset: 2px; }
+  main { max-width: 900px; margin-left: max(1.25rem, calc(50% - 450px - var(--shift, 0px))); margin-right: auto; padding: 1.6rem 1.25rem 4rem; }
+  section {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem 1.8rem;
+    margin: 1.4rem 0;
+    scroll-margin-top: 84px;
+    box-shadow: 0 1px 3px rgba(20,40,90,.06);
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin: 0 0 .35rem;
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+  }
+  h2 .num {
+    font-size: .95rem;
+    font-family: system-ui, sans-serif;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 8px;
+    padding: .1rem .55rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  h3 {
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin: 1.5rem 0 .5rem;
+    border-bottom: 2px solid var(--bleu-clair);
+    padding-bottom: .25rem;
+  }
+  .lead { color: var(--gris); margin-top: .2rem; }
+  table { width: 100%; border-collapse: collapse; margin: .8rem 0 1.2rem; font-size: .95rem; }
+  th {
+    text-align: left;
+    background: var(--bleu-clair);
+    color: var(--bleu);
+    padding: .55rem .7rem;
+    border-bottom: 2px solid #c9d6f2;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  td { padding: .55rem .7rem; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .ex { color: var(--gris); font-style: italic; }
+  ul.compact { margin: .4rem 0 .8rem; padding-left: 1.3rem; }
+  ul.compact li { margin: .35rem 0; }
+  ol.exos > li { margin: .55rem 0; }
+  .objectifs {
+    border-left: 5px solid var(--accent);
+    background: linear-gradient(90deg, rgba(22,53,122,.06), rgba(22,53,122,.015));
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0 0;
+  }
+  body[data-niveau="a2"] .objectifs { background: linear-gradient(90deg, rgba(30,122,70,.09), rgba(30,122,70,.02)); }
+  body[data-niveau="b2"] .objectifs { background: linear-gradient(90deg, rgba(107,63,160,.09), rgba(107,63,160,.02)); }
+  body[data-niveau="c1"] .objectifs { background: linear-gradient(90deg, rgba(14,107,98,.10), rgba(14,107,98,.02)); }
+  .objectifs .t { font-weight: 800; color: var(--accent); margin: 0 0 .2rem; }
+  .objectifs p { margin: .2rem 0; }
+  .objectifs .dur { font-size: .85rem; color: var(--gris); }
+  .astuce, .attention, .oral {
+    border-radius: 10px;
+    padding: .8rem 1rem;
+    margin: 1rem 0;
+    font-size: .95rem;
+  }
+  .astuce { background: #f0f7f1; border-left: 4px solid var(--vert); }
+  .attention { background: #fdf1f2; border-left: 4px solid var(--rouge); }
+  .oral { background: #f5f1fb; border-left: 4px solid var(--violet); }
+  .astuce strong:first-child, .attention strong:first-child, .oral strong:first-child { display: block; margin-bottom: .2rem; }
+  .badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: .05rem .5rem;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: .35rem;
+  }
+  .badge.familier { background: #fdf3dc; color: #8a5a00; border: 1px solid #f2d998; }
+  .badge.vulgaire { background: #fde3e6; color: #a3081f; border: 1px solid #f2b6bd; }
+  .gram-box {
+    background: #f8faff;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    margin: 1rem 0;
+  }
+  .gram-box .formule {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: #eef3ff;
+    border: 1px dashed #b9c9ef;
+    border-radius: 8px;
+    padding: .5rem .8rem;
+    margin: .5rem 0;
+    font-size: .92rem;
+    display: inline-block;
+  }
+  .expr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: .9rem;
+    margin-top: 1rem;
+  }
+  .expr {
+    background: #fbfcfe;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: .85rem 1rem;
+  }
+  .expr .titre-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; }
+  .expr .titre { flex: 1; font-weight: 700; color: var(--bleu); }
+  .expr .sens { font-size: .9rem; color: var(--gris); }
+  .expr .usage { font-size: .87rem; font-style: italic; margin-top: .35rem; }
+  .say {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--bleu-clair);
+    color: var(--bleu);
+    cursor: pointer;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition: background .12s ease, color .12s ease, transform .12s ease;
+  }
+  .say svg { width: 1rem; height: 1rem; }
+  .say:hover { background: var(--bleu); color: #fff; }
+  .say:focus-visible { outline: 3px solid #9db8ef; outline-offset: 2px; }
+  .say.playing { background: var(--accent); color: #fff; }
+  .say.playing svg { animation: say-pulse .9s ease-in-out infinite; }
+  @keyframes say-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+  }
+  td .say, .oral .say { margin-left: .45rem; }
+  .expr .say { margin-top: .15rem; }
+  .verb { position: relative; cursor: help; border-bottom: 1px dotted #9aa9c9; }
+  .verb .conj {
+    display: none;
+    position: absolute;
+    left: -0.35rem;
+    top: calc(100% + 0.55rem);
+    z-index: 40;
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(20,40,90,.20);
+    padding: .7rem .8rem .75rem;
+    font-size: .76rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--texte);
+    white-space: normal;
+    cursor: default;
+  }
+  .verb:hover .conj { display: block; }
+  .verb:hover::after {
+    content: "";
+    position: absolute;
+    left: -0.35rem;
+    top: 100%;
+    width: 5rem;
+    height: 0.7rem;
+  }
+  .verb .conj .c-title { display: block; font-weight: 800; color: var(--bleu); margin-bottom: .45rem; }
+  .verb .conj .c-title em { font-style: normal; font-weight: 600; color: var(--gris); font-size: .72rem; }
+  .verb .conj .c-grid { display: grid; grid-template-columns: auto repeat(5, auto); column-gap: .75rem; }
+  .verb .conj .c-grid > span { padding: .16rem 0; border-bottom: 1px solid #f0f3f9; }
+  .verb .conj .c-h { font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--bleu); border-bottom: 1px solid var(--bleu-clair); }
+  .verb .conj .c-p { color: var(--gris); font-weight: 700; padding-right: .2rem; }
+  /* Dialogue audio: player ligne par ligne, mode récitation, audio officiel */
+  .dlg {
+    background: #fbfcfe;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: 1rem 1.1rem 1.1rem;
+    margin-top: 1rem;
+  }
+  .dlg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .dlg-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    background: var(--bleu); color: #fff; border: 1.5px solid var(--bleu);
+    border-radius: 999px; padding: .45rem .95rem; font: inherit; font-size: .88rem;
+    font-weight: 700; cursor: pointer; line-height: 1.3;
+  }
+  .dlg-btn:hover { background: #102a63; border-color: #102a63; }
+  .dlg-btn svg { width: 1rem; height: 1rem; }
+  .dlg-btn .ic-pause { display: none; }
+  .dlg.is-playing .dlg-btn .ic-play { display: none; }
+  .dlg.is-playing .dlg-btn .ic-pause { display: inline; }
+  .dlg-seek { flex: 1 1 10rem; min-width: 8rem; accent-color: var(--bleu); cursor: pointer; }
+  .dlg-time { font-size: .78rem; color: var(--gris); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dlg-chip {
+    font: inherit; font-size: .78rem; font-weight: 700; color: var(--bleu);
+    background: #fff; border: 1.5px solid #c9d6f2; border-radius: 999px;
+    padding: .2rem .7rem; cursor: pointer; white-space: nowrap; line-height: 1.45;
+  }
+  .dlg-chip:hover { background: var(--bleu-clair); }
+  .dlg-chip[aria-pressed="true"] { background: var(--bleu); color: #fff; border-color: var(--bleu); }
+  .dlg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .7rem 0 .2rem; }
+  .dlg-lbl { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); }
+  .dlg-lines { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .dlg-item { margin: 0; scroll-margin-top: 90px; }
+  .dlg-line {
+    display: grid; grid-template-columns: 5.2rem 1fr; align-items: baseline; gap: .5rem;
+    width: 100%; text-align: left; font: inherit; color: var(--texte);
+    background: #fff; border: 1px solid var(--bordure); border-left: 4px solid transparent;
+    border-radius: 9px; padding: .48rem .7rem; cursor: pointer; line-height: 1.5;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .dlg-line:hover { background: #f4f8ff; border-color: #c9d6f2; border-left-color: #9db8ef; }
+  .dlg-who { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); }
+  .dlg-item[data-speaker="directrice"] .dlg-who { color: var(--violet); }
+  .dlg-item[data-speaker="sebastien"] .dlg-who { color: var(--bleu); }
+  .dlg-text { font-size: .97rem; }
+  .dlg-item.playing .dlg-line { background: var(--bleu-clair); border-color: #9db8ef; border-left-color: var(--bleu); }
+  .dlg-item.playing .dlg-text { color: #102a63; }
+  .dlg-item.masked .dlg-text { visibility: hidden; }
+  .dlg-item.masked .dlg-line {
+    background: repeating-linear-gradient(135deg, #f7f9fd, #f7f9fd 8px, #eef3fb 8px, #eef3fb 16px);
+  }
+  .dlg-hint { margin: .65rem 0 0; font-size: .8rem; color: var(--gris); }
+  .dlg-error {
+    margin: .6rem 0 0; padding: .5rem .7rem; background: #fdf1f2;
+    border-left: 4px solid var(--rouge); border-radius: 8px; font-size: .85rem;
+  }
+  .ext-audio { display: block; width: 100%; max-width: 520px; margin: .3rem 0 .7rem; }
+  @media (max-width: 540px) {
+    .dlg-line { grid-template-columns: 1fr; gap: .05rem; }
+    .dlg-who { font-size: .64rem; }
+  }
+  .sidepanel {
+    position: fixed;
+    top: var(--panel-top, 84px);
+    left: max(1rem, calc(50vw - 630px - var(--shift, 0px)));
+    width: 10.5rem;
+    max-height: calc(100vh - var(--panel-top, 84px) - 20px);
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    padding: .75rem .7rem;
+    box-shadow: 0 4px 18px rgba(20,40,90,.10);
+    z-index: 60;
+  }
+  .sidepanel .sp-title {
+    font-size: .72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--gris);
+    padding: 0 .55rem .45rem;
+    border-bottom: 1px solid var(--bordure);
+    margin-bottom: .4rem;
+  }
+  .sidepanel nav { display: flex; flex-direction: column; gap: 1px; }
+  .sidepanel a {
+    display: block;
+    padding: .34rem .45rem;
+    color: var(--texte);
+    text-decoration: none;
+    font-size: .86rem;
+    line-height: 1.3;
+    border-left: 3px solid transparent;
+    transition: background .12s ease, color .12s ease;
+  }
+  .sidepanel a:hover { background: #f2f6ff; color: var(--bleu); }
+  .sidepanel a.active {
+    background: var(--bleu-clair);
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 700;
+  }
+  .sp-toggle {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--bleu);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: .6rem 1rem;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(20,40,90,.28);
+  }
+  .sp-toggle::before {
+    content: "";
+    width: 14px;
+    height: 2px;
+    background: #fff;
+    box-shadow: 0 -5px 0 #fff, 0 5px 0 #fff;
+    border-radius: 1px;
+  }
+  @media (max-width: 1399px) {
+    .sidepanel {
+      left: 1rem;
+      transform: translateX(calc(-100% - 2rem));
+      transition: transform .25s ease;
+    }
+    body.sp-open .sidepanel { transform: translateX(0); }
+  }
+  @media (min-width: 1400px) {
+    .sp-toggle { display: none; }
+  }
+  .ytpanel {
+    --ytw: clamp(260px, calc(50vw + var(--shift, 0px) - 474px), 640px);
+    position: fixed;
+    top: var(--panel-top, 84px);
+    right: max(12px, calc(50vw + var(--shift, 0px) - 462px - var(--ytw)));
+    width: var(--ytw);
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: .3rem .3rem .4rem;
+    box-shadow: 0 4px 18px rgba(20,40,90,.10);
+    z-index: 60;
+  }
+  .ytpanel .yt-title {
+    font-size: .68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--gris);
+    padding: .05rem .25rem .3rem;
+  }
+  .ytv { position: relative; border-radius: 8px; overflow: hidden; background: #0b1220; }
+  #ytplayer {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #0b1220;
+    border: 0;
+  }
+  .ytv-ui {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .3rem .45rem .4rem;
+    background: linear-gradient(180deg, rgba(6,12,26,0), rgba(6,12,26,.82));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease;
+  }
+  .ytv:hover .ytv-ui, .ytv-ui:focus-within { opacity: 1; pointer-events: auto; }
+  .ytv-btn {
+    flex-shrink: 0;
+    width: 1.55rem;
+    height: 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #fff;
+    cursor: pointer;
+    opacity: .9;
+    transition: opacity .12s ease;
+  }
+  .ytv-btn:hover { opacity: 1; }
+  .ytv-btn svg { width: 1rem; height: 1rem; }
+  .ytv .ic-pause { display: none; }
+  .ytv.playing .ic-play { display: none; }
+  .ytv.playing .ic-pause { display: inline; }
+  .ytv-seek { flex: 1; min-width: 0; height: 1rem; accent-color: var(--rouge); cursor: pointer; }
+  .ytv-time {
+    flex-shrink: 0;
+    font-size: .66rem;
+    color: #e8edf7;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+  }
+  .ytpanel .yt-hint {
+    font-size: .68rem;
+    color: var(--gris);
+    padding: .35rem .25rem 0;
+    line-height: 1.4;
+  }
+  details {
+    background: #f2f6ff;
+    border: 1px solid #ccd9f5;
+    border-radius: 10px;
+    padding: .7rem 1rem;
+    margin: .9rem 0;
+  }
+  details summary { cursor: pointer; font-weight: 700; color: var(--bleu); font-size: .92rem; }
+  details[open] summary { margin-bottom: .5rem; }
+  details ol { margin: .3rem 0; padding-left: 1.3rem; }
+  details li { margin: .3rem 0; }
+  .answer { color: var(--vert); font-weight: 600; }
+  .speak {
+    background: #fffaf0;
+    border: 1px solid #f0dfb4;
+    border-radius: 10px;
+    padding: .9rem 1.1rem;
+    margin: .8rem 0;
+  }
+  footer {
+    max-width: 900px;
+    margin-left: max(1.25rem, calc(50% - 450px - var(--shift, 0px)));
+    margin-right: auto;
+    padding: 0 1.25rem 3rem;
+    color: var(--gris);
+    font-size: .85rem;
+  }
+  footer a { color: var(--bleu); }
+  .tricolore {
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: .8rem;
+    background: linear-gradient(90deg, var(--bleu) 0 33%, #e6e9f2 33% 66%, var(--rouge) 66% 100%);
+  }
+  @media (max-width: 620px) {
+    td:first-child { white-space: normal; }
+    table { display: block; max-width: 100%; overflow-x: auto; }
+    section { padding: 1.2rem 1rem 1.4rem; }
+    .levelbar .lbl { display: none; }
+    .seg { padding: .35rem .7rem; font-size: .9rem; }
+    .seg small { display: none; }
+  }
+  @media print {
+    header { background: #16357a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .levelbar { position: static; }
+    section { box-shadow: none; break-inside: avoid; }
+    details { break-inside: avoid; background: #fff; }
+    details:not([open]) > *:not(summary) { display: block; }
+    .sidepanel, .sp-toggle, .say, .ytpanel { display: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="exos.css">
+</head>
+<body data-niveau="b1">
+
+<header>
+  <div class="header-inner">
+    <p class="kicker">Podcast Français Facile · Dialogue B1 · Français des affaires</p>
+    <h1>Accueil client 1/7 — La mission</h1>
+    <p class="sub">Sébastien est à son poste de travail. La directrice lui confie une mission importante : organiser le séjour d’un client japonais. Un dialogue court à écouter, comprendre et réciter.</p>
+  </div>
+</header>
+
+<aside class="sidepanel" id="sidepanel" aria-label="Sommaire de la leçon">
+  <div class="sp-title">Sommaire</div>
+  <nav>
+    <a href="#intro">Votre parcours</a>
+    <a href="#dialogue">Le dialogue</a>
+    <a href="#comprehension">1 · Compréhension orale</a>
+    <a href="#vocabulaire">2 · Vocabulaire</a>
+    <a href="#expressions">3 · Expressions</a>
+    <a href="#grammaire">4 · Grammaire</a>
+    <a href="#parle">5 · Français parlé</a>
+    <a href="#exercices">6 · Exercices</a>
+    <a href="#avous">7 · À vous !</a>
+  </nav>
+<!--LESSONS_NAV-->
+  <div class="sp-title" style="margin-top:.6rem;border-top:1px solid var(--bordure);padding-top:.6rem;">Leçons</div>
+  <nav>
+      <a href="progres.html">Mes progrès</a>
+      <a href="parcours.html">Parcours A1 → C2</a>
+      <a href="index.html">Toutes les leçons</a>
+      <a href="lecon-opinions-impopulaires.html">259 · Les opinions impopulaires</a>
+      <a href="lecon-ai.html">199 · L'IA au quotidien</a>
+      <a href="lecon-dommage.html">Dommage · Bigflo &amp; Oli</a>
+      <a href="lecon-france.html">Actualité · La colère des lycéens</a>
+  </nav>
+  <!--/LESSONS_NAV-->
+</aside>
+<button class="sp-toggle" id="spToggle" type="button" aria-controls="sidepanel" aria-expanded="false">Sommaire</button>
+
+<main>
+
+<section class="intro" id="intro">
+  <h2>Votre parcours</h2>
+  <div class="tricolore"></div>
+  <div class="objectifs" data-lv="b1">
+    <p class="t">Parcours B1 — Français des affaires · Dialogue 1/7</p>
+    <p>Écouter un dialogue professionnel d’une minute, comprendre une demande de mission et répondre poliment au bureau : 10 mots, 6 expressions, le subjonctif après « vouloir que », les connecteurs de temps et la question par inversion.</p>
+    <p class="dur">Durée estimée : 30–35 min · Niveau : intermédiaire (B1) · Thème : accueil client</p>
+  </div>
+  <div class="astuce">
+    <strong>Méthode conseillée</strong>
+    Écoutez d’abord le dialogue entier sans lire le texte. Travaillez ensuite le vocabulaire et la grammaire, puis rejouez le dialogue en masquant les répliques d’un personnage. Terminez par les exercices et le défi « À vous ! ».
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2><span class="num">Écouter</span>Le dialogue</h2>
+  <p class="lead">Le dialogue dure 1 min 12. Écoutez-le en entier, puis cliquez sur une réplique pour la réécouter seule. Avec les boutons « Réciter », masquez le texte d’un personnage et dites son rôle à voix haute.</p>
+
+  <div class="dlg" id="dlg" data-start="5.2" data-end="71.9">
+    <div class="dlg-bar">
+      <button class="dlg-btn" id="dlgPlay" type="button" aria-label="Écouter le dialogue en entier">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>
+        <span id="dlgPlayLbl">Écouter le dialogue</span>
+      </button>
+      <input class="dlg-seek" id="dlgSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position dans le dialogue">
+      <span class="dlg-time" id="dlgTime">0:00 / 1:13</span>
+      <button class="dlg-chip" id="dlgRate" type="button" aria-label="Vitesse de lecture : 1×">1×</button>
+      <button class="dlg-chip" id="dlgLoop" type="button" aria-pressed="false">Boucle</button>
+    </div>
+
+    <div class="dlg-tools">
+      <span class="dlg-lbl">Réciter</span>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="directrice" aria-pressed="false">Masquer la directrice</button>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="sebastien" aria-pressed="false">Masquer Sébastien</button>
+      <button class="dlg-chip" id="dlgShowAll" type="button" hidden>Afficher tout</button>
+    </div>
+
+    <ol class="dlg-lines" id="dlgLines">
+      <li class="dlg-item" data-speaker="directrice" data-start="5.25" data-end="7.85">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Sébastien, vous pouvez passer dans mon bureau, s’il vous plaît ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="8.80" data-end="9.75">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">J’arrive tout de suite.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-didascalie data-start="11.50" data-end="12.35">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">(frappe à la porte) toc toc toc.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="12.40" data-end="13.25">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Entrez.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="14.00" data-end="15.10">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Vous vouliez me voir ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="15.45" data-end="17.70">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Oui, j’ai une mission importante à vous confier.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="18.25" data-end="20.20">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Oui, de quoi s’agit-il ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="20.40" data-end="24.45">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Vous savez que notre client japonais doit nous rendre visite la semaine prochaine.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="24.65" data-end="27.10">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Oui, le directeur de Suzuki corporation…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="27.70" data-end="28.45">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Exactement !</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="28.95" data-end="35.40">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Il ne s’agira pas du directeur en personne, mais de son fils, Junichiro Suzuki.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="35.80" data-end="40.85">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Et comme je sais que vous parlez japonais, vous allez vous occuper de l’organisation de son séjour.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="41.05" data-end="45.35">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Je, je ne parle pas couramment japonais, je connais seulement quelques mots.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="46.00" data-end="49.70">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Oui, et c’est déjà beaucoup. Notre client va apprécier.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="49.80" data-end="53.25">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Il arrive le 15 et repart le 18. C’est très court.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="53.70" data-end="56.85">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Vous avez jusqu’à vendredi pour préparer son séjour.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="57.20" data-end="60.10">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Entendu, je dois l’accompagner pendant ces trois jours ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="60.15" data-end="64.90">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Oui ! Je veux qu’il garde un souvenir inoubliable de son séjour à Paris.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="65.40" data-end="66.80">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Alors, faites-ça bien !</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="67.00" data-end="67.90">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Je compte sur vous.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="68.65" data-end="71.65">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Entendu, je vous envoie le programme dès qu’il est prêt.</span></button>
+      </li>
+    </ol>
+
+    <p class="dlg-error" id="dlgError" hidden>L’audio officiel n’a pas pu être chargé. <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client1.mp3" target="_blank" rel="noopener">Ouvrir le MP3</a> ou <a href="https://www.podcastfrancaisfacile.com/dialogue/accueil-client-dialogue-1-7.html" target="_blank" rel="noopener">la page source</a>.</p>
+
+    <p class="dlg-hint">Audio officiel : <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client1.mp3" target="_blank" rel="noopener">accueil-client1.mp3</a> (Podcast Français Facile). Le lecteur saute au passage choisi et s’arrête à la fin de la réplique.</p>
+
+    <audio id="dlgAudio" preload="metadata">
+      <source src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client1.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+
+<section id="comprehension">
+  <h2><span class="num">1</span>Compréhension orale</h2>
+
+  <div data-lv="b1">
+    <p class="lead">Écoutez le dialogue une ou deux fois sans lire la transcription, puis répondez aux questions. Les deux audios ci-dessous sont les questions et le Vrai-Faux de la fiche d’origine.</p>
+
+    <h3>Questions</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/question-mission1.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/question-mission1.mp3">Écouter les questions (MP3)</a>
+    </audio>
+    <ol>
+      <li>Pourquoi la directrice veut-elle voir Sébastien ?</li>
+      <li>Qui doit venir ?</li>
+      <li>Pourquoi la directrice a-t-elle choisi Sébastien pour cette mission ?</li>
+      <li>Sébastien dispose de combien de temps pour préparer le programme ?</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li>Elle veut le voir parce qu’elle a <span class="answer">une mission importante à lui confier</span>.</li>
+        <li><span class="answer">Le fils du directeur de Suzuki corporation</span>, Junichiro Suzuki.</li>
+        <li>Parce qu’il <span class="answer">parle un peu japonais</span>.</li>
+        <li>Il a <span class="answer">jusqu’à vendredi</span> pour le préparer.</li>
+      </ol>
+    </details>
+
+    <h3>Vrai ou faux ?</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/V-Fmission1.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/V-Fmission1.mp3">Écouter le Vrai-Faux (MP3)</a>
+    </audio>
+    <ol>
+      <li>Le directeur de Suzuki corporation arrive bientôt.</li>
+      <li>Le client japonais arrive le 15.</li>
+      <li>Sébastien ne parle pas du tout japonais.</li>
+      <li>Sébastien accepte la mission.</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li><span class="answer">Faux</span> — c’est son fils, Junichiro Suzuki, qui vient.</li>
+        <li><span class="answer">Vrai</span> — « Il arrive le 15 et repart le 18. »</li>
+        <li><span class="answer">Faux</span> — il ne parle pas couramment, mais il connaît quelques mots.</li>
+        <li><span class="answer">Vrai</span> — « Entendu, je vous envoie le programme dès qu’il est prêt. »</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Aller plus loin : vidéos de la fiche d’origine</summary>
+      <ul class="compact">
+        <li><a href="https://www.youtube.com/watch?v=AIiMNdz9W8Y" target="_blank" rel="noopener">Vidéo d’explication du dialogue</a></li>
+        <li><a href="https://www.youtube.com/watch?v=PSAbYhmXgxE" target="_blank" rel="noopener">Exercice de mémorisation</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="vocabulaire">
+  <h2><span class="num">2</span>Vocabulaire</h2>
+
+  <div data-lv="b1">
+    <p class="lead">Dix mots pour travailler dans un bureau et accueillir un client. <em>Survolez les verbes soulignés pour afficher leurs conjugaisons fréquentes.</em></p>
+    <table>
+      <tr><th>Mot</th><th>Sens (anglais)</th><th>Exemple du dialogue</th></tr>
+      <tr><td>un bureau<button class="say" type="button" data-say="un bureau" data-say2="Sébastien, vous pouvez passer dans mon bureau, s’il vous plaît ?" data-audio="audio-accueil-client/v001.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>an office</td><td class="ex">« Sébastien, vous pouvez passer dans mon bureau, s’il vous plaît ? »</td></tr>
+      <tr><td><span class="verb">confier<span class="conj"><span class="c-title">confier <em>· auxiliaire : avoir</em></span><span class="c-grid"><span class="c-h"></span><span class="c-h">présent</span><span class="c-h">passé composé</span><span class="c-h">imparfait</span><span class="c-h">futur</span><span class="c-h">subjonctif</span><span class="c-p">je</span><span>confie</span><span>ai confié</span><span>confiais</span><span>confierai</span><span>confie</span><span class="c-p">tu</span><span>confies</span><span>as confié</span><span>confiais</span><span>confieras</span><span>confies</span><span class="c-p">il/elle</span><span>confie</span><span>a confié</span><span>confiait</span><span>confiera</span><span>confie</span><span class="c-p">nous</span><span>confions</span><span>avons confié</span><span>confiions</span><span>confierons</span><span>confiions</span><span class="c-p">vous</span><span>confiez</span><span>avez confié</span><span>confiiez</span><span>confierez</span><span>confiiez</span><span class="c-p">ils/elles</span><span>confient</span><span>ont confié</span><span>confiaient</span><span>confieront</span><span>confient</span></span></span></span><button class="say" type="button" data-say="confier" data-say2="Oui, j’ai une mission importante à vous confier." data-audio="audio-accueil-client/v002.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>to entrust</td><td class="ex">« Oui, j’ai une mission importante à vous confier. »</td></tr>
+      <tr><td>s’agir de<button class="say" type="button" data-say="s’agir de" data-say2="Oui, de quoi s’agit-il ?" data-audio="audio-accueil-client/v003.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>to be about, to concern</td><td class="ex">« Oui, de quoi s’agit-il ? »</td></tr>
+      <tr><td>rendre visite à<button class="say" type="button" data-say="rendre visite à" data-say2="Vous savez que notre client japonais doit nous rendre visite la semaine prochaine." data-audio="audio-accueil-client/v004.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>to pay a visit to</td><td class="ex">« Vous savez que notre client japonais doit nous rendre visite la semaine prochaine. »</td></tr>
+      <tr><td><span class="verb">s’occuper de<span class="conj"><span class="c-title">s’occuper de <em>· auxiliaire : être</em></span><span class="c-grid"><span class="c-h"></span><span class="c-h">présent</span><span class="c-h">passé composé</span><span class="c-h">imparfait</span><span class="c-h">futur</span><span class="c-h">subjonctif</span><span class="c-p">je</span><span>m’occupe</span><span>me suis occupé(e)</span><span>m’occupais</span><span>m’occuperai</span><span>m’occupe</span><span class="c-p">tu</span><span>t’occupes</span><span>t’es occupé(e)</span><span>t’occupais</span><span>t’occuperas</span><span>t’occupes</span><span class="c-p">il/elle</span><span>s’occupe</span><span>s’est occupé(e)</span><span>s’occupait</span><span>s’occupera</span><span>s’occupe</span><span class="c-p">nous</span><span>nous occupons</span><span>nous sommes occupé(e)s</span><span>nous occupions</span><span>nous occuperons</span><span>nous occupions</span><span class="c-p">vous</span><span>vous occupez</span><span>vous êtes occupé(e)(s)</span><span>vous occupiez</span><span>vous occuperez</span><span>vous occupiez</span><span class="c-p">ils/elles</span><span>s’occupent</span><span>se sont occupé(e)s</span><span>s’occupaient</span><span>s’occuperont</span><span>s’occupent</span></span></span></span><button class="say" type="button" data-say="s’occuper de" data-say2="Et comme je sais que vous parlez japonais, vous allez vous occuper de l’organisation de son séjour." data-audio="audio-accueil-client/v005.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>to take care of</td><td class="ex">« Et comme je sais que vous parlez japonais, vous allez vous occuper de l’organisation de son séjour. »</td></tr>
+      <tr><td>le séjour<button class="say" type="button" data-say="le séjour" data-say2="Vous avez jusqu’à vendredi pour préparer son séjour." data-audio="audio-accueil-client/v006.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>the stay</td><td class="ex">« Vous avez jusqu’à vendredi pour préparer son séjour. »</td></tr>
+      <tr><td>couramment<button class="say" type="button" data-say="couramment" data-say2="Je, je ne parle pas couramment japonais, je connais seulement quelques mots." data-audio="audio-accueil-client/v007.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>fluently</td><td class="ex">« Je, je ne parle pas couramment japonais, je connais seulement quelques mots. »</td></tr>
+      <tr><td><span class="verb">apprécier<span class="conj"><span class="c-title">apprécier <em>· auxiliaire : avoir</em></span><span class="c-grid"><span class="c-h"></span><span class="c-h">présent</span><span class="c-h">passé composé</span><span class="c-h">imparfait</span><span class="c-h">futur</span><span class="c-h">subjonctif</span><span class="c-p">je</span><span>apprécie</span><span>ai apprécié</span><span>appréciais</span><span>apprécierai</span><span>apprécie</span><span class="c-p">tu</span><span>apprécies</span><span>as apprécié</span><span>appréciais</span><span>apprécieras</span><span>apprécies</span><span class="c-p">il/elle</span><span>apprécie</span><span>a apprécié</span><span>appréciait</span><span>appréciera</span><span>apprécie</span><span class="c-p">nous</span><span>apprécions</span><span>avons apprécié</span><span>appréciions</span><span>apprécierons</span><span>appréciions</span><span class="c-p">vous</span><span>appréciez</span><span>avez apprécié</span><span>appréciiez</span><span>apprécierez</span><span>appréciiez</span><span class="c-p">ils/elles</span><span>apprécient</span><span>ont apprécié</span><span>appréciaient</span><span>apprécieront</span><span>apprécient</span></span></span></span><button class="say" type="button" data-say="apprécier" data-say2="Oui, et c’est déjà beaucoup. Notre client va apprécier." data-audio="audio-accueil-client/v008.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>to appreciate, to like</td><td class="ex">« Oui, et c’est déjà beaucoup. Notre client va apprécier. »</td></tr>
+      <tr><td>un souvenir inoubliable<button class="say" type="button" data-say="un souvenir inoubliable" data-say2="Oui ! Je veux qu’il garde un souvenir inoubliable de son séjour à Paris." data-audio="audio-accueil-client/v009.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>an unforgettable memory</td><td class="ex">« Oui ! Je veux qu’il garde un souvenir inoubliable de son séjour à Paris. »</td></tr>
+      <tr><td>le programme<button class="say" type="button" data-say="le programme" data-say2="Entendu, je vous envoie le programme dès qu’il est prêt." data-audio="audio-accueil-client/v010.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></td><td>the schedule, the programme</td><td class="ex">« Entendu, je vous envoie le programme dès qu’il est prêt. »</td></tr>
+    </table>
+    <div class="astuce"><strong>Au bureau</strong> « Un bureau » désigne aussi bien la pièce (mon bureau) que le meuble (un bureau) ou le service (le bureau des réservations). Le contexte suffit toujours.</div>
+  </div>
+</section>
+
+<section id="expressions">
+  <h2><span class="num">3</span>Expressions</h2>
+
+  <div data-lv="b1">
+    <p class="lead">Six formules pour demander, répondre et réagir poliment au bureau.</p>
+    <div class="expr-grid">
+      <div class="expr">
+        <div class="titre-row"><div class="titre">J’arrive tout de suite.</div><button class="say" type="button" data-say="J’arrive tout de suite." data-say2="J’arrive tout de suite." data-audio="audio-accueil-client/v011.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="sens">I’ll be right there.</div>
+        <div class="usage">« J’arrive tout de suite. »</div>
+      </div>
+      <div class="expr">
+        <div class="titre-row"><div class="titre">Vous vouliez me voir ?</div><button class="say" type="button" data-say="Vous vouliez me voir ?" data-say2="Vous vouliez me voir ?" data-audio="audio-accueil-client/v012.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="sens">You wanted to see me? <em>(imparfait de politesse)</em></div>
+        <div class="usage">« Vous vouliez me voir ? »</div>
+      </div>
+      <div class="expr">
+        <div class="titre-row"><div class="titre">De quoi s’agit-il ?</div><button class="say" type="button" data-say="De quoi s’agit-il ?" data-say2="Oui, de quoi s’agit-il ?" data-audio="audio-accueil-client/v013.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="sens">What is it about? <em>(registre soutenu)</em></div>
+        <div class="usage">« Oui, de quoi s’agit-il ? »</div>
+      </div>
+      <div class="expr">
+        <div class="titre-row"><div class="titre">Entendu.</div><button class="say" type="button" data-say="Entendu." data-say2="Entendu, je dois l’accompagner pendant ces trois jours ?" data-audio="audio-accueil-client/v014.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="sens">Understood. / All right.</div>
+        <div class="usage">« Entendu, je dois l’accompagner pendant ces trois jours ? »</div>
+      </div>
+      <div class="expr">
+        <div class="titre-row"><div class="titre">Je compte sur vous.</div><button class="say" type="button" data-say="Je compte sur vous." data-say2="Je compte sur vous." data-audio="audio-accueil-client/v015.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="sens">I’m counting on you.</div>
+        <div class="usage">« Je compte sur vous. »</div>
+      </div>
+      <div class="expr">
+        <div class="titre-row"><div class="titre">Alors, faites-ça bien !</div><button class="say" type="button" data-say="Alors, faites-ça bien !" data-say2="Alors, faites-ça bien !" data-audio="audio-accueil-client/v016.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="sens">Do it well! / Make a good job of it!</div>
+        <div class="usage">« Alors, faites-ça bien ! »</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="grammaire">
+  <h2><span class="num">4</span>Grammaire</h2>
+
+  <div data-lv="b1">
+    <h3 id="gram-b1-G1" data-gp="mode-subj-il-faut-que">G1 — Vouloir que + subjonctif</h3>
+    <div class="gram-box">
+      <p>Pour exprimer une <b>volonté</b>, <b>vouloir que</b> et <b>il faut que</b> demandent le <b>subjonctif</b> quand le sujet change.</p>
+      <div class="formule">Je veux que + sujet + subjonctif · Il faut que + sujet + subjonctif</div>
+      <ul class="compact">
+        <li>« Oui ! Je veux qu’il <b>garde</b> un souvenir inoubliable de son séjour à Paris. » (il garde → qu’il garde)</li>
+        <li>« La directrice veut que Sébastien <b>organise</b> le séjour. » (organiser → organise)</li>
+        <li>« Il faut que vous <b>prépariez</b> le programme avant vendredi. » (préparer → prépariez)</li>
+      </ul>
+      <div class="astuce"><strong>Astuce</strong> Même sujet : infinitif, « Je veux garder un souvenir… ». Sujets différents : <b>que</b> + subjonctif, « Je veux qu’il garde… ».</div>
+    </div>
+
+    <h3 id="gram-b1-G2" data-gp="phrase-temps">G2 — Situer dans le temps : dès que, pendant, jusqu’à</h3>
+    <div class="gram-box">
+      <p>Trois outils pour préciser le moment, la durée et la limite :</p>
+      <ul class="compact">
+        <li><b>dès que</b> = aussitôt que, immédiatement quand : « Je vous envoie le programme <b>dès qu’</b>il est prêt. »</li>
+        <li><b>pendant</b> + durée : « Je dois l’accompagner <b>pendant</b> ces trois jours ? »</li>
+        <li><b>jusqu’à</b> + limite : « Vous avez <b>jusqu’à</b> vendredi pour préparer son séjour. »</li>
+        <li><b>le</b> + date : « Il arrive <b>le 15</b> et repart <b>le 18</b>. »</li>
+      </ul>
+      <div class="astuce"><strong>Astuce</strong> Après <b>dès que</b>, on garde le présent pour parler du futur : « Dès qu’il est prêt, je vous l’envoie. »</div>
+    </div>
+
+    <h3 id="gram-b1-G3" data-gp="questions-inversion">G3 — La question par inversion</h3>
+    <div class="gram-box">
+      <p>Deux façons de poser une question sans « est-ce que » : l’intonation (très courante à l’oral) et l’inversion (plus soutenue).</p>
+      <ul class="compact">
+        <li>« De quoi <b>s’agit-il</b> ? » = De quoi est-ce qu’il s’agit ? (inversion du verbe et du sujet, avec un <b>t</b> euphonique)</li>
+        <li>« Vous vouliez me voir ? » = question par intonation : le sujet reste devant le verbe.</li>
+        <li>« Je dois l’accompagner pendant ces trois jours ? » — encore l’intonation, pour vérifier une mission.</li>
+      </ul>
+      <div class="formule">Verbe + sujet : Parlez-vous japonais ? · Vouliez-vous me voir ?</div>
+      <div class="astuce"><strong>Astuce</strong> À l’écrit professionnel, l’inversion fait plus soigné : « Vouliez-vous me voir ? » plutôt que « Vous vouliez me voir ? ».</div>
+    </div>
+  </div>
+</section>
+
+<section id="parle">
+  <h2><span class="num">5</span>Français parlé</h2>
+
+  <div data-lv="b1">
+    <p class="lead">Même au bureau, on parle vite et on simplifie. Voici quatre réflexes à imiter dans ce dialogue.</p>
+
+    <div class="oral">
+      <strong>1 · L’imparfait de politesse</strong>
+      <ul class="compact">
+        <li>« Vous vouliez me voir ? »<button class="say" type="button" data-say="Vous vouliez me voir ?" data-audio="audio-accueil-client/v017.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> — demander confirmation avec douceur. Au présent (« Vous voulez me voir ? »), c’est plus direct.</li>
+        <li>Autres formules : « Je voulais vous demander… », « Je me demandais si… »</li>
+      </ul>
+    </div>
+
+    <div class="oral">
+      <strong>2 · L’hésitation naturelle</strong>
+      <ul class="compact">
+        <li>« Je, je ne parle pas couramment japonais, je connais seulement quelques mots. »<button class="say" type="button" data-say="Je, je ne parle pas couramment japonais, je connais seulement quelques mots." data-audio="audio-accueil-client/v018.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> — la répétition « je, je » marque l’hésitation, pas un bégaiement : à l’oral, elle est naturelle.</li>
+        <li>« Euh… en fait, je connais quelques mots. » — même effet.</li>
+      </ul>
+    </div>
+
+    <div class="oral">
+      <strong>3 · Encourager et rassurer</strong>
+      <ul class="compact">
+        <li>« Oui, et c’est déjà beaucoup. »<button class="say" type="button" data-say="Oui, et c’est déjà beaucoup." data-audio="audio-accueil-client/v019.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> — la directrice valorise ce que Sébastien sait déjà.</li>
+        <li>« Alors, faites-ça bien ! »<button class="say" type="button" data-say="Alors, faites-ça bien !" data-audio="audio-accueil-client/v020.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> — « alors » lance l’instruction ; « ça » renvoie à toute la mission.</li>
+      </ul>
+    </div>
+
+    <div class="oral">
+      <strong>4 · S’engager et conclure</strong>
+      <ul class="compact">
+        <li>« Entendu. » — accusé de réception professionnel : on a compris, on accepte.</li>
+        <li>« Je compte sur vous. »<button class="say" type="button" data-say="Je compte sur vous." data-audio="audio-accueil-client/v021.m4a" aria-label="Écouter" title="Écouter (extrait de la vidéo)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5l-5 4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> — formule de confiance, souvent dite par un supérieur.</li>
+      </ul>
+    </div>
+
+    <div class="astuce"><strong>À l’écrit</strong> Dans un e-mail professionnel, gardez « Je vous prie de bien vouloir… », « Je reste à votre disposition » ou « Cordialement » : le dialogue oral est plus direct, mais toujours poli.</div>
+  </div>
+</section>
+
+<section id="exercices">
+  <h2><span class="num">6</span>Exercices</h2>
+  <p class="lead">Répondez, puis cliquez sur « Corriger » — la correction est automatique. « Recommencer » efface vos réponses.</p>
+
+  <div data-lv="b1">
+    <div class="exo"><script type="application/json">{
+      "id": "ac-b1-1",
+      "concepts": [],
+      "type": "match",
+      "title": "Exercice 1 — Associez le mot à sa définition",
+      "instructions": "Cliquez un mot, puis sa définition. Cliquez une paire pour la défaire.",
+      "pairs": [
+        {"left": "un bureau", "right": "La pièce où l’on travaille"},
+        {"left": "confier", "right": "Donner une mission à quelqu’un"},
+        {"left": "s’agir de", "right": "Avoir pour sujet, concerner"},
+        {"left": "rendre visite à", "right": "Aller voir une personne"},
+        {"left": "s’occuper de", "right": "Prendre en charge, organiser"},
+        {"left": "le séjour", "right": "Le temps passé dans un lieu"},
+        {"left": "couramment", "right": "Avec aisance, sans hésiter"},
+        {"left": "apprécier", "right": "Aimer, trouver agréable"},
+        {"left": "un souvenir inoubliable", "right": "Un fait dont on se souvient toujours"},
+        {"left": "le programme", "right": "Le planning, l’emploi du temps"}
+      ]}</script></div>
+
+    <div class="exo"><script type="application/json">{
+      "id": "ac-b1-2",
+      "concepts": [],
+      "type": "fill",
+      "title": "Exercice 2 — Complétez le dialogue",
+      "instructions": "Retrouvez les répliques manquantes du dialogue (texte à trous de la fiche d’origine).",
+      "items": [
+        {"prompt": "Directrice : « Sébastien, ___ s’il vous plaît ? »", "answers": ["vous pouvez passer dans mon bureau"]},
+        {"prompt": "Sébastien : « ___ ? » (après avoir frappé à la porte)", "answers": ["Vous vouliez me voir"]},
+        {"prompt": "Sébastien : « Oui, ___ ? »", "answers": ["de quoi s’agit-il"]},
+        {"prompt": "Directrice : « Oui, et c’est déjà beaucoup. ___ Il arrive le 15 et repart le 18. »", "answers": ["Notre client va apprécier"]},
+        {"prompt": "Directrice : « Oui ! ___ Alors, faites-ça bien ! »", "answers": ["Je veux qu’il garde un souvenir inoubliable de son séjour à Paris"]},
+        {"prompt": "Directrice : « Alors, faites-ça bien ! ___ »", "answers": ["Je compte sur vous"]},
+        {"prompt": "Sébastien : « Entendu, je vous envoie le programme ___ »", "answers": ["dès qu’il est prêt"]}
+      ]}</script></div>
+
+    <div class="exo"><script type="application/json">{
+      "id": "ac-b1-3",
+      "concepts": ["mode-subj-il-faut-que", "phrase-temps"],
+      "type": "fill",
+      "title": "Exercice 3 — Subjonctif et connecteurs de temps",
+      "instructions": "Complétez avec la forme correcte (verbe entre parenthèses) ou le connecteur qui convient.",
+      "items": [
+        {"prompt": "« Je veux qu’il ___ (garder) un souvenir inoubliable de son séjour à Paris. »", "answers": ["garde"]},
+        {"prompt": "« Il faut que vous ___ (préparer) le programme avant vendredi. »", "answers": ["prépariez"]},
+        {"prompt": "« Je vous envoie le programme dès qu’il ___ (être) prêt. »", "answers": ["est"]},
+        {"prompt": "« Je dois l’accompagner ___ ces trois jours ? » (durée)", "answers": ["pendant"]},
+        {"prompt": "« Vous avez ___ vendredi pour préparer son séjour. » (limite)", "answers": ["jusqu’à"]}
+      ]}</script></div>
+
+    <div class="exo"><script type="application/json">{
+      "id": "ac-b1-4",
+      "concepts": ["questions-inversion"],
+      "type": "choice",
+      "title": "Exercice 4 — Question par inversion ou par intonation ?",
+      "instructions": "Choisissez la bonne réponse.",
+      "items": [
+        {"prompt": "Question soutenue par inversion : « Vous voulez me voir ? » → ___", "options": ["Voulez-vous me voir ?", "Vous voulez me voir ?", "Est-ce que vous voulez me voir ?"], "correct": ["Voulez-vous me voir ?"]},
+        {"prompt": "Complétez : « De quoi ___ ? »", "options": ["s’agit-il", "s’agir-il", "s’agira-t-il"], "correct": ["s’agit-il"]},
+        {"prompt": "Laquelle est la plus soutenue ?", "options": ["Tu viens ?", "Est-ce que tu viens ?", "Viens-tu ?"], "correct": ["Viens-tu ?"]},
+        {"prompt": "Dans « Vous vouliez me voir ? », la question est posée :", "options": ["par intonation", "par inversion", "avec est-ce que"], "correct": ["par intonation"]}
+      ]}</script></div>
+  </div>
+</section>
+
+<section id="avous">
+  <h2><span class="num">7</span>À vous !</h2>
+
+  <div data-lv="b1">
+    <div class="speak">
+      <strong>Défi 1 — Récitez le dialogue</strong>
+      <p>Dans l’encadré « Le dialogue », masquez les répliques de la directrice, puis récitez son rôle à voix haute en écoutant Sébastien. Inversez les rôles. Terminez sans regarder le texte.</p>
+    </div>
+    <div class="speak">
+      <strong>Défi 2 — Organisez la visite</strong>
+      <p>Vous êtes l’assistant(e) de la directrice. Écrivez un programme de trois phrases pour le séjour de Junichiro Suzuki : utilisez <em>dès que</em>, <em>s’occuper de</em>, <em>compter sur</em> et le subjonctif après <em>je veux que</em>.</p>
+    </div>
+    <details>
+      <summary>Exemple de programme</summary>
+      <ul class="compact">
+        <li>« Dès que le client arrive le 15, je vais l’accueillir à l’aéroport. »</li>
+        <li>« Je vais m’occuper de l’organisation de son séjour : je veux qu’il garde un souvenir inoubliable de Paris. »</li>
+        <li>« Vous pouvez compter sur moi : je vous envoie le programme complet dès qu’il est prêt. »</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="tricolore"></div>
+  <p><strong>Source :</strong> dialogue « Accueil client 1/7 — La mission » de Vincent Durrenberger, <a href="https://www.podcastfrancaisfacile.com/dialogue/accueil-client-dialogue-1-7.html" target="_blank" rel="noopener">Podcast Français Facile</a> (B1, français des affaires). Audio officiel : <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client1.mp3" target="_blank" rel="noopener">accueil-client1.mp3</a> · <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-la-mission-1.pdf" target="_blank" rel="noopener">fiche PDF</a>. Questions, Vrai-Faux et texte à trous adaptés de la fiche d’origine ; vocabulaire, grammaire et exercices ajoutés par le site.</p>
+  <p>Vidéos d’origine : <a href="https://www.youtube.com/watch?v=AIiMNdz9W8Y" target="_blank" rel="noopener">explication du dialogue</a> · <a href="https://www.youtube.com/watch?v=PSAbYhmXgxE" target="_blank" rel="noopener">exercice de mémorisation</a>. Fichiers associés : <code>content/accueil-client/</code>, <code>audio-accueil-client/</code>.</p>
+<!--LESSONS_NAV_FOOT-->
+  <p style="margin-top:.6rem;">Autres leçons : <a href="progres.html">Mes progrès</a> · <a href="parcours.html">Parcours A1 → C2</a> · <a href="index.html">Toutes les leçons</a> · <a href="lecon-opinions-impopulaires.html">259 · Les opinions impopulaires</a> · <a href="lecon-ai.html">199 · L'IA au quotidien</a> · <a href="lecon-dommage.html">Dommage · Bigflo &amp; Oli</a> · <a href="lecon-france.html">Actualité · La colère des lycéens</a></p>
+  <!--/LESSONS_NAV_FOOT-->
+</footer>
+
+<script>
+  var radios = document.querySelectorAll("input[name='niveau']");
+  function applyLevel(lv) {
+    document.body.dataset.niveau = lv;
+    document.querySelectorAll('[data-lv]').forEach(function (el) {
+      el.hidden = el.dataset.lv !== lv;
+    });
+  }
+  radios.forEach(function (r) {
+    r.addEventListener('change', function () { applyLevel(r.value); });
+  });
+  (function () {
+    var q = /[?&]niveau=([a-z0-9]+)/.exec(location.search);
+    var r = q && document.querySelector("input[name='niveau'][value='" + q[1] + "']");
+    if (r) r.checked = true;
+    var checked = document.querySelector("input[name='niveau']:checked");
+    applyLevel(checked ? checked.value : (document.body.getAttribute('data-niveau') || 'b1'));
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (r && target) setTimeout(function () { target.scrollIntoView(); }, 0);
+  })();
+
+  var panel = document.getElementById('sidepanel');
+  var toggle = document.getElementById('spToggle');
+  function closePanel() {
+    document.body.classList.remove('sp-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  toggle.addEventListener('click', function () {
+    var open = !document.body.classList.contains('sp-open');
+    document.body.classList.toggle('sp-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  panel.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closePanel);
+  });
+  document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('sp-open')) return;
+    if (!panel.contains(e.target) && !toggle.contains(e.target)) closePanel();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePanel();
+  });
+
+  var navLinks = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+  var navSections = navLinks.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  });
+  function spy() {
+    var current = null;
+    navSections.forEach(function (s) {
+      if (s && s.getBoundingClientRect().top <= 140) current = s.id;
+    });
+    navLinks.forEach(function (a) {
+      var active = current !== null && a.getAttribute('href') === '#' + current;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+
+  var speechOK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  var frVoice = null;
+  function pickVoice(voices) {
+    var preferred = ['Eddy', 'Amélie', 'Amelie', 'Thomas', 'Flo', 'Audrey', 'Aurélie'];
+    var fr = voices.filter(function (v) { return /^fr/i.test(v.lang); });
+    if (!fr.length) return null;
+    var frFR = fr.filter(function (v) { return /fr[-_]FR/i.test(v.lang); });
+    var pool = frFR.length ? frFR : fr;
+    for (var i = 0; i < preferred.length; i++) {
+      for (var j = 0; j < pool.length; j++) {
+        if (pool[j].name.indexOf(preferred[i]) !== -1) return pool[j];
+      }
+    }
+    return pool[0];
+  }
+  function refreshVoice() {
+    if (speechOK) frVoice = pickVoice(window.speechSynthesis.getVoices());
+  }
+  if (speechOK) {
+    refreshVoice();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = refreshVoice;
+    }
+  }
+  document.querySelectorAll('.say').forEach(function (b) {
+    if (!b.getAttribute('data-audio') && !speechOK) b.hidden = true;
+  });
+
+  var sayToken = 0;
+  var currentBtn = null;
+  var currentAudio = null;
+  function stopPlayback() {
+    sayToken++;
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio = null;
+    }
+    if (ytPoll) { clearInterval(ytPoll); ytPoll = null; }
+    if (ytVideo && !ytVideo.paused) ytVideo.pause();
+    ytFinish = null;
+    if (speechOK) window.speechSynthesis.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('playing');
+      currentBtn = null;
+    }
+  }
+  function speakText(text, rate, token, onDone) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    if (frVoice) u.voice = frVoice;
+    u.rate = rate;
+    u.onend = onDone;
+    u.onerror = onDone;
+    window.speechSynthesis.speak(u);
+  }
+  function speakItem(btn, token, finish) {
+    if (!frVoice) refreshVoice();
+    var t1 = btn.getAttribute('data-say') || '';
+    var t2 = btn.getAttribute('data-say2') || '';
+    if (!t1) { finish(); return; }
+    speakText(t1, 0.95, token, function () {
+      if (token !== sayToken) return;
+      if (t2) {
+        setTimeout(function () {
+          if (token !== sayToken) return;
+          speakText(t2, 0.9, token, finish);
+        }, 400);
+      } else {
+        finish();
+      }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.say');
+    if (!btn || btn.hidden) return;
+    stopPlayback();
+    var token = sayToken;
+    currentBtn = btn;
+    btn.classList.add('playing');
+    function finish() {
+      if (token !== sayToken) return;
+      btn.classList.remove('playing');
+      if (currentBtn === btn) currentBtn = null;
+    }
+    var file = btn.getAttribute('data-audio');
+    var ytSpan = btn.getAttribute('data-yt');
+    var usedYt = false;
+    if (ytSpan && ytReady && !ytBroken) {
+      var yparts = ytSpan.split(',');
+      usedYt = playYtSegment(parseFloat(yparts[0]), parseFloat(yparts[1]), finish);
+    }
+    if (!usedYt && file) {
+      var failed = false;
+      var fallback = function () {
+        if (failed || token !== sayToken) return;
+        failed = true;
+        currentAudio = null;
+        if (speechOK) speakItem(btn, token, finish);
+        else finish();
+      };
+      var a = new Audio(file);
+      currentAudio = a;
+      a.onended = function () {
+        if (token === sayToken) { currentAudio = null; finish(); }
+      };
+      a.onerror = fallback;
+      var p = a.play();
+      if (p && p.catch) p.catch(fallback);
+    } else if (!usedYt && speechOK) {
+      speakItem(btn, token, finish);
+    } else if (!usedYt) {
+      finish();
+    }
+  });
+
+  // ---- Floating video (local copy of the source video) ----
+  var ytVideo = document.getElementById('ytplayer');
+  var ytReady = false;
+  var ytBroken = false;
+  var ytPoll = null;
+  var ytFinish = null;
+
+  if (ytVideo) {
+    ytVideo.addEventListener('loadedmetadata', function () { ytReady = true; });
+    ytVideo.addEventListener('error', function () { ytBroken = true; });
+    if (ytVideo.readyState >= 1) ytReady = true;
+  }
+
+  function stopYtSegment() {
+    if (ytPoll) { clearInterval(ytPoll); ytPoll = null; }
+    if (ytVideo && !ytVideo.paused) ytVideo.pause();
+    var f = ytFinish;
+    ytFinish = null;
+    if (f) f();
+  }
+  function playYtSegment(start, end, onDone) {
+    if (!ytReady || ytBroken || !ytVideo) return false;
+    var s = Math.max(0, start - 0.2);
+    var e = end + 0.2;
+    try {
+      ytVideo.currentTime = s;
+      var pr = ytVideo.play();
+      if (pr && pr.catch) pr.catch(function () { ytBroken = true; stopYtSegment(); });
+    } catch (err) {
+      return false;
+    }
+    ytFinish = onDone;
+    var t0 = Date.now();
+    ytPoll = setInterval(function () {
+      if (!ytVideo) { stopYtSegment(); return; }
+      var t = ytVideo.currentTime;
+      var elapsed = Date.now() - t0;
+      if (elapsed > 450 && t >= e) stopYtSegment();
+      else if (elapsed > (e - s) * 1000 + 6000) stopYtSegment();
+    }, 100);
+    return true;
+  }
+
+  // ---- Custom hover-only video controls ----
+  function detachYtSegment() {
+    if (ytPoll) { clearInterval(ytPoll); ytPoll = null; }
+    ytFinish = null;
+    if (currentBtn) { currentBtn.classList.remove('playing'); currentBtn = null; }
+  }
+  var ytvWrap = document.getElementById('ytv');
+  var ytvSeek = document.getElementById('ytvSeek');
+  var ytvCur = document.getElementById('ytvCur');
+  var ytvDur = document.getElementById('ytvDur');
+  var ytvPlay = document.querySelector('.ytv-play');
+  var ytvFull = document.querySelector('.ytv-full');
+  var ytvDragging = false;
+
+  function fmtTime(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var m = Math.floor(t / 60), s = t % 60;
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+  function syncYtv() {
+    if (!ytvWrap || !ytVideo) return;
+    ytvWrap.classList.toggle('playing', !ytVideo.paused && !ytVideo.ended);
+    if (!ytvDragging && ytVideo.duration) {
+      ytvSeek.value = Math.round(1000 * ytVideo.currentTime / ytVideo.duration);
+      ytvCur.textContent = fmtTime(ytVideo.currentTime);
+    }
+  }
+  function ytvToggle() {
+    detachYtSegment();
+    if (ytVideo.paused) {
+      var pr = ytVideo.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    } else {
+      ytVideo.pause();
+    }
+  }
+  if (ytVideo && ytvWrap) {
+    ['play', 'pause', 'ended', 'loadedmetadata', 'timeupdate'].forEach(function (ev) {
+      ytVideo.addEventListener(ev, syncYtv);
+    });
+    if (ytVideo.duration) ytvDur.textContent = fmtTime(ytVideo.duration);
+    ytVideo.addEventListener('loadedmetadata', function () {
+      ytvDur.textContent = fmtTime(ytVideo.duration);
+    });
+    ytVideo.addEventListener('click', ytvToggle);
+    ytvPlay.addEventListener('click', ytvToggle);
+    ytvSeek.addEventListener('pointerdown', function () { ytvDragging = true; detachYtSegment(); });
+    ytvSeek.addEventListener('input', function () {
+      if (ytVideo.duration) ytVideo.currentTime = ytvSeek.value * ytVideo.duration / 1000;
+      ytvCur.textContent = fmtTime(ytVideo.currentTime);
+    });
+    window.addEventListener('pointerup', function () { ytvDragging = false; syncYtv(); });
+    window.addEventListener('pointercancel', function () { ytvDragging = false; syncYtv(); });
+    ytvFull.addEventListener('click', function () {
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (ytvWrap.requestFullscreen) ytvWrap.requestFullscreen();
+      else if (ytvWrap.webkitRequestFullscreen) ytvWrap.webkitRequestFullscreen();
+      else if (ytVideo.webkitEnterFullscreen) ytVideo.webkitEnterFullscreen();
+    });
+    syncYtv();
+  }
+
+  // ---- Keep the floating panels below the sticky level bar ----
+  var levelbarEl = document.querySelector('.levelbar');
+  function updatePanelTop() {
+    if (!levelbarEl) return;
+    var bottom = levelbarEl.getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty('--panel-top', Math.max(12, Math.round(bottom + 12)) + 'px');
+  }
+  function updateShift() {
+    var s = Math.max(0, Math.min(130, window.innerWidth / 2 - 642));
+    document.documentElement.style.setProperty('--shift', Math.round(s) + 'px');
+  }
+  window.addEventListener('scroll', updatePanelTop, { passive: true });
+  window.addEventListener('resize', function () { updatePanelTop(); updateShift(); });
+  updatePanelTop();
+  updateShift();
+</script>
+<script src="dialogue.js"></script>
+<script src="exos.js"></script>
+<script src="config.js"></script>
+<script src="srs.js"></script>
+
+</body>
+</html>

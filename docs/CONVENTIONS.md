@@ -23,6 +23,19 @@ content*. These are the rules that keep 4+ lessons consistent.
 + <script src="exos.js"></script> at the very end
 ```
 
+**Audio dialogue pages (catégorie « Dialogues audio »):** same page skeleton, but
+single-level (e.g. B1 only, so no `.levelbar` is needed — `framework/script.html`
+falls back to `<body data-niveau="b1">` when no radio exists). An extra
+`<section id="dialogue">` before `#comprehension` holds the `.dlg` player:
+controls (`#dlgPlay`, `#dlgSeek`, `#dlgTime`, `#dlgRate`, `#dlgLoop`), recitation
+toggles (`.dlg-hide[data-hide="…"]`, `#dlgShowAll`) and an ordered list of
+`.dlg-item[data-speaker][data-start][data-end]` rows (each containing a
+`.dlg-line` button with `.dlg-who` + `.dlg-text`; stage directions get
+`data-didascalie` and stay visible when a role is hidden). The full audio is an
+`<audio id="dlgAudio">` element pointing at the official source MP3 (no local
+full audio copy); `#dlg[data-start][data-end]` is the dialogue range inside it.
+Load the shared `dialogue.js` before `exos.js` in part5.
+
 **Level gating:** every level-specific block carries `data-lv="a2"` (etc.).
 The inline script shows only blocks matching the checked radio and sets
 `body[data-niveau]`. All four levels must have one block per section —
@@ -127,14 +140,18 @@ needed when a badge intervenes between the term and the button.
 ## 6. `lessons.json` (registry)
 
 ```json
-{ "file": "lecon-<slug>.html", "nav": "Short label for sidebars",
+{ "cat": "Vidéos YouTube" | "Dialogues audio",
+  "file": "lecon-<slug>.html", "nav": "Short label for sidebars",
   "ep": "Kicker chip (e.g. « Easy French 259 »)", "title": "Card title",
-  "desc": "Card description", "levels": "A2 · B1 · B2", "video": "YouTube URL" }
+  "desc": "Card description", "levels": "A2 · B1 · B2", "video": "YouTube URL (empty for audio dialogues)" }
 ```
 
-`tools/add_lessons_nav.py` regenerates `index.html` from it and (re-)injects
-the "Leçons" side-panel block + footer line into **every** registered page
-(idempotent, marker-based: `<!--LESSONS_NAV-->` / `<!--LESSONS_NAV_FOOT-->`).
+`cat` groups cards into categories on `index.html` (in order of first appearance;
+descriptions live in `CAT_DESCS` in `tools/add_lessons_nav.py`). `tools/add_lessons_nav.py`
+regenerates `index.html` from it and (re-)injects the "Leçons" side-panel block +
+footer line into **every** registered page (idempotent, marker-based:
+`<!--LESSONS_NAV-->` / `<!--LESSONS_NAV_FOOT-->`). A new category starts by
+giving its first lesson a new `cat` value (and adding a description in `CAT_DESCS`).
 
 ## 7. Known pitfalls (learned the hard way)
 
@@ -197,7 +214,7 @@ the "Leçons" side-panel block + footer line into **every** registered page
   the level script selects that parcours before scrolling to the anchor
   (`tools/framework/script.html`).
 - `progres.html` never auto-registers either: an empty deck shows a button to
-  add the whole catalog (239 cards), and a « Réinitialiser » button clears the
+  add the whole catalog (258 cards), and a « Réinitialiser » button clears the
   local doc.
 - Removal: once the answer is shown, the review card offers « Retirer du
   paquet » (confirm first) → `SRS.removeItem` deletes `items[key]` and writes a

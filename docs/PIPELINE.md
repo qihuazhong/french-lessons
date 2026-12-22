@@ -116,7 +116,8 @@ passes `-vn` (mp4 sources otherwise leak the video track into the m4a).
 
 ## Step 9 — register + regenerate the navigation
 
-Append an entry to `lessons.json` (schema in CONVENTIONS §6), then:
+Append an entry to `lessons.json` (schema in CONVENTIONS §6; choose its `cat`,
+including a new category for the first lesson of a new kind), then:
 
 ```bash
 python3 tools/add_lessons_nav.py
@@ -169,6 +170,31 @@ curl -s -o /dev/null -w '%{http_code}\n' https://qihuazhong.github.io/french-les
 | Page 404 right after push | Pages is still building; wait and re-check (`.nojekyll` is in place) |
 | Injection anchors match in the wrong section | scope replacements to the target `<section id="…">` substring |
 | Review deck missing items | deck keys come from `data-say` attrs (vocab/expressions) or `gram:<level>:<G#>` (grammar) — run `python3 tools/build_review.py` after content edits |
+
+## Audio dialogue lessons (Podcast Français Facile)
+
+The « Dialogues audio » category reuses the same 5-part recipe (vocab, expressions,
+grammar, français parlé, exercises, à vous), `build_page.py`, `tag_grammar.py`,
+`cut_clips.py`, `add_lessons_nav.py` and the review deck — with three differences:
+
+1. **Single level, no levelbar.** Author all blocks with one `data-lv` (the source
+   level, e.g. `b1`); `framework/script.html` handles a page without level radios
+   via `<body data-niveau="b1">`. Give the source/footer credit and link the
+   official page + PDF.
+2. **Dialogue player.** Add `<section id="dialogue">` with `.dlg` markup (see
+   CONVENTIONS §1), the official MP3 as `<audio id="dlgAudio">`, and load the
+   shared root `dialogue.js` in part5 before `exos.js`. The line spans
+   (`data-start`/`data-end`) come from a word-level transcript of the official MP3
+   (e.g. faster-whisper `small`/`medium`, cross-checked with an RMS/silence map
+   for pauses, knocks and didascalies). The audio is played from the source URL
+   (accept-ranges); do not host the full file.
+3. **Vocabulary clips.** Download the official MP3 to a temp path, write
+   `content/<slug>/transcript-<slug>.json` + `clip_overrides.json` (one
+   `[start, end]` span per `.say` button — same button order as the page), then run
+   `cut_clips.py lecon-<slug>.html audio-<slug> content/<slug>/transcript-<slug>.json <official.mp3> content/<slug>/clip_overrides.json content/<slug>/spans.json 64k`.
+   Skip `add_youtube.py` (no floating video panel). Run `add_lessons_nav.py` last;
+   add the new lesson's slug to `src_part4()` in `tools/tag_grammar.py` and the slug
+   maps in `tools/test_curriculum.js`, and update the deck counts in `tools/test_srs.js`.
 
 ## Historical scripts (archival — do not reuse)
 
