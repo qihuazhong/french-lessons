@@ -642,6 +642,75 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       'nextUp : un prérequis commencé mais pas acquis passe en tête et bloque ce qui en dépend');
     ok(ids({ p4: S(3), p6: S(3), p2: S(1) }) === 'p1,p2',
       'nextUp : un prérequis inférieur « découvert » (pas acquis) bloque encore la suite');
+
+    // ---- game layer: XP, rangs, mondes, mission, défi éclair, badges ----
+    {
+      const bankPage = await loadPage('parcours.html');
+      let d = bankPage.window.document;
+      const P2 = bankPage.window.Parcours;
+      ok(P2.rankOf(0).n === 1 && P2.rankOf(30).n === 2 && P2.rankOf(1450).n === 8,
+        'rangs : seuils 0 / 30 / 1450 XP → Niveau 1 / 2 / 8');
+      const gm = d.getElementById('game');
+      ok(!gm.hidden && /Niveau 1 · Curieux/.test(d.getElementById('gRank').textContent) && /0 XP/.test(d.getElementById('gXp').textContent),
+        'jeu sans progrès : rang de départ « Niveau 1 · Curieux », 0 XP');
+      ok(d.querySelectorAll('#gWorlds .world').length === 6 && /Bientôt/.test(d.querySelectorAll('#gWorlds .world')[5].textContent),
+        'carte des mondes : 6 mondes, C2 « Bientôt »');
+      ok(d.querySelectorAll('#gBadgesList .bdg').length === 13 && d.querySelectorAll('#gBadgesList .bdg.on').length === 0,
+        '13 badges, aucun obtenu au départ');
+      ok(/Commencer le défi/.test(d.getElementById('gQuiz').textContent), 'Défi éclair proposé sans progrès');
+      const bank = JSON.parse(d.getElementById('gp-data').textContent).quiz;
+      d.querySelector('#gQuiz .g-btn').dispatchEvent(new bankPage.window.MouseEvent('click', { bubbles: true }));
+      ok(d.querySelectorAll('.g-quiz-opt').length === 3 && d.querySelectorAll('.g-step').length === 3, 'Défi : 3 questions, 3 options');
+      for (let k = 0; k < 3; k++) {
+        const en = d.querySelector('.g-quiz-en').textContent;
+        const q = bank.find(x => '« ' + x.en + ' »' === en);
+        const good = [...d.querySelectorAll('.g-quiz-opt')].find(b => b.textContent === q.fr);
+        ok(!!good, 'Défi question ' + (k + 1) + ' : la bonne traduction est proposée');
+        good.dispatchEvent(new bankPage.window.MouseEvent('click', { bubbles: true }));
+        ok(!!d.querySelector('.g-quiz-fb.ok') && d.querySelectorAll('.g-quiz-opt.correct').length === 1, 'Défi : bonne réponse validée');
+        d.querySelector('.g-quiz-next').dispatchEvent(new bankPage.window.MouseEvent('click', { bubbles: true }));
+        await delay(20);
+      }
+      ok(/3 \/ 3/.test(d.getElementById('gQuiz').textContent), 'Défi terminé : score 3/3 affiché');
+      ok([...d.querySelectorAll('#gBadgesList .bdg.on b')].some(b => b.textContent === 'As du défi'), 'Défi 3/3 : badge « As du défi » débloqué');
+      const storedGame = JSON.parse(bankPage.window.localStorage.getItem('fr-parcours-game-v1'));
+      ok(storedGame.quizAce === true && storedGame.quiz.score === 3 && storedGame.quiz.total === 3, 'Défi : résultat du jour conservé en local');
+      bankPage.window.close();
+
+      const dg = SRS.emptyDoc();
+      dg.exo['lecon-ai.html|ai-b1-2'] = [
+        { t: NOW - 3 * H, last: NOW - 3 * H, score: 4, total: 5, almost: 0 },
+        { t: NOW - H, last: NOW - H, score: 5, total: 5, almost: 0 }];
+      dg.exo['lecon-ai.html|ai-b1-3'] = [{ t: NOW - H, last: NOW - H, score: 1, total: 4, almost: 0, partial: 1 }];
+      dg.items['lecon-france.html|gram:b2:G1'] = Object.assign(SRS.newItem({}), { last: NOW });
+      const gp = await loadPage('parcours.html', w => {
+        w.localStorage.setItem(SRS.KEY, JSON.stringify(dg));
+        w.localStorage.setItem('fr-parcours-game-v1', JSON.stringify({ seenRank: 1, seenBadges: [] }));
+      });
+      d = gp.window.document;
+      ok(/Niveau 2 · Apprenti/.test(d.getElementById('gRank').textContent) && /50 XP/.test(d.getElementById('gXp').textContent),
+        'progression : 50 XP (2+3 points) → Niveau 2 · Apprenti');
+      ok(d.getElementById('gPoints').textContent === '1/34' && d.getElementById('gBadges').textContent === '2/13',
+        'HUD : 1/34 points acquis, 2/13 badges');
+      ok([...d.querySelectorAll('#gBadgesList .bdg.on b')].map(b => b.textContent).join('|') === 'Premier pas|Premier acquis',
+        'badges débloqués : Premier pas + Premier acquis');
+      ok(!d.getElementById('gToast').hidden && /Nouveau rang : 2 · Apprenti/.test(d.getElementById('gToast').textContent) &&
+        /Badges débloqués : Premier pas, Premier acquis/.test(d.getElementById('gToast').textContent),
+        'toast : nouveau rang + nouveaux badges');
+      ok(/Le gérondif/.test(d.querySelector('#gMission .mission-title').textContent), 'mission suivante : Le gérondif');
+      const here = d.querySelectorAll('#gWorlds .world.here');
+      ok(here.length === 1 && /1\/13 acquis/.test(here[0].textContent), 'carte : monde B1 « ici », 1/13 acquis');
+      const rule = d.querySelector('#gMission [data-open]');
+      const pid = rule.getAttribute('data-open');
+      rule.dispatchEvent(new gp.window.MouseEvent('click', { bubbles: true }));
+      ok(!!d.querySelector('#gp-' + pid + ' details.gp-more').open, '« Voir la règle » ouvre l’explication du point');
+      d.querySelector('#me .me-btn').dispatchEvent(new gp.window.MouseEvent('click', { bubbles: true }));
+      ok(d.getElementById('game').hidden && d.getElementById('gToast').hidden, '« Masquer ma progression » masque aussi le jeu et son toast');
+      d.querySelector('#me .me-btn').dispatchEvent(new gp.window.MouseEvent('click', { bubbles: true }));
+      ok(!d.getElementById('game').hidden && /Le gérondif/.test(d.querySelector('#gMission .mission-title').textContent),
+        '« Afficher ma progression » rétablit le jeu');
+      gp.window.close();
+    }
   }
 
   console.log('\n' + passed + ' passed, ' + failed + ' failed');

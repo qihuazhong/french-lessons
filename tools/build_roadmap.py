@@ -93,6 +93,24 @@ def explanation_html(e):
             '<div class="ex">%s</div></details>' % ''.join(parts))
 
 
+def quiz_bank(cur, cov, expl):
+    """One example sentence pair per taught point, for the « Défi éclair » quiz."""
+    bank = []
+    for p in cur['points']:
+        if p['id'] not in cov:
+            continue
+        e = (expl or {}).get(p['id']) or {}
+        for ex in (e.get('exemples') or []):
+            fr, en = ex.get('fr'), ex.get('en')
+            if not fr or not en:
+                continue
+            fr = re.sub(r'\*\*(.+?)\*\*|~~(.+?)~~', lambda m: m.group(1) or m.group(2), fr).strip()
+            en = re.sub(r'\*\*(.+?)\*\*|~~(.+?)~~', lambda m: m.group(1) or m.group(2), en).strip()
+            bank.append({'p': p['id'], 'lv': p['level'], 't': p['title'], 'fr': fr, 'en': en})
+            break
+    return bank
+
+
 def mastery_map(lessons):
     """Evidence sources for the personal overlay (see SRS.mastery):
     exo:   "<lesson>|<exoId>"        -> [concept ids]   (exercise "concepts")
@@ -136,13 +154,15 @@ def build(cur, lessons):
     expl = load_explanations()
     cats = list(cur['categories'].keys())
 
-    nav, sections = [], []
+    nav, sections, levels_meta = [], [], []
     total_cov = 0
-    for lv in cur['levels']:
+    for wi, lv in enumerate(cur['levels']):
         name, color, can = LEVEL_INFO[lv]
         pts = [p for p in cur['points'] if p['level'] == lv]
         n_cov = sum(1 for p in pts if p['id'] in cov)
         total_cov += n_cov
+        levels_meta.append({'id': lv, 'num': wi + 1, 'name': name, 'color': color,
+                            'can': can, 'taught': n_cov, 'total': len(pts)})
         nav.append('<a href="#niveau-%s" style="--lv:%s"><b>%s</b><small>%s</small></a>'
                    % (lv.lower(), color, lv, name))
         groups = []
@@ -155,15 +175,17 @@ def build(cur, lessons):
         sections.append('''<section class="level" id="niveau-%s" style="--lv:%s">
   <div class="level-head">
     <div class="badge">%s</div>
-    <div><h2>%s · %s</h2><p>%s</p></div>
-    <div class="count"><b>%d</b> points<br><span>%d étudiés dans une leçon</span></div>
+    <div><span class="world-lbl">Monde %d</span><h2>%s · %s</h2><p>%s</p></div>
+    <div class="count"><b>%d</b> points<br><span>%d étudiés dans une leçon</span><br><span class="lv-medal" hidden>Monde terminé</span></div>
     <div class="lv-prog" hidden></div>
   </div>
   %s
-</section>''' % (lv.lower(), color, lv, lv, name, esc(can), len(pts), n_cov, '\n  '.join(groups)))
+</section>''' % (lv.lower(), color, lv, wi + 1, lv, name, esc(can), len(pts), n_cov, '\n  '.join(groups)))
 
     data = {
         'map': mastery_map(lessons),
+        'levels': levels_meta,
+        'quiz': quiz_bank(cur, cov, expl),
         'points': [{'id': p['id'], 'lv': p['level'], 'title': p['title'], 'pre': p.get('prereq', []),
                     'href': ('%s?niveau=%s#%s' % (cov[p['id']][0][0]['file'], cov[p['id']][0][1], cov[p['id']][0][3])
                              if p['id'] in cov else None)}
@@ -279,6 +301,111 @@ TEMPLATE = '''<!DOCTYPE html>
   body.only-covered .gp.uncovered { display: none; }
   body.only-covered .cat:not(:has(.gp:not(.uncovered))) { display: none; }
 
+  /* game layer: XP, rangs, mondes, mission, défi éclair, badges */
+  [hidden] { display: none !important; }
+  .world-lbl { display: block; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--lv); }
+  .lv-medal { display: inline-flex; align-items: center; gap: .25rem; background: var(--lv); color: #fff; border-radius: 999px; padding: .08rem .55rem; font-size: .68rem; font-weight: 800; margin-top: .25rem; }
+  .game { background: var(--carte); border: 1px solid var(--bordure); border-radius: 18px; padding: 1.05rem 1.15rem 1.15rem; margin-bottom: 1.1rem; box-shadow: 0 2px 8px rgba(20,40,90,.06); }
+  .g-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.3rem; }
+  .g-rank { display: flex; align-items: center; gap: .85rem; flex: 1 1 340px; min-width: 0; }
+  .g-seal { width: 66px; height: 66px; flex: 0 0 auto; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #2b5bb5, #16357a 72%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #e8eefb, 0 4px 12px rgba(22,53,122,.24); }
+  .g-seal b { font-size: 1.55rem; line-height: 1; font-weight: 800; }
+  .g-seal small { font-size: .54rem; text-transform: uppercase; letter-spacing: .1em; opacity: .85; margin-top: .12rem; }
+  .g-rank-txt { flex: 1 1 auto; min-width: 0; }
+  .g-kicker { margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; font-weight: 800; color: var(--rouge); }
+  .g-rank-txt h2 { font-family: Georgia, "Times New Roman", serif; color: var(--bleu); margin: .05rem 0 .15rem; font-size: 1.35rem; line-height: 1.15; }
+  .g-xp-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; font-size: .8rem; color: var(--gris); }
+  .g-xp-row b { color: var(--bleu); font-size: .95rem; }
+  .g-xp-bar { height: 10px; border-radius: 999px; background: #edf1f8; overflow: hidden; margin-top: .3rem; }
+  .g-xp-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #1e7a46, #2f9461); transition: width .6s ease; }
+  .g-pills { display: grid; grid-template-columns: repeat(4, minmax(74px, 1fr)); gap: .45rem; flex: 1 1 330px; max-width: 490px; }
+  .g-pill { background: #f5f8fe; border: 1px solid var(--bordure); border-radius: 12px; padding: .4rem .4rem; text-align: center; }
+  .g-pill b { display: block; color: var(--bleu); font-size: 1.06rem; line-height: 1.2; }
+  .g-pill span { display: block; font-size: .64rem; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; margin-top: .12rem; }
+  .g-worlds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .55rem; margin: .9rem 0 .8rem; }
+  .world { --lv: var(--bleu); display: flex; flex-direction: column; gap: .12rem; background: #fff; border: 1.5px solid var(--bordure); border-top: 4px solid var(--lv); border-radius: 12px; padding: .5rem .62rem .55rem; text-decoration: none; color: var(--texte); position: relative; transition: transform .12s ease, box-shadow .12s ease; }
+  .world:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(20,40,90,.12); }
+  .world.here { border-color: var(--lv); box-shadow: 0 0 0 2px color-mix(in srgb, var(--lv) 25%, #fff); }
+  .world.done { background: #f3faf6; }
+  .world-num { font-size: .58rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); }
+  .world.here .world-num::after { content: " · ici"; color: var(--lv); }
+  .world-lv { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 800; color: var(--lv); line-height: 1.1; }
+  .world-name { font-size: .77rem; line-height: 1.2; }
+  .world-bar { display: block; height: 6px; border-radius: 999px; background: #edf1f8; overflow: hidden; margin: .25rem 0 .15rem; }
+  .world-bar i { display: block; height: 100%; background: var(--lv); border-radius: inherit; transition: width .5s ease; }
+  .world-meta { font-size: .63rem; color: var(--gris); line-height: 1.25; }
+  .g-mid { display: grid; grid-template-columns: 1.18fr 1fr; gap: .8rem; align-items: stretch; }
+  .g-card { background: #fbfcfe; border: 1px solid var(--bordure); border-radius: 14px; padding: .88rem 1rem .92rem; min-width: 0; }
+  .g-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; flex-wrap: wrap; margin-bottom: .3rem; }
+  .g-card h3 { margin: 0; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gris); font-weight: 800; }
+  .g-muted { color: var(--gris); font-size: .8rem; }
+  .g-tag { font-size: .7rem; font-weight: 800; border-radius: 999px; padding: .08rem .55rem; background: var(--bleu-clair); color: var(--bleu); }
+  .g-lvchip { display: inline-block; font-size: .68rem; font-weight: 800; color: #fff; background: var(--lv, var(--bleu)); border-radius: 6px; padding: .04rem .42rem; letter-spacing: .04em; }
+  .g-why { font-size: .7rem; font-weight: 700; color: var(--gris); }
+  .mission-title { font-family: Georgia, "Times New Roman", serif; color: var(--bleu); font-size: 1.25rem; margin: .25rem 0 .18rem; line-height: 1.2; }
+  .mission-desc { margin: 0 0 .6rem; color: var(--gris); font-size: .86rem; }
+  .mission-chips { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+  .g-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+  .g-btn { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; background: var(--bleu); color: #fff; border: 1.5px solid var(--bleu); border-radius: 999px; padding: .36rem .85rem; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: none; cursor: pointer; line-height: 1.35; }
+  .g-btn:hover { background: #102a63; border-color: #102a63; }
+  .g-btn.ghost { background: #fff; color: var(--bleu); border-color: #c9d6f2; }
+  .g-btn.ghost:hover { background: var(--bleu-clair); border-color: #c9d6f2; }
+  .g-btn:focus-visible, .g-quiz-opt:focus-visible, .g-link:focus-visible, .world:focus-visible { outline: 3px solid #6f8fd0; outline-offset: 2px; }
+  .g-also { margin: .6rem 0 0; padding-top: .5rem; border-top: 1px dashed var(--bordure); font-size: .8rem; color: var(--gris); }
+  .g-also span + span::before { content: " · "; color: var(--gris); }
+  .g-link { color: var(--bleu); background: none; border: none; padding: 0; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .g-quiz-intro { margin: .2rem 0 .55rem; font-size: .86rem; color: var(--gris); }
+  .g-steps { display: flex; gap: .28rem; align-items: center; margin-bottom: .25rem; }
+  .g-step { width: 8px; height: 8px; border-radius: 50%; background: #dbe3f0; }
+  .g-step.on { background: var(--bleu); }
+  .g-step.ok { background: var(--vert); }
+  .g-step.ko { background: var(--rouge); }
+  .g-quiz-en { margin: .15rem 0 .55rem; font-size: .93rem; color: var(--texte); font-style: italic; }
+  .g-quiz-opts { display: grid; gap: .34rem; }
+  .g-quiz-opt { text-align: left; font: inherit; font-size: .87rem; background: #fff; border: 1.5px solid #c9d6f2; border-radius: 10px; padding: .4rem .62rem; cursor: pointer; color: var(--texte); line-height: 1.35; }
+  .g-quiz-opt:hover:not(:disabled) { border-color: var(--bleu); background: var(--bleu-clair); }
+  .g-quiz-opt:disabled { cursor: default; }
+  .g-quiz-opt.correct { border-color: var(--vert); background: #e8f4ee; color: #175b35; font-weight: 700; }
+  .g-quiz-opt.wrong { border-color: var(--rouge); background: #fdf1f2; color: #8a1025; }
+  .g-quiz-opt.dim { opacity: .55; }
+  .g-quiz-fb { margin: .5rem 0 .45rem; font-size: .82rem; }
+  .g-quiz-fb.ok { color: var(--vert); font-weight: 700; }
+  .g-quiz-fb.ko { color: #8a1025; font-weight: 700; }
+  .g-quiz-topic { display: block; margin-top: .15rem; font-weight: 500; color: var(--gris); }
+  .g-quiz-score { font-family: Georgia, serif; font-size: 1.45rem; color: var(--bleu); margin: .05rem 0 .1rem; }
+  .g-badges-card { margin-top: .8rem; }
+  .g-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: .42rem; margin-top: .4rem; }
+  .bdg { display: flex; align-items: center; gap: .42rem; background: #fff; border: 1px solid var(--bordure); border-radius: 10px; padding: .32rem .42rem; opacity: .62; min-height: 44px; }
+  .bdg.on { opacity: 1; border-color: color-mix(in srgb, var(--bdg, var(--bleu)) 42%, #fff); box-shadow: 0 1px 3px rgba(20,40,90,.05); }
+  .bdg-seal { width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: #edf0f5; color: #9aa5b5; }
+  .bdg-seal svg { width: 16px; height: 16px; }
+  .bdg.on .bdg-seal { background: var(--bdg, var(--bleu)); color: #fff; }
+  .bdg-info { min-width: 0; line-height: 1.25; }
+  .bdg-info b { display: block; font-size: .78rem; color: var(--texte); }
+  .bdg-info small { display: block; font-size: .66rem; color: var(--gris); }
+  .bdg.on .bdg-info small { color: var(--bdg, var(--bleu)); font-weight: 700; }
+  .g-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 90; background: var(--bleu); color: #fff; border-radius: 999px; padding: .5rem 1rem; font-size: .85rem; font-weight: 700; box-shadow: 0 8px 24px rgba(20,40,90,.3); max-width: calc(100vw - 2rem); text-align: center; animation: g-toast-in .25s ease; }
+  .g-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 80; }
+  .g-confetti i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: g-fall 1.5s ease-in forwards; }
+  @keyframes g-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes g-fall { to { transform: translateY(105vh) rotate(540deg); opacity: .2; } }
+  .gp.gp-pulse { animation: gp-pulse 1.2s ease; }
+  @keyframes gp-pulse { 0%, 100% { box-shadow: none; } 25% { box-shadow: 0 0 0 4px rgba(22,53,122,.22); } }
+  @media (max-width: 860px) {
+    .g-worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g-mid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .g-worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-pills { grid-template-columns: repeat(2, 1fr); max-width: none; }
+    .g-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bdg { padding: .3rem .35rem; gap: .32rem; }
+    .bdg-seal { width: 26px; height: 26px; }
+    .bdg-info b { font-size: .73rem; }
+    .g-seal { width: 58px; height: 58px; }
+    .game { padding: .95rem .85rem 1rem; }
+  }
+
   footer { padding: 0 1rem 3rem; color: var(--gris); font-size: .85rem; }
 
   /* personal mastery overlay (parcours.js) */
@@ -317,7 +444,8 @@ TEMPLATE = '''<!DOCTYPE html>
     .lvnav .filter .short { display: inline; }
     .pts { grid-template-columns: 1fr; }
   }
-  @media print { .lvnav { position: static; } .gp { break-inside: avoid; } .gp-more:not([open]) { display: none; } }
+  @media print { .lvnav { position: static; } .gp { break-inside: avoid; } .gp-more:not([open]) { display: none; }
+    .game, .g-toast, .g-confetti { display: none !important; } }
 </style>
 </head>
 <body>
@@ -327,6 +455,7 @@ TEMPLATE = '''<!DOCTYPE html>
     <h1>La grammaire à maîtriser, du A1 au C2</h1>
     <p>{N} points de grammaire et de discours, niveau par niveau, selon le Cadre européen (CECRL).
     Pour chacun : ce qu'il faut savoir, ce qu'il faut voir avant, et la leçon où l'étudier.
+    Gagnez de l’XP, débloquez des badges et suivez votre mission suivante.
     <a href="index.html">← Toutes les leçons</a> · <a href="progres.html">Mes progrès</a></p>
   </div>
 </header>
@@ -337,6 +466,36 @@ TEMPLATE = '''<!DOCTYPE html>
   </div>
 </nav>
 <main>
+  <section class="game" id="game" hidden aria-label="Votre aventure">
+    <div class="g-top">
+      <div class="g-rank">
+        <div class="g-seal" id="gSeal" aria-hidden="true"><b id="gSealLv">1</b><small>niv.</small></div>
+        <div class="g-rank-txt">
+          <p class="g-kicker">Votre aventure</p>
+          <h2 id="gRank">Niveau 1 · Curieux</h2>
+          <div class="g-xp-row"><b id="gXp">0 XP</b><span id="gNextRank"></span></div>
+          <div class="g-xp-bar" id="gXpWrap" role="progressbar" aria-labelledby="gRank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gXpBar"></i></div>
+        </div>
+      </div>
+      <div class="g-pills" aria-label="Votre progression en bref">
+        <div class="g-pill"><b id="gPoints">0/0</b><span>points acquis</span></div>
+        <div class="g-pill"><b id="gMastered">0</b><span>maîtrisés</span></div>
+        <div class="g-pill"><b id="gStreak">0 j</b><span>série</span></div>
+        <div class="g-pill"><b id="gBadges">0/0</b><span>badges</span></div>
+      </div>
+    </div>
+    <div class="g-worlds" id="gWorlds" aria-label="Carte des mondes"></div>
+    <div class="g-mid">
+      <div class="g-card g-mission" id="gMission"></div>
+      <div class="g-card g-quiz" id="gQuiz"></div>
+    </div>
+    <div class="g-card g-badges-card">
+      <div class="g-card-head"><h3>Badges</h3><span class="g-muted" id="gBadgeCount"></span></div>
+      <div class="g-badges" id="gBadgesList"></div>
+    </div>
+  </section>
+  <div class="g-toast" id="gToast" role="status" aria-live="polite" hidden></div>
+  <div class="g-confetti" id="gConfetti" aria-hidden="true"></div>
   <div id="me" class="me quiet" hidden aria-live="polite"></div>
   <p class="intro">{NCOV} points sur {N} sont déjà travaillés dans les {NLESSONS} leçons.
   « Étudier dans » ouvre la leçon au bon parcours et au bon point de grammaire.

@@ -252,3 +252,11 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
 - `progres.html` is generated (deck embedded as JSON) by
   `tools/build_review.py`; regenerate after any content edit (also run
   automatically at the end of `tools/add_lessons_nav.py`).
+- `parcours.html` game layer: pure helpers exported on `window.Parcours`
+  (`rankOf`, `gameStats`, `badgesOf`, `RANKS`, `XP_BY_STATE`); ranking/XP/badges
+  are derived from `SRS.mastery` + `doc.exo/items/activity` (streak), so they
+  sync with the progress doc. `fr-parcours-game-v1` only stores `seenRank`,
+  `seenBadges` (toast dedupe) and today's quiz result (`quiz: {date, score,
+  total}`, `quizAce`). `gp-data` embeds `levels` (world metadata) and `quiz`
+  (one example pair per taught point). « Masquer ma progression » hides `#game`
+  and `#me`; old cached `srs.js` without `mastery` leaves both hidden.

@@ -1,14 +1,35 @@
-// Personal mastery overlay for parcours.html.
+// Personal mastery overlay + game layer for parcours.html.
 // Reads the progress doc (srs.js, localStorage-first) and decorates each
 // <article class="gp" data-gp="<id>"> with its mastery state. Shown whenever
 // this browser has progress, signed in or not; signing in only adds sync.
+// The game layer (XP, ranks, worlds, mission, Défi éclair, badges) derives its
+// state from the same mastery evidence; only lightweight UI preferences and
+// the daily quiz result live in localStorage (fr-parcours-game-v1).
 (function (root) {
   'use strict';
 
   var HIDE_KEY = 'fr-parcours-hide-mastery';
+  var GAME_KEY = 'fr-parcours-game-v1';
   var DAY = 86400000;
   var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   var STATE_NAMES = ['Non commencé', 'Découvert', 'En cours', 'Acquis', 'Maîtrisé'];
+
+  // XP gained per point according to its current mastery state.
+  var XP_BY_STATE = [0, 5, 15, 30, 50];
+  var RANKS = [
+    { n: 1, name: 'Curieux', xp: 0 },
+    { n: 2, name: 'Apprenti', xp: 30 },
+    { n: 3, name: 'Explorateur', xp: 90 },
+    { n: 4, name: 'Aventurier', xp: 200 },
+    { n: 5, name: 'Conteur', xp: 380 },
+    { n: 6, name: 'Stratège', xp: 650 },
+    { n: 7, name: 'Éloquent', xp: 1000 },
+    { n: 8, name: 'Maître', xp: 1450 }
+  ];
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" ' +
+    'fill="currentColor"/></svg>';
+  var CONFETTI_COLORS = ['#16357a', '#1e7a46', '#c8102e', '#b5530f', '#6b3fa0', '#0e6b62'];
 
   function pct(x) { return Math.round(x * 100) + ' %'; }
 
@@ -75,6 +96,174 @@
     return ranked.slice(0, n).map(function (x) { return x.p; });
   }
 
+  // ---- Game calculations (pure) ---------------------------------------------
+
+  function rankOf(xp) {
+    xp = Math.max(0, xp || 0);
+    var i = 0;
+    for (var k = 0; k < RANKS.length; k++) {
+      if (xp >= RANKS[k].xp) i = k;
+    }
+    var r = RANKS[i];
+    var next = RANKS[i + 1] || null;
+    var span = next ? next.xp - r.xp : 1;
+    var into = next ? xp - r.xp : span;
+    return {
+      n: r.n, name: r.name, xp: xp, next: next,
+      need: next ? next.xp - xp : 0,
+      pct: Math.max(0, Math.min(100, Math.round(100 * into / span)))
+    };
+  }
+
+  function streakOf(doc) {
+    var SRS = root.SRS;
+    if (SRS && typeof SRS.streak === 'function' && doc) {
+      try { return SRS.streak(doc) || 0; } catch (e) {}
+    }
+    return 0;
+  }
+
+  function gameStats(points, ms, doc) {
+    var taught = 0, acquired = 0, acquiredTaught = 0, mastered = 0, started = 0, stale = 0, xp = 0;
+    var byLevel = {};
+    LEVELS.forEach(function (lv) { byLevel[lv] = { taught: 0, total: 0, acquired: 0, acquiredTaught: 0, started: 0, xp: 0 }; });
+    points.forEach(function (p) {
+      var m = ms[p.id] || { state: 0 };
+      var st = m.state || 0;
+      var lv = byLevel[p.lv] || (byLevel[p.lv] = { taught: 0, total: 0, acquired: 0, acquiredTaught: 0, started: 0, xp: 0 });
+      lv.total++;
+      lv.xp += XP_BY_STATE[st] || 0;
+      xp += XP_BY_STATE[st] || 0;
+      if (st >= 1) { started++; lv.started++; }
+      if (st >= 3) { acquired++; lv.acquired++; }
+      if (st === 4) mastered++;
+      if (m.stale) stale++;
+      if (p.href) {
+        taught++;
+        lv.taught++;
+        if (st >= 3) { acquiredTaught++; lv.acquiredTaught++; }
+      }
+    });
+    return {
+      taught: taught, started: started, acquired: acquired, acquiredTaught: acquiredTaught,
+      mastered: mastered, stale: stale, xp: xp, rank: rankOf(xp), byLevel: byLevel,
+      streak: streakOf(doc)
+    };
+  }
+
+  function badgesOf(stats, game, levels) {
+    var list = [];
+    function add(id, name, desc, value, goal, color) {
+      value = Math.max(0, value || 0);
+      list.push({
+        id: id, name: name, desc: desc, value: value, goal: goal, color: color,
+        unlocked: value >= goal
+      });
+    }
+    add('first-step', 'Premier pas', 'Commencer un premier point de grammaire', stats.started, 1, '#16357a');
+    add('five-started', 'En route', 'Découvrir 5 points de grammaire', stats.started, 5, '#16357a');
+    add('first-acquired', 'Premier acquis', 'Obtenir un point « Acquis » ou « Maîtrisé »', stats.acquired, 1, '#1e7a46');
+    add('first-mastered', 'Sans faute', 'Maîtriser un point de grammaire', stats.mastered, 1, '#b5530f');
+    add('three-mastered', 'Trio gagnant', 'Maîtriser 3 points de grammaire', stats.mastered, 3, '#6b3fa0');
+    add('streak-3', 'Régulier', 'S’entraîner 3 jours de suite', stats.streak, 3, '#c8102e');
+    add('quiz-ace', 'As du défi', 'Réussir un Défi éclair 3/3', (game && game.quizAce) ? 1 : 0, 1, '#16357a');
+    (levels || []).forEach(function (meta) {
+      var b = stats.byLevel[meta.id];
+      if (!b || !b.taught) return;
+      add('world-' + meta.id.toLowerCase(), 'Monde ' + meta.id + ' conquis',
+        'Acquérir tous les points ' + meta.id + ' qui ont une leçon',
+        b.acquiredTaught, b.taught, meta.color || '#16357a');
+    });
+    if (stats.taught) {
+      add('grand-tour', 'Grande traversée', 'Acquérir tous les points qui ont une leçon',
+        stats.acquiredTaught, stats.taught, '#0e6b62');
+    }
+    var unlocked = list.filter(function (b) { return b.unlocked; }).length;
+    return { list: list, unlocked: unlocked, total: list.length };
+  }
+
+  // ---- Local game state (UI preferences + daily quiz only) ------------------
+
+  function loadGame() {
+    try {
+      var g = JSON.parse(localStorage.getItem(GAME_KEY) || '{}');
+      return g && typeof g === 'object' ? g : {};
+    } catch (e) { return {}; }
+  }
+  function saveGame(g) {
+    try { localStorage.setItem(GAME_KEY, JSON.stringify(g)); } catch (e) {}
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function prng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rnd) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function quizPool(data, ms, has, seed) {
+    var bank = (data.quiz || []).slice();
+    if (!bank.length) return [];
+    var pool;
+    if (!has) {
+      pool = bank.filter(function (q) { return q.lv === 'A1' || q.lv === 'A2'; });
+      if (pool.length < 6) pool = bank;
+    } else {
+      pool = bank.filter(function (q) {
+        var m = ms[q.p];
+        return !m || m.state < 3 || m.stale;
+      });
+      if (pool.length < 6) pool = bank;
+    }
+    var rnd = prng(seed);
+    var order = shuffle(pool.slice(), rnd);
+    var picked = [], seen = {};
+    for (var i = 0; i < order.length && picked.length < 3; i++) {
+      if (!seen[order[i].p]) { seen[order[i].p] = 1; picked.push(order[i]); }
+    }
+    for (var j = 0; j < bank.length && picked.length < 3; j++) {
+      if (!seen[bank[j].p]) { seen[bank[j].p] = 1; picked.push(bank[j]); }
+    }
+    return picked.map(function (q) {
+      var opts = [q.fr], used = {};
+      used[q.fr] = 1;
+      var lvIdx = function (lv) { return LEVELS.indexOf(lv); };
+      var dist = bank.filter(function (x) { return x.p !== q.p && !used[x.fr]; });
+      shuffle(dist, rnd);
+      dist.sort(function (a, b) {
+        return Math.abs(lvIdx(a.lv) - lvIdx(q.lv)) - Math.abs(lvIdx(b.lv) - lvIdx(q.lv));
+      });
+      for (var k = 0; k < dist.length && opts.length < 3; k++) {
+        if (!used[dist[k].fr]) { used[dist[k].fr] = 1; opts.push(dist[k].fr); }
+      }
+      var correctText = q.fr;
+      shuffle(opts, rnd);
+      return { q: q, options: opts, correct: opts.indexOf(correctText) };
+    });
+  }
+
   function hidden() {
     try { return localStorage.getItem(HIDE_KEY) === '1'; } catch (e) { return false; }
   }
@@ -98,6 +287,8 @@
       if (ev) ev.parentNode.removeChild(ev);
     });
     Array.prototype.forEach.call(document.querySelectorAll('.lv-prog'), function (p) { p.hidden = true; p.textContent = ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('.lv-medal'), function (m) { m.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('.level'), function (s) { s.classList.remove('world-done'); });
   }
 
   function paint(points, ms, now) {
@@ -141,6 +332,19 @@
       box.appendChild(bar);
       box.appendChild(el('span', null, acquired + '/' + total + ' acquis' + (b[5] ? ' · ' + b[5] + ' à revoir' : '')));
       box.hidden = false;
+      if (sec) {
+        var taught = 0, acq = 0;
+        points.forEach(function (p) {
+          if (p.lv !== lv || !p.href) return;
+          taught++;
+          var pm = ms[p.id];
+          if (pm && pm.state >= 3) acq++;
+        });
+        var done = taught > 0 && acq === taught;
+        sec.classList.toggle('world-done', done);
+        var medal = sec.querySelector('.lv-medal');
+        if (medal) medal.hidden = !done;
+      }
     });
   }
 
@@ -240,6 +444,8 @@
     box.appendChild(sub);
   }
 
+  // ---- Game layer (installed by init when SRS.mastery exists) ----------------
+
   function init() {
     var SRS = root.SRS;
     var dataEl = document.getElementById('gp-data');
@@ -248,6 +454,352 @@
     if (!SRS || typeof SRS.mastery !== 'function' || typeof SRS.hasProgress !== 'function' || !dataEl || !box) return;
     var data = JSON.parse(dataEl.textContent);
     var syncText = '';
+    var gameEl = document.getElementById('game');
+    var toastEl = document.getElementById('gToast');
+    var confettiEl = document.getElementById('gConfetti');
+    var game = loadGame();
+    var ctx = null;
+    var toastTimer = null;
+    var quizState = { qs: null, idx: 0, answered: null, score: 0, results: [] };
+
+    function setText(id, txt) {
+      var e = document.getElementById(id);
+      if (e) e.textContent = txt;
+    }
+
+    function levelMeta(lv) {
+      var ls = data.levels || [];
+      for (var i = 0; i < ls.length; i++) if (ls[i].id === lv) return ls[i];
+      return { id: lv, name: lv, color: '#16357a', num: LEVELS.indexOf(lv) + 1 };
+    }
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.hidden = true; }, 4800);
+    }
+
+    function hideToast() {
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+      if (toastEl) toastEl.hidden = true;
+    }
+
+    function celebrate() {
+      if (!confettiEl) return;
+      if (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      confettiEl.textContent = '';
+      for (var i = 0; i < 28; i++) {
+        var s = el('i');
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+        s.style.animationDelay = (Math.random() * 0.25) + 's';
+        s.style.transform = 'rotate(' + Math.floor(Math.random() * 180) + 'deg)';
+        confettiEl.appendChild(s);
+      }
+      setTimeout(function () { if (confettiEl) confettiEl.textContent = ''; }, 2200);
+    }
+
+    function openPoint(id) {
+      var a = document.getElementById('gp-' + id);
+      if (!a) return;
+      var det = a.querySelector('details.gp-more');
+      if (det) det.open = true;
+      a.classList.remove('gp-pulse');
+      void a.offsetWidth;
+      a.classList.add('gp-pulse');
+      try { if (a.scrollIntoView) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      setTimeout(function () { a.classList.remove('gp-pulse'); }, 1300);
+    }
+
+    function syncSeen(stats, badges) {
+      var notes = [];
+      var hadRank = typeof game.seenRank === 'number';
+      if (hadRank && stats.rank.n > game.seenRank) {
+        notes.push('Nouveau rang : ' + stats.rank.n + ' · ' + stats.rank.name);
+      }
+      game.seenRank = Math.max(hadRank ? game.seenRank : 0, stats.rank.n);
+      var hadBadges = Array.isArray(game.seenBadges);
+      var seen = hadBadges ? game.seenBadges.slice() : [];
+      var unlocked = badges.list.filter(function (b) { return b.unlocked; });
+      if (hadBadges) {
+        var fresh = unlocked.filter(function (b) { return seen.indexOf(b.id) < 0; });
+        if (fresh.length) {
+          notes.push((fresh.length > 1 ? 'Badges débloqués : ' : 'Badge débloqué : ') +
+            fresh.map(function (b) { return b.name; }).join(', '));
+        }
+      }
+      unlocked.forEach(function (b) { if (seen.indexOf(b.id) < 0) seen.push(b.id); });
+      game.seenBadges = seen;
+      saveGame(game);
+      return notes;
+    }
+
+    function renderHud(stats, badges) {
+      var r = stats.rank;
+      setText('gSealLv', String(r.n));
+      setText('gRank', 'Niveau ' + r.n + ' · ' + r.name);
+      setText('gXp', stats.xp + ' XP');
+      setText('gNextRank', r.next
+        ? 'Prochain rang : ' + r.next.name + ' à ' + r.next.xp + ' XP (' + r.need + ' XP à gagner)'
+        : 'Rang maximal — toutes les leçons sont à vous');
+      var bar = document.getElementById('gXpBar');
+      if (bar) bar.style.width = r.pct + '%';
+      var wrap = document.getElementById('gXpWrap');
+      if (wrap) wrap.setAttribute('aria-valuenow', String(r.pct));
+      setText('gPoints', stats.acquiredTaught + '/' + stats.taught);
+      var ptsEl = document.getElementById('gPoints');
+      if (ptsEl && ptsEl.parentNode) ptsEl.parentNode.title = stats.taught + ' points ont déjà une leçon sur ' + data.points.length;
+      setText('gMastered', String(stats.mastered));
+      setText('gStreak', stats.streak + ' j');
+      setText('gBadges', badges.unlocked + '/' + badges.total);
+    }
+
+    function renderWorlds(stats, ms) {
+      var wrap = document.getElementById('gWorlds');
+      if (!wrap) return;
+      wrap.textContent = '';
+      var cur = currentLevel(data.points, ms);
+      (data.levels || []).forEach(function (meta) {
+        var lv = meta.id;
+        var b = stats.byLevel[lv] || { taught: 0, acquiredTaught: 0, started: 0 };
+        var p = b.taught ? Math.round(100 * b.acquiredTaught / b.taught) : 0;
+        var done = b.taught > 0 && b.acquiredTaught === b.taught;
+        var status = !b.taught ? 'Bientôt' : done ? 'Terminé' : (cur === lv ? 'En cours' : (b.started > 0 ? 'En cours' : 'À explorer'));
+        var a = el('a', 'world' + (done ? ' done' : '') + (cur === lv ? ' here' : ''));
+        a.href = '#niveau-' + lv.toLowerCase();
+        if (meta.color) a.style.setProperty('--lv', meta.color);
+        a.appendChild(el('span', 'world-num', 'Monde ' + meta.num));
+        a.appendChild(el('span', 'world-lv', lv));
+        a.appendChild(el('span', 'world-name', meta.name));
+        var bar = el('span', 'world-bar');
+        var fill = el('i');
+        fill.style.width = p + '%';
+        bar.appendChild(fill);
+        a.appendChild(bar);
+        a.appendChild(el('span', 'world-meta', b.taught
+          ? b.acquiredTaught + '/' + b.taught + ' acquis · ' + status
+          : status));
+        wrap.appendChild(a);
+      });
+    }
+
+    function renderMission(ms) {
+      var wrap = document.getElementById('gMission');
+      if (!wrap) return;
+      wrap.textContent = '';
+      var next = nextUp(data.points, ms, 3);
+      var head = el('div', 'g-card-head');
+      head.appendChild(el('h3', null, 'Mission suivante'));
+      if (next.length) {
+        var m0 = ms[next[0].id];
+        head.appendChild(el('span', 'g-tag', m0 ? (m0.stale ? 'À revoir' : m0.label) : 'Nouveau'));
+      }
+      wrap.appendChild(head);
+      if (!next.length) {
+        wrap.appendChild(el('div', 'mission-title', 'Tous les points avec leçon sont acquis !'));
+        wrap.appendChild(el('p', 'mission-desc', 'Entretenez-les avec « Mes progrès » et explorez les prochains mondes ci-dessous.'));
+        return;
+      }
+      var p = next[0];
+      var m = ms[p.id];
+      var chips = el('div', 'mission-chips');
+      var chip = el('span', 'g-lvchip', p.lv);
+      chip.style.setProperty('--lv', levelMeta(p.lv).color);
+      chips.appendChild(chip);
+      var why = m
+        ? (m.stale ? 'À revoir — entraînez-vous à nouveau' : (m.state === 2 ? 'En cours — consolidez ce point' : m.label))
+        : 'Nouveau — commencez ici';
+      chips.appendChild(el('span', 'g-why', why));
+      wrap.appendChild(chips);
+      wrap.appendChild(el('div', 'mission-title', p.title));
+      wrap.appendChild(el('p', 'mission-desc', 'Lisez la règle, ouvrez la leçon au bon endroit, puis validez avec les exercices et les révisions.'));
+      var actions = el('div', 'g-actions');
+      var open = el('a', 'g-btn', 'Ouvrir la leçon →');
+      open.href = p.href;
+      actions.appendChild(open);
+      var rule = el('button', 'g-btn ghost', 'Voir la règle');
+      rule.type = 'button';
+      rule.setAttribute('data-open', p.id);
+      actions.appendChild(rule);
+      wrap.appendChild(actions);
+      if (next.length > 1) {
+        var also = el('p', 'g-also');
+        also.appendChild(document.createTextNode('Ensuite : '));
+        next.slice(1).forEach(function (q, i) {
+          if (i) also.appendChild(document.createTextNode(' · '));
+          var b = el('button', 'g-link', q.lv + ' · ' + q.title);
+          b.type = 'button';
+          b.setAttribute('data-open', q.id);
+          also.appendChild(b);
+        });
+        wrap.appendChild(also);
+      }
+    }
+
+    function renderBadges(badges) {
+      var wrap = document.getElementById('gBadgesList');
+      if (!wrap) return;
+      wrap.textContent = '';
+      setText('gBadgeCount', badges.unlocked + ' sur ' + badges.total + ' obtenus');
+      badges.list.forEach(function (b) {
+        var d = el('div', 'bdg' + (b.unlocked ? ' on' : ''));
+        if (b.color) d.style.setProperty('--bdg', b.color);
+        d.title = b.name + ' — ' + b.desc + ' (' + Math.min(b.value, b.goal) + '/' + b.goal + ')';
+        var seal = el('span', 'bdg-seal');
+        seal.innerHTML = STAR_SVG;
+        var info = el('span', 'bdg-info');
+        info.appendChild(el('b', null, b.name));
+        info.appendChild(el('small', null, b.unlocked ? 'Obtenu' : Math.min(b.value, b.goal) + '/' + b.goal));
+        d.appendChild(seal);
+        d.appendChild(info);
+        wrap.appendChild(d);
+      });
+    }
+
+    function startQuiz(reseed) {
+      if (!ctx) return;
+      var seed = hashStr(todayKey() + (reseed ? ':' + Date.now() + ':' + Math.random() : ''));
+      quizState = {
+        qs: quizPool(ctx.data, ctx.ms, ctx.has, seed),
+        idx: 0, answered: null, score: 0, results: []
+      };
+      renderQuiz();
+      var first = document.querySelector('#gQuiz .g-quiz-opt');
+      if (first) { try { first.focus(); } catch (e) {} }
+    }
+
+    function finishQuiz() {
+      var total = quizState.qs ? quizState.qs.length : 0;
+      var score = quizState.score;
+      game = loadGame();
+      game.quiz = { date: todayKey(), score: score, total: total };
+      if (score === total && total > 0) game.quizAce = true;
+      saveGame(game);
+      quizState = { qs: null, idx: 0, answered: null, score: 0, results: [] };
+      if (ctx) {
+        drawGame(ctx.data, ctx.ms, ctx.doc, ctx.has,
+          'Défi ' + (score === total && total > 0 ? 'réussi' : 'terminé') + ' : ' + score + '/' + total);
+      }
+    }
+
+    function renderQuiz() {
+      var wrap = document.getElementById('gQuiz');
+      if (!wrap) return;
+      wrap.textContent = '';
+      if (!ctx || !ctx.data.quiz || !ctx.data.quiz.length) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      var head = el('div', 'g-card-head');
+      head.appendChild(el('h3', null, 'Défi éclair'));
+      var active = quizState.qs && quizState.idx < quizState.qs.length;
+      head.appendChild(el('span', 'g-muted', active ? 'Question ' + (quizState.idx + 1) + ' / ' + quizState.qs.length : '3 questions'));
+      wrap.appendChild(head);
+
+      if (!active) {
+        var saved = game.quiz;
+        if (saved && saved.date === todayKey() && typeof saved.score === 'number') {
+          wrap.appendChild(el('p', 'g-quiz-intro', saved.score === saved.total
+            ? 'Défi du jour réussi : sans faute !'
+            : 'Défi du jour terminé — encore un essai ?'));
+          wrap.appendChild(el('div', 'g-quiz-score', saved.score + ' / ' + saved.total));
+        } else {
+          wrap.appendChild(el('p', 'g-quiz-intro', 'Trois traductions express pour réviser les exemples clés du parcours. Réussissez un 3/3 pour gagner le badge « As du défi ».'));
+        }
+        var again = el('button', 'g-btn' + (saved && saved.date === todayKey() ? ' ghost' : ''),
+          saved && saved.date === todayKey() ? 'Rejouer le défi' : 'Commencer le défi');
+        again.type = 'button';
+        again.addEventListener('click', function () { startQuiz(!!(saved && saved.date === todayKey())); });
+        wrap.appendChild(again);
+        return;
+      }
+
+      var q = quizState.qs[quizState.idx];
+      var steps = el('div', 'g-steps');
+      for (var i = 0; i < quizState.qs.length; i++) {
+        var cls = 'g-step';
+        if (i === quizState.idx) cls += ' on';
+        else if (quizState.results[i]) cls += quizState.results[i].ok ? ' ok' : ' ko';
+        steps.appendChild(el('span', cls));
+      }
+      wrap.appendChild(steps);
+      wrap.appendChild(el('p', 'g-quiz-intro', 'Comment dit-on en français :'));
+      wrap.appendChild(el('p', 'g-quiz-en', '« ' + q.q.en + ' »'));
+      var opts = el('div', 'g-quiz-opts');
+      q.options.forEach(function (opt, oi) {
+        var b = el('button', 'g-quiz-opt', opt);
+        b.type = 'button';
+        b.disabled = quizState.answered !== null;
+        if (quizState.answered !== null) {
+          if (oi === q.correct) b.classList.add('correct');
+          else if (oi === quizState.answered) b.classList.add('wrong');
+          else b.classList.add('dim');
+        }
+        b.addEventListener('click', function () {
+          if (quizState.answered !== null) return;
+          quizState.answered = oi;
+          var ok = oi === q.correct;
+          quizState.results[quizState.idx] = { ok: ok };
+          if (ok) quizState.score++;
+          renderQuiz();
+          var nb = document.querySelector('#gQuiz .g-quiz-next');
+          if (nb) { try { nb.focus(); } catch (e) {} }
+        });
+        opts.appendChild(b);
+      });
+      wrap.appendChild(opts);
+
+      if (quizState.answered !== null) {
+        var good = quizState.answered === q.correct;
+        var fb = el('p', 'g-quiz-fb ' + (good ? 'ok' : 'ko'));
+        fb.appendChild(document.createTextNode(good ? 'Bonne réponse !' : 'La bonne réponse est : « ' + q.options[q.correct] + ' »'));
+        var topic = el('button', 'g-link g-quiz-topic', 'Règle : ' + q.q.t + ' — revoir');
+        topic.type = 'button';
+        topic.setAttribute('data-open', q.q.p);
+        fb.appendChild(topic);
+        wrap.appendChild(fb);
+        var next = el('button', 'g-btn g-quiz-next',
+          quizState.idx === quizState.qs.length - 1 ? 'Voir mon score' : 'Question suivante →');
+        next.type = 'button';
+        next.addEventListener('click', function () {
+          if (quizState.idx < quizState.qs.length - 1) {
+            quizState.idx++;
+            quizState.answered = null;
+            renderQuiz();
+            var first = document.querySelector('#gQuiz .g-quiz-opt');
+            if (first) { try { first.focus(); } catch (e) {} }
+          } else {
+            finishQuiz();
+          }
+        });
+        wrap.appendChild(next);
+      }
+    }
+
+    function drawGame(d, ms, doc, has, extraNote) {
+      ctx = { data: d, ms: ms, doc: doc, has: has };
+      var stats = gameStats(d.points, ms, doc);
+      var badges = badgesOf(stats, game, d.levels || []);
+      var notes = syncSeen(stats, badges);
+      if (extraNote) notes.push(extraNote);
+      renderHud(stats, badges);
+      renderWorlds(stats, ms);
+      renderMission(ms);
+      renderBadges(badges);
+      renderQuiz();
+      if (notes.length) {
+        showToast(notes.join(' · '));
+        if (extraNote) celebrate();
+      }
+    }
+
+    if (gameEl) {
+      gameEl.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-open]') : null;
+        if (!t || !gameEl.contains(t)) return;
+        openPoint(t.getAttribute('data-open'));
+      });
+    }
 
     function render(doc) {
       var now = Date.now();
@@ -255,12 +807,23 @@
       var has = SRS.hasProgress(doc);
       var hide = hidden();
       var ms = has ? SRS.mastery(doc, data.map, now) : {};
+      game = loadGame();
       clearOverlay();
       renderPanel(box, {
         has: has, hide: hide, signed: signed, ms: ms, points: data.points, syncText: syncText,
         onToggle: function () { setHidden(!hidden()); render(SRS.load()); }
       });
       if (has && !hide) paint(data.points, ms, now);
+      if (gameEl) {
+        if (hide) {
+          gameEl.hidden = true;
+          hideToast();
+          if (confettiEl) confettiEl.textContent = '';
+        } else {
+          gameEl.hidden = false;
+          drawGame(data, ms, doc, has);
+        }
+      }
     }
 
     function sync() {
@@ -276,11 +839,15 @@
     sync();
     root.addEventListener('focus', function () { render(SRS.load()); sync(); });
     root.addEventListener('storage', function (e) {
-      if (e.key === SRS.KEY || e.key === HIDE_KEY) render(SRS.load());
+      if (e.key === SRS.KEY || e.key === HIDE_KEY || e.key === GAME_KEY) render(SRS.load());
     });
   }
 
-  root.Parcours = { nextUp: nextUp, currentLevel: currentLevel, evidence: evidence, LEVEL_MIN_POINTS: LEVEL_MIN_POINTS };
+  root.Parcours = {
+    nextUp: nextUp, currentLevel: currentLevel, evidence: evidence,
+    LEVEL_MIN_POINTS: LEVEL_MIN_POINTS,
+    rankOf: rankOf, gameStats: gameStats, badgesOf: badgesOf, RANKS: RANKS, XP_BY_STATE: XP_BY_STATE
+  };
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
