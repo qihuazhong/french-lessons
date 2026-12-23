@@ -741,6 +741,141 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   ok(av.style.display === 'none', 'Mes progrès : photo masquée si le jeton n’en contient pas');
   dom.window.close();
 
+  console.log('== salle de jeux');
+  {
+    dom = await loadPage('progres.html');
+    win = dom.window; doc = win.document;
+    await delay(60);
+    const DECK2 = JSON.parse(doc.getElementById('deck').textContent);
+    const arc = doc.getElementById('arcade');
+    const clickA = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(!!arc && /^Catalogue complet \(\d+ cartes\)$/.test(doc.getElementById('arcade-pool').textContent),
+      'salle de jeux : carte présente, pool catalogue sans cartes enregistrées (' + doc.getElementById('arcade-pool').textContent + ')');
+    ok(doc.querySelectorAll('#arcade-tabs .arcade-tab').length === 3 &&
+      doc.querySelector('#arcade-tabs .arcade-tab[data-game="quiz"]').classList.contains('on') &&
+      doc.getElementById('arcade-best').textContent === 'Pas encore de record — à toi de jouer !',
+      'salle de jeux : 3 onglets (Quiz éclair, Association, Course au chrono), aucun record');
+    const answerArcade = good => {
+      const prompt = doc.querySelector('#arcade-stage .arcade-prompt');
+      const dir = prompt.getAttribute('data-dir');
+      const quoted = /« (.+) »/.exec(prompt.textContent)[1];
+      const opts = [...doc.querySelectorAll('#arcade-stage .arcade-opt')];
+      const optsTxt = opts.map(b => b.textContent);
+      const item = DECK2.items.find(x => (dir === 'fr' ? x.t === quoted && optsTxt.indexOf(x.g) >= 0
+                                                    : x.g === quoted && optsTxt.indexOf(x.t) >= 0));
+      const want = dir === 'fr' ? item.g : item.t;
+      clickA(good ? opts.find(b => b.textContent === want) : opts.find(b => b.textContent !== want));
+      return item;
+    };
+
+    clickA(doc.getElementById('arcade-start'));
+    ok(doc.querySelectorAll('#arcade-stage .arcade-opt').length === 4 &&
+      /Question 1 \/ 5/.test(doc.querySelector('.arcade-status').textContent) &&
+      doc.querySelectorAll('.arcade-dot').length === 5, 'quiz éclair : 5 questions, 4 propositions');
+    answerArcade(true);
+    ok(!!doc.querySelector('.arcade-fb.ok') && /Bonne réponse/.test(doc.querySelector('.arcade-fb').textContent) &&
+      doc.querySelectorAll('.arcade-opt.correct').length === 1 &&
+      /1 bonne réponse/.test(doc.querySelector('.arcade-score').textContent), 'quiz : bonne réponse → feedback vert + score 1');
+    clickA(doc.querySelector('.arcade-next'));
+    for (let k = 0; k < 4; k++) { answerArcade(true); clickA(doc.querySelector('.arcade-next')); }
+    ok(!!doc.querySelector('.arcade-done') && doc.querySelector('.arcade-done-score').textContent === '5 / 5' &&
+      /Sans faute/.test(doc.querySelector('.arcade-done-title').textContent) &&
+      /Nouveau record/.test(doc.querySelector('.arcade-done').textContent), 'quiz terminé : 5/5, sans faute, nouveau record');
+    let ast = JSON.parse(win.localStorage.getItem('fr-salle-jeux-v1'));
+    ok(ast.best.quiz.score === 5 && ast.best.quiz.total === 5 && /5\/5/.test(doc.getElementById('arcade-best').textContent),
+      'quiz : record 5/5 enregistré et affiché');
+
+    clickA([...doc.querySelectorAll('.arcade-done .btn')].find(b => b.textContent === 'Rejouer'));
+    answerArcade(false);
+    ok(!!doc.querySelector('.arcade-fb.ko') && /La bonne réponse est/.test(doc.querySelector('.arcade-fb').textContent) &&
+      doc.querySelectorAll('.arcade-opt.wrong').length === 1 && doc.querySelectorAll('.arcade-opt.correct').length === 1,
+      'quiz : mauvaise réponse → bonne réponse révélée');
+    clickA(doc.querySelector('.arcade-next'));
+    for (let k = 0; k < 4; k++) { answerArcade(true); clickA(doc.querySelector('.arcade-next')); }
+    ok(doc.querySelector('.arcade-done-score').textContent === '4 / 5' && !doc.querySelector('.arcade-record') &&
+      JSON.parse(win.localStorage.getItem('fr-salle-jeux-v1')).best.quiz.score === 5,
+      'quiz : 4/5 ne remplace pas le record 5/5');
+
+    clickA(doc.querySelector('#arcade-tabs .arcade-tab[data-game="match"]'));
+    ok(doc.querySelector('.arcade-tab[data-game="match"]').classList.contains('on') &&
+      /Associe/.test(doc.getElementById('arcade-stage').textContent), 'onglet Association : intro affichée');
+    clickA(doc.getElementById('arcade-start'));
+    let leftCards = [...doc.querySelectorAll('.match-col:first-child .match-card')];
+    const rightCards = [...doc.querySelectorAll('.match-col:last-child .match-card')];
+    ok(leftCards.length === 5 && rightCards.length === 5 &&
+      /0 \/ 5 paires/.test(doc.querySelector('.arcade-status').textContent) && !!doc.getElementById('arcade-time'),
+      'association : 5 paires, chrono et compteur');
+    const glossFor = (term, rights) => {
+      const opts = [...rights].map(b => b.textContent);
+      const item = DECK2.items.find(x => x.t === term && opts.indexOf(x.g) >= 0);
+      return item.g;
+    };
+    const term0 = leftCards[0].textContent;
+    clickA(leftCards[0]);
+    let rightNow = [...doc.querySelectorAll('.match-col:last-child .match-card')];
+    clickA(rightNow.find(b => b.textContent !== glossFor(term0, rightNow)));
+    ok(!!doc.querySelector('.arcade-fb.ko') && doc.querySelectorAll('.match-card.bad').length === 2 &&
+      /1 erreur/.test(doc.querySelector('.arcade-status').textContent), 'association : mauvaise paire → erreur signalée');
+    for (let k = 0; k < 5; k++) {
+      const left = [...doc.querySelectorAll('.match-col:first-child .match-card:not(.ok)')];
+      if (!left.length) break;
+      const lc = left[0];
+      const term = lc.textContent;
+      clickA(lc);
+      const rights = [...doc.querySelectorAll('.match-col:last-child .match-card:not(.ok)')];
+      const gloss = glossFor(term, rights);
+      clickA(rights.find(b => b.textContent === gloss));
+    }
+    ok(!!doc.querySelector('.arcade-done') && /Tout associé/.test(doc.querySelector('.arcade-done-title').textContent) &&
+      /1 erreur/.test(doc.querySelector('.arcade-done').textContent), 'association terminée : temps et erreurs affichés');
+    ast = JSON.parse(win.localStorage.getItem('fr-salle-jeux-v1'));
+    ok(typeof ast.best.match === 'number' && ast.best.match >= 0 && /🧩/.test(doc.getElementById('arcade-best').textContent),
+      'association : meilleur temps enregistré');
+
+    clickA(doc.querySelector('#arcade-tabs .arcade-tab[data-game="chrono"]'));
+    arc.setAttribute('data-chrono-ms', '350');
+    clickA(doc.getElementById('arcade-start'));
+    ok(/⏱/.test(doc.getElementById('arcade-time').textContent) &&
+      doc.querySelectorAll('#arcade-stage .arcade-opt').length === 4 &&
+      /0 pt/.test(doc.querySelector('.arcade-score').textContent), 'course au chrono : chrono, 4 propositions, score 0');
+    answerArcade(true);
+    ok(/1 pt/.test(doc.querySelector('.arcade-score').textContent), 'course : bonne réponse → +1 point immédiat');
+    answerArcade(false);
+    ok(!!doc.querySelector('.arcade-fb.ko') && /Continuer/.test(doc.querySelector('.arcade-next').textContent),
+      'course : mauvaise réponse → feedback et bouton Continuer');
+    clickA(doc.querySelector('.arcade-next'));
+    await delay(450);
+    ok(!!doc.querySelector('.arcade-done') && /Temps écoulé/.test(doc.querySelector('.arcade-done-title').textContent) &&
+      /1 pt/.test(doc.querySelector('.arcade-done-score').textContent), 'course : fin du chrono → écran de résultat');
+    ast = JSON.parse(win.localStorage.getItem('fr-salle-jeux-v1'));
+    ok(ast.best.chrono === 1 && /⏱ 1 pts/.test(doc.getElementById('arcade-best').textContent), 'course : record 1 pt enregistré');
+    dom.window.close();
+
+    const savedDoc = SRS.emptyDoc();
+    DECK2.items.filter(it => it.l === 'lecon-france.html' && it.g).slice(0, 6).forEach(it => {
+      SRS.registerItems(savedDoc, it.l, [{ key: it.k || it.t, type: it.ty, term: it.t, gloss: it.g,
+        example: it.e, audio: it.a, level: it.lv }]);
+    });
+    dom = await loadPage('progres.html', w => w.localStorage.setItem(SRS.KEY, JSON.stringify(savedDoc)));
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (6 cartes)',
+      'salle de jeux : puise d’abord dans les cartes à réviser du joueur (' + doc.getElementById('arcade-pool').textContent + ')');
+    const chipFrance = [...doc.querySelectorAll('#filters .chip')].find(b => /colère/.test(b.textContent));
+    clickA(chipFrance);
+    await delay(20);
+    ok(/^Cartes de « /.test(doc.getElementById('arcade-pool').textContent) && /\(6\)$/.test(doc.getElementById('arcade-pool').textContent),
+      'salle de jeux : filtre de leçon appliqué au pool (' + doc.getElementById('arcade-pool').textContent + ')');
+    clickA(doc.getElementById('arcade-start'));
+    ok(!!doc.querySelector('.arcade-quiz'), 'salle de jeux : quiz lancé sur les cartes filtrées');
+    const chipOther = [...doc.querySelectorAll('#filters .chip')].find(b => /259/.test(b.textContent));
+    clickA(chipOther);
+    await delay(20);
+    ok(!doc.querySelector('.arcade-quiz') && !!doc.getElementById('arcade-start'),
+      'salle de jeux : changer de filtre réinitialise le jeu en cours');
+    dom.window.close();
+  }
+
   console.log('== parcours.html : maîtrise personnelle');
   {
     const NOW = Date.now(), H = 3600000;

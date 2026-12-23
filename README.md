@@ -213,6 +213,18 @@ title, the back its explanation and examples. Once
 the answer is shown, « Retirer du paquet » removes a card from the deck (confirm
 first; re-addable from the lesson — the removal syncs across devices).
 
+**Salle de jeux** (on progres.html, just after the review card; also linked in
+the header): three arcade mini-games built from the words and expressions of
+your deck — or from the full catalog when fewer than 4 saved cards match, always
+respecting the active lesson filter. **⚡ Quiz éclair** asks 5 multiple-choice
+translations FR↔EN with instant feedback and an audio replay; **🧩 Association**
+asks you to match 5 French terms with their translations against the clock;
+**⏱ Course au chrono** is a 45-second rapid-fire translation quiz (a correct
+answer moves straight to the next question, a mistake shows the answer and lets
+you continue while the clock keeps running). Best scores/records (quiz, best
+time, chrono score) are stored locally in `fr-salle-jeux-v1`; changing the
+lesson filter resets a game in progress.
+
 **Private lessons** (« Mes leçons privées » on progres.html) record your own
 tutoring sessions: a name, a link (video call, shared doc, recording), a date
 and notes. Add the words seen in class one per line (`français = traduction`,

@@ -216,6 +216,100 @@
   .quests-week b { color: var(--encre); }
   .quests-week-bar { flex: 1 1 80px; height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2; overflow: hidden; }
   .quests-week-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
+
+  /* ---- Salle de jeux ---- */
+  .arcade { background: #f7fbff; position: relative; overflow: hidden; }
+  .arcade::after { content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%;
+                   background: #ffe9a8; opacity: .5; pointer-events: none; }
+  .arcade-top { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between;
+                align-items: flex-start; gap: .5rem; margin-bottom: .55rem; }
+  .arcade-kicker { margin: 0; font-family: var(--round); font-size: .74rem; font-weight: 800; text-transform: uppercase;
+                   letter-spacing: .08em; color: var(--encre); }
+  .arcade-kicker::before { content: "🕹 "; }
+  .arcade-sub { margin: .1rem 0 0; font-size: .76rem; color: var(--gris); font-weight: 700; }
+  .arcade-best { font-size: .72rem; font-weight: 700; color: #4d5b73; background: #fff; border: 1.5px solid var(--bordure);
+                 border-radius: 999px; padding: .15rem .65rem; }
+  .arcade-tabs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .75rem; }
+  .arcade-tab { font: inherit; font-family: var(--round); font-size: .78rem; font-weight: 800; background: #fff;
+                color: var(--encre); border: 2px solid var(--encre); border-radius: 12px; padding: .28rem .68rem;
+                cursor: pointer; box-shadow: 0 3px 0 #c8d4ea; transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+  .arcade-tab:hover { background: #eef5ff; transform: translateY(-1px); }
+  .arcade-tab.on { background: var(--bleu); color: #fff; box-shadow: 0 3px 0 #0b214f; transform: translateY(1px); }
+  .arcade-stage { position: relative; z-index: 1; }
+  .arcade-intro { background: #fff; border: 2px dashed #b9c9e6; border-radius: 14px; padding: .8rem .9rem; }
+  .arcade-intro p { margin: 0 0 .5rem; font-size: .86rem; color: #43516b; }
+  .arcade-intro .arcade-rule { font-size: .76rem; color: var(--gris); font-weight: 700; margin-bottom: .65rem; }
+  .arcade-status { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+                   margin-bottom: .35rem; font-family: var(--round); font-size: .76rem; font-weight: 800; color: var(--encre); }
+  .arcade-score { color: var(--bleu); }
+  .arcade-time { color: #a3081f; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .arcade-meter { height: 10px; border-radius: 999px; background: #edf1f8; border: 2px solid var(--encre);
+                  overflow: hidden; margin-bottom: .65rem; }
+  .arcade-meter i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 9px, #ffc93c 9px 18px);
+                    transition: width .15s linear; }
+  .arcade-meter.hot i { background: repeating-linear-gradient(115deg, #ff8e6e 0 9px, #ff6b57 9px 18px); }
+  .arcade-prompt { font-family: var(--round); font-weight: 800; font-size: 1.08rem; color: var(--encre);
+                   margin: .25rem 0 .7rem; text-align: center; line-height: 1.35; }
+  .arcade-prompt .arcade-em { font-style: italic; }
+  .arcade-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .arcade-opt { display: flex; align-items: center; gap: .5rem; width: 100%; text-align: left; font: inherit;
+                font-size: .86rem; font-weight: 700; color: var(--encre); background: #fff; border: 2px solid var(--encre);
+                border-radius: 12px; padding: .42rem .55rem; cursor: pointer; box-shadow: 0 3px 0 #c5d3ea;
+                transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+  .arcade-opt::before { content: attr(data-letter); flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+                        display: grid; place-items: center; font-family: var(--round); font-size: .7rem; font-weight: 800;
+                        color: var(--bleu); background: #e8f1ff; border: 1.5px solid var(--encre); }
+  .arcade-opt:hover:not(:disabled) { background: #eef5ff; transform: translateY(-1px); box-shadow: 0 4px 0 #c5d3ea; }
+  .arcade-opt:disabled { cursor: default; }
+  .arcade-opt.correct { background: #e7f8ee; border-color: #18794e; color: #0e5a37; box-shadow: 0 3px 0 #9fd7b9; }
+  .arcade-opt.correct::before { background: #18794e; color: #fff; }
+  .arcade-opt.correct::after { content: "✓"; margin-left: auto; font-weight: 800; color: #18794e; }
+  .arcade-opt.wrong { background: #fff0f0; border-color: #d64253; color: #8a1c2a; box-shadow: 0 3px 0 #f2b8bf; }
+  .arcade-opt.wrong::before { background: #d64253; color: #fff; }
+  .arcade-opt.wrong::after { content: "✕"; margin-left: auto; font-weight: 800; color: #d64253; }
+  .arcade-opt.dim { opacity: .58; box-shadow: none; }
+  .arcade-fb { margin: .55rem 0 .45rem; padding: .45rem .6rem; border-radius: 10px; font-size: .82rem;
+               font-weight: 700; display: flex; align-items: center; gap: .4rem .6rem; flex-wrap: wrap; }
+  .arcade-fb.ok { background: #e7f8ee; color: #0e5a37; border: 1.5px solid #9fd7b9; }
+  .arcade-fb.ko { background: #fff0f0; color: #8a1c2a; border: 1.5px solid #f2b8bf; }
+  .arcade-fb .play { font-size: .74rem; padding: .12rem .55rem; box-shadow: none; }
+  .arcade-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .55rem; }
+  .arcade-dots { display: flex; gap: .3rem; }
+  .arcade-dot { width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 1.5px solid var(--encre); }
+  .arcade-dot.ok { background: var(--vert); }
+  .arcade-dot.ko { background: var(--rouge); }
+  .arcade-dot.on { background: var(--jaune); transform: scale(1.1); }
+  .arcade-done { text-align: center; background: #fff; border: 2px solid var(--encre); border-radius: 14px;
+                 padding: .95rem .9rem .9rem; box-shadow: 0 3px 0 rgba(28,39,66,.12); }
+  .arcade-done-title { font-family: var(--round); font-weight: 800; font-size: 1.15rem; color: var(--encre); margin-bottom: .15rem; }
+  .arcade-done-score { font-family: var(--round); font-weight: 800; font-size: 2rem; color: var(--bleu); line-height: 1.1;
+                       margin: .2rem 0; text-shadow: 0 2px 0 #dfe9ff; }
+  .arcade-done p { margin: .1rem 0 .55rem; font-size: .82rem; color: #4d5b73; }
+  .arcade-done .arcade-actions { justify-content: center; }
+  .arcade-record { display: inline-block; font-family: var(--round); font-size: .68rem; font-weight: 800; color: #8a5a00;
+                   background: #fff6d6; border: 1.5px solid #e3bf57; border-radius: 999px; padding: .05rem .5rem; margin-bottom: .2rem; }
+  .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .8rem; margin-top: .35rem; }
+  .match-col { display: grid; gap: .42rem; align-content: start; }
+  .match-head { font-family: var(--round); font-size: .64rem; font-weight: 800; text-transform: uppercase;
+                letter-spacing: .07em; color: var(--gris); margin-bottom: .05rem; }
+  .match-card { font: inherit; font-size: .82rem; font-weight: 700; color: var(--encre); background: #fff;
+                border: 2px solid var(--encre); border-radius: 11px; padding: .4rem .5rem; cursor: pointer;
+                text-align: left; line-height: 1.3; box-shadow: 0 2px 0 #c8d4ea;
+                transition: transform .08s ease, background .1s ease, border-color .1s ease; }
+  .match-card:hover:not(:disabled) { background: #eef5ff; transform: translateY(-1px); }
+  .match-card.sel { background: #fff6d6; border-color: var(--bleu); box-shadow: 0 2px 0 #e3bf57; }
+  .match-card.ok { background: #e7f8ee; border-color: #1e9e63; color: #0e6a43; box-shadow: 0 2px 0 #9fd7b9;
+                   cursor: default; opacity: .82; }
+  .match-card.bad { background: #fff0f0; border-color: #d64253; color: #8a1c2a; box-shadow: 0 2px 0 #f2b8bf;
+                    animation: arcade-shake .25s linear; }
+  .match-card:disabled { cursor: default; }
+  @keyframes arcade-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  @media (max-width: 560px) {
+    .arcade-opts { grid-template-columns: 1fr; }
+    .match-board { gap: .45rem .5rem; }
+    .match-card { font-size: .76rem; padding: .35rem .42rem; }
+    .arcade-best { font-size: .68rem; }
+  }
   .card { background: #fff; border: 2px solid var(--encre); border-radius: 18px; box-shadow: 0 5px 0 rgba(28,39,66,.13); padding: 1.15rem 1.2rem 1.15rem; }
   #review { background: var(--creme); }
   .card .tag { display: inline-block; font-family: var(--round); font-size: .66rem; font-weight: 800; color: var(--bleu);
@@ -292,7 +386,7 @@
     <p class="kicker">Français avec un tuteur · Révisions</p>
     <h1>Mes progrès</h1>
     <p>Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l'oubliez.
-    Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous). <a href="index.html">← Toutes les leçons</a> · <a href="parcours.html">Parcours A1 → C2</a></p>
+    Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous). <a href="index.html">← Toutes les leçons</a> · <a href="parcours.html">Parcours A1 → C2</a> · <a href="#jeux">Salle de jeux</a></p>
   </div>
 </header>
 <main>
@@ -317,6 +411,23 @@
     <div class="progress-line"><span id="qcount"></span><span style="flex:1"></span><span id="qnext"></span></div>
     <div class="bar"><i id="qbar"></i></div>
     <div id="qbody"></div>
+  </div>
+
+  <h2 id="jeux">Salle de jeux</h2>
+  <div class="card arcade" id="arcade" data-chrono-ms="45000">
+    <div class="arcade-top">
+      <div>
+        <p class="arcade-kicker">Arcade des révisions</p>
+        <p class="arcade-sub" id="arcade-pool"></p>
+      </div>
+      <div class="arcade-best" id="arcade-best"></div>
+    </div>
+    <div class="arcade-tabs" id="arcade-tabs" role="tablist" aria-label="Jeux de la salle">
+      <button type="button" class="arcade-tab on" data-game="quiz" role="tab" aria-selected="true">⚡ Quiz éclair</button>
+      <button type="button" class="arcade-tab" data-game="match" role="tab" aria-selected="false">🧩 Association</button>
+      <button type="button" class="arcade-tab" data-game="chrono" role="tab" aria-selected="false">⏱ Course au chrono</button>
+    </div>
+    <div class="arcade-stage" id="arcade-stage" role="tabpanel"></div>
   </div>
 
   <h2>Parcours des leçons</h2>
@@ -1116,6 +1227,523 @@
     box.appendChild(wrap);
   }
 
+  // ---- Salle de jeux ---------------------------------------------------
+  var ARCADE_KEY = 'fr-salle-jeux-v1';
+  var arcadeGame = 'quiz';
+  var arcadeState = null;
+  var arcadeTimer = null;
+  var arcadeCatalog = null;
+  var arcadeStore = loadArcadeStore();
+
+  function loadArcadeStore() {
+    try {
+      var st = JSON.parse(localStorage.getItem(ARCADE_KEY) || '{}');
+      if (!st || typeof st !== 'object') st = {};
+      if (!st.best || typeof st.best !== 'object') st.best = {};
+      return st;
+    } catch (e) { return { best: {} }; }
+  }
+  function saveArcadeStore() {
+    try { localStorage.setItem(ARCADE_KEY, JSON.stringify(arcadeStore)); } catch (e) {}
+  }
+  function arcadeStopTimer() {
+    if (arcadeTimer) { clearInterval(arcadeTimer); arcadeTimer = null; }
+  }
+  function arcadeShuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function arcadeKey(x) { return String(x || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function arcadeBuildCatalog() {
+    var seen = {}, out = [];
+    DECK.items.forEach(function (it) {
+      if (!it.t || !it.g) return;
+      var k = arcadeKey(it.t) + '|' + arcadeKey(it.g);
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push({ term: it.t, gloss: it.g, lesson: it.l, lt: it.lt, type: it.ty, lv: it.lv, audio: it.a || '' });
+    });
+    return out;
+  }
+  function getArcadePool() {
+    if (!arcadeCatalog) arcadeCatalog = arcadeBuildCatalog();
+    var saved = [], seen = {};
+    Object.keys(doc.items).forEach(function (k) {
+      var m = doc.items[k] && doc.items[k].meta;
+      if (!m || !m.term || !m.gloss || m.type === 'grammaire') return;
+      if (lessonFilter && m.lesson !== lessonFilter) return;
+      var nk = arcadeKey(m.term) + '|' + arcadeKey(m.gloss);
+      if (seen[nk]) return;
+      seen[nk] = 1;
+      saved.push({ term: m.term, gloss: m.gloss, lesson: m.lesson, lt: m.lesson ? lessonTitle(m.lesson) : '',
+                   type: m.type, lv: m.level, audio: m.audio || '' });
+    });
+    if (saved.length >= 4) return { items: saved, source: lessonFilter ? 'filter-saved' : 'saved' };
+    var catPool = arcadeCatalog.filter(function (it) { return !lessonFilter || it.lesson === lessonFilter; });
+    if (catPool.length >= 4) return { items: catPool, source: lessonFilter ? 'filter-catalog' : 'catalog' };
+    return { items: arcadeCatalog, source: 'catalog' };
+  }
+  function arcadeFmtSec(ms) { return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',') + ' s'; }
+  function arcadeBestLine() {
+    var b = arcadeStore.best || {};
+    var bits = [];
+    if (b.quiz && typeof b.quiz.score === 'number') bits.push('⚡ ' + b.quiz.score + '/' + b.quiz.total);
+    if (typeof b.match === 'number') bits.push('🧩 ' + arcadeFmtSec(b.match));
+    if (typeof b.chrono === 'number') bits.push('⏱ ' + b.chrono + ' pts');
+    return bits.length ? 'Records : ' + bits.join(' · ') : 'Pas encore de record — à toi de jouer !';
+  }
+  function arcadeRecordBest(game, value) {
+    var b = arcadeStore.best || (arcadeStore.best = {});
+    var isNew = false;
+    if (game === 'quiz') {
+      var prev = b.quiz;
+      if (!prev || (value.score / value.total) > (prev.score / prev.total)) {
+        b.quiz = { score: value.score, total: value.total };
+        isNew = true;
+      }
+    } else if (game === 'match') {
+      if (typeof b.match !== 'number' || value < b.match) { b.match = value; isNew = true; }
+    } else if (game === 'chrono') {
+      if (typeof b.chrono !== 'number' || value > b.chrono) { b.chrono = value; isNew = true; }
+    }
+    arcadeStore.last = arcadeStore.last || {};
+    arcadeStore.last[game] = value;
+    saveArcadeStore();
+    return isNew;
+  }
+  function arcadeQuestion(item, pool, dir) {
+    if (!arcadeCatalog) arcadeCatalog = arcadeBuildCatalog();
+    dir = dir || (Math.random() < 0.5 ? 'fr' : 'en');
+    var field = dir === 'fr' ? 'gloss' : 'term';
+    var answer = item[field];
+    var seen = {}; seen[arcadeKey(answer)] = 1;
+    var candidates = [];
+    function addFrom(list) {
+      for (var i = 0; i < list.length; i++) {
+        var v = list[i] && list[i][field];
+        if (!v) continue;
+        var k = arcadeKey(v);
+        if (seen[k]) continue;
+        seen[k] = 1;
+        candidates.push(v);
+      }
+    }
+    addFrom(arcadeShuffle(pool.slice()));
+    if (candidates.length < 3) addFrom(arcadeShuffle(arcadeCatalog.slice()));
+    var distractors = arcadeShuffle(candidates).slice(0, 3);
+    var options = arcadeShuffle([answer].concat(distractors));
+    return { item: item, dir: dir, answer: answer, options: options, correct: options.indexOf(answer) };
+  }
+  function arcadeTick() {
+    var st = arcadeState;
+    if (!st || st.phase !== 'play') { arcadeStopTimer(); return; }
+    if (st.game === 'match') {
+      st.elapsed = Date.now() - st.started;
+      var mt = document.getElementById('arcade-time');
+      if (mt) mt.textContent = '⏱ ' + arcadeFmtSec(st.elapsed);
+      return;
+    }
+    if (st.game === 'chrono') {
+      var left = Math.max(0, st.endsAt - Date.now());
+      st.remaining = left;
+      var ct = document.getElementById('arcade-time');
+      if (ct) ct.textContent = '⏱ ' + Math.ceil(left / 1000) + ' s';
+      var bar = document.getElementById('arcade-bar');
+      if (bar) bar.style.width = Math.round(100 * left / st.duration) + '%';
+      var meter = document.getElementById('arcade-meter');
+      if (meter) meter.classList.toggle('hot', left <= 10000);
+      if (left <= 0) finishArcadeChrono();
+    }
+  }
+  function startArcadeQuiz() {
+    arcadeStopTimer();
+    var pool = getArcadePool();
+    if (!pool.items.length) return;
+    var picked = arcadeShuffle(pool.items.slice()).slice(0, Math.min(5, pool.items.length));
+    while (picked.length < 5) picked.push(pool.items[Math.floor(Math.random() * pool.items.length)]);
+    var qs = picked.map(function (it) { return arcadeQuestion(it, pool.items); });
+    arcadeState = { game: 'quiz', phase: 'play', filter: lessonFilter, qs: qs, idx: 0, score: 0,
+                    answered: null, results: [], isNew: false };
+    renderArcade();
+  }
+  function arcadeQuizAnswer(oi) {
+    var st = arcadeState;
+    if (!st || st.game !== 'quiz' || st.answered !== null) return;
+    var q = st.qs[st.idx];
+    st.answered = oi;
+    var good = oi === q.correct;
+    st.results[st.idx] = good;
+    if (good) st.score++;
+    renderArcade();
+  }
+  function arcadeQuizNext() {
+    var st = arcadeState;
+    if (!st || st.game !== 'quiz' || st.answered === null) return;
+    if (st.idx >= st.qs.length - 1) {
+      st.phase = 'done';
+      st.isNew = arcadeRecordBest('quiz', { score: st.score, total: st.qs.length });
+      renderArcade();
+      return;
+    }
+    st.idx++;
+    st.answered = null;
+    renderArcade();
+  }
+  function startArcadeMatch() {
+    arcadeStopTimer();
+    var pool = getArcadePool();
+    if (!pool.items.length) return;
+    var picked = arcadeShuffle(pool.items.slice()).slice(0, Math.min(5, pool.items.length));
+    var pairs = picked.map(function (it, i) { return { id: i, item: it }; });
+    arcadeState = { game: 'match', phase: 'play', filter: lessonFilter, pairs: pairs,
+                    left: arcadeShuffle(pairs.slice()), right: arcadeShuffle(pairs.slice()),
+                    sel: null, matched: {}, found: 0, errors: 0, started: Date.now(), elapsed: 0,
+                    bad: null, badTimer: null, isNew: false };
+    arcadeTimer = setInterval(arcadeTick, 100);
+    renderArcade();
+  }
+  function arcadeMatchClick(side, pair) {
+    var st = arcadeState;
+    if (!st || st.game !== 'match' || st.phase !== 'play' || st.matched[pair.id]) return;
+    if (st.bad) { st.bad = null; if (st.badTimer) { clearTimeout(st.badTimer); st.badTimer = null; } }
+    if (!st.sel) { st.sel = { side: side, id: pair.id }; renderArcade(); return; }
+    if (st.sel.side === side) {
+      st.sel = st.sel.id === pair.id ? null : { side: side, id: pair.id };
+      renderArcade();
+      return;
+    }
+    if (st.sel.id === pair.id) {
+      st.matched[pair.id] = true;
+      st.found++;
+      st.sel = null;
+      if (st.found >= st.pairs.length) {
+        st.elapsed = Date.now() - st.started;
+        st.phase = 'done';
+        arcadeStopTimer();
+        st.isNew = arcadeRecordBest('match', st.elapsed);
+      }
+      renderArcade();
+      return;
+    }
+    var prev = st.sel;
+    st.errors++;
+    st.sel = null;
+    st.bad = { aSide: prev.side, a: prev.id, bSide: side, b: pair.id };
+    st.badTimer = setTimeout(function () {
+      if (arcadeState === st) { st.bad = null; st.badTimer = null; renderArcade(); }
+    }, 600);
+    renderArcade();
+  }
+  function arcadeNextChronoQuestion() {
+    var st = arcadeState;
+    var pool = st.pool;
+    var it = pool[Math.floor(Math.random() * pool.length)];
+    var guard = 0;
+    while (pool.length > 1 && st.q && it.term === st.q.item.term && guard++ < 8) {
+      it = pool[Math.floor(Math.random() * pool.length)];
+    }
+    st.q = arcadeQuestion(it, pool);
+    st.answered = null;
+  }
+  function startArcadeChrono() {
+    arcadeStopTimer();
+    var pool = getArcadePool();
+    if (!pool.items.length) return;
+    var rootEl = document.getElementById('arcade');
+    var dur = parseInt(rootEl && rootEl.getAttribute('data-chrono-ms'), 10) || 45000;
+    var first = pool.items[Math.floor(Math.random() * pool.items.length)];
+    arcadeState = { game: 'chrono', phase: 'play', filter: lessonFilter, pool: pool.items,
+                    score: 0, mistakes: 0, q: arcadeQuestion(first, pool.items), answered: null,
+                    endsAt: Date.now() + dur, duration: dur, remaining: dur, isNew: false };
+    arcadeTimer = setInterval(arcadeTick, 100);
+    renderArcade();
+  }
+  function finishArcadeChrono() {
+    var st = arcadeState;
+    if (!st || st.game !== 'chrono' || st.phase !== 'play') return;
+    arcadeStopTimer();
+    st.phase = 'done';
+    st.remaining = Math.max(0, st.endsAt - Date.now());
+    st.isNew = arcadeRecordBest('chrono', st.score);
+    renderArcade();
+  }
+  function arcadeChronoAnswer(oi) {
+    var st = arcadeState;
+    if (!st || st.game !== 'chrono' || st.phase !== 'play' || st.answered !== null) return;
+    if (Date.now() >= st.endsAt) { finishArcadeChrono(); return; }
+    if (oi === st.q.correct) {
+      st.score++;
+      arcadeNextChronoQuestion();
+    } else {
+      st.mistakes++;
+      st.answered = oi;
+    }
+    renderArcade();
+  }
+  function arcadeChronoContinue() {
+    var st = arcadeState;
+    if (!st || st.game !== 'chrono' || st.phase !== 'play' || st.answered === null) return;
+    if (Date.now() >= st.endsAt) { finishArcadeChrono(); return; }
+    arcadeNextChronoQuestion();
+    renderArcade();
+  }
+  function arcadePromptEl(q) {
+    var p = el('div', 'arcade-prompt');
+    p.setAttribute('data-dir', q.dir);
+    if (q.dir === 'fr') {
+      p.appendChild(document.createTextNode('Que signifie '));
+      p.appendChild(el('span', 'arcade-em', '« ' + q.item.term + ' »'));
+      p.appendChild(document.createTextNode(' ?'));
+    } else {
+      p.appendChild(document.createTextNode('Comment dit-on '));
+      p.appendChild(el('span', 'arcade-em', '« ' + q.item.gloss + ' »'));
+      p.appendChild(document.createTextNode(' en français ?'));
+    }
+    return p;
+  }
+  function arcadeOptionsEl(q, answered, onPick) {
+    var opts = el('div', 'arcade-opts');
+    q.options.forEach(function (opt, oi) {
+      var b = el('button', 'arcade-opt', opt);
+      b.type = 'button';
+      b.setAttribute('data-letter', 'ABCD'.charAt(oi) || '?');
+      b.disabled = answered !== null;
+      if (answered !== null) {
+        if (oi === q.correct) b.classList.add('correct');
+        else if (oi === answered) b.classList.add('wrong');
+        else b.classList.add('dim');
+      }
+      b.addEventListener('click', function () { onPick(oi); });
+      opts.appendChild(b);
+    });
+    return opts;
+  }
+  function renderArcadeIntro(game) {
+    var box = el('div', 'arcade-intro');
+    if (game === 'quiz') {
+      box.appendChild(el('p', null, 'Cinq questions éclair pour traduire les mots et expressions — dans les deux sens, avec quatre propositions.'));
+      box.appendChild(el('p', 'arcade-rule', '5 questions · 1 point par bonne réponse · feedback immédiat'));
+    } else if (game === 'match') {
+      box.appendChild(el('p', null, 'Associe chaque mot ou expression française à sa traduction. Le plus vite possible, sans te tromper !'));
+      box.appendChild(el('p', 'arcade-rule', '5 paires (ou moins selon tes cartes) · le chrono tourne · les erreurs sont comptées'));
+    } else {
+      box.appendChild(el('p', null, 'Un maximum de traductions en 45 secondes. Bonne réponse = question suivante ; erreur = tu perds du temps.'));
+      box.appendChild(el('p', 'arcade-rule', '45 secondes · 1 point par bonne réponse · les erreurs ralentissent le rythme'));
+    }
+    var actions = el('div', 'arcade-actions');
+    var start = el('button', 'btn', game === 'quiz' ? 'Lancer le quiz' : (game === 'match' ? 'Lancer l’association' : 'Lancer la course'));
+    start.type = 'button';
+    start.id = 'arcade-start';
+    start.addEventListener('click', function () {
+      if (game === 'quiz') startArcadeQuiz();
+      else if (game === 'match') startArcadeMatch();
+      else startArcadeChrono();
+    });
+    actions.appendChild(start);
+    box.appendChild(actions);
+    return box;
+  }
+  function renderArcadeDone(st) {
+    var box = el('div', 'arcade-done');
+    if (st.isNew) box.appendChild(el('span', 'arcade-record', '★ Nouveau record'));
+    var title, score, desc;
+    if (st.game === 'quiz') {
+      title = st.score === st.qs.length ? 'Sans faute ! 🏆' : (st.score >= 3 ? 'Bien joué !' : 'À retenter !');
+      score = st.score + ' / ' + st.qs.length;
+      desc = st.score === st.qs.length ? 'Toutes les traductions sont justes.' : 'Rejoue pour faire mieux !';
+    } else if (st.game === 'match') {
+      title = 'Tout associé ! 🧩';
+      score = arcadeFmtSec(st.elapsed);
+      var errs = st.errors ? st.errors + ' erreur' + (st.errors > 1 ? 's' : '') : 'Aucune erreur';
+      desc = errs + (st.isNew ? ' · meilleur temps !' : ' · record : ' + arcadeFmtSec(arcadeStore.best.match));
+    } else {
+      title = 'Temps écoulé ! ⏱';
+      score = st.score + ' pt' + (st.score > 1 ? 's' : '');
+      var mis = st.mistakes ? st.mistakes + ' erreur' + (st.mistakes > 1 ? 's' : '') : 'Aucune erreur';
+      desc = mis + (st.isNew ? ' · meilleur score !' : ' · record : ' + arcadeStore.best.chrono + ' pts');
+    }
+    box.appendChild(el('div', 'arcade-done-title', title));
+    box.appendChild(el('div', 'arcade-done-score', score));
+    box.appendChild(el('p', null, desc));
+    var actions = el('div', 'arcade-actions');
+    var replay = el('button', 'btn', 'Rejouer');
+    replay.type = 'button';
+    replay.addEventListener('click', function () {
+      if (st.game === 'quiz') startArcadeQuiz();
+      else if (st.game === 'match') startArcadeMatch();
+      else startArcadeChrono();
+    });
+    actions.appendChild(replay);
+    var other = el('button', 'btn ghost', 'Changer de jeu');
+    other.type = 'button';
+    other.addEventListener('click', function () {
+      arcadeGame = st.game === 'quiz' ? 'match' : (st.game === 'match' ? 'chrono' : 'quiz');
+      arcadeStopTimer();
+      arcadeState = null;
+      renderArcade();
+    });
+    actions.appendChild(other);
+    box.appendChild(actions);
+    return box;
+  }
+  function renderArcadeQuiz(stage, st) {
+    var q = st.qs[st.idx];
+    var wrap = el('div', 'arcade-quiz');
+    var status = el('div', 'arcade-status');
+    status.appendChild(el('span', null, 'Question ' + (st.idx + 1) + ' / ' + st.qs.length));
+    var dots = el('span', 'arcade-dots');
+    for (var i = 0; i < st.qs.length; i++) {
+      var c = 'arcade-dot';
+      if (i === st.idx) c += ' on';
+      else if (st.results[i] === true) c += ' ok';
+      else if (st.results[i] === false) c += ' ko';
+      dots.appendChild(el('span', c));
+    }
+    status.appendChild(dots);
+    status.appendChild(el('span', 'arcade-score', st.score + ' bonne' + (st.score > 1 ? 's' : '') + ' réponse' + (st.score > 1 ? 's' : '')));
+    wrap.appendChild(status);
+    wrap.appendChild(arcadePromptEl(q));
+    wrap.appendChild(arcadeOptionsEl(q, st.answered, arcadeQuizAnswer));
+    if (st.answered !== null) {
+      var good = st.answered === q.correct;
+      var fb = el('div', 'arcade-fb ' + (good ? 'ok' : 'ko'));
+      fb.appendChild(document.createTextNode(good ? 'Bonne réponse !' : 'La bonne réponse est : « ' + q.answer + ' ».'));
+      if (q.item.audio) {
+        var pb = el('button', 'play', 'Écouter');
+        pb.type = 'button';
+        pb.addEventListener('click', function () { playAudio(q.item.audio); });
+        fb.appendChild(pb);
+      }
+      wrap.appendChild(fb);
+      var actions = el('div', 'arcade-actions');
+      var next = el('button', 'btn arcade-next', st.idx === st.qs.length - 1 ? 'Voir le score' : 'Question suivante →');
+      next.type = 'button';
+      next.addEventListener('click', arcadeQuizNext);
+      actions.appendChild(next);
+      wrap.appendChild(actions);
+    }
+    stage.appendChild(wrap);
+  }
+  function renderArcadeMatch(stage, st) {
+    var wrap = el('div', 'arcade-match');
+    var status = el('div', 'arcade-status');
+    status.appendChild(el('span', null, st.found + ' / ' + st.pairs.length + ' paires'));
+    var timeEl = el('span', 'arcade-time', '⏱ ' + arcadeFmtSec(st.elapsed));
+    timeEl.id = 'arcade-time';
+    status.appendChild(timeEl);
+    status.appendChild(el('span', 'arcade-score', st.errors ? st.errors + ' erreur' + (st.errors > 1 ? 's' : '') : 'Sans faute'));
+    wrap.appendChild(status);
+    var board = el('div', 'match-board');
+    function addColumn(title, side, list) {
+      var col = el('div', 'match-col');
+      col.appendChild(el('div', 'match-head', title));
+      list.forEach(function (pair) {
+        var b = el('button', 'match-card');
+        b.type = 'button';
+        b.textContent = side === 'left' ? pair.item.term : pair.item.gloss;
+        var done = !!st.matched[pair.id];
+        if (done) { b.classList.add('ok'); b.disabled = true; }
+        if (st.sel && st.sel.side === side && st.sel.id === pair.id) b.classList.add('sel');
+        if (st.bad && ((st.bad.aSide === side && st.bad.a === pair.id) || (st.bad.bSide === side && st.bad.b === pair.id))) b.classList.add('bad');
+        if (!done) b.addEventListener('click', function () { arcadeMatchClick(side, pair); });
+        col.appendChild(b);
+      });
+      return col;
+    }
+    board.appendChild(addColumn('Mots & expressions', 'left', st.left));
+    board.appendChild(addColumn('Traductions', 'right', st.right));
+    wrap.appendChild(board);
+    if (st.bad) {
+      var fb = el('div', 'arcade-fb ko');
+      fb.appendChild(document.createTextNode('Pas la bonne paire — réessaie !'));
+      wrap.appendChild(fb);
+    }
+    stage.appendChild(wrap);
+  }
+  function renderArcadeChrono(stage, st) {
+    var wrap = el('div', 'arcade-chrono');
+    var status = el('div', 'arcade-status');
+    status.appendChild(el('span', null, 'Course au chrono'));
+    var left = Math.max(0, st.endsAt - Date.now());
+    if (st.phase === 'play') st.remaining = left;
+    var shown = st.phase === 'play' ? left : st.remaining;
+    var timeEl = el('span', 'arcade-time', '⏱ ' + Math.ceil(shown / 1000) + ' s');
+    timeEl.id = 'arcade-time';
+    status.appendChild(timeEl);
+    status.appendChild(el('span', 'arcade-score', st.score + ' pt' + (st.score > 1 ? 's' : '')));
+    wrap.appendChild(status);
+    var meter = el('div', 'arcade-meter' + (shown <= 10000 ? ' hot' : ''));
+    meter.id = 'arcade-meter';
+    var fill = el('i');
+    fill.id = 'arcade-bar';
+    fill.style.width = Math.round(100 * shown / st.duration) + '%';
+    meter.appendChild(fill);
+    wrap.appendChild(meter);
+    wrap.appendChild(arcadePromptEl(st.q));
+    wrap.appendChild(arcadeOptionsEl(st.q, st.answered, arcadeChronoAnswer));
+    if (st.answered !== null) {
+      var fb = el('div', 'arcade-fb ko');
+      fb.appendChild(document.createTextNode('Raté ! La bonne réponse est : « ' + st.q.answer + ' ».'));
+      wrap.appendChild(fb);
+      var actions = el('div', 'arcade-actions');
+      var next = el('button', 'btn arcade-next', 'Continuer →');
+      next.type = 'button';
+      next.addEventListener('click', arcadeChronoContinue);
+      actions.appendChild(next);
+      wrap.appendChild(actions);
+    }
+    stage.appendChild(wrap);
+  }
+  function renderArcadePoolLabel(pool) {
+    var src = pool.source;
+    if (src === 'filter-saved' || src === 'filter-catalog') {
+      return 'Cartes de « ' + lessonTitle(lessonFilter) + ' » (' + pool.items.length + ')';
+    }
+    if (src === 'saved') return 'Tes cartes à réviser (' + pool.items.length + ' cartes)';
+    return 'Catalogue complet (' + pool.items.length + ' cartes)';
+  }
+  function renderArcade() {
+    var stage = document.getElementById('arcade-stage');
+    if (!stage) return;
+    if (arcadeState && arcadeState.filter !== lessonFilter) {
+      arcadeStopTimer();
+      arcadeState = null;
+    }
+    var pool = getArcadePool();
+    var poolEl = document.getElementById('arcade-pool');
+    if (poolEl) poolEl.textContent = renderArcadePoolLabel(pool);
+    var bestEl = document.getElementById('arcade-best');
+    if (bestEl) bestEl.textContent = arcadeBestLine();
+    var activeGame = arcadeState ? arcadeState.game : arcadeGame;
+    Array.prototype.forEach.call(document.querySelectorAll('#arcade-tabs .arcade-tab'), function (b) {
+      var on = b.getAttribute('data-game') === activeGame;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    stage.textContent = '';
+    if (!arcadeState) { stage.appendChild(renderArcadeIntro(arcadeGame)); return; }
+    if (arcadeState.phase === 'done') { stage.appendChild(renderArcadeDone(arcadeState)); return; }
+    if (arcadeState.game === 'quiz') renderArcadeQuiz(stage, arcadeState);
+    else if (arcadeState.game === 'match') renderArcadeMatch(stage, arcadeState);
+    else renderArcadeChrono(stage, arcadeState);
+  }
+  var arcadeTabsEl = document.getElementById('arcade-tabs');
+  if (arcadeTabsEl) {
+    arcadeTabsEl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.arcade-tab') : null;
+      if (!b) return;
+      var g = b.getAttribute('data-game');
+      if (!g) return;
+      arcadeStopTimer();
+      arcadeState = null;
+      arcadeGame = g;
+      renderArcade();
+    });
+  }
+
   function renderAll() {
     renderStats();
     renderResume();
@@ -1127,6 +1755,7 @@
     renderForecast();
     renderHistory();
     renderActivity();
+    renderArcade();
   }
 
   document.getElementById('export').addEventListener('click', function () {
@@ -1170,6 +1799,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.target && e.target.closest && e.target.closest('#arcade')) return;
     if (e.key === ' ' && !flipped) { e.preventDefault(); flip(); return; }
     if (flipped && e.key >= '1' && e.key <= '4') { e.preventDefault(); doGrade(parseInt(e.key, 10) - 1); return; }
     if (flipped && (e.key === 'r' || e.key === 'R')) {

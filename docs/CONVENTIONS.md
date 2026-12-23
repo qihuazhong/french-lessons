@@ -273,6 +273,19 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
 - `progres.html` is generated (deck embedded as JSON) by
   `tools/build_review.py`; regenerate after any content edit (also run
   automatically at the end of `tools/add_lessons_nav.py`).
+- « Salle de jeux » (`#arcade` on `progres.html`): `getArcadePool()` prefers the
+  player's saved non-grammar cards (≥ 4, filtered by the active lesson chip),
+  else the matching catalog cards, else the deduplicated full catalog
+  (`term|gloss`); the pool label shows which source is active. Three client-side
+  games share `#arcade-stage`: quiz (5 MC questions FR↔EN, 4 options, feedback,
+  audio replay when available), association (5 term↔gloss pairs, live clock,
+  errors counted, wrong pairs flash then reset) and chrono (configurable
+  `#arcade[data-chrono-ms]`, default 45000; +1 per correct answer, wrong answers
+  show the answer with a Continuer button while the timer runs). Records
+  (`best.quiz {score,total}`, `best.match` ms, `best.chrono` pts) live in
+  localStorage `fr-salle-jeux-v1`; `arcadeState.filter` resets the active game
+  when the lesson filter changes, and `#arcade` targets are excluded from the
+  global review keyboard shortcuts. Checked by `tools/test_srs.js`.
 - `parcours.html` game layer: pure helpers exported on `window.Parcours`
   (`rankOf`, `gameStats`, `badgesOf`, `bossProgress`, `bossPool`, `RANKS`,
   `XP_BY_STATE`); ranking/XP/badges/world progress are derived from
