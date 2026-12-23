@@ -755,7 +755,7 @@
         } else {
           wrap.appendChild(el('p', 'g-quiz-intro', 'Trois traductions express pour réviser les exemples clés du parcours. Réussissez un 3/3 pour gagner le badge « As du défi ».'));
         }
-        var again = el('button', 'g-btn' + (saved && saved.date === todayKey() ? ' ghost' : ''),
+        var again = el('button', 'g-btn ghost',
           saved && saved.date === todayKey() ? 'Rejouer le défi' : 'Commencer le défi');
         again.type = 'button';
         again.addEventListener('click', function () { startQuiz(!!(saved && saved.date === todayKey())); });

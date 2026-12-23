@@ -173,15 +173,44 @@ def build_index(lessons):
   .review-banner .b-ico svg { width: 22px; height: 22px; }
   .review-banner .b-txt { flex: 1; font-size: .84rem; color: #4d5b73; font-weight: 500; line-height: 1.4; }
   .review-banner strong { display: block; font-family: var(--round); color: var(--encre); font-size: .9rem; margin-top: .12rem; }
-  .resume-banner { margin-bottom: .9rem; }
-  .resume-link { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: #fff6d6;
-    border: 2px solid var(--encre); border-radius: 16px; padding: .65rem .9rem; text-decoration: none;
-    color: var(--encre); box-shadow: 0 4px 0 rgba(28,39,66,.14); transition: transform .1s ease, box-shadow .1s ease; }
-  .resume-link:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(28,39,66,.16); }
-  .resume-link .r-kicker { font-family: var(--round); font-size: .63rem; font-weight: 800; text-transform: uppercase;
-    letter-spacing: .08em; background: var(--encre); color: #fff; border-radius: 999px; padding: .1rem .55rem; }
-  .resume-link .r-txt { flex: 1; font-family: var(--round); font-weight: 800; font-size: .88rem; min-width: 180px; }
-  .resume-link strong { font-family: var(--round); font-size: .8rem; color: var(--bleu); white-space: nowrap; }
+  .resume-banner { margin-bottom: 1.1rem; }
+  .resume-link { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center; gap: .85rem 1rem; background: linear-gradient(135deg, #16357a 0%, #2453a6 58%, #3b7be0 100%);
+    border: 2px solid var(--encre); border-radius: 20px; padding: .9rem 1rem; text-decoration: none; color: #fff;
+    box-shadow: 0 6px 0 rgba(8,24,60,.28); transition: transform .1s ease, box-shadow .1s ease; }
+  .resume-link::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.16) 1.5px, transparent 1.7px); background-size: 22px 22px; opacity: .7; }
+  .resume-link:hover { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(8,24,60,.3); }
+  .resume-art { position: relative; z-index: 1; width: 58px; height: 58px; border-radius: 18px; background: var(--jaune);
+    color: var(--encre); border: 2px solid var(--encre); display: grid; place-items: center; flex: 0 0 auto;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 3px 0 rgba(8,24,60,.25); }
+  .resume-art svg { width: 30px; height: 30px; }
+  .resume-copy { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; gap: .18rem; }
+  .resume-link .r-kicker { align-self: flex-start; font-family: var(--round); font-size: .62rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .08em; background: var(--jaune); color: var(--encre);
+    border: 1.5px solid var(--encre); border-radius: 999px; padding: .08rem .55rem; }
+  .r-title { font-family: var(--round); font-weight: 800; font-size: 1.12rem; line-height: 1.2; color: #fff; }
+  .r-sub { font-size: .78rem; color: #dbe7ff; font-weight: 600; }
+  .r-prog { display: flex; align-items: center; gap: .5rem; margin-top: .2rem; font-family: var(--round);
+    font-size: .68rem; font-weight: 800; color: #dbe7ff; }
+  .r-bar { flex: 1 1 80px; max-width: 190px; height: 9px; border-radius: 999px; background: rgba(8,22,52,.4);
+    border: 1.5px solid rgba(255,255,255,.35); overflow: hidden; }
+  .r-bar i { display: block; height: 100%; width: 0%; border-radius: 999px;
+    background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
+  .r-cta { position: relative; z-index: 1; font-family: var(--round); font-weight: 800; font-size: .86rem;
+    color: var(--encre); background: var(--jaune); border: 2px solid var(--encre); border-radius: 12px;
+    padding: .5rem .9rem; box-shadow: 0 4px 0 var(--jaune-fonce); white-space: nowrap;
+    transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+  .resume-link:hover .r-cta { background: #ffd75e; transform: translateY(-1px); box-shadow: 0 5px 0 var(--jaune-fonce); }
+  @media (max-width: 560px) {
+    .resume-link { grid-template-columns: auto 1fr; padding: .8rem .85rem; border-radius: 18px; gap: .65rem .7rem; }
+    .resume-art { width: 48px; height: 48px; border-radius: 15px; }
+    .resume-art svg { width: 25px; height: 25px; }
+    .r-title { font-size: 1rem; }
+    .r-cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 42px; text-align: center; }
+    .r-prog { flex-wrap: wrap; }
+    .r-bar { max-width: none; }
+  }
   .card .lp { margin-top: .65rem; }
   .card .lp-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
     font-family: var(--round); font-size: .7rem; font-weight: 800; }
@@ -214,10 +243,10 @@ def build_index(lessons):
   .card .meta { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
   .card .chip { font-family: var(--round); background: #fff6d6; color: #5b4300; border: 1.5px solid #e3bf57;
                 border-radius: 999px; padding: .1rem .62rem; font-size: .72rem; font-weight: 800; }
-  .card .go { font-family: var(--round); background: var(--jaune); color: var(--encre); border: 2px solid var(--encre);
+  .card .go { font-family: var(--round); background: #eef4ff; color: var(--bleu); border: 2px solid var(--encre);
               border-radius: 10px; padding: .2rem .68rem; font-weight: 800; font-size: .78rem;
-              box-shadow: 0 3px 0 var(--jaune-fonce); transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
-  .card:hover .go { transform: translateY(-1px); box-shadow: 0 4px 0 var(--jaune-fonce); background: #ffd75e; }
+              box-shadow: 0 3px 0 #c8d4ea; transition: transform .08s ease, box-shadow .08s ease, background .12s ease, color .12s ease; }
+  .card:hover .go { transform: translateY(-1px); box-shadow: 0 4px 0 var(--jaune-fonce); background: var(--jaune); color: var(--encre); }
   footer { max-width: 1040px; margin: 0 auto; padding: 0 1rem 3rem; color: var(--gris); font-size: .82rem; }
   footer a { color: var(--bleu); }
   @media (max-width: 760px) { .head-bird { display: none; } }
@@ -286,18 +315,43 @@ def build_index(lessons):
     var last = SRS.lastVisit();
     var lastCard = last && document.querySelector('.card[data-file="' + last.f + '"]');
     if (last && lastCard) {
+      var totalEx = parseInt(lastCard.getAttribute('data-exos'), 10) || 0;
+      var lp = SRS.lessonProgress(doc, last.f, totalEx);
+      var pct = totalEx ? Math.round(100 * Math.min(lp.done, totalEx) / totalEx) : 0;
       var a = document.createElement('a');
       a.href = last.f + (last.s ? '#' + last.s : '');
       a.className = 'resume-link';
+      var art = document.createElement('span');
+      art.className = 'resume-art';
+      art.setAttribute('aria-hidden', 'true');
+      art.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5c2.8-.8 5.2-.5 8 1.2 2.8-1.7 5.2-2 8-1.2v12.4c-2.8-.8-5.2-.5-8 1.2-2.8-1.7-5.2-2-8-1.2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.4" stroke="currentColor" stroke-width="2"/></svg>';
+      var copy = document.createElement('span');
+      copy.className = 'resume-copy';
       var kicker = document.createElement('span');
       kicker.className = 'r-kicker';
       kicker.textContent = 'Reprendre';
-      var txt = document.createElement('span');
-      txt.className = 'r-txt';
-      txt.textContent = (last.t || last.f) + (last.sl ? ' · ' + last.sl : '');
+      var title = document.createElement('span');
+      title.className = 'r-title';
+      title.textContent = last.t || last.f;
+      var sub = document.createElement('span');
+      sub.className = 'r-sub';
+      sub.textContent = last.sl ? 'Section : ' + last.sl : 'Dernière leçon consultée';
+      var prog = document.createElement('span');
+      prog.className = 'r-prog';
+      var ptxt = document.createElement('span');
+      ptxt.textContent = lp.total ? lp.done + '/' + lp.total + ' exercice' + (lp.total > 1 ? 's' : '') +
+        (lp.status === 'done' ? ' · terminée' : '') : 'Progression enregistrée';
+      var bar = document.createElement('span');
+      bar.className = 'r-bar';
+      var fill = document.createElement('i');
+      fill.style.width = pct + '%';
+      bar.appendChild(fill);
+      prog.appendChild(ptxt); prog.appendChild(bar);
+      copy.appendChild(kicker); copy.appendChild(title); copy.appendChild(sub); copy.appendChild(prog);
       var go = document.createElement('strong');
+      go.className = 'r-cta';
       go.textContent = 'Continuer →';
-      a.appendChild(kicker); a.appendChild(txt); a.appendChild(go);
+      a.appendChild(art); a.appendChild(copy); a.appendChild(go);
       resume.appendChild(a);
       resume.hidden = false;
     }
