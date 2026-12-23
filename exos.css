@@ -85,3 +85,39 @@
 @media (max-width: 640px) {
   .exo-match { grid-template-columns: 1fr; }
 }
+
+/* ---- Aventure theme (aligné sur parcours.html) ---- */
+.exo { background: #fffaf0; border: 2px solid #1c2742; border-radius: 18px; box-shadow: 0 4px 0 rgba(28,39,66,.12);
+       padding: 1rem 1.1rem 1.05rem; margin: 1.1rem 0; }
+.exo-head { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+            font-weight: 800; color: #1c2742; font-size: .98rem; }
+.exo-instr { color: #5c6470; font-size: .86rem; }
+.exo-item { border-bottom: 1.5px dashed #d8e2f3; }
+.exo-prompt { color: #1f2937; }
+.exo-input, .exo-select { border: 2px solid #1c2742; border-radius: 10px; background: #fff; padding: .28rem .55rem;
+                          box-shadow: inset 0 2px 0 #eef2fa; }
+.exo-input:focus, .exo-select:focus { outline: 3px solid #5b8def; outline-offset: 2px; border-color: #1c2742; }
+.exo-btn { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+           font-weight: 800; border-radius: 10px; padding: .4rem 1rem; box-shadow: 0 3px 0 rgba(28,39,66,.25);
+           transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+.exo-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(28,39,66,.25); }
+.exo-btn.check { background: #ffc93c; color: #1c2742; border: 2px solid #1c2742; box-shadow: 0 3px 0 #b37800; }
+.exo-btn.check:hover { background: #ffd75e; transform: translateY(-1px); box-shadow: 0 4px 0 #b37800; }
+.exo-btn.reset { background: #fff; color: #16357a; border: 2px solid #1c2742; box-shadow: 0 3px 0 #c8d4ea; }
+.exo-btn.reset:hover { background: #eef5ff; transform: translateY(-1px); }
+.exo-score { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; font-weight: 800; }
+.exo-score.good { color: #0e6a43; } .exo-score.bad { color: #a3081f; }
+.m-item { border: 2px solid #1c2742; border-radius: 12px; background: #fff; box-shadow: 0 3px 0 #dbe5f5;
+          padding: .46rem .7rem; font-weight: 600; transition: transform .1s ease, background .12s ease, box-shadow .1s ease; }
+.m-item:hover { background: #f4f8ff; transform: translateY(-1px); box-shadow: 0 4px 0 #dbe5f5; }
+.m-item.pend { background: #fff4d6; border-color: #1c2742; box-shadow: 0 0 0 3px rgba(255,201,60,.55); }
+.m-item[data-pair] .pair { background: #1c2742; border: 1.5px solid #fff; }
+.m-item.ok { background: #e7f8ee; border-color: #1e9e63; box-shadow: 0 3px 0 #a8dcc0; }
+.m-item.ko { background: #fff0f0; border-color: #d64253; box-shadow: 0 3px 0 #f0b4bb; }
+.exo-item.ok .exo-input, .exo-item.ok .exo-select { border-color: #1e9e63; background: #f1fbf5; }
+.exo-item.almost .exo-input, .exo-item.almost .exo-select { border-color: #e0b64d; background: #fff9ea; }
+.exo-item.ko .exo-input, .exo-item.ko .exo-select { border-color: #d64253; background: #fff5f5; }
+.exo-item.ok .exo-fb { color: #0e6a43; }
+.exo-item.almost .exo-fb { color: #8a5a00; }
+.exo-item.ko .exo-fb { color: #a3081f; }
+@media (max-width: 640px) { .exo { padding: .85rem .8rem .9rem; } }

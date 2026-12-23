@@ -803,14 +803,20 @@
     return out;
   }
 
-  var STYLE = '.add-deck{background:#fff;border:1.5px solid #c9d6f2;color:#16357a;border-radius:999px;' +
-    'padding:.12rem .65rem;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;margin-left:.35rem;' +
-    'white-space:normal;line-height:1.35;text-align:left;max-width:100%;vertical-align:middle}.add-deck:hover{background:#e8eefb}' +
-    '.add-deck:disabled{opacity:.85;cursor:default;background:#f0f7f1;border-color:#bfe0cb;color:#1e7a46}' +
-    '.pick{margin-right:.45rem;accent-color:#16357a;cursor:pointer}' +
-    '.add-deck-cancel{background:none;border:none;color:#5a6b8c;font:inherit;font-size:.82rem;' +
-    'cursor:pointer;text-decoration:underline;margin-left:.4rem}' +
-    '.gram-add{margin:.1rem 0 1rem}';
+  var STYLE = '.add-deck{background:#ffc93c;border:2px solid #1c2742;color:#1c2742;border-radius:10px;' +
+    'padding:.18rem .7rem;font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;' +
+    'font-size:.78rem;font-weight:800;cursor:pointer;margin-left:.35rem;line-height:1.4;' +
+    'white-space:normal;text-align:left;max-width:100%;vertical-align:middle;box-shadow:0 3px 0 #b37800;' +
+    'transition:transform .08s ease,box-shadow .08s ease,background .12s ease}' +
+    '.add-deck:hover{background:#ffd75e;transform:translateY(-1px);box-shadow:0 4px 0 #b37800}' +
+    '.add-deck:active{transform:translateY(2px);box-shadow:0 1px 0 #b37800}' +
+    '.add-deck:disabled{opacity:1;cursor:default;background:#e7f8ee;border-color:#1e9e63;color:#0e5a37;box-shadow:none;transform:none}' +
+    '.pick{margin-right:.45rem;accent-color:#16357a;cursor:pointer;width:16px;height:16px;vertical-align:-2px}' +
+    '.add-deck-cancel{background:#fff;border:2px solid #1c2742;border-radius:10px;color:#1c2742;font:inherit;' +
+    'font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;' +
+    'font-size:.74rem;font-weight:800;cursor:pointer;padding:.08rem .55rem;margin-left:.4rem;box-shadow:0 2px 0 #c8d4ea}' +
+    '.add-deck-cancel:hover{background:#eef5ff}' +
+    '.gram-add{margin:.15rem 0 1rem}';
 
   function initLessonPage() {
     if (typeof document === 'undefined') return;
