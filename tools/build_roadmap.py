@@ -752,6 +752,9 @@ TEMPLATE = '''<!DOCTYPE html>
     .boss-name { font-size: .75rem; }
     .boss-state { font-size: .62rem; }
     .g-pills { grid-template-columns: repeat(2, 1fr); max-width: none; }
+    .g-btn, .g-link, .me-btn, .where, .g-quiz-opt { min-height: 40px; }
+    .g-link, .me-btn { display: inline-flex; align-items: center; justify-content: center; padding-left: .7rem; padding-right: .7rem; }
+    .g-quiz-opt { padding-top: .55rem; padding-bottom: .55rem; }
     .g-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bdg { padding: .3rem .35rem; gap: .32rem; }
     .bdg-seal { width: 27px; height: 27px; }

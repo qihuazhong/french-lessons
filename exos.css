@@ -120,4 +120,4 @@
 .exo-item.ok .exo-fb { color: #0e6a43; }
 .exo-item.almost .exo-fb { color: #8a5a00; }
 .exo-item.ko .exo-fb { color: #a3081f; }
-@media (max-width: 640px) { .exo { padding: .85rem .8rem .9rem; } }
+@media (max-width: 640px) { .exo { padding: .85rem .8rem .9rem; } .exo-btn { min-height: 40px; } .exo-item .exo-input, .exo-item .exo-select { min-height: 38px; } }

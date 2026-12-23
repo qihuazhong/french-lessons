@@ -543,6 +543,21 @@ TEMPLATE = '''<!DOCTYPE html>
   .chart.hist .fbar.today .fbar-track i { background: linear-gradient(180deg, #86e0b6, #2f9e68); }
   .empty { color: var(--gris); }
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #5b8def; outline-offset: 2px; }
+  @media (max-width: 560px) {
+    header { padding: 1.75rem 1rem 1.6rem; }
+    main { padding: 1rem .65rem 3rem; }
+    footer { padding: 0 .75rem 2.5rem; }
+    .card { padding: 1rem .85rem; border-radius: 16px; }
+    #review { padding: 1.35rem .85rem 1.2rem; }
+    .stats { gap: .5rem; }
+    .stat { padding: .52rem .58rem; }
+    .chip { min-height: 36px; padding: .3rem .75rem; }
+    .btn, .play { min-height: 40px; }
+    .arcade-tab { min-height: 40px; padding: .35rem .68rem; }
+    .arcade-opt { min-height: 44px; }
+    .match-card { min-height: 42px; }
+    details.sync summary { min-height: 38px; display: flex; align-items: center; }
+  }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 </style>
 </head>
