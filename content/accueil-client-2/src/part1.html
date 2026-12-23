@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil client 2/7 — Le conseil · Podcast Français Facile · B1</title>
+</head>
+<body data-niveau="b1">
+
+<header>
+  <div class="header-inner">
+    <p class="kicker">Podcast Français Facile · Dialogue B1 · Français des affaires</p>
+    <h1>Accueil client 2/7 — Le conseil</h1>
+    <p class="sub">De retour à son poste de travail, Sébastien raconte sa mission à sa collègue Maggy. Elle lui donne des conseils très concrets pour organiser le séjour de Junichiro Suzuki : la liste, l’arrivée, l’hôtel, les réunions et les sorties.</p>
+  </div>
+</header>
+
+<aside class="sidepanel" id="sidepanel" aria-label="Sommaire de la leçon">
+  <div class="sp-title">Sommaire</div>
+  <nav>
+    <a href="#intro">Votre parcours</a>
+    <a href="#dialogue">Le dialogue</a>
+    <a href="#comprehension">1 · Compréhension orale</a>
+    <a href="#vocabulaire">2 · Vocabulaire</a>
+    <a href="#expressions">3 · Expressions</a>
+    <a href="#grammaire">4 · Grammaire</a>
+    <a href="#parle">5 · Français parlé</a>
+    <a href="#exercices">6 · Exercices</a>
+    <a href="#avous">7 · À vous !</a>
+  </nav>
+</aside>
+<button class="sp-toggle" id="spToggle" type="button" aria-controls="sidepanel" aria-expanded="false">Sommaire</button>
+
+<main>
+
+<section class="intro" id="intro">
+  <h2>Votre parcours</h2>
+  <div class="tricolore"></div>
+  <div class="objectifs" data-lv="b1">
+    <p class="t">Parcours B1 — Français des affaires · Dialogue 2/7</p>
+    <p>Écouter un dialogue professionnel de 1 min 20, demander de l’aide à un collègue et organiser un séjour d’affaires : 10 mots, 6 expressions, le conditionnel de politesse, l’impératif pour conseiller et le futur pour anticiper.</p>
+    <p class="dur">Durée estimée : 35–40 min · Niveau : intermédiaire (B1) · Thème : accueil client</p>
+  </div>
+  <div class="astuce">
+    <strong>Méthode conseillée</strong>
+    Écoutez d’abord le dialogue entier sans lire le texte. Travaillez ensuite le vocabulaire et la grammaire, puis rejouez le dialogue en masquant les répliques d’un personnage. Terminez par les exercices et le défi « À vous ! ».
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2><span class="num">Écouter</span>Le dialogue</h2>
+  <p class="lead">Le dialogue dure 1 min 20. Écoutez-le en entier, puis cliquez sur une réplique pour la réécouter seule. Avec les boutons « Réciter », masquez le texte d’un personnage et dites son rôle à voix haute.</p>
+
+  <div class="dlg" id="dlg" data-start="5.2" data-end="78.2">
+    <div class="dlg-bar">
+      <button class="dlg-btn" id="dlgPlay" type="button" aria-label="Écouter le dialogue en entier">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>
+        <span id="dlgPlayLbl">Écouter le dialogue</span>
+      </button>
+      <input class="dlg-seek" id="dlgSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position dans le dialogue">
+      <span class="dlg-time" id="dlgTime">0:00 / 1:20</span>
+      <button class="dlg-chip" id="dlgRate" type="button" aria-label="Vitesse de lecture : 1×">1×</button>
+      <button class="dlg-chip" id="dlgLoop" type="button" aria-pressed="false">Boucle</button>
+    </div>
+
+    <div class="dlg-tools">
+      <span class="dlg-lbl">Réciter</span>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="maggy" aria-pressed="false">Masquer Maggy</button>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="sebastien" aria-pressed="false">Masquer Sébastien</button>
+      <button class="dlg-chip" id="dlgShowAll" type="button" hidden>Afficher tout</button>
+    </div>
+
+    <ol class="dlg-lines" id="dlgLines">
+      <li class="dlg-item" data-speaker="maggy" data-start="5.35" data-end="7.25">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Et bien, tu en fais une tête !</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="7.28" data-end="8.15">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Qu’est-ce qui t’arrive ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="8.30" data-end="11.15">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Madame Bougrab m’a chargé d’accueillir un client important.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="11.48" data-end="14.25">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Tu parles du directeur de Suzuki Corporation ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="14.34" data-end="15.78">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Oui, enfin, de son fils…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="16.03" data-end="17.70">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Je dois m’occuper de son séjour.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="17.86" data-end="18.78">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Il arrive lundi.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="18.90" data-end="20.62">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Et bien ! Quel honneur !</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="20.62" data-end="22.95">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Ce n’est pas à moi qu’on demanderait des choses aussi importantes.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="23.36" data-end="24.48">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Tu parles japonais ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="24.62" data-end="28.48">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Un peu, mais pas suffisamment pour tenir une conversation professionnelle.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="28.48" data-end="29.42">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">C’est déjà bien.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="29.70" data-end="32.10">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Tu pourras toujours utiliser l’anglais si ça coince.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="32.80" data-end="35.30">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Et bien, qu’est-ce que tu attends pour te mettre au travail ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="35.60" data-end="38.35">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">C’est que… je n’ai jamais fait ça moi…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="39.05" data-end="40.85">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Tu pourrais me donner un coup de main ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="40.92" data-end="42.45">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Je ne sais même pas par quoi commencer.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="43.10" data-end="47.45">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Ben, commence par faire la liste de tout ce que tu vas devoir faire durant son séjour.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="48.30" data-end="55.55">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Vérifie toutes les informations relatives à son arrivée : heure d’arrivée, numéro de vol, aéroport.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="56.00" data-end="65.65">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Réserve un hôtel, note toutes les réunions prévues dans l’entreprise, prépare une… deux sorties en fonction de la météo.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="65.85" data-end="66.95">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">De la météo ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="67.02" data-end="67.70">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Ben oui !</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="maggy" data-start="67.90" data-end="74.25">
+        <button class="dlg-line" type="button"><span class="dlg-who">Maggy</span><span class="dlg-text">Tu ne vas pas lui proposer de visiter le Louvre par un temps magnifique ou une promenade sur les Champs-Élysées un jour de pluie…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="75.00" data-end="77.80">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Je crois que ça va être encore plus compliqué que j’imaginais.</span></button>
+      </li>
+    </ol>
+
+    <p class="dlg-error" id="dlgError" hidden>L’audio officiel n’a pas pu être chargé. <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-2.mp3" target="_blank" rel="noopener">Ouvrir le MP3</a> ou <a href="https://www.podcastfrancaisfacile.com/dialogue/accueil-client-27.html" target="_blank" rel="noopener">la page source</a>.</p>
+
+    <p class="dlg-hint">Audio officiel : <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-2.mp3" target="_blank" rel="noopener">accueil-client-2.mp3</a> (Podcast Français Facile). Le lecteur saute au passage choisi et s’arrête à la fin de la réplique.</p>
+
+    <audio id="dlgAudio" preload="metadata">
+      <source src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-2.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+
+<section id="comprehension">
+  <h2><span class="num">1</span>Compréhension orale</h2>
+
+  <div data-lv="b1">
+    <p class="lead">Écoutez le dialogue une ou deux fois sans lire la transcription, puis répondez aux questions. Les deux audios ci-dessous sont les questions et le Vrai-Faux de la fiche d’origine.</p>
+
+    <h3>Questions</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission2-questions.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission2-questions.mp3">Écouter les questions (MP3)</a>
+    </audio>
+    <ol>
+      <li>Quel est le niveau de japonais de Sébastien ?</li>
+      <li>Que demande Sébastien à Maggy ?</li>
+      <li>Quelles sont les informations relatives à l’arrivée qu’il faut vérifier ?</li>
+      <li>Que suggère Maggy à la fin ?</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li>Il parle <span class="answer">un peu japonais</span>, mais il n’a pas le niveau pour tenir une conversation professionnelle.</li>
+        <li>Il <span class="answer">lui demande de lui donner un coup de main</span>.</li>
+        <li>Il s’agit de <span class="answer">l’heure d’arrivée, du numéro de vol et de l’aéroport</span>.</li>
+        <li>Elle suggère de <span class="answer">prévoir deux sorties en fonction de la météo</span>.</li>
+      </ol>
+    </details>
+
+    <h3>Vrai ou faux ?</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission2-VF.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission2-VF.mp3">Écouter le Vrai-Faux (MP3)</a>
+    </audio>
+    <ol>
+      <li>Sébastien a l’air content.</li>
+      <li>Sébastien parle du fils de Suzuki Corporation.</li>
+      <li>Sébastien n’a pas d’expérience pour l’organisation de séjour.</li>
+      <li>Maggy sait comment organiser un séjour.</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li><span class="answer">Faux</span> — « tu en fais une tête » : Sébastien a l’air préoccupé.</li>
+        <li><span class="answer">Vrai</span> — il s’agit du fils du directeur, Junichiro Suzuki.</li>
+        <li><span class="answer">Vrai</span> — « je n’ai jamais fait ça, moi… »</li>
+        <li><span class="answer">Vrai</span> — elle sait exactement quoi vérifier et préparer.</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Aller plus loin : vidéos de la fiche d’origine</summary>
+      <ul class="compact">
+        <li><a href="https://www.youtube.com/watch?v=CLxgKpfDXKA" target="_blank" rel="noopener">Vidéo d’explication du dialogue</a></li>
+        <li><a href="https://www.youtube.com/watch?v=WDuJEc7e0gI" target="_blank" rel="noopener">Exercice de mémorisation</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!--PART2-->

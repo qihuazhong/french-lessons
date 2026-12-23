@@ -50,6 +50,10 @@ TAGS = {
     'lecon-accueil-client.html': {
         'b1': {'G1': ['mode-subj-il-faut-que'], 'G2': ['phrase-temps'], 'G3': ['questions-inversion']},
     },
+    'lecon-accueil-client-2.html': {
+        'b1': {'G1': ['modes-cond-politesse'], 'G2': ['modes-imperatif'],
+               'G3': ['temps-futur-simple', 'temps-futur-proche']},
+    },
 }
 
 # page -> exercise id -> [concept ids]   ([] = vocabulary / comprehension only)
@@ -82,6 +86,11 @@ EXO_TAGS = {
         'ac-b1-3': ['mode-subj-il-faut-que', 'phrase-temps'],
         'ac-b1-4': ['questions-inversion'],
     },
+    'lecon-accueil-client-2.html': {
+        'ac2-b1-1': [], 'ac2-b1-2': [],
+        'ac2-b1-3': ['modes-cond-politesse', 'modes-imperatif'],
+        'ac2-b1-4': ['temps-futur-simple', 'temps-futur-proche'],
+    },
 }
 
 H3 = re.compile(r'<h3(?:\s[^>]*)?>(.*?)</h3>', re.S)
@@ -92,7 +101,8 @@ DIV_TOKEN = re.compile(r'<div\b|</div>')
 def src_part4(page):
     slug = {'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage',
             'lecon-france.html': 'france',
-            'lecon-accueil-client.html': 'accueil-client'}.get(page)
+            'lecon-accueil-client.html': 'accueil-client',
+            'lecon-accueil-client-2.html': 'accueil-client-2'}.get(page)
     if not slug:
         return None
     p = os.path.join(ROOT, 'content', slug, 'src', 'part4.html')
