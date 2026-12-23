@@ -122,7 +122,10 @@ progress and « vous êtes ici »; **Mission suivante** picks up to 3 next conce
 point's explanation in place); a **Défi éclair** asks 3 translation questions
 built from the taught points' example sentences (`gp-data.quiz`, deterministic
 per day, replayable); **13 badges** cover first steps, mastery, streak, the
-daily quiz and each world. Rank/badge unlocks trigger a toast + confetti; only
+daily quiz and each world. The UI is a chunky cartoon-style arcade layer —
+mascot « Piaf », illustrated world tiles on a trail, pressable buttons with
+3D edges, trophy badges and flashcard quiz options — all CSS/SVG with reduced-motion
+support. Rank/badge unlocks trigger a toast + confetti; only
 UI state (seen rank/badges, today's quiz result) lives in localStorage
 `fr-parcours-game-v1` — XP, badges and worlds are recomputed from the synced
 progress doc, so they follow the learner across devices. The game overlay hides

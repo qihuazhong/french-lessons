@@ -29,6 +29,14 @@
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" ' +
     'fill="currentColor"/></svg>';
+  var WORLD_ICONS = {
+    A1: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-8M12 13c0-4-3-6-7-6 0 4 3 6 7 6zm0-2c0-4 3-7 7-7 0 4-3 7-7 7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    A2: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    B1: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v13c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    B2: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    C1: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4c-6 1-11 5-13 11l-2 5 5-2c6-2 10-7 10-14zM7 17l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    C2: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17h16l1-9-5 4-4-7-4 7-5-4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>'
+  };
   var CONFETTI_COLORS = ['#16357a', '#1e7a46', '#c8102e', '#b5530f', '#6b3fa0', '#0e6b62'];
 
   function pct(x) { return Math.round(x * 100) + ' %'; }
@@ -581,6 +589,9 @@
         a.appendChild(el('span', 'world-meta', b.taught
           ? b.acquiredTaught + '/' + b.taught + ' acquis · ' + status
           : status));
+        var ico = el('span', 'world-ico');
+        ico.innerHTML = WORLD_ICONS[lv] || WORLD_ICONS.A1;
+        a.appendChild(ico);
         wrap.appendChild(a);
       });
     }
@@ -626,9 +637,8 @@
       wrap.appendChild(actions);
       if (next.length > 1) {
         var also = el('p', 'g-also');
-        also.appendChild(document.createTextNode('Ensuite : '));
-        next.slice(1).forEach(function (q, i) {
-          if (i) also.appendChild(document.createTextNode(' · '));
+        also.appendChild(document.createTextNode('Ensuite :'));
+        next.slice(1).forEach(function (q) {
           var b = el('button', 'g-link', q.lv + ' · ' + q.title);
           b.type = 'button';
           b.setAttribute('data-open', q.id);
@@ -729,6 +739,7 @@
       q.options.forEach(function (opt, oi) {
         var b = el('button', 'g-quiz-opt', opt);
         b.type = 'button';
+        b.setAttribute('data-letter', 'ABC'.charAt(oi) || '?');
         b.disabled = quizState.answered !== null;
         if (quizState.answered !== null) {
           if (oi === q.correct) b.classList.add('correct');
