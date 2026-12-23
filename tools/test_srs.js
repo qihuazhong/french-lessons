@@ -751,6 +751,10 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     const clickA = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     ok(!!arc && /^Catalogue complet \(\d+ cartes\)$/.test(doc.getElementById('arcade-pool').textContent),
       'salle de jeux : carte présente, pool catalogue sans cartes enregistrées (' + doc.getElementById('arcade-pool').textContent + ')');
+    ok(doc.querySelectorAll('#prog-nav a').length === 5 &&
+      ['review', 'jeux', 'parcours', 'suivi', 'sauvegarde'].every(id => !!doc.getElementById(id)) &&
+      doc.querySelector('#prog-nav a[href="#jeux"]') && /Réviser/.test(doc.getElementById('prog-nav').textContent),
+      'progres : navigation collante vers Réviser, Salle de jeux, Parcours, Suivi, Sauvegarde');
     ok(doc.querySelectorAll('#arcade-tabs .arcade-tab').length === 3 &&
       doc.querySelector('#arcade-tabs .arcade-tab[data-game="quiz"]').classList.contains('on') &&
       doc.getElementById('arcade-best').textContent === 'Pas encore de record — à toi de jouer !',

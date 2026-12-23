@@ -223,7 +223,10 @@ asks you to match 5 French terms with their translations against the clock;
 answer moves straight to the next question, a mistake shows the answer and lets
 you continue while the clock keeps running). Best scores/records (quiz, best
 time, chrono score) are stored locally in `fr-salle-jeux-v1`; changing the
-lesson filter resets a game in progress.
+lesson filter resets a game in progress. The page also has a sticky section nav
+(Réviser · Salle de jeux · Parcours · Suivi · Sauvegarde), calmer top-accent stat
+cards, and a blue « Reprendre » hero card with progress bar on both `index.html`
+and `progres.html`.
 
 **Private lessons** (« Mes leçons privées » on progres.html) record your own
 tutoring sessions: a name, a link (video call, shared doc, recording), a date

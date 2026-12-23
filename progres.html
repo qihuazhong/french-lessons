@@ -146,14 +146,31 @@
   header h1 { font-family: var(--round); font-weight: 800; letter-spacing: -.01em; text-shadow: 0 2px 0 rgba(8,24,60,.25); }
   header p { color: #e3edff; }
   main { padding-top: 1.5rem; }
-  .stats { gap: .6rem; margin-bottom: 1.2rem; }
-  .stat { border: 2px solid var(--encre); border-radius: 14px; box-shadow: 0 3px 0 rgba(28,39,66,.14); padding: .6rem .7rem; background: #fff; }
-  .stat:nth-child(1) { background: #fff7dc; }
-  .stat:nth-child(2) { background: #eaf2ff; }
-  .stat:nth-child(3) { background: #f3efff; }
-  .stat:nth-child(4) { background: #e9f9f0; }
-  .stat:nth-child(5) { background: #fff0ea; }
-  .stat:nth-child(6) { background: #e9f7fb; }
+  .prog-nav { position: sticky; top: 0; z-index: 45; background: rgba(255,250,240,.95);
+              backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+              border-bottom: 2px solid var(--encre); box-shadow: 0 3px 0 rgba(28,39,66,.08); }
+  .prog-nav-inner { max-width: 860px; margin: 0 auto; padding: .42rem .75rem; display: flex; gap: .4rem;
+                    overflow-x: auto; scrollbar-width: none; }
+  .prog-nav-inner::-webkit-scrollbar { display: none; }
+  .prog-nav a { flex: 0 0 auto; font-family: var(--round); font-size: .74rem; font-weight: 800; color: var(--encre);
+                text-decoration: none; background: #fff; border: 2px solid var(--encre); border-radius: 999px;
+                padding: .24rem .68rem; box-shadow: 0 2px 0 #c8d4ea;
+                transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+  .prog-nav a:hover { background: #eef5ff; transform: translateY(-1px); box-shadow: 0 3px 0 #c8d4ea; }
+  .prog-nav a.on { background: var(--bleu); color: #fff; box-shadow: 0 2px 0 #0b214f; transform: translateY(1px); }
+  #review, #jeux, #parcours, #suivi, #sauvegarde { scroll-margin-top: 66px; }
+  .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .55rem; margin-bottom: 1.2rem; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } }
+  .stat { --stat-color: var(--jaune); border: 2px solid var(--encre); border-top: 6px solid var(--stat-color);
+          border-radius: 14px; box-shadow: 0 3px 0 rgba(28,39,66,.14); padding: .55rem .72rem .5rem;
+          background: linear-gradient(180deg, color-mix(in srgb, var(--stat-color) 12%, #fff), #fff 72%); }
+  .stat:nth-child(1) { --stat-color: #f0b429; }
+  .stat:nth-child(2) { --stat-color: #5b8def; }
+  .stat:nth-child(3) { --stat-color: #8b6ee8; }
+  .stat:nth-child(4) { --stat-color: #2f9e68; }
+  .stat:nth-child(5) { --stat-color: #f08c2e; }
+  .stat:nth-child(6) { --stat-color: #3ba7c4; }
   .stat .n { font-family: var(--round); font-weight: 800; color: var(--encre); font-size: 1.45rem; line-height: 1.15; }
   .stat .l { font-size: .66rem; font-weight: 800; letter-spacing: .05em; color: #4d5b73; }
   .chips { gap: .4rem; margin-bottom: 1rem; }
@@ -421,7 +438,6 @@
     footer { padding: 0 .75rem 2.5rem; }
     .card { padding: 1rem .85rem; border-radius: 16px; }
     #review { padding: 1.35rem .85rem 1.2rem; }
-    .stats { gap: .5rem; }
     .stat { padding: .52rem .58rem; }
     .chip { min-height: 36px; padding: .3rem .75rem; }
     .btn, .play { min-height: 40px; }
@@ -442,6 +458,15 @@
     Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous). <a href="index.html">← Toutes les leçons</a> · <a href="parcours.html">Parcours A1 → C2</a> · <a href="#jeux">Salle de jeux</a></p>
   </div>
 </header>
+<nav class="prog-nav" id="prog-nav" aria-label="Sections de Mes progrès">
+  <div class="prog-nav-inner">
+    <a href="#review">Réviser</a>
+    <a href="#jeux">Salle de jeux</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#suivi">Suivi</a>
+    <a href="#sauvegarde">Sauvegarde</a>
+  </div>
+</nav>
 <main>
   <div class="stats" id="stats"></div>
   <div id="resume" class="resume-banner" hidden></div>
@@ -486,7 +511,7 @@
     <div class="arcade-stage" id="arcade-stage" role="tabpanel"></div>
   </div>
 
-  <h2>Parcours des leçons</h2>
+  <h2 id="parcours">Parcours des leçons</h2>
   <div class="card" id="lesson-status"></div>
 
   <h2>Mes leçons privées</h2>
@@ -514,7 +539,7 @@
     </form>
   </div>
 
-  <h2>À venir</h2>
+  <h2 id="suivi">À venir</h2>
   <div class="card">
     <div class="chart" id="forecast"></div>
     <p class="note">Cartes dues dans chaque période — les retards comptent dans « Auj. ».</p>
@@ -529,7 +554,7 @@
   <h2>Activité récente</h2>
   <div class="card"><table class="act" id="activity"><tbody></tbody></table></div>
 
-  <h2>Sauvegarde</h2>
+  <h2 id="sauvegarde">Sauvegarde</h2>
   <div class="card">
     <p class="note">Exportez régulièrement votre fichier de progrès (il est petit) : c'est votre sauvegarde entre appareils.</p>
     <button class="btn" id="export">Exporter mes progrès (.json)</button>
@@ -1895,6 +1920,27 @@
       try { localStorage.setItem(AUTOPLAY_KEY, autoplayBox.checked ? '1' : '0'); } catch (e) {}
     });
   }
+
+  (function () {
+    var nav = document.getElementById('prog-nav');
+    if (!nav) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+    function setActive() {
+      var y = (window.scrollY || 0) + 110, cur = ids[0];
+      ids.forEach(function (id) {
+        var t = document.getElementById(id);
+        if (t && t.getBoundingClientRect().top + (window.scrollY || 0) <= y) cur = id;
+      });
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + cur;
+        a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  })();
 
   buildQueue();
   renderAll();
