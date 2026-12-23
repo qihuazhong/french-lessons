@@ -154,9 +154,10 @@ needed when a badge intervenes between the term and the button.
 
 `cat` groups cards into categories on `index.html` (in order of first appearance;
 descriptions live in `CAT_DESCS` in `tools/add_lessons_nav.py`). `tools/add_lessons_nav.py`
-regenerates `index.html` from it and (re-)injects the "Leçons" side-panel block +
-footer line into **every** registered page (idempotent, marker-based:
-`<!--LESSONS_NAV-->` / `<!--LESSONS_NAV_FOOT-->`). A new category starts by
+regenerates `index.html` from it and (re-)injects the "Leçons" side-panel block
+(3 global links only: Mes progrès, Parcours A1 → C2, Toutes les leçons) + footer
+line (global links + other lessons) into **every** registered page (idempotent,
+marker-based: `<!--LESSONS_NAV-->` / `<!--LESSONS_NAV_FOOT-->`). A new category starts by
 giving its first lesson a new `cat` value (and adding a description in `CAT_DESCS`).
 
 ## 7. Known pitfalls (learned the hard way)

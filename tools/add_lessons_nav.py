@@ -2,9 +2,9 @@
 """Cross-lesson navigation, built from lessons.json.
 
 For every registered lesson page this injects (idempotently, between markers):
-  - a "Leçons" block at the bottom of the floating Sommaire side panel
-    (index link + all other lessons)
-  - an "Autres leçons" line in the footer
+  - a "Leçons" block at the bottom of the floating Sommaire side panel with the
+    three global links only (Mes progrès, Parcours A1 → C2, Toutes les leçons)
+  - an "Autres leçons" line in the footer (the global links + all other lessons)
 and regenerates the index.html landing page listing all lessons, the review
 deck (progres.html) and the grammar roadmap (parcours.html).
 
@@ -33,7 +33,6 @@ def strip_marked(src, start, end):
 def side_block(others):
     links = ['<a href="progres.html">Mes progrès</a>', '<a href="parcours.html">Parcours A1 → C2</a>',
              '<a href="index.html">Toutes les leçons</a>']
-    links += ['<a href="%s">%s</a>' % (x['file'], esc(x['nav'])) for x in others]
     inner = '\n      '.join(links)
     return (SIDE_S +
             '\n  <div class="sp-title" style="margin-top:.6rem;border-top:1px solid var(--bordure);padding-top:.6rem;">Leçons</div>'
@@ -67,7 +66,7 @@ def inject(lessons, entry):
     src = src.replace('</footer>', foot_block(others) + '\n</footer>', 1)
 
     open(path, 'w', encoding='utf-8').write(src)
-    print('nav injected: %s (+%d other lessons)' % (path, len(others)))
+    print('nav injected: %s (side menu: 3 global links)' % path)
 
 
 CAT_DESCS = {

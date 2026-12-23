@@ -206,6 +206,16 @@ ok(prereqLinks.length > 0 && prereqLinks.every(id => byId[id]), 'liens de prére
 const navOk = lessons.every(l => fs.readFileSync(path.join(PROJ, l.file), 'utf8').includes('href="parcours.html"')) &&
   ['index.html', 'progres.html'].every(f => fs.readFileSync(path.join(PROJ, f), 'utf8').includes('href="parcours.html"'));
 ok(navOk, 'parcours.html lié depuis index, Mes progrès et chaque leçon');
+const sideNavOk = lessons.every(l => {
+  const html = fs.readFileSync(path.join(PROJ, l.file), 'utf8');
+  const aside = /<aside class="sidepanel"[\s\S]*?<\/aside>/.exec(html);
+  if (!aside) return false;
+  const block = /<!--LESSONS_NAV-->([\s\S]*?)<!--\/LESSONS_NAV-->/.exec(aside[0]);
+  if (!block) return false;
+  const hrefs = [...block[1].matchAll(/<a href="([^"]+)">/g)].map(m => m[1]);
+  return hrefs.join('|') === 'progres.html|parcours.html|index.html';
+});
+ok(sideNavOk, 'menu latéral : seulement Mes progrès, Parcours A1 → C2 et Toutes les leçons (pas la liste des leçons)');
 
 let JSDOM = null;
 try { JSDOM = require('jsdom').JSDOM; } catch (e) {}
