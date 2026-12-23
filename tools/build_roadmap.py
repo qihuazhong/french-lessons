@@ -404,8 +404,11 @@ TEMPLATE = '''<!DOCTYPE html>
   .boss.ready { background: #fffdf5; }
   .boss.done { background: linear-gradient(180deg, #f4fcf7, #fff); }
   .boss-top { display: flex; align-items: center; justify-content: space-between; gap: .3rem; width: 100%; }
-  .boss-avatar { font-size: 1.35rem; line-height: 1; }
-  .boss.locked .boss-avatar { filter: grayscale(1); opacity: .65; }
+  .boss-avatar { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
+                 font-size: 1.4rem; line-height: 1; flex: 0 0 auto;
+                 background: color-mix(in srgb, var(--lv) 14%, #fff);
+                 border: 1.5px solid color-mix(in srgb, var(--lv) 35%, #fff); }
+  .boss.locked .boss-avatar { filter: grayscale(1); opacity: .62; background: #eef2f8; border-color: #d7dfec; }
   .boss-name { font-family: var(--rond); font-size: .8rem; font-weight: 800; line-height: 1.2; color: var(--encre); }
   .boss-desc { font-size: .67rem; font-weight: 700; line-height: 1.3; color: var(--gris); }
   .boss-bar { display: block; width: 100%; height: 6px; border-radius: 999px; background: #edf1f8;
@@ -413,10 +416,21 @@ TEMPLATE = '''<!DOCTYPE html>
   .boss-bar i { display: block; height: 100%; background: var(--lv); border-radius: 999px; transition: width .4s ease; }
   .boss-state { margin-top: .1rem; font-family: var(--rond); font-size: .65rem; font-weight: 800;
                 color: var(--gris); line-height: 1.3; }
-  .boss.ready .boss-state { color: var(--bleu); }
-  .boss.done .boss-state { color: #0e6a43; }
-  .boss-battle { display: grid; gap: .35rem; }
+  .boss.ready .boss-state { align-self: flex-start; color: var(--bleu); background: #eef4ff;
+                            border: 1.5px solid #bfd2f5; border-radius: 999px; padding: .06rem .5rem; }
+  .boss.done .boss-state { align-self: flex-start; color: #0e5a37; background: #e7f8ee;
+                           border: 1.5px solid #9fd7b9; border-radius: 999px; padding: .06rem .5rem; }
+  .boss-battle { display: grid; gap: .35rem; padding: .75rem .85rem .8rem; border-radius: 16px;
+                 background: linear-gradient(180deg, color-mix(in srgb, var(--lv) 10%, #fff), #fff 52%);
+                 border: 2px solid var(--bordure); }
+  .boss-battle.hit { animation: boss-hit .32s ease; }
+  @keyframes boss-hit { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); }
+                        55% { transform: translateX(4px); } 80% { transform: translateX(-2px); } }
   .boss-topline { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+  .boss-topline .boss-avatar { width: 54px; height: 54px; border-radius: 16px; font-size: 2rem;
+                               border: 2px solid var(--encre); box-shadow: 0 3px 0 rgba(28,39,66,.2);
+                               animation: boss-bob 2.8s ease-in-out infinite; }
+  @keyframes boss-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
   .boss-id { flex: 1 1 140px; min-width: 0; }
   .boss-title { font-family: var(--rond); font-size: .98rem; font-weight: 800; line-height: 1.2; color: var(--encre); }
   .boss-sub { font-size: .72rem; font-weight: 700; color: var(--gris); }
@@ -424,12 +438,23 @@ TEMPLATE = '''<!DOCTYPE html>
   .boss-hp { position: relative; height: 17px; border-radius: 999px; background: #f0e3e6;
              border: 2px solid var(--encre); overflow: hidden; }
   .boss-hp i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ff8e6e 0 10px, #ff6b57 10px 20px);
-               transition: width .35s ease; }
+               background-size: 24px 100%; animation: boss-stripes .9s linear infinite; transition: width .35s ease; }
+  @keyframes boss-stripes { from { background-position: 0 0; } to { background-position: 24px 0; } }
   .boss-hp span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--rond);
                   font-size: .62rem; font-weight: 800; color: var(--encre); }
   .g-boss-flee { display: inline-block; margin-top: .45rem; justify-self: start; }
-  .boss-result { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; }
-  .boss-result .boss-avatar { font-size: 1.9rem; }
+  .boss-result { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start;
+                 gap: .15rem; padding: .85rem .9rem .9rem; border: 2px solid var(--encre); border-radius: 16px;
+                 background: linear-gradient(135deg, #fff7dc, #fff); box-shadow: 0 4px 0 rgba(28,39,66,.12); }
+  .boss-result.lose { background: linear-gradient(135deg, #f2f6fd, #fff); }
+  .boss-result::after { content: ""; position: absolute; right: -26px; top: -26px; width: 104px; height: 104px;
+                        border-radius: 50%; background: rgba(255,201,60,.32); pointer-events: none; }
+  .boss-result.win::after { background: rgba(30,158,99,.17); }
+  .boss-result .boss-avatar { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center;
+                              font-size: 2rem; background: #fff6d6; border: 2px solid var(--encre);
+                              box-shadow: 0 3px 0 rgba(8,24,60,.2); position: relative; z-index: 1; }
+  .boss-result.lose .boss-avatar { background: #eef2f8; filter: grayscale(.35); }
+  .boss-result-title, .boss-result p, .boss-result .g-actions { position: relative; z-index: 1; }
   .boss-result-title { font-family: var(--rond); font-size: 1.15rem; font-weight: 800; color: var(--encre); }
   .boss-result p { margin: .1rem 0 0; font-size: .86rem; color: #4e5c75; }
   .boss-result .boss-result-sub { font-size: .74rem; font-weight: 700; color: var(--gris); margin-bottom: .5rem; }

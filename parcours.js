@@ -900,7 +900,9 @@
       } else {
         bossState.hearts = Math.max(0, bossState.hearts - 1);
       }
+      bossState.justHit = good;
       renderBosses(ctx.stats, ctx.ms);
+      bossState.justHit = false;
       var nb = document.querySelector('#gBosses .g-boss-next');
       if (nb) { try { nb.focus(); } catch (e) {} }
     }
@@ -977,7 +979,7 @@
       var meta = levelMeta(bs.lv);
       var boss = meta.boss || {};
       var q = bs.qs[bs.idx];
-      var arena = el('div', 'boss-battle');
+      var arena = el('div', 'boss-battle' + (bs.justHit ? ' hit' : ''));
       if (meta.color) arena.style.setProperty('--lv', meta.color);
       var top = el('div', 'boss-topline');
       var chip = el('span', 'g-lvchip', bs.lv);

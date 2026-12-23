@@ -251,17 +251,23 @@
   .arcade::after { content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%;
                    background: #ffe9a8; opacity: .5; pointer-events: none; }
   .arcade-top { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between;
-                align-items: flex-start; gap: .5rem; margin-bottom: .55rem; }
+                align-items: center; gap: .5rem; margin-bottom: .55rem; }
+  .arcade-host { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+  .arcade-piaf { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; background: #fff6d6;
+                 border: 2px solid var(--encre); display: grid; place-items: center;
+                 box-shadow: 0 3px 0 rgba(28,39,66,.14); transform: rotate(-4deg); }
+  .arcade-piaf svg { width: 40px; height: 40px; display: block; }
   .arcade-kicker { margin: 0; font-family: var(--round); font-size: .74rem; font-weight: 800; text-transform: uppercase;
                    letter-spacing: .08em; color: var(--encre); }
-  .arcade-kicker::before { content: "🕹 "; }
   .arcade-sub { margin: .1rem 0 0; font-size: .76rem; color: var(--gris); font-weight: 700; }
   .arcade-best { font-size: .72rem; font-weight: 700; color: #4d5b73; background: #fff; border: 1.5px solid var(--bordure);
                  border-radius: 999px; padding: .15rem .65rem; }
   .arcade-tabs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .75rem; }
-  .arcade-tab { font: inherit; font-family: var(--round); font-size: .78rem; font-weight: 800; background: #fff;
+  .arcade-tab { display: inline-flex; align-items: center; gap: .36rem; font: inherit; font-family: var(--round);
+                font-size: .78rem; font-weight: 800; background: #fff;
                 color: var(--encre); border: 2px solid var(--encre); border-radius: 12px; padding: .28rem .68rem;
                 cursor: pointer; box-shadow: 0 3px 0 #c8d4ea; transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+  .arcade-tab-ico { width: 16px; height: 16px; flex: 0 0 auto; }
   .arcade-tab:hover { background: #eef5ff; transform: translateY(-1px); }
   .arcade-tab.on { background: var(--bleu); color: #fff; box-shadow: 0 3px 0 #0b214f; transform: translateY(1px); }
   .arcade-stage { position: relative; z-index: 1; }
@@ -463,16 +469,19 @@
   <h2 id="jeux">Salle de jeux</h2>
   <div class="card arcade" id="arcade" data-chrono-ms="45000">
     <div class="arcade-top">
-      <div>
-        <p class="arcade-kicker">Arcade des révisions</p>
-        <p class="arcade-sub" id="arcade-pool"></p>
+      <div class="arcade-host">
+        <span class="arcade-piaf" aria-hidden="true"><svg viewBox="0 0 140 140" focusable="false"><path d="M96 94c14 3 24 11 28 24-14 3-28-2-35-12" fill="#2f6fc4" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 62c0-24 18-44 44-44 26 0 46 18 46 44 0 6-1 12-3 17-8 18-27 28-47 28-24 0-40-18-40-45z" fill="#6cc0ff" stroke="#0e2250" stroke-width="3.5"/><path d="M34 44c7-12 19-19 33-20" fill="none" stroke="#d9f0ff" stroke-width="6" stroke-linecap="round" opacity=".85"/><circle cx="85" cy="64" r="5.5" fill="#0e2250"/><circle cx="87" cy="62" r="2" fill="#fff"/><path d="M100 72l20 7-20 8z" fill="#ffc93c" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/><path d="M48 82c10 7 21 9 31 5" fill="none" stroke="#2f6fc4" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><path d="M58 112v9M80 112v9" stroke="#ffb020" stroke-width="4.5" stroke-linecap="round"/><path d="M52 121h12M74 121h12" stroke="#ffb020" stroke-width="4.5" stroke-linecap="round"/></svg></span>
+        <div>
+          <p class="arcade-kicker">Arcade des révisions</p>
+          <p class="arcade-sub" id="arcade-pool"></p>
+        </div>
       </div>
       <div class="arcade-best" id="arcade-best"></div>
     </div>
     <div class="arcade-tabs" id="arcade-tabs" role="tablist" aria-label="Jeux de la salle">
-      <button type="button" class="arcade-tab on" data-game="quiz" role="tab" aria-selected="true">⚡ Quiz éclair</button>
-      <button type="button" class="arcade-tab" data-game="match" role="tab" aria-selected="false">🧩 Association</button>
-      <button type="button" class="arcade-tab" data-game="chrono" role="tab" aria-selected="false">⏱ Course au chrono</button>
+      <button type="button" class="arcade-tab on" data-game="quiz" role="tab" aria-selected="true"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Quiz éclair</button>
+      <button type="button" class="arcade-tab" data-game="match" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2h-3a2 2 0 0 1-4 0H7a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h3a2 2 0 0 1 4 0h3a2 2 0 0 0 2-2v-3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>Association</button>
+      <button type="button" class="arcade-tab" data-game="chrono" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Course au chrono</button>
     </div>
     <div class="arcade-stage" id="arcade-stage" role="tabpanel"></div>
   </div>
