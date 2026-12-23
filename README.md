@@ -162,7 +162,10 @@ space to flip), solid graded buttons in Anki colours each showing the simulated
 next interval (Encore 10 min · Difficile 15 min · Bien 1 j · Facile 4 j on new
 cards; keys 1-4, and R replays the audio once flipped), a due forecast chart (Auj. / Demain / 2-3 j / 4-7 j / +7 j),
 a 14-day review-history bar chart, due counts, streak, activity log, JSON
-export/import, and a reset button. Grammar points can be added to the deck from
+export/import, and a reset button. The « Lecture auto à l’affichage » checkbox
+(localStorage `fr-review-autoplay`, off by default) auto-plays a card's audio
+when its answer is revealed; cards without audio stay silent, re-renders don't
+replay, and R still replays manually. Grammar points can be added to the deck from
 each lesson (« + Ajouter ces N point(s) de grammaire »): the card shows the rule
 title, the back its explanation and examples. Once
 the answer is shown, « Retirer du paquet » removes a card from the deck (confirm

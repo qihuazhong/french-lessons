@@ -165,6 +165,17 @@
   .chip:hover { background: #eef5ff; transform: translateY(-1px); }
   .chip.on { background: var(--bleu); color: #fff; border-color: var(--encre); box-shadow: 0 3px 0 #0b214f; transform: translateY(1px); }
   .chip.priv { border-style: dashed; }
+  .review-tools { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .review-tools .chips { margin-bottom: 0; flex: 1 1 300px; }
+  .autoplay-opt { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; user-select: none;
+                  background: #fff; border: 2px solid var(--encre); border-radius: 12px; padding: .3rem .7rem;
+                  font-family: var(--round); font-weight: 800; font-size: .76rem; color: var(--encre);
+                  box-shadow: 0 3px 0 #c8d4ea; white-space: nowrap;
+                  transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+  .autoplay-opt:hover { background: #eef5ff; transform: translateY(-1px); box-shadow: 0 4px 0 #c8d4ea; }
+  .autoplay-opt:has(input:checked) { background: #fff6d6; box-shadow: 0 3px 0 #e3bf57; }
+  .autoplay-opt input { width: 16px; height: 16px; accent-color: var(--bleu); cursor: pointer; margin: 0; }
+  .autoplay-opt:focus-within { outline: 3px solid #5b8def; outline-offset: 2px; }
   .card { background: #fff; border: 2px solid var(--encre); border-radius: 18px; box-shadow: 0 5px 0 rgba(28,39,66,.13); padding: 1.15rem 1.2rem 1.15rem; }
   #review { background: var(--creme); }
   .card .tag { display: inline-block; font-family: var(--round); font-size: .66rem; font-weight: 800; color: var(--bleu);
@@ -247,7 +258,13 @@
 <main>
   <div class="stats" id="stats"></div>
 
-  <div class="chips" id="filters"></div>
+  <div class="review-tools">
+    <div class="chips" id="filters"></div>
+    <label class="autoplay-opt" title="Jouer automatiquement l’audio de la carte quand la réponse est affichée">
+      <input type="checkbox" id="autoplay" role="switch">
+      <span>Lecture auto à l’affichage</span>
+    </label>
+  </div>
 
   <div class="card" id="review">
     <div class="progress-line"><span id="qcount"></span><span style="flex:1"></span><span id="qnext"></span></div>
@@ -331,6 +348,7 @@
   var DECK = JSON.parse(document.getElementById('deck').textContent);
   var GRADES = ['Encore', 'Difficile', 'Bien', 'Facile'];
   var DAY = 86400000;
+  var AUTOPLAY_KEY = 'fr-review-autoplay';
   var lessonFilter = '';
   var doc = SRS.load();
 
@@ -516,6 +534,16 @@
       if (pr && pr.catch) pr.catch(function () {});
     } catch (e) {}
   }
+  function autoplayOn() {
+    try { return localStorage.getItem(AUTOPLAY_KEY) === '1'; } catch (e) { return false; }
+  }
+  function autoplayCurrent() {
+    if (!autoplayOn()) return;
+    var key = queue[pos];
+    if (!key || !doc.items[key] || !doc.items[key].meta) return;
+    var m = doc.items[key].meta;
+    if (m.audio) playAudio(m.audio);
+  }
 
   function renderCard() {
     var body = document.getElementById('qbody');
@@ -639,10 +667,11 @@
     });
     rmRow.appendChild(rmBtn);
     body.appendChild(rmRow);
-    if (flipped) showBack();
+    if (flipped) showBack(true);
   }
 
-  function showBack() {
+  function showBack(noAuto) {
+    var was = flipped;
     flipped = true;
     var back = document.querySelector('#qbody .back');
     var grade = document.querySelector('#qbody .grade');
@@ -652,6 +681,7 @@
     if (grade) grade.style.display = 'flex';
     if (rmRow) rmRow.style.display = 'block';
     if (reveal) reveal.style.display = 'none';
+    if (!was && !noAuto) autoplayCurrent();
   }
 
   function flip() { showBack(); }
@@ -1001,6 +1031,14 @@
       if (key && doc.items[key] && doc.items[key].meta) playAudio(doc.items[key].meta.audio);
     }
   });
+
+  var autoplayBox = document.getElementById('autoplay');
+  if (autoplayBox) {
+    try { autoplayBox.checked = autoplayOn(); } catch (e) {}
+    autoplayBox.addEventListener('change', function () {
+      try { localStorage.setItem(AUTOPLAY_KEY, autoplayBox.checked ? '1' : '0'); } catch (e) {}
+    });
+  }
 
   buildQueue();
   renderAll();

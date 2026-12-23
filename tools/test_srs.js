@@ -435,6 +435,80 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   }
   dom.window.close();
 
+  // ---- Lecture auto de l'audio à l'affichage (option) ----
+  {
+    const audioPath = 'audio-accueil-client/v001.m4a';
+    const seedAudioCard = (w, autoplay) => {
+      w.__plays = [];
+      w.Audio = function (src) {
+        this.src = src;
+        this.play = function () { w.__plays.push(src); return Promise.resolve(); };
+        this.pause = function () {};
+      };
+      const it = SRS.newItem({ lesson: 'lecon-accueil-client.html', key: 'un bureau', type: 'mot',
+        term: 'un bureau', gloss: 'an office', example: 'Sébastien est à son poste.', audio: audioPath, level: 'b1' });
+      const st = SRS.emptyDoc();
+      st.items[SRS.itemKey('lecon-accueil-client.html', 'un bureau')] = it;
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+      if (autoplay) w.localStorage.setItem('fr-review-autoplay', '1');
+    };
+    dom = await loadPage('progres.html', w => seedAudioCard(w, false));
+    win = dom.window; doc = win.document;
+    await delay(80);
+    let cb = doc.getElementById('autoplay');
+    ok(!!cb && cb.type === 'checkbox' && !cb.checked, 'lecture auto : option présente, décochée par défaut');
+    ok(/Lecture auto/.test(doc.querySelector('.autoplay-opt').textContent), 'lecture auto : libellé affiché');
+    doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(win.__plays.length === 0 && doc.querySelector('#qbody .back').style.display === 'block',
+      'lecture auto désactivée : la réponse s’affiche sans jouer l’audio');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'r', bubbles: true }));
+    ok(win.__plays.length === 1 && win.__plays[0] === audioPath, 'R rejoue l’audio de la carte');
+    dom.window.close();
+
+    dom = await loadPage('progres.html', w => seedAudioCard(w, false));
+    win = dom.window; doc = win.document;
+    await delay(80);
+    cb = doc.getElementById('autoplay');
+    cb.checked = true;
+    cb.dispatchEvent(new win.Event('change', { bubbles: true }));
+    ok(win.localStorage.getItem('fr-review-autoplay') === '1', 'lecture auto : préférence enregistrée');
+    doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(win.__plays.length === 1 && win.__plays[0] === audioPath,
+      'lecture auto activée : l’audio est joué à l’affichage de la réponse');
+    dom.window.close();
+
+    dom = await loadPage('progres.html', w => seedAudioCard(w, true));
+    win = dom.window; doc = win.document;
+    await delay(80);
+    cb = doc.getElementById('autoplay');
+    ok(cb.checked, 'lecture auto : préférence restaurée au chargement');
+    doc.querySelector('#qbody .front').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(win.__plays.length === 1 && win.__plays[0] === audioPath,
+      'lecture auto : un clic sur le recto révèle la carte et joue l’audio');
+    dom.window.close();
+
+    dom = await loadPage('progres.html', w => {
+      w.__plays = [];
+      w.Audio = function (src) {
+        this.src = src;
+        this.play = function () { w.__plays.push(src); return Promise.resolve(); };
+        this.pause = function () {};
+      };
+      w.localStorage.setItem('fr-review-autoplay', '1');
+      const it = SRS.newItem({ lesson: 'lecon-france.html', key: 'gram:a2:G1', type: 'grammaire',
+        term: 'G1 — Poser des questions', gloss: '', example: 'Pourquoi ?', audio: '', level: 'a2' });
+      const st = SRS.emptyDoc();
+      st.items[SRS.itemKey('lecon-france.html', 'gram:a2:G1')] = it;
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(win.__plays.length === 0 && doc.querySelector('#qbody .back').style.display === 'block',
+      'lecture auto : carte sans audio → aucune lecture, pas d’erreur');
+    dom.window.close();
+  }
+
   dom = await loadPage('progres.html', w => {
     const it = SRS.newItem({ lesson: 'lecon-france.html', key: 'gram:a2:G1', type: 'grammaire',
       term: 'G1 — Poser des questions : pourquoi, comment, est-ce que', gloss: '',

@@ -226,7 +226,10 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   solid graded buttons (g0..g3 red/orange/green/blue) whose `.ivl` span shows
   the simulated next interval (`previewIvl` clones the item and calls
   `SRS.grade`). Keyboard: space/click flips, 1-4 grade, R replays the audio
-  (only once flipped, so the French term isn't spoiled). « À venir » forecast = 5 CSS-bar buckets over `doc.items` due
+  (only once flipped, so the French term isn't spoiled). « Lecture auto à
+  l’affichage » (`fr-review-autoplay` = 1/0, off by default) plays the card's
+  clip on the front→back transition (not on re-render); cards without `audio`
+  stay silent. « À venir » forecast = 5 CSS-bar buckets over `doc.items` due
   dates: Auj. (≤ 23:59 today, overdue included), Demain, 2-3 j, 4-7 j, +7 j;
   the Auj. bar gets `.hot` (red) when non-zero; respects the lesson filter.
   « Historique » = 14 daily bars counting `rev` activity entries (today in
