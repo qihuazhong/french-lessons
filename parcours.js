@@ -39,22 +39,49 @@
   };
   var CONFETTI_COLORS = ['#16357a', '#1e7a46', '#c8102e', '#b5530f', '#6b3fa0', '#0e6b62'];
 
+  function T(key, vars) {
+    return root.I18N ? root.I18N.t(key, vars) : key;
+  }
+  function TOr(key, fallback, vars) {
+    var v = T(key, vars);
+    return v === key && fallback != null ? fallback : v;
+  }
+  var PAGE_I18N = null;
+  function langCode() { return root.I18N ? root.I18N.getLang() : 'fr'; }
+  function locPoint(id) {
+    if (!PAGE_I18N || langCode() === 'fr') return null;
+    var c = PAGE_I18N.curriculum && PAGE_I18N.curriculum[langCode()];
+    return c && c.points && c.points[id] || null;
+  }
+  function pointTitleOf(id, fallback) {
+    var lp = locPoint(id);
+    return (lp && lp.title) || fallback;
+  }
+  function stateLabel(m) {
+    if (!m) return T('state.0');
+    if (m.stale) return T('state.stale');
+    return T('state.' + (m.state || 0));
+  }
+  function rankNameOf(r) { return TOr('rank.' + r.n, r.name); }
+  function levelNameOf(meta) { return TOr('level.' + meta.id + '.name', meta.name); }
+  function bossNameOf(meta) { return TOr('boss.' + meta.id + '.name', (meta.boss && meta.boss.name) || meta.id); }
+  function bossDescOf(meta) { return TOr('boss.' + meta.id + '.desc', (meta.boss && meta.boss.desc) || ''); }
   function pct(x) { return Math.round(x * 100) + ' %'; }
 
   function ago(t, now) {
     if (!t) return '';
     var d = Math.floor((now - t) / DAY);
-    if (d <= 0) return 'aujourd’hui';
-    if (d === 1) return 'hier';
-    if (d < 60) return 'il y a ' + d + ' j';
-    return 'il y a ' + Math.round(d / 30) + ' mois';
+    if (d <= 0) return T('ev.today');
+    if (d === 1) return T('ev.yesterday');
+    if (d < 60) return T('ev.daysAgo', { n: d });
+    return T('ev.monthsAgo', { n: Math.round(d / 30) });
   }
 
   function evidence(m, now) {
     var parts = [];
-    if (m.attempts) parts.push(m.attempts + ' exercice' + (m.attempts > 1 ? 's' : '') + ' · ' + pct(m.acc) + ' de réussite');
-    else if (m.partial) parts.push('exercice commencé');
-    if (m.cards) parts.push(m.ivl ? 'carte : intervalle ' + m.ivl + ' j' : 'carte en révision');
+    if (m.attempts) parts.push(T('ev.exercises', { n: m.attempts, s: m.attempts > 1 ? 's' : '', pct: Math.round(m.acc * 100) }));
+    else if (m.partial) parts.push(T('ev.partial'));
+    if (m.cards) parts.push(m.ivl ? T('ev.cardIvl', { n: m.ivl }) : T('ev.card'));
     if (m.last) parts.push(ago(m.last, now));
     return parts.join(' · ');
   }
@@ -163,8 +190,12 @@
     var list = [];
     function add(id, name, desc, value, goal, color) {
       value = Math.max(0, value || 0);
+      var nm = T('badge.' + id + '.name'), ds = T('badge.' + id + '.desc');
       list.push({
-        id: id, name: name, desc: desc, value: value, goal: goal, color: color,
+        id: id,
+        name: nm === 'badge.' + id + '.name' ? name : nm,
+        desc: ds === 'badge.' + id + '.desc' ? desc : ds,
+        value: value, goal: goal, color: color,
         unlocked: value >= goal
       });
     }
@@ -342,7 +373,7 @@
       a.classList.add('m-' + m.state);
       if (m.stale) a.classList.add('m-stale');
       var chip = a.querySelector('.gp-state');
-      chip.textContent = m.label;
+      chip.textContent = stateLabel(m);
       chip.hidden = !p.href && !ms[p.id]; // nothing to start yet: no lesson teaches it
       var ev = evidence(m, now);
       if (ev) {
@@ -369,10 +400,11 @@
         bar.appendChild(seg);
       });
       var acquired = b[3] + b[4];
-      bar.setAttribute('aria-label', acquired + ' acquis sur ' + total);
+      bar.setAttribute('aria-label', T('levels.progressAria', { acquired: acquired, total: total }));
       box.textContent = '';
       box.appendChild(bar);
-      box.appendChild(el('span', null, acquired + '/' + total + ' acquis' + (b[5] ? ' · ' + b[5] + ' à revoir' : '')));
+      box.appendChild(el('span', null, acquired + '/' + total + ' ' + T('state.3').toLowerCase() +
+        (b[5] ? ' · ' + b[5] + ' ' + T('panel.stale') : '')));
       box.hidden = false;
       if (sec) {
         var taught = 0, acq = 0;
@@ -396,20 +428,20 @@
     var signed = opts.signed, ms = opts.ms;
     if (!opts.has) {
       box.className = 'me quiet';
-      box.appendChild(document.createTextNode('Faites les exercices des leçons ou ajoutez des points de grammaire à vos révisions : votre niveau de maîtrise s’affichera ici, point par point. '));
+      box.appendChild(document.createTextNode(T('panel.noProgress')));
       if (!signed) {
-        var a = el('a', null, 'Se connecter');
+        var a = el('a', null, T('panel.signIn'));
         a.href = 'progres.html#sync';
         box.appendChild(a);
-        box.appendChild(document.createTextNode(' pour retrouver vos progrès sur tous vos appareils.'));
+        box.appendChild(document.createTextNode(T('panel.signInSuffix')));
       }
       return;
     }
     if (opts.hide) {
       box.className = 'me quiet';
       var top0 = el('div', 'me-top');
-      top0.appendChild(el('span', null, 'Votre progression est masquée : vous voyez le parcours général.'));
-      var show = el('button', 'me-btn', 'Afficher ma progression');
+      top0.appendChild(el('span', null, T('panel.hidden')));
+      var show = el('button', 'me-btn', T('panel.show'));
       show.type = 'button';
       show.addEventListener('click', opts.onToggle);
       top0.appendChild(show);
@@ -418,8 +450,8 @@
     }
     box.className = 'me';
     var top = el('div', 'me-top');
-    top.appendChild(el('h2', null, 'Ma progression'));
-    var hideBtn = el('button', 'me-btn', 'Masquer ma progression');
+    top.appendChild(el('h2', null, T('panel.title')));
+    var hideBtn = el('button', 'me-btn', T('panel.hide'));
     hideBtn.type = 'button';
     hideBtn.addEventListener('click', opts.onToggle);
     top.appendChild(hideBtn);
@@ -438,7 +470,7 @@
       dot.style.background = 'var(' + s[1] + ')';
       item.appendChild(dot);
       item.appendChild(el('b', null, String(counts[s[0]])));
-      item.appendChild(document.createTextNode(' ' + STATE_NAMES[s[0]].toLowerCase()));
+      item.appendChild(document.createTextNode(' ' + T('state.' + s[0]).toLowerCase()));
       legend.appendChild(item);
     });
     if (stale) {
@@ -447,7 +479,7 @@
       d.style.background = 'var(--mr)';
       it.appendChild(d);
       it.appendChild(el('b', null, String(stale)));
-      it.appendChild(document.createTextNode(' à revoir'));
+      it.appendChild(document.createTextNode(' ' + T('panel.stale')));
       legend.appendChild(it);
     }
     box.appendChild(legend);
@@ -455,33 +487,31 @@
     var next = nextUp(opts.points, ms, 3);
     if (next.length) {
       var cl = currentLevel(opts.points, ms);
-      box.appendChild(el('p', 'me-sub', cl
-        ? 'À travailler ensuite — votre niveau actuel : ' + cl + ' (d’après vos exercices et révisions) :'
-        : 'À travailler ensuite :'));
+      box.appendChild(el('p', 'me-sub', cl ? T('panel.nextCurrent', { lv: cl }) : T('panel.next')));
       var ul = el('ul', 'me-next');
       next.forEach(function (p) {
         var li = el('li');
-        var a = el('a', null, p.title);
+        var a = el('a', null, pointTitleOf(p.id, p.title));
         a.href = p.href;
         li.appendChild(el('b', null, p.lv + ' · '));
         li.appendChild(a);
         var m = ms[p.id];
-        li.appendChild(el('span', 'why', ' — ' + (m ? m.label.toLowerCase() : 'pas encore commencé')));
+        li.appendChild(el('span', 'why', ' — ' + (m ? stateLabel(m).toLowerCase() : T('panel.notStarted'))));
         ul.appendChild(li);
       });
       box.appendChild(ul);
     }
 
     var sub = el('p', 'me-sub');
-    sub.appendChild(document.createTextNode('Calculé à partir de vos exercices (première réponse complète de chaque séance) et de vos cartes de grammaire. '));
+    sub.appendChild(document.createTextNode(T('panel.calc')));
     if (signed) {
-      sub.appendChild(document.createTextNode(opts.syncText || 'Synchronisation…'));
+      sub.appendChild(document.createTextNode(opts.syncText || T('panel.syncing')));
     } else {
-      sub.appendChild(document.createTextNode('Ces données sont dans ce navigateur — '));
-      var link = el('a', null, 'connectez-vous');
+      sub.appendChild(document.createTextNode(T('panel.localPrefix')));
+      var link = el('a', null, T('panel.connect'));
       link.href = 'progres.html#sync';
       sub.appendChild(link);
-      sub.appendChild(document.createTextNode(' pour les retrouver sur tous vos appareils.'));
+      sub.appendChild(document.createTextNode(T('panel.localSuffix')));
     }
     box.appendChild(sub);
   }
@@ -495,6 +525,90 @@
     // a cached older srs.js (no mastery yet) → keep the static generic roadmap
     if (!SRS || typeof SRS.mastery !== 'function' || typeof SRS.hasProgress !== 'function' || !dataEl || !box) return;
     var data = JSON.parse(dataEl.textContent);
+    var i18nEl = document.getElementById('gp-i18n');
+    try { PAGE_I18N = i18nEl ? JSON.parse(i18nEl.textContent) : null; } catch (e) { PAGE_I18N = null; }
+    var frExplHtml = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.gp'), function (a) {
+      var id = a.getAttribute('data-gp');
+      var det = a.querySelector('details.gp-more');
+      if (id && det) frExplHtml[id] = det.outerHTML;
+    });
+    var pointById = {};
+    data.points.forEach(function (p) { pointById[p.id] = p; });
+    var langReady = false;
+
+    function escHtml(str) {
+      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function inlineFmt(text) {
+      return escHtml(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/~~(.+?)~~/g, '<s>$1</s>');
+    }
+    function explanationHtml(e, lng) {
+      if (!e) return '';
+      var parts = ['<p class="ex-intro">' + inlineFmt(e.intro) + '</p>'];
+      parts.push('<h5>' + escHtml(T('ex.rules')) + '</h5><ul>' + (e.regles || []).map(function (r) {
+        return '<li>' + inlineFmt(r) + '</li>';
+      }).join('') + '</ul>');
+      if (e.forme && e.forme.length) {
+        parts.push('<h5>' + escHtml(T('ex.form')) + '</h5><div class="ex-forme">' + e.forme.map(function (f) {
+          return '<div>' + inlineFmt(f) + '</div>';
+        }).join('') + '</div>');
+      }
+      parts.push('<h5>' + escHtml(T('ex.examples')) + '</h5><ul class="ex-ex">' + (e.exemples || []).map(function (x) {
+        var tr = lng === 'zh' ? (x.zh || x.en || '') : (x.en || x.zh || '');
+        return '<li><span class="fr">' + inlineFmt(x.fr) + '</span><span class="en">' + inlineFmt(tr) + '</span></li>';
+      }).join('') + '</ul>');
+      parts.push('<h5>' + escHtml(T('ex.pitfalls')) + '</h5><ul class="ex-pieges">' + (e.pieges || []).map(function (x) {
+        return '<li>' + inlineFmt(x) + '</li>';
+      }).join('') + '</ul>');
+      if (e.astuce) parts.push('<p class="ex-astuce"><b>' + escHtml(T('ex.tip')) + '</b> ' + inlineFmt(e.astuce) + '</p>');
+      return '<details class="gp-more"><summary>' + escHtml(T('ex.summary')) + '</summary><div class="ex">' + parts.join('') + '</div></details>';
+    }
+    function applyContentLang() {
+      var lng = langCode();
+      var cur = PAGE_I18N && PAGE_I18N.curriculum && PAGE_I18N.curriculum[lng];
+      var expls = PAGE_I18N && PAGE_I18N.explanations && PAGE_I18N.explanations[lng];
+      Array.prototype.forEach.call(document.querySelectorAll('.gp'), function (a) {
+        var id = a.getAttribute('data-gp');
+        var p = pointById[id];
+        if (!p) return;
+        var lp = lng !== 'fr' && cur && cur.points && cur.points[id];
+        var h4 = a.querySelector('h4');
+        if (h4) h4.textContent = (lp && lp.title) || p.title;
+        var sum = a.querySelector('.sum');
+        if (sum) sum.textContent = (lp && lp.summary) || p.summary;
+        Array.prototype.forEach.call(a.querySelectorAll('.pre a[href^="#gp-"]'), function (link) {
+          var qid = link.getAttribute('href').slice(4);
+          var q = pointById[qid];
+          if (q) link.textContent = pointTitleOf(qid, q.title);
+        });
+        var lbl = a.querySelector('.study .lbl');
+        if (lbl) lbl.textContent = T('point.studyIn');
+        var soon = a.querySelector('.study .soon');
+        if (soon) soon.textContent = T('point.soon');
+        Array.prototype.forEach.call(a.querySelectorAll('.study .where span[data-lv]'), function (sp) {
+          sp.textContent = T('point.path', { lv: sp.getAttribute('data-lv').toUpperCase() });
+        });
+        var det = a.querySelector('details.gp-more');
+        if (!det) return;
+        var html = '';
+        if (lng === 'fr') html = frExplHtml[id] || '';
+        else {
+          var ex = expls && expls[id];
+          if (ex) html = explanationHtml(ex, lng);
+          if (!html) html = frExplHtml[id] || '';
+        }
+        if (html) {
+          var tmp = document.createElement('div');
+          tmp.innerHTML = html;
+          var nd = tmp.firstElementChild;
+          if (nd && nd.parentNode === tmp) {
+            if (det.open) nd.open = true;
+            det.parentNode.replaceChild(nd, det);
+          }
+        }
+      });
+    }
     var syncText = '';
     var gameEl = document.getElementById('game');
     var toastEl = document.getElementById('gToast');
@@ -564,7 +678,7 @@
       var notes = [];
       var hadRank = typeof game.seenRank === 'number';
       if (hadRank && stats.rank.n > game.seenRank) {
-        notes.push('Nouveau rang : ' + stats.rank.n + ' · ' + stats.rank.name);
+        notes.push(T('toast.newRank', { n: stats.rank.n, name: rankNameOf(stats.rank) }));
       }
       game.seenRank = Math.max(hadRank ? game.seenRank : 0, stats.rank.n);
       var hadBadges = Array.isArray(game.seenBadges);
@@ -573,8 +687,9 @@
       if (hadBadges) {
         var fresh = unlocked.filter(function (b) { return seen.indexOf(b.id) < 0; });
         if (fresh.length) {
-          notes.push((fresh.length > 1 ? 'Badges débloqués : ' : 'Badge débloqué : ') +
-            fresh.map(function (b) { return b.name; }).join(', '));
+          notes.push(fresh.length > 1
+            ? T('toast.badges', { list: fresh.map(function (b) { return b.name; }).join(', ') })
+            : T('toast.badge', { name: fresh[0].name }));
         }
       }
       unlocked.forEach(function (b) { if (seen.indexOf(b.id) < 0) seen.push(b.id); });
@@ -586,20 +701,20 @@
     function renderHud(stats, badges) {
       var r = stats.rank;
       setText('gSealLv', String(r.n));
-      setText('gRank', 'Niveau ' + r.n + ' · ' + r.name);
-      setText('gXp', stats.xp + ' XP');
+      setText('gRank', T('hud.rank', { n: r.n, name: rankNameOf(r) }));
+      setText('gXp', T('hud.xp', { xp: stats.xp }));
       setText('gNextRank', r.next
-        ? 'Prochain rang : ' + r.next.name + ' à ' + r.next.xp + ' XP (' + r.need + ' XP à gagner)'
-        : 'Rang maximal — toutes les leçons sont à vous');
+        ? T('hud.nextRank', { name: rankNameOf(r.next), xp: r.next.xp, need: r.need })
+        : T('hud.maxRank'));
       var bar = document.getElementById('gXpBar');
       if (bar) bar.style.width = r.pct + '%';
       var wrap = document.getElementById('gXpWrap');
       if (wrap) wrap.setAttribute('aria-valuenow', String(r.pct));
       setText('gPoints', stats.acquiredTaught + '/' + stats.taught);
       var ptsEl = document.getElementById('gPoints');
-      if (ptsEl && ptsEl.parentNode) ptsEl.parentNode.title = stats.taught + ' points ont déjà une leçon sur ' + data.points.length;
+      if (ptsEl && ptsEl.parentNode) ptsEl.parentNode.title = T('hud.pointsTitle', { taught: stats.taught, total: data.points.length });
       setText('gMastered', String(stats.mastered));
-      setText('gStreak', stats.streak + ' j');
+      setText('gStreak', T('hud.streakVal', { n: stats.streak }));
       setText('gBadges', badges.unlocked + '/' + badges.total);
     }
 
@@ -613,20 +728,21 @@
         var b = stats.byLevel[lv] || { taught: 0, acquiredTaught: 0, started: 0 };
         var p = b.taught ? Math.round(100 * b.acquiredTaught / b.taught) : 0;
         var done = b.taught > 0 && b.acquiredTaught === b.taught;
-        var status = !b.taught ? 'Bientôt' : done ? 'Terminé' : (cur === lv ? 'En cours' : (b.started > 0 ? 'En cours' : 'À explorer'));
+        var status = !b.taught ? T('world.soon') : done ? T('world.done')
+          : (cur === lv ? T('world.current') : (b.started > 0 ? T('world.current') : T('world.explore')));
         var a = el('a', 'world' + (done ? ' done' : '') + (cur === lv ? ' here' : ''));
         a.href = '#niveau-' + lv.toLowerCase();
         if (meta.color) a.style.setProperty('--lv', meta.color);
-        a.appendChild(el('span', 'world-num', 'Monde ' + meta.num));
+        a.appendChild(el('span', 'world-num', T('world.num', { n: meta.num })));
         a.appendChild(el('span', 'world-lv', lv));
-        a.appendChild(el('span', 'world-name', meta.name));
+        a.appendChild(el('span', 'world-name', levelNameOf(meta)));
         var bar = el('span', 'world-bar');
         var fill = el('i');
         fill.style.width = p + '%';
         bar.appendChild(fill);
         a.appendChild(bar);
         a.appendChild(el('span', 'world-meta', b.taught
-          ? b.acquiredTaught + '/' + b.taught + ' acquis · ' + status
+          ? T('world.meta', { a: b.acquiredTaught, t: b.taught, status: status })
           : status));
         var ico = el('span', 'world-ico');
         ico.innerHTML = WORLD_ICONS[lv] || WORLD_ICONS.A1;
@@ -641,15 +757,15 @@
       wrap.textContent = '';
       var next = nextUp(data.points, ms, 3);
       var head = el('div', 'g-card-head');
-      head.appendChild(el('h3', null, 'Mission suivante'));
+      head.appendChild(el('h3', null, T('mission.title')));
       if (next.length) {
         var m0 = ms[next[0].id];
-        head.appendChild(el('span', 'g-tag', m0 ? (m0.stale ? 'À revoir' : m0.label) : 'Nouveau'));
+        head.appendChild(el('span', 'g-tag', m0 ? stateLabel(m0) : T('mission.tagNew')));
       }
       wrap.appendChild(head);
       if (!next.length) {
-        wrap.appendChild(el('div', 'mission-title', 'Tous les points avec leçon sont acquis !'));
-        wrap.appendChild(el('p', 'mission-desc', 'Entretenez-les avec « Mes progrès » et explorez les prochains mondes ci-dessous.'));
+        wrap.appendChild(el('div', 'mission-title', T('mission.allDone')));
+        wrap.appendChild(el('p', 'mission-desc', T('mission.allDoneDesc')));
         return;
       }
       var p = next[0];
@@ -659,26 +775,26 @@
       chip.style.setProperty('--lv', levelMeta(p.lv).color);
       chips.appendChild(chip);
       var why = m
-        ? (m.stale ? 'À revoir — entraînez-vous à nouveau' : (m.state === 2 ? 'En cours — consolidez ce point' : m.label))
-        : 'Nouveau — commencez ici';
+        ? (m.stale ? T('mission.whyStale') : (m.state === 2 ? T('mission.whyDoing') : stateLabel(m)))
+        : T('mission.whyNew');
       chips.appendChild(el('span', 'g-why', why));
       wrap.appendChild(chips);
-      wrap.appendChild(el('div', 'mission-title', p.title));
-      wrap.appendChild(el('p', 'mission-desc', 'Lisez la règle, ouvrez la leçon au bon endroit, puis validez avec les exercices et les révisions.'));
+      wrap.appendChild(el('div', 'mission-title', pointTitleOf(p.id, p.title)));
+      wrap.appendChild(el('p', 'mission-desc', T('mission.desc')));
       var actions = el('div', 'g-actions');
-      var open = el('a', 'g-btn', 'Ouvrir la leçon →');
+      var open = el('a', 'g-btn', T('mission.open'));
       open.href = p.href;
       actions.appendChild(open);
-      var rule = el('button', 'g-btn ghost', 'Voir la règle');
+      var rule = el('button', 'g-btn ghost', T('mission.rule'));
       rule.type = 'button';
       rule.setAttribute('data-open', p.id);
       actions.appendChild(rule);
       wrap.appendChild(actions);
       if (next.length > 1) {
         var also = el('p', 'g-also');
-        also.appendChild(document.createTextNode('Ensuite :'));
+        also.appendChild(document.createTextNode(T('mission.then')));
         next.slice(1).forEach(function (q) {
-          var b = el('button', 'g-link', q.lv + ' · ' + q.title);
+          var b = el('button', 'g-link', q.lv + ' · ' + pointTitleOf(q.id, q.title));
           b.type = 'button';
           b.setAttribute('data-open', q.id);
           also.appendChild(b);
@@ -691,7 +807,7 @@
       var wrap = document.getElementById('gBadgesList');
       if (!wrap) return;
       wrap.textContent = '';
-      setText('gBadgeCount', badges.unlocked + ' sur ' + badges.total + ' obtenus');
+      setText('gBadgeCount', T('badge.count', { u: badges.unlocked, t: badges.total }));
       badges.list.forEach(function (b) {
         var d = el('div', 'bdg' + (b.unlocked ? ' on' : ''));
         if (b.color) d.style.setProperty('--bdg', b.color);
@@ -700,7 +816,7 @@
         seal.innerHTML = STAR_SVG;
         var info = el('span', 'bdg-info');
         info.appendChild(el('b', null, b.name));
-        info.appendChild(el('small', null, b.unlocked ? 'Obtenu' : Math.min(b.value, b.goal) + '/' + b.goal));
+        info.appendChild(el('small', null, b.unlocked ? T('badge.earned') : Math.min(b.value, b.goal) + '/' + b.goal));
         d.appendChild(seal);
         d.appendChild(info);
         wrap.appendChild(d);
@@ -729,7 +845,7 @@
       quizState = { qs: null, idx: 0, answered: null, score: 0, results: [] };
       if (ctx) {
         drawGame(ctx.data, ctx.ms, ctx.doc, ctx.has,
-          'Défi ' + (score === total && total > 0 ? 'réussi' : 'terminé') + ' : ' + score + '/' + total);
+          T(score === total && total > 0 ? 'quiz.finishPerfect' : 'quiz.finish', { score: score, total: total }));
       }
     }
 
@@ -740,23 +856,25 @@
       if (!ctx || !ctx.data.quiz || !ctx.data.quiz.length) { wrap.hidden = true; return; }
       wrap.hidden = false;
       var head = el('div', 'g-card-head');
-      head.appendChild(el('h3', null, 'Défi éclair'));
+      head.appendChild(el('h3', null, T('quiz.title')));
       var active = quizState.qs && quizState.idx < quizState.qs.length;
-      head.appendChild(el('span', 'g-muted', active ? 'Question ' + (quizState.idx + 1) + ' / ' + quizState.qs.length : '3 questions'));
+      head.appendChild(el('span', 'g-muted', active
+        ? T('quiz.questionCount', { i: quizState.idx + 1, n: quizState.qs.length })
+        : T('quiz.threeQuestions')));
       wrap.appendChild(head);
 
       if (!active) {
         var saved = game.quiz;
         if (saved && saved.date === todayKey() && typeof saved.score === 'number') {
           wrap.appendChild(el('p', 'g-quiz-intro', saved.score === saved.total
-            ? 'Défi du jour réussi : sans faute !'
-            : 'Défi du jour terminé — encore un essai ?'));
+            ? T('quiz.donePerfect')
+            : T('quiz.done')));
           wrap.appendChild(el('div', 'g-quiz-score', saved.score + ' / ' + saved.total));
         } else {
-          wrap.appendChild(el('p', 'g-quiz-intro', 'Trois traductions express pour réviser les exemples clés du parcours. Réussissez un 3/3 pour gagner le badge « As du défi ».'));
+          wrap.appendChild(el('p', 'g-quiz-intro', T('quiz.intro')));
         }
         var again = el('button', 'g-btn ghost',
-          saved && saved.date === todayKey() ? 'Rejouer le défi' : 'Commencer le défi');
+          saved && saved.date === todayKey() ? T('quiz.replay') : T('quiz.start'));
         again.type = 'button';
         again.addEventListener('click', function () { startQuiz(!!(saved && saved.date === todayKey())); });
         wrap.appendChild(again);
@@ -772,7 +890,7 @@
         steps.appendChild(el('span', cls));
       }
       wrap.appendChild(steps);
-      wrap.appendChild(el('p', 'g-quiz-intro', 'Comment dit-on en français :'));
+      wrap.appendChild(el('p', 'g-quiz-intro', T('quiz.ask')));
       wrap.appendChild(el('p', 'g-quiz-en', '« ' + q.q.en + ' »'));
       var opts = el('div', 'g-quiz-opts');
       q.options.forEach(function (opt, oi) {
@@ -802,14 +920,14 @@
       if (quizState.answered !== null) {
         var good = quizState.answered === q.correct;
         var fb = el('p', 'g-quiz-fb ' + (good ? 'ok' : 'ko'));
-        fb.appendChild(document.createTextNode(good ? 'Bonne réponse !' : 'La bonne réponse est : « ' + q.options[q.correct] + ' »'));
-        var topic = el('button', 'g-link g-quiz-topic', 'Règle : ' + q.q.t + ' — revoir');
+        fb.appendChild(document.createTextNode(good ? T('quiz.correct') : T('quiz.wrong', { answer: q.options[q.correct] })));
+        var topic = el('button', 'g-link g-quiz-topic', T('quiz.rule', { title: pointTitleOf(q.q.p, q.q.t) }));
         topic.type = 'button';
         topic.setAttribute('data-open', q.q.p);
         fb.appendChild(topic);
         wrap.appendChild(fb);
         var next = el('button', 'g-btn g-quiz-next',
-          quizState.idx === quizState.qs.length - 1 ? 'Voir mon score' : 'Question suivante →');
+          quizState.idx === quizState.qs.length - 1 ? T('quiz.seeScore') : T('quiz.next'));
         next.type = 'button';
         next.addEventListener('click', function () {
           if (quizState.idx < quizState.qs.length - 1) {
@@ -828,6 +946,7 @@
 
     function bossTile(meta, stats, recs) {
       var boss = meta.boss || {};
+      var bname = bossNameOf(meta), bdesc = bossDescOf(meta);
       var bp = bossProgress(stats, meta);
       var rec = recs[meta.id] || {};
       var done = (rec.wins || 0) > 0;
@@ -845,8 +964,8 @@
       top.appendChild(chip);
       top.appendChild(el('span', 'boss-avatar', boss.emoji || '👾'));
       btn.appendChild(top);
-      btn.appendChild(el('span', 'boss-name', boss.name || ('Boss ' + meta.id)));
-      btn.appendChild(el('span', 'boss-desc', boss.desc || ''));
+      btn.appendChild(el('span', 'boss-name', bname));
+      btn.appendChild(el('span', 'boss-desc', bdesc));
       var bar = el('span', 'boss-bar');
       var fill = el('i');
       var pct = done ? 100 : (bp.need > 0 ? Math.round(100 * Math.min(bp.acquired, bp.need) / bp.need) : 0);
@@ -854,14 +973,14 @@
       bar.appendChild(fill);
       btn.appendChild(bar);
       var stateTxt;
-      if (soon) stateTxt = 'Bientôt — pas encore de leçons';
-      else if (done) stateTxt = 'Vaincu ✓ · ' + (rec.best || boss.questions) + '/' + boss.questions + ' · rejouer';
+      if (soon) stateTxt = T('boss.soon');
+      else if (done) stateTxt = T('boss.done', { best: rec.best || boss.questions, q: boss.questions });
       else if (unlocked) stateTxt = rec.attempts
-        ? 'Meilleur ' + (rec.best || 0) + '/' + boss.questions + ' · réessayer →'
-        : 'Prêt · Affronter →';
-      else stateTxt = 'Verrouillé · ' + bp.acquired + '/' + bp.need + ' points acquis';
+        ? T('boss.retry', { best: rec.best || 0, q: boss.questions })
+        : T('boss.ready');
+      else stateTxt = T('boss.locked', { a: bp.acquired, need: bp.need });
       btn.appendChild(el('span', 'boss-state', stateTxt));
-      btn.title = (boss.name || meta.id) + ' — ' + stateTxt;
+      btn.title = bname + ' — ' + stateTxt;
       btn.addEventListener('click', function () {
         if (soon || !unlocked) return;
         startBoss(meta.id);
@@ -916,6 +1035,7 @@
       var win = score === total && hearts > 0;
       var meta = levelMeta(lv);
       var boss = meta.boss || {};
+      var bname = bossNameOf(meta);
       game = loadGame();
       if (!game.bosses || typeof game.bosses !== 'object') game.bosses = {};
       var rec = game.bosses[lv] && typeof game.bosses[lv] === 'object'
@@ -930,39 +1050,40 @@
       bossState.lv = lv;
       bossState.result = {
         lv: lv, win: win, score: score, total: total, hearts: hearts,
-        name: boss.name || lv, emoji: boss.emoji || '👾', best: rec.best,
-        wins: rec.wins || 0, attempts: rec.attempts || 1
+        emoji: boss.emoji || '👾', best: rec.best, wins: rec.wins || 0, attempts: rec.attempts || 1
       };
-      var note = win ? 'Boss vaincu : ' + (boss.name || lv) + ' !' : '';
+      var note = win ? T('boss.toastWin', { name: bname }) : '';
       drawGame(ctx.data, ctx.ms, ctx.doc, ctx.has, note);
       if (!win) {
         showToast(hearts <= 0
-          ? 'Le boss vous a terrassé — réessayez !'
-          : 'Le boss résiste — ' + score + '/' + total + ' ; réessayez !');
+          ? T('boss.toastLoseHearts')
+          : T('boss.toastLose', { score: score, total: total }));
       }
     }
 
     function renderBossResult() {
       var r = bossState.result;
       var meta = levelMeta(r.lv);
+      var bname = bossNameOf(meta);
       var box = el('div', 'boss-result ' + (r.win ? 'win' : 'lose'));
       if (meta.color) box.style.setProperty('--lv', meta.color);
       box.appendChild(el('span', 'boss-avatar', r.emoji));
-      box.appendChild(el('div', 'boss-result-title', r.win ? '🏆 Boss vaincu !' : '🛡️ Le boss résiste…'));
+      box.appendChild(el('div', 'boss-result-title', r.win ? T('boss.winTitle') : T('boss.loseTitle')));
       var msg;
-      if (r.win) msg = 'Vous avez vaincu ' + r.name + ' avec ' + r.score + '/' + r.total + ' !';
-      else if (r.hearts <= 0) msg = 'Vous avez perdu vos 3 cœurs avant la fin (' + r.score + '/' + r.total + ').';
-      else msg = 'Score : ' + r.score + '/' + r.total + '. Il faut un sans-faute pour terrasser ' + r.name + '.';
+      if (r.win) msg = T('boss.winMsg', { name: bname, score: r.score, total: r.total });
+      else if (r.hearts <= 0) msg = T('boss.loseHearts', { score: r.score, total: r.total });
+      else msg = T('boss.loseMsg', { name: bname, score: r.score, total: r.total });
       box.appendChild(el('p', null, msg));
-      box.appendChild(el('p', 'boss-result-sub',
-        'Meilleur score : ' + r.best + '/' + r.total + ' · ' + r.wins + ' victoire' + (r.wins > 1 ? 's' : '') +
-        ' · ' + r.attempts + ' tentative' + (r.attempts > 1 ? 's' : '')));
+      box.appendChild(el('p', 'boss-result-sub', T('boss.best', {
+        best: r.best, total: r.total, wins: r.wins, attempts: r.attempts,
+        ws: r.wins > 1 ? 's' : '', ts: r.attempts > 1 ? 's' : ''
+      })));
       var actions = el('div', 'g-actions');
-      var replay = el('button', 'g-btn', 'Rejouer le boss');
+      var replay = el('button', 'g-btn', T('boss.replay'));
       replay.type = 'button';
       replay.addEventListener('click', function () { startBoss(r.lv); });
       actions.appendChild(replay);
-      var back = el('button', 'g-btn ghost', 'Retour aux boss');
+      var back = el('button', 'g-btn ghost', T('boss.back'));
       back.type = 'button';
       back.addEventListener('click', function () {
         if (!ctx) return;
@@ -978,6 +1099,7 @@
       var bs = bossState;
       var meta = levelMeta(bs.lv);
       var boss = meta.boss || {};
+      var bname = bossNameOf(meta);
       var q = bs.qs[bs.idx];
       var arena = el('div', 'boss-battle' + (bs.justHit ? ' hit' : ''));
       if (meta.color) arena.style.setProperty('--lv', meta.color);
@@ -987,27 +1109,27 @@
       top.appendChild(chip);
       top.appendChild(el('span', 'boss-avatar', boss.emoji || '👾'));
       var id = el('div', 'boss-id');
-      id.appendChild(el('div', 'boss-title', boss.name || ('Boss ' + bs.lv)));
-      var pct = Math.round(100 * bs.hp / Math.max(1, bs.maxHp));
-      id.appendChild(el('div', 'boss-sub', 'Question ' + (bs.idx + 1) + ' / ' + bs.qs.length + ' · ' + pct + ' % de PV'));
+      id.appendChild(el('div', 'boss-title', bname));
+      var hpPct = Math.round(100 * bs.hp / Math.max(1, bs.maxHp));
+      id.appendChild(el('div', 'boss-sub', T('boss.question', { i: bs.idx + 1, n: bs.qs.length, pct: hpPct })));
       top.appendChild(id);
       var hearts = el('span', 'boss-hearts', '❤️'.repeat(bs.hearts) + '🤍'.repeat(3 - bs.hearts));
-      hearts.setAttribute('aria-label', bs.hearts + ' cœur' + (bs.hearts > 1 ? 's' : '') + ' sur 3');
-      hearts.title = 'Cœurs : ' + bs.hearts + ' / 3';
+      hearts.setAttribute('aria-label', T('boss.heartsAria', { n: bs.hearts }));
+      hearts.title = T('boss.heartsTitle', { n: bs.hearts });
       top.appendChild(hearts);
       arena.appendChild(top);
       var hp = el('div', 'boss-hp');
       hp.setAttribute('role', 'progressbar');
-      hp.setAttribute('aria-label', 'PV du boss');
+      hp.setAttribute('aria-label', T('boss.hpAria'));
       hp.setAttribute('aria-valuemin', '0');
       hp.setAttribute('aria-valuemax', String(bs.maxHp));
       hp.setAttribute('aria-valuenow', String(bs.hp));
       var hpi = el('i');
-      hpi.style.width = pct + '%';
+      hpi.style.width = hpPct + '%';
       hp.appendChild(hpi);
-      hp.appendChild(el('span', null, bs.hp + ' / ' + bs.maxHp + ' PV'));
+      hp.appendChild(el('span', null, T('boss.hp', { hp: bs.hp, max: bs.maxHp })));
       arena.appendChild(hp);
-      arena.appendChild(el('p', 'g-quiz-intro', 'Traduisez en français :'));
+      arena.appendChild(el('p', 'g-quiz-intro', T('boss.ask')));
       arena.appendChild(el('p', 'g-quiz-en', '« ' + q.q.en + ' »'));
       var opts = el('div', 'g-quiz-opts');
       q.options.forEach(function (opt, oi) {
@@ -1028,16 +1150,15 @@
         var good = bs.answered === q.correct;
         var fb = el('p', 'g-quiz-fb ' + (good ? 'ok' : 'ko'));
         fb.appendChild(document.createTextNode(good
-          ? 'Touché ! −20 PV.'
-          : 'Raté ! Le boss riposte (−1 cœur)' + (bs.hearts <= 0 ? ' — plus de cœurs !' : '') +
-            ' La bonne réponse est : « ' + q.options[q.correct] + ' »'));
-        var topic = el('button', 'g-link g-quiz-topic', 'Règle : ' + q.q.t + ' — revoir');
+          ? T('boss.hit')
+          : T('boss.miss', { noHearts: bs.hearts <= 0 ? T('boss.noHearts') : '', answer: q.options[q.correct] })));
+        var topic = el('button', 'g-link g-quiz-topic', T('boss.rule', { title: pointTitleOf(q.q.p, q.q.t) }));
         topic.type = 'button';
         topic.setAttribute('data-open', q.q.p);
         fb.appendChild(topic);
         arena.appendChild(fb);
         var last = bs.hearts <= 0 || bs.idx >= bs.qs.length - 1;
-        var next = el('button', 'g-btn g-boss-next', last ? 'Voir le résultat' : 'Attaque suivante →');
+        var next = el('button', 'g-btn g-boss-next', last ? T('boss.seeResult') : T('boss.next'));
         next.type = 'button';
         next.addEventListener('click', function () {
           if (!ctx || !bossState.qs) return;
@@ -1053,7 +1174,7 @@
         });
         arena.appendChild(next);
       }
-      var flee = el('button', 'g-link g-boss-flee', 'Fuir le combat');
+      var flee = el('button', 'g-link g-boss-flee', T('boss.flee'));
       flee.type = 'button';
       flee.addEventListener('click', function () {
         if (!ctx) return;
@@ -1075,8 +1196,8 @@
       var recs = (game && game.bosses) || {};
       var won = bosses.filter(function (m) { return recs[m.id] && recs[m.id].wins > 0; }).length;
       var head = el('div', 'g-card-head');
-      head.appendChild(el('h3', null, 'Boss des mondes'));
-      var count = el('span', 'g-muted', won + ' / ' + total + ' vaincus');
+      head.appendChild(el('h3', null, T('boss.title')));
+      var count = el('span', 'g-muted', T('boss.count', { won: won, total: total }));
       count.id = 'gBossCount';
       head.appendChild(count);
       wrap.appendChild(head);
@@ -1099,15 +1220,16 @@
       var note = null;
       if (q.allDone && SRS.markQuestComplete(game, true)) {
         saveGame(game);
-        note = 'Quêtes du jour terminées ! Série : ' + game.questStreak + ' j';
+        note = T('quest.justDone', { s: game.questStreak });
       }
       wrap.textContent = '';
       q.items.forEach(function (it) {
         var d = el('div', 'quest' + (it.done ? ' done' : ''));
         var c = el('span', 'q-check', it.done ? '✓' : '');
         var b = el('div', 'q-body');
-        b.appendChild(el('div', 'q-label', it.label));
-        b.appendChild(el('div', 'q-meta', it.done ? 'Terminée' : it.value + '/' + it.goal));
+        var ql = TOr('quest.' + it.id, it.label);
+        b.appendChild(el('div', 'q-label', ql));
+        b.appendChild(el('div', 'q-meta', it.done ? T('quest.done') : it.value + '/' + it.goal));
         if (!it.done && it.goal > 0) {
           var bar = el('div', 'q-bar');
           var fill = el('i');
@@ -1118,16 +1240,16 @@
         d.appendChild(c); d.appendChild(b); wrap.appendChild(d);
       });
       var week = el('p', 'g-week');
-      week.appendChild(document.createTextNode('Cette semaine : '));
-      week.appendChild(el('b', null, q.weekDays + '/' + q.weekGoal + ' jours actifs'));
+      week.appendChild(document.createTextNode(T('quest.weekPrefix')));
+      week.appendChild(el('b', null, T('quest.activeDays', { n: q.weekDays, goal: q.weekGoal })));
       var wb = el('span', 'g-week-bar');
       var wf = el('i');
       wf.style.width = Math.round(100 * Math.min(q.weekDays, q.weekGoal) / q.weekGoal) + '%';
       wb.appendChild(wf);
       week.appendChild(wb);
       wrap.appendChild(week);
-      setText('gQuestStreak', q.allDone ? 'Quêtes terminées !' :
-        (q.doneCount + '/3 aujourd’hui' + (q.streak ? ' · série ' + q.streak + ' j' : '')));
+      setText('gQuestStreak', q.allDone ? T('quest.allDone') :
+        (T('quest.today', { done: q.doneCount }) + (q.streak ? T('quest.streakSuffix', { s: q.streak }) : '')));
       return note;
     }
 
@@ -1188,12 +1310,20 @@
     function sync() {
       if (!SRS.auth()) return;
       SRS.syncNow(function (doc, err, changed) {
-        syncText = err ? 'Synchronisation impossible pour l’instant — données locales affichées.'
-                       : 'Synchronisé avec votre compte Google.';
+        syncText = err ? T('sync.err') : T('sync.ok');
         render(changed ? doc : SRS.load());
       });
     }
 
+    if (root.I18N) {
+      root.I18N.init((PAGE_I18N && PAGE_I18N.ui) || {}, function () {
+        applyContentLang();
+        if (langReady) render(SRS.load());
+      }, (PAGE_I18N && PAGE_I18N.vars) || {});
+    } else {
+      applyContentLang();
+    }
+    langReady = true;
     render(SRS.load());
     sync();
     root.addEventListener('focus', function () { render(SRS.load()); sync(); });

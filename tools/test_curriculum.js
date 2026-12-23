@@ -217,6 +217,55 @@ const sideNavOk = lessons.every(l => {
 });
 ok(sideNavOk, 'menu latéral : seulement Mes progrès, Parcours A1 → C2 et Toutes les leçons (pas la liste des leçons)');
 
+console.log('== i18n FR / EN /中文');
+const metaI18n = {};
+['en', 'zh'].forEach(lang => {
+  const p = path.join(PROJ, 'content/i18n/curriculum-' + lang + '.json');
+  metaI18n[lang] = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};
+});
+const curIds = cur.points.map(p => p.id);
+const metaOk = ['en', 'zh'].every(lang => {
+  const m = metaI18n[lang] || {};
+  return Object.keys(cur.categories).every(k => m.categories && m.categories[k]) &&
+    cur.levels.every(lv => m.levels && m.levels[lv] && m.levels[lv].name && m.levels[lv].can) &&
+    curIds.every(id => m.points && m.points[id] && m.points[id].title && m.points[id].summary) &&
+    Object.keys(m.bosses || {}).length === 6 &&
+    Object.keys(m.points || {}).length === curIds.length;
+});
+ok(metaOk, 'catalogue, niveaux, catégories et boss traduits en EN et 中文 (92 points chacun)');
+const explBad = [];
+const explCache = { fr: {}, en: {}, zh: {} };
+const loadExpl = (lang, lv) => {
+  if (!explCache[lang][lv]) {
+    const dir = lang === 'fr' ? 'content/explications' : 'content/explications/' + lang;
+    const p = path.join(PROJ, dir, lv + '.json');
+    explCache[lang][lv] = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};
+  }
+  return explCache[lang][lv];
+};
+cur.points.forEach(pt => {
+  const fr = loadExpl('fr', pt.level)[pt.id] || {};
+  ['en', 'zh'].forEach(lang => {
+    const tr = loadExpl(lang, pt.level)[pt.id];
+    if (!tr || !tr.intro || !Array.isArray(tr.regles) || !tr.regles.length ||
+        !Array.isArray(tr.pieges) || !Array.isArray(tr.exemples) ||
+        tr.regles.length !== (fr.regles || []).length ||
+        tr.exemples.length !== (fr.exemples || []).length ||
+        (!!tr.astuce) !== (!!fr.astuce) ||
+        (!!tr.forme) !== (!!fr.forme) ||
+        (lang === 'zh' && tr.exemples.some(ex => !ex.zh || !ex.fr))) explBad.push(lang + ':' + pt.id);
+  });
+});
+ok(explBad.length === 0, 'explications détaillées traduites en EN et 中文 pour les 92 points' +
+  (explBad.length ? ' — manquants : ' + explBad.slice(0, 5).join(', ') : ''));
+const hasLangSwitch = f => {
+  const h = fs.readFileSync(path.join(PROJ, f), 'utf8');
+  return /data-lang-btn="fr"/.test(h) && /data-lang-btn="en"/.test(h) && /data-lang-btn="zh"/.test(h) &&
+    /src="i18n\.js"/.test(h) && /id="(i18n-data|gp-i18n)"/.test(h);
+};
+ok(hasLangSwitch('parcours.html') && hasLangSwitch('progres.html'),
+  'parcours.html et progres.html : sélecteur FR/EN/中文 + dictionnaire i18n embarqué');
+
 let JSDOM = null;
 try { JSDOM = require('jsdom').JSDOM; } catch (e) {}
 if (JSDOM) {

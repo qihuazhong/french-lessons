@@ -1,0 +1,435 @@
+{
+  "categories": {
+    "temps": "动词：时态与变位",
+    "modes": "语式与情态",
+    "pronoms": "代词",
+    "nom": "名词、限定词与形容词",
+    "prep": "介词与副词",
+    "negation": "否定",
+    "questions": "疑问句",
+    "phrase": "连接思想",
+    "discours": "话语、语域与风格"
+  },
+  "levels": {
+    "A1": {
+      "name": "入门发现",
+      "can": "自我介绍、谈论自己的喜好、提出简单的问题。"
+    },
+    "A2": {
+      "name": "生存交际",
+      "can": "用过去时讲述经历、描述日常生活、制定计划。"
+    },
+    "B1": {
+      "name": "进阶门槛",
+      "can": "连接观点、发表看法、表达遗憾与假设。"
+    },
+    "B2": {
+      "name": "高阶",
+      "can": "有分寸地论证、读懂报刊、灵活变换语域。"
+    },
+    "C1": {
+      "name": "自主运用",
+      "can": "读懂公共话语的言外之意、写出正式的书面法语。"
+    },
+    "C2": {
+      "name": "精通",
+      "can": "领会言外之意、文学风格与各类语言变体。"
+    }
+  },
+  "points": {
+    "nom-genre-nombre": {
+      "title": "名词的性与数",
+      "summary": "常用名词的阳性与阴性、单数与复数。"
+    },
+    "nom-articles": {
+      "title": "定冠词与不定冠词",
+      "summary": "le、la、l'、les 与 un、une、des——以及何时用哪一个。"
+    },
+    "nom-partitifs": {
+      "title": "部分冠词",
+      "summary": "du、de la、de l'、des——以及否定句中的 pas de。"
+    },
+    "nom-adj-accord": {
+      "title": "形容词的配合与位置",
+      "summary": "形容词要与名词配合；放在名词前的形容词（petit、grand、beau……）。"
+    },
+    "nom-possessifs": {
+      "title": "主有形容词与指示形容词",
+      "summary": "mon、ta、leurs…… 与 ce、cet、cette、ces。"
+    },
+    "pronoms-sujets": {
+      "title": "主语人称代词与重读人称代词",
+      "summary": "je、tu、il…… 与 moi、toi、lui……；用 tu 还是 vous？"
+    },
+    "temps-present-er": {
+      "title": "以 -er 结尾动词的现在时",
+      "summary": "parler、aimer、habiter：规则变位。"
+    },
+    "temps-present-irreguliers": {
+      "title": "常用不规则动词的现在时",
+      "summary": "être、avoir、aller、faire、venir、pouvoir、vouloir、prendre。"
+    },
+    "verbe-avoir-expressions": {
+      "title": "与 avoir 及 il y a 相关的表达",
+      "summary": "avoir faim、avoir besoin de、avoir envie de、il y a。"
+    },
+    "temps-pronominaux": {
+      "title": "日常代词式动词",
+      "summary": "se lever、s'appeler、se dépêcher：自反代词。"
+    },
+    "temps-futur-proche": {
+      "title": "最近将来时",
+      "summary": "aller + 动词原形：je vais partir。"
+    },
+    "neg-ne-pas": {
+      "title": "简单否定",
+      "summary": "ne… pas 环绕动词；口语中常省略 ne。"
+    },
+    "questions-intonation": {
+      "title": "用语调提问",
+      "summary": "Tu viens ?——口语中最常用的形式。"
+    },
+    "questions-est-ce-que": {
+      "title": "用 est-ce que 提问",
+      "summary": "Est-ce que + 肯定句：语气中立，永远正确。"
+    },
+    "questions-mots": {
+      "title": "疑问词",
+      "summary": "où、quand、comment、pourquoi、combien、qu'est-ce que、qui。"
+    },
+    "prep-lieux": {
+      "title": "地点介词、城市与国家",
+      "summary": "à Paris、en France、au Japon、aux États-Unis；chez、dans、sur。"
+    },
+    "disc-gouts": {
+      "title": "表达喜好",
+      "summary": "aimer、adorer、détester、préférer + 名词或动词原形；表示喜好程度的动词梯度。"
+    },
+    "temps-passe-compose": {
+      "title": "复合过去时",
+      "summary": "avoir 或 être + 过去分词；与 être 配合。"
+    },
+    "temps-imparfait": {
+      "title": "未完成过去时",
+      "summary": "描述过去、讲述过去的习惯：quand j'étais petit……"
+    },
+    "temps-futur-simple": {
+      "title": "简单将来时",
+      "summary": "计划与预测：je partirai；不规则词根（ser-、aur-、ir-……）。"
+    },
+    "temps-passe-recent": {
+      "title": "最近过去时与正在进行的动作",
+      "summary": "venir de + 动词原形；être en train de + 动词原形。"
+    },
+    "modes-imperatif": {
+      "title": "命令式",
+      "summary": "发出命令、提出建议：viens、faisons、ne t'inquiète pas。"
+    },
+    "modes-cond-politesse": {
+      "title": "礼貌条件式",
+      "summary": "je voudrais、pourriez-vous、j'aimerais。"
+    },
+    "pronoms-cod-coi": {
+      "title": "直接宾语与间接宾语人称代词（COD 与 COI）",
+      "summary": "le、la、les 与 lui、leur：置于动词之前。"
+    },
+    "pronoms-y-lieu": {
+      "title": "y（地点）与 en（数量）",
+      "summary": "J'y vais；j'en veux deux：y 和 en 的初步用法。"
+    },
+    "pronoms-relatifs-simples": {
+      "title": "关系代词 qui、que、où",
+      "summary": "连接两个句子：le film que j'ai vu、la ville où j'habite。"
+    },
+    "neg-adverbes": {
+      "title": "否定：jamais、rien、personne、plus",
+      "summary": "ne… jamais / rien / personne / plus；pas du tout、pas vraiment。"
+    },
+    "questions-inversion": {
+      "title": "用倒装提问",
+      "summary": "Voulez-vous……？Où habite-t-il ?：正式语体。"
+    },
+    "nom-comparatif": {
+      "title": "比较级与最高级",
+      "summary": "plus / moins / aussi… que；le plus；meilleur、mieux。"
+    },
+    "nom-quantite": {
+      "title": "数量表达",
+      "summary": "beaucoup de、un peu de、trop de、assez de、plein de。"
+    },
+    "prep-temps": {
+      "title": "表示时间",
+      "summary": "depuis、il y a、pendant、dans、en + 时长。"
+    },
+    "phrase-cause-simple": {
+      "title": "简单的因果表达",
+      "summary": "parce que、car、comme 与 donc、alors、c'est pour ça que。"
+    },
+    "temps-pc-imparfait": {
+      "title": "复合过去时还是未完成过去时？",
+      "summary": "过去叙述中的动作与背景。"
+    },
+    "temps-plus-que-parfait": {
+      "title": "愈过去时",
+      "summary": "过去的过去：il était déjà parti。"
+    },
+    "temps-present-narration": {
+      "title": "叙述现在时",
+      "summary": "用现在时讲述过去，使叙述更生动。"
+    },
+    "verbe-gerondif": {
+      "title": "副动词",
+      "summary": "en + 现在分词：同时、方式、条件。"
+    },
+    "verbe-passif": {
+      "title": "被动语态",
+      "summary": "être + 过去分词（+ par）：施动者不那么重要时。"
+    },
+    "cond-present": {
+      "title": "条件式现在时",
+      "summary": "假设、可能、建议、未经证实的信息。"
+    },
+    "cond-passe": {
+      "title": "条件式过去时：遗憾与责备",
+      "summary": "j'aurais dû、il aurait pu、on aurait aimé。"
+    },
+    "hypothese-si": {
+      "title": "用 si 表示假设",
+      "summary": "si + 现在时 → 将来时；si + 未完成过去时 → 条件式。"
+    },
+    "mode-subj-il-faut-que": {
+      "title": "虚拟式现在时：il faut que",
+      "summary": "构成；用于 il faut que、vouloir que、pour que 之后。"
+    },
+    "pron-y-en": {
+      "title": "代词 y 与 en",
+      "summary": "替代由 à（y penser）或 de（en parler）引导的补语。"
+    },
+    "pron-doubles": {
+      "title": "双宾语代词",
+      "summary": "Je le lui donne、il m'en parle：代词的人称顺序。"
+    },
+    "pron-relatifs-dont": {
+      "title": "dont、ce qui、ce que",
+      "summary": "Le livre dont je parle；ce qui m'énerve, c'est……"
+    },
+    "pron-possessifs": {
+      "title": "主有代词与指示代词",
+      "summary": "le mien、la tienne 与 celui-ci、celle qui……"
+    },
+    "neg-avancee": {
+      "title": "进阶否定",
+      "summary": "ne… aucun、ne… que、ni… ni、plus… depuis。"
+    },
+    "phrase-but": {
+      "title": "表达目的",
+      "summary": "pour、afin de + 动词原形；pour que、afin que + 虚拟式。"
+    },
+    "phrase-opposition": {
+      "title": "对立：alors que、même si",
+      "summary": "mais、par contre、alors que、tandis que、même si。"
+    },
+    "phrase-temps": {
+      "title": "时间关系连接",
+      "summary": "quand、pendant que、dès que、avant de、après avoir + 过去分词。"
+    },
+    "prep-adverbes-ment": {
+      "title": "以 -ment 结尾的副词",
+      "summary": "构成（vraiment、évidemment）与副词的位置。"
+    },
+    "disc-discours-indirect": {
+      "title": "现在时中的间接引语",
+      "summary": "Il dit que……、il demande si……、il veut savoir ce que……"
+    },
+    "disc-opinion": {
+      "title": "观点动词",
+      "summary": "penser、trouver、croire、estimer、considérer que；否定后用直陈式还是虚拟式。"
+    },
+    "disc-preference": {
+      "title": "偏好与建议",
+      "summary": "il vaut mieux、plutôt que、(mieux) vaut X que Y、préférer。"
+    },
+    "temps-futur-anterieur": {
+      "title": "先将来时",
+      "summary": "Quand j'aurai fini……；对过去的推测。"
+    },
+    "temps-concordance": {
+      "title": "过去时中的间接引语与时态配合",
+      "summary": "Il a dit qu'il viendrait / qu'il était venu。"
+    },
+    "hypothese-si-passe": {
+      "title": "过去的不真实假设",
+      "summary": "si + 愈过去时 → 条件式过去时。"
+    },
+    "mode-subj-expressions": {
+      "title": "虚拟式：必要、怀疑、可能、情感",
+      "summary": "il est possible que、je doute que、bien que、avant que……"
+    },
+    "mode-subj-passe": {
+      "title": "虚拟式过去时",
+      "summary": "Je suis content qu'il soit venu。"
+    },
+    "mod-devoir-probabilite": {
+      "title": "可能性与即将发生",
+      "summary": "表示推测的 devoir（il doit y avoir）、être sur le point de、risquer de。"
+    },
+    "verbe-faire-causatif": {
+      "title": "faire / se faire + 动词原形",
+      "summary": "Faire faire、se faire avoir：使役结构。"
+    },
+    "verbe-participe-present": {
+      "title": "现在分词与动形容词",
+      "summary": "Les étudiants ayant……；convainquant 与 convaincant。"
+    },
+    "pron-relatifs-composes": {
+      "title": "复合关系代词",
+      "summary": "lequel、auquel、duquel、avec lequel、grâce auquel。"
+    },
+    "phrase-cause": {
+      "title": "原因：细微差别",
+      "summary": "puisque、comme、vu que、étant donné que、faute de、sous prétexte que。"
+    },
+    "phrase-consequence": {
+      "title": "结果",
+      "summary": "si bien que、de sorte que、tellement… que、d'où。"
+    },
+    "phrase-concession": {
+      "title": "让步",
+      "summary": "bien que、malgré、alors que、même si、pourtant、quand même。"
+    },
+    "phrase-condition": {
+      "title": "不用 si 的条件表达",
+      "summary": "à condition que、pourvu que、au cas où、à moins que。"
+    },
+    "phrase-mise-en-relief": {
+      "title": "强调结构（mise en relief）",
+      "summary": "c'est… qui / que；ce qui…, c'est；ce que…, c'est。"
+    },
+    "disc-nominalisation": {
+      "title": "名词化",
+      "summary": "把动词变为名词：报刊与标题的文体。"
+    },
+    "disc-nuancer-opinion": {
+      "title": "使观点更有分寸",
+      "summary": "Il me semble que、dans une certaine mesure、pas forcément、a priori。"
+    },
+    "disc-metaphores": {
+      "title": "隐喻与日常比喻表达",
+      "summary": "理解并运用日常语言中的形象说法。"
+    },
+    "disc-nuances-sens": {
+      "title": "近义词与词义辨析",
+      "summary": "remords 与 regrets、amener 与 emmener：辨析相近的词。"
+    },
+    "disc-connecteurs": {
+      "title": "组织篇章",
+      "summary": "d'abord、en outre、cependant、en revanche、en somme。"
+    },
+    "disc-registres": {
+      "title": "语域",
+      "summary": "通俗、常用、正式：识别与选择。"
+    },
+    "temps-passe-simple": {
+      "title": "简单过去时",
+      "summary": "识别并读懂书面叙事所用的时态。"
+    },
+    "temps-participe-compose": {
+      "title": "复合分词",
+      "summary": "ayant fait、étant parti：书面语句中的先时性。"
+    },
+    "nom-accord-participe": {
+      "title": "过去分词的配合：难点",
+      "summary": "直接宾语前置、代词式动词、过去分词 + 动词原形。"
+    },
+    "mode-subj-relatives": {
+      "title": "关系从句中的虚拟式",
+      "summary": "Je cherche quelqu'un qui puisse……；le seul qui sache。"
+    },
+    "neg-expletif": {
+      "title": "赘词 ne（ne explétif）",
+      "summary": "avant qu'il ne parte、à moins qu'il ne pleuve、je crains qu'il ne soit tard。"
+    },
+    "phrase-hypothese-avancee": {
+      "title": "进阶假设表达",
+      "summary": "quand bien même、pour peu que、à supposer que、si tant est que。"
+    },
+    "disc-passif-effacement": {
+      "title": "隐去施动者",
+      "summary": "无施动者的被动句、on、无人称结构：谁在行动，谁被隐藏？"
+    },
+    "disc-modalisation": {
+      "title": "情态化",
+      "summary": "新闻条件式、副词、评价动词：措辞有分寸而不失真实。"
+    },
+    "disc-inversion-stylistique": {
+      "title": "文体倒装",
+      "summary": "Peut-être viendra-t-il；ainsi naquit……；reste à savoir。"
+    },
+    "disc-argumenter": {
+      "title": "构建论证",
+      "summary": "论点、反驳、让步、结论：il est vrai que…… mais。"
+    },
+    "disc-reformuler": {
+      "title": "改写与总结",
+      "summary": "autrement dit、en d'autres termes、bref、en somme。"
+    },
+    "mode-subj-imparfait": {
+      "title": "虚拟式未完成过去时与愈过去时",
+      "summary": "Qu'il fût、qu'il eût été：识别文学体裁中的形式。"
+    },
+    "temps-litteraires": {
+      "title": "先过去时与文学时态",
+      "summary": "Dès qu'il eut fini……；条件式过去时第二形式（eût été）。"
+    },
+    "neg-litteraire": {
+      "title": "文学性否定",
+      "summary": "单用 ne：je ne saurais、je n'ose、il ne cesse de。"
+    },
+    "phrase-ellipse": {
+      "title": "省略与复杂主从结构",
+      "summary": "名词句、插入语，以及娴熟的层层嵌套句式。"
+    },
+    "disc-implicite": {
+      "title": "言外之意、反讽与暗示",
+      "summary": "读懂字里行间：反语、曲言法、委婉语。"
+    },
+    "disc-figures": {
+      "title": "修辞格",
+      "summary": "夸张、矛盾修饰、交错配列、首语重复：识别并运用。"
+    },
+    "disc-variations": {
+      "title": "法语的变体",
+      "summary": "地域、社会与法语区变体；verlan（倒装俚语）与行话。"
+    },
+    "disc-precision-lexicale": {
+      "title": "词汇与习语的精准",
+      "summary": "精准用词、罕见习语与文字游戏。"
+    }
+  },
+  "bosses": {
+    "A1": {
+      "name": "基础之龙",
+      "desc": "一口气喷出连串问题，检验你的基础是否扎实。"
+    },
+    "A2": {
+      "name": "往昔斯芬克斯",
+      "desc": "它的谜题考验过去时、计划与日常生活。"
+    },
+    "B1": {
+      "name": "虚拟式九头蛇",
+      "desc": "需要斩断的假设、遗憾与细微差别。"
+    },
+    "B2": {
+      "name": "论证魔像",
+      "desc": "细节巨兽：论证必须滴水不漏。"
+    },
+    "C1": {
+      "name": "风格凤凰",
+      "desc": "为有鉴赏力的读者准备的风格挑战。"
+    },
+    "C2": {
+      "name": "门槛守护者",
+      "desc": "最终首领将随后续课程登场。"
+    }
+  }
+}

@@ -70,10 +70,12 @@ def lesson_coverage(lessons):
     return cov
 
 
-def load_explanations():
-    """content/explications/<LEVEL>.json → {point id: {intro, regles, forme?, exemples, pieges, astuce?}}"""
+def load_explanations(lang=None):
+    """content/explications/[<lang>/]<LEVEL>.json → {point id: {intro, regles, forme?, exemples, pieges, astuce?}}"""
     out = {}
     d = os.path.join(ROOT, 'content', 'explications')
+    if lang:
+        d = os.path.join(d, lang)
     if not os.path.isdir(d):
         return out
     for name in sorted(os.listdir(d)):
@@ -81,6 +83,19 @@ def load_explanations():
             with open(os.path.join(d, name), encoding='utf-8') as f:
                 out.update(json.load(f))
     return out
+
+
+def load_curriculum_i18n():
+    out = {}
+    for lang in ('en', 'zh'):
+        path = os.path.join(ROOT, 'content', 'i18n', 'curriculum-%s.json' % lang)
+        out[lang] = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    return out
+
+
+def load_ui_dict(name):
+    path = os.path.join(ROOT, 'content', 'i18n', name)
+    return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {'fr': {}, 'en': {}, 'zh': {}}
 
 
 def inline(text):
@@ -149,14 +164,14 @@ def point_html(p, by_id, cov, expl=None):
     if taught:
         links = []
         for entry, lv, g, anchor, title in taught:
-            links.append('<a class="where" href="%s?niveau=%s#%s" title="%s">%s <span>parcours %s</span></a>'
-                         % (esc(entry['file']), lv, anchor, esc(title), esc(entry['nav']), lv.upper()))
-        where = '<div class="study"><span class="lbl">Étudier dans</span>' + ''.join(links) + '</div>'
+            links.append('<a class="where" href="%s?niveau=%s#%s" title="%s">%s <span data-lv="%s">parcours %s</span></a>'
+                         % (esc(entry['file']), lv, anchor, esc(title), esc(entry['nav']), lv, lv.upper()))
+        where = '<div class="study"><span class="lbl" data-i18n="point.studyIn">Étudier dans</span>' + ''.join(links) + '</div>'
     else:
-        where = '<div class="study"><span class="soon">Bientôt — pas encore de leçon</span></div>'
+        where = '<div class="study"><span class="soon" data-i18n="point.soon">Bientôt — pas encore de leçon</span></div>'
     pre = ''
     if p.get('prereq'):
-        pre = '<p class="pre">Avant : ' + ', '.join(
+        pre = '<p class="pre"><span data-i18n="point.before">Avant : </span>' + ', '.join(
             '<a href="#gp-%s">%s</a>' % (q, esc(by_id[q]['title'])) for q in p['prereq']) + '</p>'
     return ('<article class="gp%s" id="gp-%s" data-gp="%s">'
             '<div class="gp-head"><h4>%s</h4><span class="gp-state" hidden></span></div>'
@@ -174,6 +189,31 @@ def build(cur, lessons):
     qcounts = {}
     for q in qbank:
         qcounts[q['lv']] = qcounts.get(q['lv'], 0) + 1
+    cur_i18n = load_curriculum_i18n()
+    ui = load_ui_dict('ui-parcours.json')
+    for lang in ('fr', 'en', 'zh'):
+        table = ui.setdefault(lang, {})
+        if lang == 'fr':
+            for ck, cname in cur['categories'].items():
+                table['cat.' + ck] = cname
+            for lv in cur['levels']:
+                table['level.%s.name' % lv] = LEVEL_INFO[lv][0]
+                table['level.%s.can' % lv] = LEVEL_INFO[lv][2]
+            for lv, b in BOSSES.items():
+                table['boss.%s.name' % lv] = b['name']
+                table['boss.%s.desc' % lv] = b['desc']
+        else:
+            ci = cur_i18n.get(lang, {})
+            for ck in cur['categories']:
+                table['cat.' + ck] = (ci.get('categories') or {}).get(ck) or ui['fr'].get('cat.' + ck, ck)
+            for lv in cur['levels']:
+                lvd = (ci.get('levels') or {}).get(lv) or {}
+                table['level.%s.name' % lv] = lvd.get('name') or ui['fr'].get('level.%s.name' % lv, lv)
+                table['level.%s.can' % lv] = lvd.get('can') or ui['fr'].get('level.%s.can' % lv, '')
+            for lv, b in BOSSES.items():
+                bd = (ci.get('bosses') or {}).get(lv) or {}
+                table['boss.%s.name' % lv] = bd.get('name') or ui['fr'].get('boss.%s.name' % lv, b['name'])
+                table['boss.%s.desc' % lv] = bd.get('desc') or ui['fr'].get('boss.%s.desc' % lv, b['desc'])
 
     nav, sections, levels_meta = [], [], []
     total_cov = 0
@@ -187,24 +227,24 @@ def build(cur, lessons):
         boss['soon'] = qcounts.get(lv, 0) == 0
         levels_meta.append({'id': lv, 'num': wi + 1, 'name': name, 'color': color,
                             'can': can, 'taught': n_cov, 'total': len(pts), 'boss': boss})
-        nav.append('<a href="#niveau-%s" style="--lv:%s"><b>%s</b><small>%s</small></a>'
-                   % (lv.lower(), color, lv, name))
+        nav.append('<a href="#niveau-%s" style="--lv:%s"><b>%s</b><small data-i18n="level.%s.name">%s</small></a>'
+                   % (lv.lower(), color, lv, lv, name))
         groups = []
         for c in cats:
             cp = [p for p in pts if p['cat'] == c]
             if not cp:
                 continue
-            groups.append('<div class="cat"><h3>%s</h3><div class="pts">%s</div></div>'
-                          % (esc(cur['categories'][c]), ''.join(point_html(p, by_id, cov, expl) for p in cp)))
+            groups.append('<div class="cat"><h3 data-i18n="cat.%s">%s</h3><div class="pts">%s</div></div>'
+                          % (c, esc(cur['categories'][c]), ''.join(point_html(p, by_id, cov, expl) for p in cp)))
         sections.append('''<section class="level" id="niveau-%s" style="--lv:%s">
   <div class="level-head">
     <div class="badge">%s</div>
-    <div><span class="world-lbl">Monde %d</span><h2>%s · %s</h2><p>%s</p></div>
-    <div class="count"><b>%d</b> points<br><span>%d étudiés dans une leçon</span><br><span class="lv-medal" hidden>Monde terminé</span></div>
+    <div><span class="world-lbl"><span data-i18n="levels.world">Monde</span> %d</span><h2>%s · <span data-i18n="level.%s.name">%s</span></h2><p data-i18n="level.%s.can">%s</p></div>
+    <div class="count"><b>%d</b> <span data-i18n="levels.points">points</span><br><span><b>%d</b> <span data-i18n="levels.studied">étudiés dans une leçon</span></span><br><span class="lv-medal" hidden data-i18n="levels.worldDone">Monde terminé</span></div>
     <div class="lv-prog" hidden></div>
   </div>
   %s
-</section>''' % (lv.lower(), color, lv, wi + 1, lv, name, esc(can), len(pts), n_cov, '\n  '.join(groups)))
+</section>''' % (lv.lower(), color, lv, wi + 1, lv, lv, name, lv, esc(can), len(pts), n_cov, '\n  '.join(groups)))
 
     data = {
         'map': mastery_map(lessons),
@@ -218,6 +258,12 @@ def build(cur, lessons):
     page = TEMPLATE
     for k, v in {
         '{DATA}': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+        '{GP_I18N}': json.dumps({
+            'ui': ui,
+            'curriculum': {'en': cur_i18n.get('en', {}), 'zh': cur_i18n.get('zh', {})},
+            'explanations': {'en': load_explanations('en'), 'zh': load_explanations('zh')},
+            'vars': {'N': len(cur['points']), 'NCOV': total_cov, 'NLESSONS': len(lessons)},
+        }, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
         '{NAV}': '\n    '.join(nav),
         '{SECTIONS}': '\n'.join(sections),
         '{N}': str(len(cur['points'])),
@@ -237,7 +283,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#16357a">
-<title>Parcours de grammaire A1 → C2</title>
+<title data-i18n="page.title">Parcours de grammaire A1 → C2</title>
 <!-- Generated by tools/build_roadmap.py from content/curriculum.json — do not edit by hand. -->
 <style>
   :root { --bleu: #16357a; --bleu-clair: #e8eefb; --rouge: #e63946; --jaune: #ffc93c; --jaune-fonce: #b37800;
@@ -303,6 +349,14 @@ TEMPLATE = '''<!DOCTYPE html>
   .lvnav .filter:hover { background: #f4f8ff; }
   .lvnav .filter input { accent-color: var(--bleu); width: 15px; height: 15px; cursor: pointer; margin: 0; }
   .lvnav .filter .short { display: none; }
+  .lang-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; background: #fff;
+                 border: 2px solid var(--encre); border-radius: 999px; padding: 2px; box-shadow: 0 2px 0 #c8d4ea; }
+  .lang-switch button { font: inherit; font-family: var(--rond); font-size: .68rem; font-weight: 800;
+                        border: 0; background: transparent; color: #4d5b73; border-radius: 999px;
+                        padding: .16rem .5rem; min-height: 26px; cursor: pointer; line-height: 1.35; }
+  .lang-switch button:hover { background: #eef5ff; color: var(--encre); }
+  .lang-switch button.on { background: var(--bleu); color: #fff; box-shadow: 0 1px 0 #0b214f; }
+  .lang-switch button:focus-visible { outline: 2px solid #5b8def; outline-offset: 2px; }
 
   main { max-width: 1040px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
 
@@ -814,15 +868,15 @@ TEMPLATE = '''<!DOCTYPE html>
 <header>
   <div class="head-inner">
     <div class="head-copy">
-      <p class="kicker">Parcours Aventure · Français avec un tuteur</p>
-      <h1>La grammaire à maîtriser, du A1 au C2</h1>
-      <p>{N} points de grammaire et de discours, niveau par niveau, selon le Cadre européen (CECRL).
+      <p class="kicker" data-i18n="header.kicker">Parcours Aventure · Français avec un tuteur</p>
+      <h1 data-i18n="header.h1">La grammaire à maîtriser, du A1 au C2</h1>
+      <p data-i18n-html="header.intro">{N} points de grammaire et de discours, niveau par niveau, selon le Cadre européen (CECRL).
       Pour chacun : ce qu'il faut savoir, ce qu'il faut voir avant, et la leçon où l'étudier.
       Gagnez de l’XP, débloquez des badges, affrontez les boss des mondes et suivez votre mission suivante.
       <a href="index.html">← Toutes les leçons</a> · <a href="progres.html">Mes progrès</a></p>
     </div>
     <div class="head-bird" aria-hidden="true">
-      <span class="bird-bubble">Prêt pour l’aventure ?</span>
+      <span class="bird-bubble" data-i18n="header.bubble">Prêt pour l’aventure ?</span>
       <svg class="piaf" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
         <ellipse cx="70" cy="126" rx="34" ry="7" fill="#0e2250" opacity=".28"/>
         <path d="M96 94c14 3 24 11 28 24-14 3-28-2-35-12" fill="#2f6fc4" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/>
@@ -837,61 +891,68 @@ TEMPLATE = '''<!DOCTYPE html>
     </div>
   </div>
 </header>
-<nav class="lvnav" aria-label="Niveaux">
+<nav class="lvnav" aria-label="Niveaux" data-i18n-attr="aria-label:lvnav.aria">
   <div class="lvnav-inner">
+    <div class="lang-switch" role="group" aria-label="Langue / Language / 语言">
+      <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+    </div>
     {NAV}
-    <label class="filter"><input type="checkbox" id="onlyCovered"> <span class="long">Seulement les points étudiés dans une leçon</span><span class="short">Avec leçon</span></label>
+    <label class="filter"><input type="checkbox" id="onlyCovered"> <span class="long" data-i18n="nav.onlyCoveredLong">Seulement les points étudiés dans une leçon</span><span class="short" data-i18n="nav.onlyCoveredShort">Avec leçon</span></label>
   </div>
 </nav>
 <main>
-  <section class="game" id="game" hidden aria-label="Votre aventure">
+  <section class="game" id="game" hidden aria-label="Votre aventure" data-i18n-attr="aria-label:game.aria">
     <div class="g-top">
       <div class="g-rank">
-        <div class="g-seal" id="gSeal" aria-hidden="true"><b id="gSealLv">1</b><small>niv.</small></div>
+        <div class="g-seal" id="gSeal" aria-hidden="true"><b id="gSealLv">1</b><small data-i18n="hud.levelShort">niv.</small></div>
         <div class="g-rank-txt">
-          <p class="g-kicker">Votre aventure</p>
+          <p class="g-kicker" data-i18n="hud.kicker">Votre aventure</p>
           <h2 id="gRank">Niveau 1 · Curieux</h2>
           <div class="g-xp-row"><b id="gXp">0 XP</b><span id="gNextRank"></span></div>
           <div class="g-xp-bar" id="gXpWrap" role="progressbar" aria-labelledby="gRank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gXpBar"></i></div>
         </div>
       </div>
-      <div class="g-pills" aria-label="Votre progression en bref">
-        <div class="g-pill"><b id="gPoints">0/0</b><span>points acquis</span></div>
-        <div class="g-pill"><b id="gMastered">0</b><span>maîtrisés</span></div>
-        <div class="g-pill"><b id="gStreak">0 j</b><span>série</span></div>
-        <div class="g-pill"><b id="gBadges">0/0</b><span>badges</span></div>
+      <div class="g-pills" aria-label="Votre progression en bref" data-i18n-attr="aria-label:pills.aria">
+        <div class="g-pill"><b id="gPoints">0/0</b><span data-i18n="hud.points">points acquis</span></div>
+        <div class="g-pill"><b id="gMastered">0</b><span data-i18n="hud.mastered">maîtrisés</span></div>
+        <div class="g-pill"><b id="gStreak">0 j</b><span data-i18n="hud.streak">série</span></div>
+        <div class="g-pill"><b id="gBadges">0/0</b><span data-i18n="hud.badges">badges</span></div>
       </div>
     </div>
-    <div class="g-worlds" id="gWorlds" aria-label="Carte des mondes"></div>
-    <div class="g-card g-bosses-card" id="gBosses" aria-label="Boss des mondes"></div>
+    <div class="g-worlds" id="gWorlds" aria-label="Carte des mondes" data-i18n-attr="aria-label:worlds.aria"></div>
+    <div class="g-card g-bosses-card" id="gBosses" aria-label="Boss des mondes" data-i18n-attr="aria-label:boss.aria"></div>
     <div class="g-mid">
       <div class="g-card g-mission" id="gMission"></div>
       <div class="g-card g-quiz" id="gQuiz"></div>
     </div>
     <div class="g-card g-quests-card">
-      <div class="g-card-head"><h3>Quêtes du jour</h3><span class="g-muted" id="gQuestStreak"></span></div>
+      <div class="g-card-head"><h3 data-i18n="quest.title">Quêtes du jour</h3><span class="g-muted" id="gQuestStreak"></span></div>
       <div class="g-quests" id="gQuests"></div>
     </div>
     <div class="g-card g-badges-card">
-      <div class="g-card-head"><h3>Badges</h3><span class="g-muted" id="gBadgeCount"></span></div>
+      <div class="g-card-head"><h3 data-i18n="badge.title">Badges</h3><span class="g-muted" id="gBadgeCount"></span></div>
       <div class="g-badges" id="gBadgesList"></div>
     </div>
   </section>
   <div class="g-toast" id="gToast" role="status" aria-live="polite" hidden></div>
   <div class="g-confetti" id="gConfetti" aria-hidden="true"></div>
   <div id="me" class="me quiet" hidden aria-live="polite"></div>
-  <p class="intro">{NCOV} points sur {N} sont déjà travaillés dans les {NLESSONS} leçons.
+  <p class="intro" data-i18n-html="intro.summary">{NCOV} points sur {N} sont déjà travaillés dans les {NLESSONS} leçons.
   « Étudier dans » ouvre la leçon au bon parcours et au bon point de grammaire.
   Le niveau indiqué est celui du CECRL : une leçon peut aborder un point plus tôt.</p>
 {SECTIONS}
 </main>
-<footer>
+<footer data-i18n-html="footer.text">
   Inventaire inspiré des référentiels du CECRL pour le français. Ce fichier est généré
   (<code>content/curriculum.json</code> + <code>tools/build_roadmap.py</code>).
 </footer>
 <script type="application/json" id="gp-data">{DATA}</script>
+<script type="application/json" id="gp-i18n">{GP_I18N}</script>
 <script src="config.js"></script>
 <script src="srs.js"></script>
+<script src="i18n.js"></script>
 <script src="parcours.js"></script>
 <script>
 (function () {

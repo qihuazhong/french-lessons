@@ -287,6 +287,18 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   localStorage `fr-salle-jeux-v1`; `arcadeState.filter` resets the active game
   when the lesson filter changes, and `#arcade` targets are excluded from the
   global review keyboard shortcuts. Checked by `tools/test_srs.js`.
+- Multi-language (`i18n.js`, `fr-lang`): `data-i18n` / `data-i18n-html` /
+  `data-i18n-attr="attr:key"` static hooks plus `I18N.t(key, vars)`; `I18N.init(dict,
+  onChange, baseVars)` applies the stored/query language and calls `onChange` on later
+  switches. `parcours.html` embeds `#gp-i18n` (`ui`, `curriculum` EN/中文, `explanations`
+  EN/中文, `vars`) and re-renders point titles/summaries, prerequisite links and
+  `.gp-more` explanations client-side from `content/explications/<lang>/<LEVEL>.json`
+  (FR DOM is cached and restored on switch back). `progres.html` embeds `#i18n-data`
+  (`content/i18n/ui-progres.json`) and re-renders all dynamic sections including the
+  active arcade game. Adding a curriculum point or UI string requires updating both
+  `ui-*.json` dictionaries (FR/EN/中文) and the `curriculum-{en,zh}.json` metadata;
+  `tools/test_curriculum.js` checks all 92 explanations exist in both languages, and
+  `tools/test_srs.js` drives the switch in jsdom.
 - `parcours.html` game layer: pure helpers exported on `window.Parcours`
   (`rankOf`, `gameStats`, `badgesOf`, `bossProgress`, `bossPool`, `RANKS`,
   `XP_BY_STATE`); ranking/XP/badges/world progress are derived from

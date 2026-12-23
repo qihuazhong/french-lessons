@@ -1,0 +1,290 @@
+{
+  "mode-subj-imparfait": {
+    "intro": "The imperfect and pluperfect subjunctive belong to literary French. They are found in classic novels, certain essays and, occasionally, in formal journalism: above all, you need to be able to **recognise** them.",
+    "regles": [
+      "In the **literary sequence of tenses**, when the main verb is in the past, the subordinate clause takes the imperfect subjunctive (simultaneity) or the pluperfect subjunctive (anteriority): « Il fallait qu'il **partît** » ; « Je doutais qu'elle **eût compris** ».",
+      "In everyday French, they are replaced by the **present** and **past** subjunctive: « Il fallait qu'il parte. »",
+      "Only the **3rd person singular** (qu'il fût, qu'il eût, qu'elle vînt) remains alive in formal writing, notably in fixed expressions: **fût-ce** (even if it was), **ne fût-ce que** (if only), **eût-il** (even if he had).",
+      "Active use: reserve for very formal writing and the 3rd person singular; the other persons (que nous chantassions) now sound precious, even comic."
+    ],
+    "forme": [
+      "imperfect subjunctive = stem of the past historic + -sse, -sses, -ât / -ît / -ût, -ssions, -ssiez, -ssent",
+      "qu'il chantât, qu'il finît, qu'il prît, qu'il fût, qu'il eût, qu'il vînt",
+      "pluperfect subjunctive = qu'il eût / qu'il fût + past participle (qu'il eût dit, qu'il fût venu)"
+    ],
+    "exemples": [
+      {
+        "fr": "Elle exigea qu'on lui rendît sa lettre sur-le-champ.",
+        "en": "She demanded that her letter be returned to her at once."
+      },
+      {
+        "fr": "Bien qu'il eût tout préparé, rien ne se passa comme prévu.",
+        "en": "Although he had prepared everything, nothing went as planned."
+      },
+      {
+        "fr": "Il refusa de céder, ne fût-ce qu'un instant.",
+        "en": "He refused to give in, even for a moment."
+      },
+      {
+        "fr": "Il fallait qu'une décision fût prise avant l'hiver.",
+        "en": "A decision had to be made before winter."
+      }
+    ],
+    "pieges": [
+      "Do not confuse **il fut** (past historic, indicative) with **qu'il fût** (imperfect subjunctive): only the circumflex distinguishes them. Likewise **il chanta** / **qu'il chantât**.",
+      "Do not use these forms in everyday speech: ~~Je voulais que vous vinssiez~~ → Je voulais que vous **veniez**."
+    ],
+    "astuce": "In a text, a final -ât, -ît or -ût after « que » almost always signals an imperfect subjunctive: mentally translate it as the present subjunctive."
+  },
+  "temps-litteraires": {
+    "intro": "The past anterior and the second form of the past conditional complete the system of literary tenses. They are mainly to be **recognised** in narratives in the past historic and in formal prose.",
+    "regles": [
+      "The **past anterior** (eut fini, fut parti) expresses an action completed **just before** another in the past historic, especially after **dès que, lorsque, quand, aussitôt que, après que, à peine… que**.",
+      "It is formed with the auxiliary in the **past historic** + past participle, and follows the same rules of auxiliary and agreement as the passé composé.",
+      "The **second form of the past conditional** has the same form as the pluperfect subjunctive: « Il **eût été** préférable » = it would have been preferable.",
+      "In literary hypotheses, it can appear in both clauses: « S'il l'**eût su**, il **fût venu** » = if he had known, he would have come.",
+      "Active use: the past anterior in a narrative written in the past historic; the fixed formula **il eût été + adjective** in very formal writing. Elsewhere, recognition only."
+    ],
+    "forme": [
+      "past anterior: eus, eus, eut, eûmes, eûtes, eurent + past participle",
+      "or: fus, fus, fut, fûmes, fûtes, furent + past participle (with agreement)",
+      "second form of the past conditional: eût / fût + past participle"
+    ],
+    "exemples": [
+      {
+        "fr": "Dès qu'il eut terminé son discours, la salle se leva pour l'applaudir.",
+        "en": "As soon as he had finished his speech, the audience rose to applaud him."
+      },
+      {
+        "fr": "Lorsqu'elle fut sortie, ils restèrent un long moment silencieux.",
+        "en": "Once she had left, they remained silent for a long time."
+      },
+      {
+        "fr": "Il eût été plus sage d'attendre les résultats de l'enquête.",
+        "en": "It would have been wiser to wait for the results of the inquiry."
+      },
+      {
+        "fr": "Qui l'eût cru ?",
+        "en": "Who would have thought it?"
+      }
+    ],
+    "pieges": [
+      "**Il eut** (past anterior, indicative, no accent) ≠ **il eût** (second form of the conditional or subjunctive, with accent): ~~Dès qu'il eût fini~~ → dès qu'il **eut** fini.",
+      "**Après que** is constructed with the indicative: ~~après qu'il eût fini~~ (faulty subjunctive) → après qu'il **eut** fini (past anterior)."
+    ],
+    "astuce": "In a narrative in the past historic, the past anterior plays the role that the pluperfect plays in relation to the passé composé: it marks the step immediately preceding."
+  },
+  "neg-litteraire": {
+    "intro": "In formal French, certain verbs and constructions are content with **ne** alone, without pas, to express a genuine negation. It is a strong marker of the written and literary register.",
+    "regles": [
+      "With **cesser, oser, pouvoir, savoir** followed by an infinitive, pas can be dropped: « Il **ne cesse de** pleuvoir », « Je **n'ose** le croire », « Je **ne puis** accepter ».",
+      "**Je ne saurais** + infinitive = I cannot (a formula of politeness or emphasis): « Je ne saurais vous dire à quel point je regrette. »",
+      "In fixed expressions: **si je ne me trompe**, **qu'à cela ne tienne**, **n'importe**, **il n'est pas de** + noun (= there is no), and after **il y a / voilà / depuis** + duration with a compound tense: « Il y a des années que je ne l'ai vu. »",
+      "**Formal or literary** register: je ne saurais, je n'ose, il ne cesse de are to be **used actively** in writing and formal speech; the other constructions are mainly to be **recognised**."
+    ],
+    "forme": [
+      "ne + cesser / oser / pouvoir / savoir + infinitive",
+      "je ne saurais + infinitive = I cannot",
+      "il y a / voilà + duration + que + ne + compound tense"
+    ],
+    "exemples": [
+      {
+        "fr": "Le chômage ne cesse d'augmenter depuis le début de l'année.",
+        "en": "Unemployment has been rising steadily since the start of the year."
+      },
+      {
+        "fr": "Je ne saurais trop vous recommander la prudence.",
+        "en": "I cannot recommend caution to you strongly enough."
+      },
+      {
+        "fr": "Elle n'osait lever les yeux vers lui.",
+        "en": "She did not dare raise her eyes to him."
+      },
+      {
+        "fr": "Si je ne me trompe, la séance devait commencer à dix heures.",
+        "en": "If I'm not mistaken, the session was supposed to start at ten."
+      }
+    ],
+    "pieges": [
+      "**Je ne saurais** does not mean « je ne saurais pas » in the sense of ignorance: it means « I cannot »: « Je ne saurais accepter » = I cannot accept.",
+      "Do not generalise: with other verbs, pas remains obligatory: ~~Je ne veux le faire~~ → je ne veux **pas** le faire."
+    ]
+  },
+  "phrase-ellipse": {
+    "intro": "Ellipsis removes what the context makes obvious; complex subordination nests several levels of clauses. Mastering both allows dense, rhythmic writing, typical of journalism and the essay.",
+    "regles": [
+      "**Nominal sentence**: with no conjugated verb, common in headlines, notes and journalistic style: « Grève à la RATP : trafic très perturbé. »",
+      "**Ellipsis of the verb** in coordination or comparison: « L'un réclame la réforme, l'autre son abandon. » The implied verb must be the same.",
+      "**Participial clause** (with its own subject): « Le dîner terminé, chacun rentra chez soi. » ; **detached apposition**: « Ancien ministre, il connaît bien le dossier. »",
+      "**Parenthetical insertions** and **embedding**: a relative clause can be inserted into a complement clause, a parenthetical into a subordinate clause, provided the sentence remains readable and each element clearly attaches to the right term.",
+      "**Formal written and journalistic** register: to **produce actively**, rereading to check the attachments."
+    ],
+    "forme": [
+      "noun + complement (+ : + noun): nominal sentence",
+      "subject A + verb + complement, subject B + complement (verb implied)",
+      "noun + past participle, main clause (participial clause)"
+    ],
+    "exemples": [
+      {
+        "fr": "Hausse record des prix de l'énergie : les ménages inquiets.",
+        "en": "Record rise in energy prices: households worried."
+      },
+      {
+        "fr": "Les uns y voient une chance, les autres une menace.",
+        "en": "Some see it as an opportunity, others as a threat."
+      },
+      {
+        "fr": "Les résultats connus, le ministre a présenté sa démission.",
+        "en": "Once the results were known, the minister tendered his resignation."
+      },
+      {
+        "fr": "Le rapport, dont les conclusions, affirme-t-on au ministère, seraient accablantes, sera publié lundi.",
+        "en": "The report, whose conclusions are said at the ministry to be damning, will be published on Monday."
+      }
+    ],
+    "pieges": [
+      "Misattached apposition: ~~Ancien ministre, son livre fait scandale~~ (is the book the former minister?) → Ancien ministre, **il** publie un livre qui fait scandale.",
+      "In the parenthetical, inversion is obligatory: ~~« Je refuse », il a dit~~ → « Je refuse », **a-t-il dit**.",
+      "Ellipsis requires the same verb: ~~Il aime le cinéma, elle à la montagne~~ → elle **préfère aller** à la montagne."
+    ]
+  },
+  "disc-implicite": {
+    "intro": "A large part of meaning is not stated: it is presupposed, implied or said through the opposite. At C2 level, you need to **spot** these devices in the press, conversation and literature, and know how to **use** them in moderation.",
+    "regles": [
+      "**Presupposition**: information taken for granted by the sentence. « Il a arrêté de fumer » presupposes that he used to smoke. **Implicature**: what the listener must infer from the situation (« Il fait froid ici » = close the window).",
+      "**Antiphrase** (irony): saying the opposite of what one thinks, signalled by context, intonation or quotation marks: « Bravo, quelle organisation ! » in the face of a fiasco.",
+      "**Litotes**: saying less to suggest more: « Ce n'est pas mauvais » = it's very good; « Il n'est pas bête » = he is intelligent.",
+      "**Euphemism**: softening an unpleasant reality: « Il nous a quittés » (he has passed away), « un plan social » (redundancies), « un demandeur d'emploi » (an unemployed person).",
+      "Litotes and euphemism are very common in speech: to **use actively**; written irony is to be handled with care, as it can be misunderstood."
+    ],
+    "forme": [
+      "litotes: ne… pas + opposite (pas mal, pas bête, pas inutile)",
+      "antiphrase: apparent praise + context of failure"
+    ],
+    "exemples": [
+      {
+        "fr": "Ce n'était pas la meilleure idée du siècle.",
+        "en": "It wasn't exactly the best idea of the century."
+      },
+      {
+        "fr": "Merci pour ton aide, vraiment, je ne sais pas ce que j'aurais fait sans toi.",
+        "en": "Thanks for your help, really, I don't know what I'd have done without you. (said ironically to someone who did nothing)"
+      },
+      {
+        "fr": "L'entreprise a annoncé une « réorganisation de ses effectifs ».",
+        "en": "The company announced a restructuring of its workforce (i.e. job cuts)."
+      },
+      {
+        "fr": "Même le président a fini par reconnaître ses erreurs.",
+        "en": "Even the president ended up admitting his mistakes."
+      }
+    ],
+    "pieges": [
+      "Do not take litotes literally: « **pas mal** » = quite good, « **pas terrible** » = mediocre, « **pas évident** » = difficult.",
+      "Presuppositions are hard to challenge: answering « non » to « Avez-vous cessé de tricher ? » confirms that one was cheating. You have to reject the question itself."
+    ]
+  },
+  "disc-figures": {
+    "intro": "Figures of speech give force and relief to discourse. At C2 level, you need to **identify** them in a literary or political text and know how to **use** a few of them, sparingly, in an essay or a speech.",
+    "regles": [
+      "**Hyperbole**: expressive exaggeration (« Je te l'ai dit mille fois »). **Oxymoron**: two contradictory terms brought together in the same phrase (« un silence assourdissant »).",
+      "**Antithesis**: opposition of two ideas in the sentence (« Il était riche de promesses, pauvre de résultats »). The oxymoron is an antithesis compressed into a single phrase.",
+      "**Chiasmus**: crossed structure A-B / B-A (« Il faut travailler pour vivre, et non vivre pour travailler »). **Anaphora**: repetition of the same word at the beginning of successive sentences or lines.",
+      "Other useful figures: **gradation** (progression in intensity), **metonymy** (« boire un verre », « l'Élysée a réagi »), **personification**, **preterition** (saying that one will not say).",
+      "Register: **literary, oratorical and journalistic**; in writing, one well-placed figure is worth more than an accumulation."
+    ],
+    "forme": [
+      "chiasmus: A B / B A",
+      "anaphora: X…, X…, X…",
+      "oxymoron: noun + contradictory adjective"
+    ],
+    "exemples": [
+      {
+        "fr": "Nous voulons une école qui instruit, une école qui protège, une école qui libère.",
+        "en": "We want a school that educates, a school that protects, a school that sets free."
+      },
+      {
+        "fr": "Cette ville morte grouille pourtant d'une vie secrète.",
+        "en": "This dead town nevertheless teems with a secret life."
+      },
+      {
+        "fr": "Je ne parlerai pas de ses mensonges, ni de ses promesses oubliées.",
+        "en": "I will not mention his lies, nor his forgotten promises."
+      },
+      {
+        "fr": "Matignon a démenti l'information dans la soirée.",
+        "en": "The Prime Minister's office denied the report in the evening."
+      }
+    ],
+    "pieges": [
+      "Do not confuse **oxymoron** (contradiction within a single phrase: « une douce violence ») and **antithesis** (opposition between two parts of the sentence).",
+      "**Anaphora** has two meanings: in rhetoric, repetition at the beginning of a sentence; in grammar, a pronoun that refers back to an already mentioned word. Specify the context."
+    ],
+    "astuce": "To analyse a figure, name it, then always explain its **effect**: insistence, surprise, irony, emotion. The name alone is not enough."
+  },
+  "disc-variations": {
+    "intro": "French varies according to region, social background and situation. At C2 level, you need to **understand** these varieties (Belgium, Switzerland, Quebec, Africa, slang, verlan) and know how to **adapt** your own register without clumsy imitation.",
+    "regles": [
+      "**Geographical variation**: in Belgium and Switzerland, **septante** (70) and **nonante** (90); **huitante** (80) in part of French-speaking Switzerland. In Belgium, Switzerland and Quebec, **déjeuner, dîner, souper** often mean breakfast, lunch and dinner respectively.",
+      "In **Quebec**: **courriel** (email), **magasiner** (to go shopping), **char** (car, informal), **blonde** (girlfriend). These words are perfectly normal in their context.",
+      "**Slang** and **informal language**: fric (money), bagnole (car), boulot (work), flic (policeman), bouquin (book).",
+      "**Verlan**: inversion of syllables, especially among young people: **meuf** (femme), **relou** (lourd), **chelou** (louche), **vénère** (énervé), **ouf** (fou).",
+      "Usage: to **recognise** widely; to **use** only if you master the context and register. In formal writing, stay with the standard."
+    ],
+    "exemples": [
+      {
+        "fr": "En Belgique, on vous dira que le film commence à vingt heures et dure nonante minutes.",
+        "en": "In Belgium, people will tell you the film starts at 8 p.m. and lasts ninety minutes."
+      },
+      {
+        "fr": "On va magasiner samedi, tu viens avec nous ?",
+        "en": "We're going shopping on Saturday, are you coming with us? (Quebec)"
+      },
+      {
+        "fr": "Il est trop relou, ce mec, il me prend la tête depuis ce matin.",
+        "en": "This guy is so annoying, he's been bugging me since this morning."
+      },
+      {
+        "fr": "J'ai pas un rond, je peux pas me payer une nouvelle bagnole.",
+        "en": "I'm broke, I can't afford a new car."
+      }
+    ],
+    "pieges": [
+      "Do not mix registers: ~~Monsieur le directeur, ce projet est vraiment chelou~~ → ce projet **me semble étrange**.",
+      "Watch out for regional false friends: a meeting for « dîner » in Montreal or Brussels will often take place **at midday**."
+    ],
+    "astuce": "To learn verlan, reverse the original word: « relou » comes from « lourd », « chelou » from « louche »."
+  },
+  "disc-precision-lexicale": {
+    "intro": "At C2 level, the quality of a text depends on the **right word**: replacing all-purpose terms, avoiding paronyms, mastering rare idiomatic expressions and perceiving wordplay. It is a work of writing and rereading.",
+    "regles": [
+      "Replace **all-purpose verbs** (faire, dire, mettre, avoir, il y a) with a precise verb: faire un effort → **fournir** un effort; dire → **affirmer, soutenir, admettre, prétendre** (the last implies doubt).",
+      "Distinguish **paronyms**: éminent / imminent, conjecture (hypothesis) / conjoncture (situation), perpétrer (commit) / perpétuer (make last), infraction / effraction, prodige / prodigue.",
+      "Use **idiomatic expressions** with their exact meaning and register: **avoir maille à partir avec** (to have a dispute with), **ménager la chèvre et le chou** (to try to please everyone), **tomber de Charybde en Scylla** (to go from bad to worse).",
+      "Spot **wordplay** (puns, double meanings) in newspaper headlines and slogans: they rely on homophony or polysemy.",
+      "Register: **formal** for most of these rare expressions; to **use actively**, but naturally, without overloading the text."
+    ],
+    "exemples": [
+      {
+        "fr": "Le gouvernement a longtemps ménagé la chèvre et le chou avant de trancher.",
+        "en": "The government long tried to please everyone before making a decision."
+      },
+      {
+        "fr": "Les cambrioleurs sont entrés par effraction et ont commis plusieurs infractions.",
+        "en": "The burglars broke in and committed several offences."
+      },
+      {
+        "fr": "Dans la conjoncture actuelle, toute prévision relève de la conjecture.",
+        "en": "In the current economic situation, any forecast is mere guesswork."
+      },
+      {
+        "fr": "Le maire a eu maille à partir avec les commerçants du centre-ville.",
+        "en": "The mayor clashed with the town-centre shopkeepers."
+      }
+    ],
+    "pieges": [
+      "~~Un attentat a été perpétué~~ → un attentat a été **perpétré** (perpétuer = to make last).",
+      "~~Un magasin bien achalandé~~ in the sense of « well stocked » is criticised by the norm: originally, **achalandé** means « which has many customers ». Say un magasin **bien approvisionné**."
+    ]
+  }
+}

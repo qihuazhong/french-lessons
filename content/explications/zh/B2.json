@@ -1,0 +1,888 @@
+{
+ "temps-futur-anterieur": {
+  "intro": "先将来时表示在将来某一特定时刻已经完成的动作，或发生在另一个将来动作之前的动作。它也可以用来对过去的既成事实作出推测。",
+  "regles": [
+   "构成：**avoir** 或 **être** 的简单将来时 + 过去分词，助动词的选择和性数配合规则与复合过去时相同。",
+   "表示将来时的先后关系：在 **quand, lorsque, dès que, aussitôt que, une fois que, après que** 之后，用先将来时表示先于将来主句动作完成的动作。",
+   "在某一期限前完成的动作：**d'ici / avant / dans** + 日期 + 先将来时（« D'ici juin, j'aurai terminé ma thèse »，意为“到六月我就写完论文了”）。",
+   "对过去的推测（口语和常见书面语）：« Il n'est pas là ? Il aura raté son train. » = 他大概没赶上火车。",
+   "事后的总结评价，尤其常见于报刊：« Ce gouvernement n'aura duré que six mois. »（这届政府只维持了六个月。）"
+  ],
+  "forme": [
+   "j'**aurai fini**, tu **auras fini**, il **aura fini**…",
+   "je **serai parti(e)**, nous **serons parti(e)s**…",
+   "**quand / dès que** + 先将来时 → 简单将来时"
+  ],
+  "exemples": [
+   {
+    "fr": "Dès que tu auras reçu le contrat, envoie-le-moi signé.",
+    "en": "As soon as you've received the contract, send it back to me signed.",
+    "zh": "你收到合同后，请签好字马上寄给我。"
+   },
+   {
+    "fr": "D'ici la fin de l'année, nous aurons rénové toutes les salles.",
+    "en": "By the end of the year, we will have renovated all the rooms.",
+    "zh": "到今年年底，我们将把所有房间都翻修完毕。"
+   },
+   {
+    "fr": "Elle ne répond pas : elle aura oublié son téléphone au bureau.",
+    "en": "She's not answering: she must have left her phone at the office.",
+    "zh": "她不接电话：大概是又把手机忘在办公室了。"
+   },
+   {
+    "fr": "Une fois que les enfants seront couchés, on pourra parler tranquillement.",
+    "en": "Once the kids are in bed, we'll be able to talk in peace.",
+    "zh": "等孩子们上床睡觉后，我们就能安安静静地聊了。"
+   }
+  ],
+  "pieges": [
+   "~~Quand j'ai fini, je t'appellerai.~~ → **Quand j'aurai fini, je t'appellerai.**（与英语不同，法语从句中也要体现将来时间。）",
+   "~~Dès que je finirai, je partirai.~~ 并不算错，但如果动作需要先完成，最好用 **dès que j'aurai fini**。"
+  ],
+  "astuce": "如果英语用 “will have done” 或 “once I've done” 谈论将来，就想到先将来时。"
+ },
+ "temps-concordance": {
+  "intro": "当我们在过去时态中转述别人的话或想法（« il a dit que… »）时，转述从句中的时态要相应向过去推移。这就是时态配合，在书面语和一切叙述中都是必不可少的。",
+  "regles": [
+   "如果引导动词是现在时或将来时（il dit, il dira），时态不变。",
+   "如果引导动词是过去时（il a dit, il disait, il avait dit），现在时变为**未完成过去时**，复合过去时变为**愈过去时**，简单将来时变为**条件式现在时**，先将来时变为**条件式过去时**。",
+   "未完成过去时、愈过去时、条件式和虚拟式不变。",
+   "命令式变为 **de + 不定式**：« Viens ! » → Il m'a dit **de venir**。",
+   "时间和地点指示语也要相应调整：aujourd'hui → **ce jour-là**，demain → **le lendemain**，hier → **la veille**，ici → **là**，la semaine prochaine → **la semaine suivante**。"
+  ],
+  "forme": [
+   "« Je suis malade. » → il a dit qu'il **était** malade",
+   "« J'ai fini. » → qu'il **avait fini**",
+   "« Je viendrai. » → qu'il **viendrait**",
+   "« J'aurai fini lundi. » → qu'il **aurait fini** le lundi"
+  ],
+  "exemples": [
+   {
+    "fr": "La ministre a affirmé que la réforme entrerait en vigueur le mois suivant.",
+    "en": "The minister stated that the reform would come into effect the following month.",
+    "zh": "部长表示，这项改革将于下个月生效。"
+   },
+   {
+    "fr": "Il m'a expliqué qu'il avait perdu ses clés la veille.",
+    "en": "He explained to me that he had lost his keys the day before.",
+    "zh": "他向我解释说，他前一天把钥匙弄丢了。"
+   },
+   {
+    "fr": "Je pensais que tu aurais terminé avant midi.",
+    "en": "I thought you would have finished before noon.",
+    "zh": "我原以为你中午之前就能完成。"
+   },
+   {
+    "fr": "Elle nous a demandé de ne pas faire de bruit.",
+    "en": "She asked us not to make any noise.",
+    "zh": "她让我们不要弄出声音。"
+   }
+  ],
+  "pieges": [
+   "~~Il a dit qu'il viendra demain.~~ → **Il a dit qu'il viendrait le lendemain.**（口语中，如果“明天”对说话人来说仍未到来，可以说 « qu'il viendra demain »。）",
+   "~~Il m'a dit que je viens.~~ → **Il m'a dit de venir.**（转述命令用 de + 不定式。）"
+  ],
+  "astuce": "如果转述的事实仍然成立，现在时依然可以使用：« Il m'a dit que la Terre est ronde. »"
+ },
+ "hypothese-si-passe": {
+  "intro": "过去非真实假设用来想象：如果当时情况不同，会发生什么。它可以表达遗憾、责备，或者对历史作另一种设想。",
+  "regles": [
+   "基本结构：**si + 愈过去时**，主句用**条件式过去时**。两个事实都发生在过去，而且实际上并未发生。",
+   "**si** 之后绝不能用条件式：条件式只能用在主句中。",
+   "混合假设，现在的结果：**si + 愈过去时 → 条件式现在时**（« Si j'avais accepté ce poste, je vivrais à Lyon »）。",
+   "混合假设，永久的条件：**si + 未完成过去时 → 条件式过去时**（« Si j'étais plus prudent, je n'aurais pas eu cet accident »）。",
+   "在正式文体中也会见到虚拟式愈过去时（« S'il eût su… »），只需能够辨认即可。"
+  ],
+  "forme": [
+   "**si** + avais / étais + 过去分词 → **aurais / serais** + 过去分词",
+   "**si** + 愈过去时 → 条件式现在时（现在的后果）"
+  ],
+  "exemples": [
+   {
+    "fr": "Si j'avais su, je ne serais pas venu.",
+    "en": "If I had known, I wouldn't have come.",
+    "zh": "我要是早知道，就不会来了。"
+   },
+   {
+    "fr": "Si le gouvernement avait agi plus tôt, la crise aurait pu être évitée.",
+    "en": "If the government had acted sooner, the crisis could have been avoided.",
+    "zh": "如果政府早一点采取行动，这场危机本来是可以避免的。"
+   },
+   {
+    "fr": "Si tu m'avais prévenu, je t'aurais attendu.",
+    "en": "If you had told me, I would have waited for you.",
+    "zh": "你要是告诉我就好了，我会等你的。"
+   },
+   {
+    "fr": "Si elle n'avait pas raté ce train, elle ne serait pas là aujourd'hui.",
+    "en": "If she hadn't missed that train, she wouldn't be here today.",
+    "zh": "如果她没误那班火车，今天就不会在这里了。"
+   }
+  ],
+  "pieges": [
+   "~~Si j'aurais su, …~~ → **Si j'avais su, …**（口语中很常见，但不正确）。",
+   "~~Si tu m'avais appelé, je viendrais hier.~~ → **je serais venu hier**：过去的结果要用条件式过去时。"
+  ],
+  "astuce": "如果不用 « si » 来表达遗憾，可以用 **j'aurais dû / j'aurais pu / j'aurais aimé** + 不定式。"
+ },
+ "mode-subj-expressions": {
+  "intro": "除了 « il faut que » 以外，只要所谈的事实是被设想而非被肯定，就要用虚拟式：必要性、怀疑、可能性、情感，以及某些连词之后。",
+  "regles": [
+   "必要性与意愿：**il faut que, il est nécessaire / indispensable que, je veux que, j'exige que**。",
+   "怀疑与可能性：**je doute que, il est possible que, il se peut que, il y a une probabilité pour que**；书面语中还有 **je ne pense pas / ne crois pas que** 和 **penses-tu que ?**。",
+   "情感与评价：**je suis content / déçu que, j'ai peur que, je regrette que, il est dommage / normal que**。",
+   "连词：**bien que, pour que, avant que, à moins que, sans que, à condition que, jusqu'à ce que**。",
+   "如果前后两部分主语相同，则改用不定式：~~je suis content que je vienne~~ → **je suis content de venir**。"
+  ],
+  "forme": [
+   "虚拟式：il est possible que / je doute que / bien que / avant que",
+   "直陈式：il est probable que / je pense que / j'espère que / après que"
+  ],
+  "exemples": [
+   {
+    "fr": "Il est possible que le projet soit reporté à l'année prochaine.",
+    "en": "It's possible the project will be postponed until next year.",
+    "zh": "这个项目有可能推迟到明年。"
+   },
+   {
+    "fr": "Je doute qu'ils puissent tenir les délais.",
+    "en": "I doubt they'll be able to meet the deadlines.",
+    "zh": "我怀疑他们能否按时完成。"
+   },
+   {
+    "fr": "Je ne pense pas que ce soit une bonne idée.",
+    "en": "I don't think it's a good idea.",
+    "zh": "我不认为这是个好主意。"
+   },
+   {
+    "fr": "Partons avant qu'il fasse nuit.",
+    "en": "Let's leave before it gets dark.",
+    "zh": "趁天还没黑，我们走吧。"
+   },
+   {
+    "fr": "On regrette que la réunion n'ait pas eu lieu.",
+    "en": "We regret that the meeting didn't take place.",
+    "zh": "很遗憾会议没有举行。"
+   }
+  ],
+  "pieges": [
+   "Il est probable qu'il vienne → 规范用法更倾向于 **il est probable qu'il viendra**：可能性很大时用直陈式，仅仅表示“有可能”时用虚拟式（« il est possible qu'il vienne »）。",
+   "~~Après qu'il soit parti~~ → **après qu'il est parti**（规范用法用直陈式；虚拟式虽很流行，但常受批评）。",
+   "~~J'espère qu'il vienne.~~ → **J'espère qu'il viendra.**"
+  ],
+  "astuce": "在 **avant que** 和 **à moins que** 之后，正式书面语常加一个不含否定意义的赘词 « ne »：« avant qu'il ne soit trop tard »。"
+ },
+ "mode-subj-passe": {
+  "intro": "虚拟式过去时的使用语境与虚拟式现在时相同，但用于已经完成、先于主句动词或某一参照时刻发生的动作。",
+  "regles": [
+   "构成：**avoir** 或 **être** 的虚拟式现在时 + 过去分词（que j'**aie fini**，qu'elle **soit partie**）。",
+   "表示先时性：该事实在主句动词发生之时已经完成（« Je suis ravi que vous **soyez venus** »）。",
+   "也可以表示将来某一时刻前已经完成：« Il faut que tu **aies rendu** ton dossier avant vendredi. »",
+   "主句动词的时态不影响选择：根据时间的先后关系选择现在时或过去时，而不是根据时态配合。",
+   "主语相同时，使用不定式过去时（« Je suis content **d'avoir réussi** »）。"
+  ],
+  "forme": [
+   "que j'**aie** / tu **aies** / il **ait** / nous **ayons** / vous **ayez** / ils **aient** + 过去分词",
+   "que je **sois** / tu **sois** / il **soit** / nous **soyons** / vous **soyez** / ils **soient** + 过去分词"
+  ],
+  "exemples": [
+   {
+    "fr": "Je suis content qu'il soit venu à la fête.",
+    "en": "I'm glad he came to the party.",
+    "zh": "我很高兴他来参加了聚会。"
+   },
+   {
+    "fr": "Il est dommage que vous n'ayez pas pu assister à la conférence.",
+    "en": "It's a pity you weren't able to attend the conference.",
+    "zh": "很遗憾您没能参加这场讲座。"
+   },
+   {
+    "fr": "Bien qu'elle ait beaucoup travaillé, elle a échoué à l'examen.",
+    "en": "Although she worked hard, she failed the exam.",
+    "zh": "尽管她学习很努力，考试还是没有通过。"
+   },
+   {
+    "fr": "Il y a une forte probabilité pour que l'incendie ait été provoqué.",
+    "en": "It is highly likely that the fire was started deliberately.",
+    "zh": "这场火灾很可能是人为引起的。"
+   }
+  ],
+  "pieges": [
+   "~~Je suis désolé que tu as attendu.~~ → **Je suis désolé que tu aies attendu.**",
+   "~~Je ne crois pas qu'il est venu.~~ → **Je ne crois pas qu'il soit venu.**",
+   "~~qu'il aie~~ → **qu'il ait**（第三人称单数不加 -e）。"
+  ]
+ },
+ "mod-devoir-probabilite": {
+  "intro": "要表达某件事很可能发生或即将发生，法语更常用动词短语而不是副词：表示推测的 devoir、être sur le point de、risquer de。",
+  "regles": [
+   "**devoir + 不定式**可以表达很大的可能性：« Il doit y avoir une erreur » = 肯定哪里出错了。是表示推测还是表示义务，只能靠语境区分。",
+   "过去时：**avoir dû + 不定式** 或 **devoir avoir + 过去分词**（« Il a dû oublier » / « Il doit avoir oublié » = 他大概忘了）。",
+   "**devrait + 不定式**：表示预期、计划中的事（« Le colis devrait arriver demain »）。",
+   "**être sur le point de + 不定式**：表示即将发生，动作马上就会出现。",
+   "**risquer de + 不定式**：表示有可能，通常是不希望发生的事（« Tu risques de te faire mal »）。"
+  ],
+  "forme": [
+   "il **doit** + 不定式 = 肯定……",
+   "il **a dû** + 不定式 = 肯定已经……",
+   "**être sur le point de** + 不定式",
+   "**risquer de** + 不定式"
+  ],
+  "exemples": [
+   {
+    "fr": "Il n'y a personne ; ils doivent être en vacances.",
+    "en": "Nobody's home; they must be on holiday.",
+    "zh": "家里没人；他们一定去度假了。"
+   },
+   {
+    "fr": "Elle a dû se tromper d'adresse.",
+    "en": "She must have got the address wrong.",
+    "zh": "她大概是弄错地址了。"
+   },
+   {
+    "fr": "Ce sont des métiers qui sont sur le point d'être menacés.",
+    "en": "These are jobs that are about to be threatened.",
+    "zh": "这些职业即将受到威胁。"
+   },
+   {
+    "fr": "Avec ces embouteillages, on risque d'arriver en retard.",
+    "en": "With this traffic, we might well arrive late.",
+    "zh": "碰上这些堵车，我们很可能会迟到。"
+   }
+  ],
+  "pieges": [
+   "~~Je suis sur le point à partir.~~ → **Je suis sur le point de partir.**",
+   "~~Il risque qu'il pleuve.~~ → **Il risque de pleuvoir.**（或 **il se peut qu'il pleuve**）。"
+  ],
+  "astuce": "« Il risque de gagner » 在口语中可用来表示积极的事；书面语中最好用 **il pourrait bien gagner**。"
+ },
+ "verbe-faire-causatif": {
+  "intro": "用 faire + 不定式时，主语并不亲自做这个动作，而是让别人去做。用 se faire + 不定式时，主语承受动作，或让别人为自己做某事。",
+  "regles": [
+   "**faire + 不定式**：使役用法。« Je fais réparer ma voiture » = 让修车行来修车。",
+   "施动者用 **à** 或 **par** 引出：« Je fais lire ce roman **à** mes élèves »；« Il a fait construire la maison **par** un architecte »。",
+   "代词放在 **faire** 前面，而不是不定式前面：« Je **la** fais réparer »，« Je **le leur** fais lire »。肯定命令式中：« Fais-**la** réparer »。",
+   "**se faire + 不定式**：主语承受动作（se faire voler 被偷、se faire engueuler 被骂、se faire avoir = 被骗，口语），或得到好处（se faire couper les cheveux 去理发）。",
+   "复合过去时中，**fait** 后面接不定式时，过去分词不变：« Elle s'est **fait** opérer »。"
+  ],
+  "forme": [
+   "**faire** + 不定式 + 直接宾语（+ **à / par** + 施动者）",
+   "**se faire** + 不定式",
+   "代词 + **faire** + 不定式：je **le** fais faire"
+  ],
+  "exemples": [
+   {
+    "fr": "On a fait venir un plombier en urgence.",
+    "en": "We got a plumber to come out urgently.",
+    "zh": "我们紧急叫来了一位水管工。"
+   },
+   {
+    "fr": "Ce film m'a fait pleurer.",
+    "en": "That film made me cry.",
+    "zh": "这部电影让我哭了。"
+   },
+   {
+    "fr": "Je me suis fait voler mon vélo devant la gare.",
+    "en": "I had my bike stolen outside the station.",
+    "zh": "我的自行车在火车站前被偷了。"
+   },
+   {
+    "fr": "Fais attention, tu vas te faire avoir.",
+    "en": "Be careful, you're going to get ripped off.",
+    "zh": "小心，你会被骗的。"
+   }
+  ],
+  "pieges": [
+   "~~Elle s'est faite avoir.~~ → **Elle s'est fait avoir.**（不定式前的过去分词不变）。",
+   "~~Je fais le réparer.~~ → **Je le fais réparer.**",
+   "~~J'ai réparé ma voiture~~（如果是修车行修的）→ **J'ai fait réparer ma voiture.**"
+  ],
+  "astuce": "**laisser + 不定式**的用法相同，但没有“强制”的意味：« Laisse-le parler »。"
+ },
+ "verbe-participe-present": {
+  "intro": "现在分词（以 -ant 结尾）表达与名词相关的动作，主要用于书面语和正式文体。动形容词来源相同，描述性质，并需要配合。",
+  "regles": [
+   "现在分词**不变**，常相当于关系从句（« les étudiants **ayant** réussi » = 通过了的学生）或原因（« **Étant** malade, il est resté chez lui »）。",
+   "**ayant / étant + 过去分词**表示先发生的动作：« **Ayant terminé** son rapport, elle est partie »。",
+   "动形容词描述性质，需要配合，前面可以加 **très**：« des remarques **blessantes** »。",
+   "判断方法：词后带宾语或副词 → 现在分词（« des arguments **convainquant** le jury »）；表示性质 → 形容词（« des arguments **convaincants** »）。",
+   "有些动形容词拼写不同：convainquant / **convaincant**，fatiguant / **fatigant**，provoquant / **provocant**，négligeant / **négligent**，précédant / **précédent**，différant / **différent**。"
+  ],
+  "forme": [
+   "现在分词：**nous** 现在时的词干 + **-ant**（nous finiss-ons → finissant）",
+   "不规则形式：**ayant, étant, sachant**",
+   "复合过去分词：**ayant / étant** + 过去分词"
+  ],
+  "exemples": [
+   {
+    "fr": "Les candidats ayant obtenu la moyenne seront convoqués à l'oral.",
+    "en": "Candidates who obtained a pass mark will be called for the oral exam.",
+    "zh": "取得平均分以上的考生将获邀参加口试。"
+   },
+   {
+    "fr": "Ne sachant pas quoi répondre, il a changé de sujet.",
+    "en": "Not knowing what to say, he changed the subject.",
+    "zh": "他不知道该怎么回答，就换了话题。"
+   },
+   {
+    "fr": "C'est un travail fatigant mais passionnant.",
+    "en": "It's tiring but fascinating work.",
+    "zh": "这是一份累人但很有意思的工作。"
+   },
+   {
+    "fr": "En fatiguant ses élèves, on n'obtient rien.",
+    "en": "You achieve nothing by wearing your students out.",
+    "zh": "把学生折腾累了，什么也得不到。"
+   }
+  ],
+  "pieges": [
+   "~~des arguments convainquants~~ → **des arguments convaincants**。",
+   "~~les personnes habitantes à Paris~~ → **les personnes habitant à Paris**（分词不变）。",
+   "~~Étant en retard, le professeur m'a puni.~~ → **Comme j'étais en retard, le professeur m'a puni.**（分词要与句子主语对应）。"
+  ]
+ },
+ "pron-relatifs-composes": {
+  "intro": "介词之后要用 lequel 及其各种形式来连接两个句子。这些关系代词对于精确的书面表达和得体的口语都必不可少。",
+  "regles": [
+   "**lequel, laquelle, lesquels, lesquelles** 与先行词性数一致，前面接介词：avec, pour, sur, dans, par, sans……",
+   "**à** 要与冠词缩合：**auquel, auxquels, auxquelles**（但 **à laquelle**）。例如：penser à, participer à, grâce à。",
+   "**de** 要与冠词缩合：**duquel, desquels, desquelles**（但 **de laquelle**），尤其用在以 de 结尾的介词短语之后：à côté de, près de, au cours de, à cause de。",
+   "先行词是人时，**介词 + qui** 更常用：« la collègue **avec qui** je travaille »。",
+   "只有不存在介词短语时，**dont** 才能代替 « de + 先行词 »：可以说 « le film **dont** je parle »，但要说 « le parc **près duquel** j'habite »。"
+  ],
+  "forme": [
+   "介词 + **lequel / laquelle / lesquels / lesquelles**",
+   "à + lequel → **auquel**；à + lesquel(le)s → **auxquel(le)s**",
+   "de + lequel → **duquel**；de + lesquel(le)s → **desquel(le)s**"
+  ],
+  "exemples": [
+   {
+    "fr": "C'est la raison pour laquelle j'ai démissionné.",
+    "en": "That's the reason why I resigned.",
+    "zh": "这就是我辞职的原因。"
+   },
+   {
+    "fr": "Le colloque auquel j'ai participé était passionnant.",
+    "en": "The conference I took part in was fascinating.",
+    "zh": "我参加的那场研讨会非常精彩。"
+   },
+   {
+    "fr": "Voici le logiciel grâce auquel nous avons gagné du temps.",
+    "en": "Here is the software thanks to which we saved time.",
+    "zh": "这就是帮我们节省了时间的软件。"
+   },
+   {
+    "fr": "La réunion au cours de laquelle la décision a été prise n'a duré qu'une heure.",
+    "en": "The meeting during which the decision was made lasted only an hour.",
+    "zh": "作出决定的那次会议只开了一个小时。"
+   }
+  ],
+  "pieges": [
+   "~~la raison pour que je suis parti~~ → **la raison pour laquelle je suis parti**。",
+   "~~la maison à côté dont j'habite~~ → **la maison à côté de laquelle j'habite**。",
+   "~~les questions auxquels~~ → **les questions auxquelles**（与先行词配合）。"
+  ],
+  "astuce": "先行词是中性词（ce, rien, quelque chose）时，用 **quoi**：« ce **à quoi** je pense »。"
+ },
+ "phrase-cause": {
+  "intro": "为了说明一个事实的原因，法语有许多原因连接词，它们不能随意互换：每个都带有细微差别（显而易见、已知事实、责备、缺乏）和不同的语域。",
+  "regles": [
+   "**parce que**：中性原因，回答 « pourquoi ? »。**puisque**：对方已知或显而易见的原因，有时带不耐烦的语气。",
+   "**comme**：原因放在**句首**，绝不能放在主句之后。",
+   "**vu que** 和 **étant donné que** 引出既定事实；vu que 在口语中很常用，étant donné que 更正式。",
+   "接名词时：**grâce à**（积极结果），**à cause de**（消极或中性），**en raison de**（正式、公文用语），**faute de** + 不带冠词的名词或不定式（因为缺少）。",
+   "**sous prétexte que / de**：把原因说成是虚假的或有争议的；**à force de** + 不定式或名词：表示因反复而致。"
+  ],
+  "forme": [
+   "**parce que / puisque / vu que / étant donné que** + 直陈式",
+   "**Comme** + 直陈式，位于句首",
+   "**grâce à / à cause de / en raison de** + 名词",
+   "**faute de** + 不带冠词的名词 / 不定式"
+  ],
+  "exemples": [
+   {
+    "fr": "Comme il pleuvait, le match a été reporté.",
+    "en": "As it was raining, the match was postponed.",
+    "zh": "由于下雨，比赛推迟了。"
+   },
+   {
+    "fr": "Étant donné que c'est gratuit pour moi, je l'utilise.",
+    "en": "Given that it's free for me, I use it.",
+    "zh": "既然对我来说是免费的，我就用它。"
+   },
+   {
+    "fr": "Le vol a été annulé en raison d'une grève des contrôleurs.",
+    "en": "The flight was cancelled due to an air traffic controllers' strike.",
+    "zh": "由于空管人员罢工，航班取消了。"
+   },
+   {
+    "fr": "Faute de moyens, l'association a dû fermer.",
+    "en": "For lack of funding, the association had to close.",
+    "zh": "由于缺乏资金，协会不得不关闭。"
+   },
+   {
+    "fr": "Il n'est pas venu sous prétexte qu'il était malade.",
+    "en": "He didn't come, claiming he was ill.",
+    "zh": "他借口生病没有来。"
+   }
+  ],
+  "pieges": [
+   "~~Le match est annulé, comme il pleut.~~ → **Comme il pleut, le match est annulé.**",
+   "~~Grâce à la neige, l'école est fermée.~~ → **À cause de la neige…**（除非是反讽，或者下雪真的是好消息）。",
+   "~~faute du temps~~ → **faute de temps**。"
+  ]
+ },
+ "phrase-consequence": {
+  "intro": "表达结果可以说明一个事实所带来的后果。除了 « donc » 以外，还可以根据语域和是否需要强调程度来变换说法。",
+  "regles": [
+   "简单连接词：**donc**、**alors**（口语）、**du coup**（通俗口语）、**c'est pourquoi**、**par conséquent**（正式、书面）。",
+   "**si bien que** 和 **de sorte que** + **直陈式**引出真实的结果。",
+   "程度 + 结果：**si / tellement** + 形容词或副词 + **que**；**tant de / tellement de** + 名词 + **que**；动词 + **tant / tellement que**。",
+   "**d'où** + 名词：非常简洁的结果表达，常见于书面语（« d'où son retard »）。",
+   "**de sorte que** + 虚拟式表示目的，而不是结果：要注意区分。"
+  ],
+  "forme": [
+   "**si bien que / de sorte que** + 直陈式",
+   "**si / tellement** + 形容词 / 副词 + **que**",
+   "**tant de / tellement de** + 名词 + **que**",
+   "**d'où** + 名词"
+  ],
+  "exemples": [
+   {
+    "fr": "Les trains étaient en grève, si bien que j'ai dû télétravailler.",
+    "en": "The trains were on strike, so I had to work from home.",
+    "zh": "火车在罢工，所以我只好远程办公。"
+   },
+   {
+    "fr": "Il parlait tellement vite que personne ne le comprenait.",
+    "en": "He was talking so fast that nobody could understand him.",
+    "zh": "他说话太快，谁也听不懂。"
+   },
+   {
+    "fr": "Il y avait tant de monde qu'on n'a pas pu entrer.",
+    "en": "There were so many people that we couldn't get in.",
+    "zh": "人太多了，我们没能进去。"
+   },
+   {
+    "fr": "Les loyers ont flambé, d'où l'exode vers les villes moyennes.",
+    "en": "Rents have soared, hence the exodus to medium-sized towns.",
+    "zh": "房租飞涨，于是人们纷纷迁往中等城市。"
+   }
+  ],
+  "pieges": [
+   "~~Il a plu, de sorte que le match soit annulé.~~ → **de sorte que le match a été annulé**（结果用直陈式）。",
+   "~~si de travail que~~ → **tellement de travail que**（名词前用 tant de / tellement de）。",
+   "~~d'où il est parti~~ → **d'où son départ**（d'où + 名词）。"
+  ],
+  "astuce": "« Du coup » 在口语中随处可见；书面语中请换成 **par conséquent** 或 **c'est pourquoi**。"
+ },
+ "phrase-concession": {
+  "intro": "让步允许我们承认一个事实，同时坚持自己的主要观点。这是论证的核心工具，无论是口语还是书面语都很常用。",
+  "regles": [
+   "**bien que / quoique + 虚拟式**：正式语域，多用于书面语。",
+   "**malgré + 名词**：规范用法中后面绝不能接 « que »，也不能接变位动词。",
+   "**même si + 直陈式**：非常常用；si 之后绝不能用条件式。",
+   "**alors que / tandis que + 直陈式**：表示两个同时发生的事实之间的对立。",
+   "副词：**pourtant, cependant, néanmoins, toutefois**（正式程度递增）；**quand même**（口语，放在动词后）；**avoir beau + 不定式**（« J'ai beau essayer, je n'y arrive pas »）。"
+  ],
+  "forme": [
+   "**bien que** + 虚拟式",
+   "**malgré** + 名词",
+   "**même si / alors que** + 直陈式",
+   "**avoir beau** + 不定式，+ 主句"
+  ],
+  "exemples": [
+   {
+    "fr": "Bien que les revendications soient légitimes, les violences restent inacceptables.",
+    "en": "Although the demands are legitimate, the violence remains unacceptable.",
+    "zh": "尽管诉求是合理的，暴力依然不可接受。"
+   },
+   {
+    "fr": "Malgré la pluie, la manifestation a rassemblé des milliers de personnes.",
+    "en": "Despite the rain, the demonstration drew thousands of people.",
+    "zh": "尽管下着雨，游行还是聚集了数千人。"
+   },
+   {
+    "fr": "Même si c'est cher, ça vaut le coup.",
+    "en": "Even if it's expensive, it's worth it.",
+    "zh": "虽然贵，但值得。"
+   },
+   {
+    "fr": "Il est fatigué ; il continue quand même.",
+    "en": "He's tired; he keeps going anyway.",
+    "zh": "他很累，但还是继续干。"
+   },
+   {
+    "fr": "J'ai beau lui expliquer, il ne comprend pas.",
+    "en": "No matter how much I explain, he doesn't understand.",
+    "zh": "我怎么解释他都不明白。"
+   }
+  ],
+  "pieges": [
+   "~~Malgré qu'il pleut~~ → **bien qu'il pleuve**（或 **malgré la pluie**）。",
+   "~~Bien qu'il est malade~~ → **bien qu'il soit malade**。",
+   "~~Même si j'aurais le temps~~ → **même si j'avais le temps**。"
+  ]
+ },
+ "phrase-condition": {
+  "intro": "表达条件不一定非要用 si：其他连词可以说明这是必要条件、例外，还是仅仅一种可能。",
+  "regles": [
+   "**à condition que + 虚拟式** / **à condition de + 不定式**（主语相同）：必要条件。",
+   "**pourvu que + 虚拟式**：充分条件（正式）；单独放在句首时表示愿望（« Pourvu qu'il fasse beau ! »）。",
+   "**à moins que + 虚拟式** / **à moins de + 不定式**：例外 = 除非。**sauf si** 后接直陈式。",
+   "**au cas où + 条件式** 和 **en cas de + 名词**：表示可能性和预防。",
+   "口语中 **si jamais + 直陈式**相当于 « au cas où »；**avec / sans + 名词**也可以表示条件（« Sans toi, j'aurais abandonné »）。"
+  ],
+  "forme": [
+   "**à condition que / pourvu que / à moins que** + 虚拟式",
+   "**au cas où** + 条件式",
+   "**en cas de** + 不带冠词的名词",
+   "**sauf si / si jamais** + 直陈式"
+  ],
+  "exemples": [
+   {
+    "fr": "Je te prête ma voiture à condition que tu me la rendes demain.",
+    "en": "I'll lend you my car on condition that you give it back tomorrow.",
+    "zh": "我可以把车借给你，条件是你明天还给我。"
+   },
+   {
+    "fr": "Prends un parapluie au cas où il pleuvrait.",
+    "en": "Take an umbrella in case it rains.",
+    "zh": "带把伞吧，以防下雨。"
+   },
+   {
+    "fr": "Nous partirons à huit heures, à moins qu'il y ait un contretemps.",
+    "en": "We'll leave at eight, unless something comes up.",
+    "zh": "我们八点出发，除非有什么意外。"
+   },
+   {
+    "fr": "En cas d'incendie, utilisez l'escalier.",
+    "en": "In case of fire, use the stairs.",
+    "zh": "如遇火灾，请走楼梯。"
+   },
+   {
+    "fr": "Si jamais tu passes à Lyon, fais-moi signe.",
+    "en": "If you ever come through Lyon, let me know.",
+    "zh": "你要是哪天路过里昂，就告诉我一声。"
+   }
+  ],
+  "pieges": [
+   "~~au cas où il pleut~~ → **au cas où il pleuvrait**。",
+   "~~à condition qu'il vient~~ → **à condition qu'il vienne**。",
+   "**à moins qu'il ne vienne**（正式）中的 « ne » 不是否定词：这句话的意思是“除非他来”。如果要表达“除非他不来”，必须说 **à moins qu'il ne vienne pas**。"
+  ]
+ },
+ "phrase-mise-en-relief": {
+  "intro": "强调结构把句子中的某个成分单独提出来加以突出：这是重要信息，是你要对比或纠正的部分。在口语和议论文写作中都非常常见。",
+  "regles": [
+   "**c'est … qui** 强调主语；**c'est … que** 强调其他任何成分（直接宾语、地点状语、时间状语……）。",
+   "有介词时，介词保留在该成分前面：« C'est **à toi** que je parle »，« C'est **de ça** que je parle »。",
+   "**ce qui …, c'est**（主语）；**ce que …, c'est**（直接宾语）；**ce dont …, c'est**（动词 + de）；**ce à quoi …, c'est**（动词 + à）：先预告，后揭示。",
+   "**c'est moi / toi / nous qui** 之后，动词与代词人称配合：« C'est nous qui **avons** raison »。",
+   "复数形式 **ce sont … qui** 属于讲究的书面语；**c'est eux** 在口语中很常见。"
+  ],
+  "forme": [
+   "**C'est** + 成分 + **qui / que** + 其余部分",
+   "**Ce qui / Ce que / Ce dont** + 分句，**c'est** + 成分",
+   "**C'est là que / C'est alors que** ……"
+  ],
+  "exemples": [
+   {
+    "fr": "Ce qui est paradoxal, c'est qu'il y a des professeurs sans poste.",
+    "en": "What's paradoxical is that there are teachers without a post.",
+    "zh": "矛盾的是，有些教师竟然没有岗位。"
+   },
+   {
+    "fr": "C'est en 2008 que la crise a éclaté.",
+    "en": "It was in 2008 that the crisis broke out.",
+    "zh": "危机正是在2008年爆发的。"
+   },
+   {
+    "fr": "Ce dont j'ai besoin, c'est d'un peu de calme.",
+    "en": "What I need is a bit of peace and quiet.",
+    "zh": "我需要的是片刻安静。"
+   },
+   {
+    "fr": "C'est là que le débat devient vraiment intéressant.",
+    "en": "That's where the debate gets really interesting.",
+    "zh": "辩论正是在这里变得真正有意思起来。"
+   },
+   {
+    "fr": "Ce n'est pas le prix qui me dérange, c'est le délai.",
+    "en": "It's not the price that bothers me, it's the lead time.",
+    "zh": "让我困扰的不是价格，而是期限。"
+   }
+  ],
+  "pieges": [
+   "~~C'est moi qui a raison.~~ → **C'est moi qui ai raison.**",
+   "~~C'est de ça dont je parle.~~ → **C'est de ça que je parle**（或 **C'est ça dont je parle**）。",
+   "~~Ce que j'ai besoin, c'est…~~ → **Ce dont j'ai besoin, c'est…**（avoir besoin **de**）。"
+  ],
+  "astuce": "口语中还可以用移位（dislocation）来强调：« Le café, je l'adore. » / « Moi, je pense que… »"
+ },
+ "disc-nominalisation": {
+  "intro": "名词化就是把动词或形容词变成名词。这是法语书面语、报刊和标题的显著特征：风格更紧凑、更客观、更非人称化。",
+  "regles": [
+   "动词变成名词，通常加后缀：**-tion**（augmenter → l'augmentation）、**-ment**（licencier → le licenciement）、**-age**（nettoyer → le nettoyage）、**-ure**（ouvrir → l'ouverture），或不加后缀（refuser → le refus，baisser → la baisse）。",
+   "形容词也可以变成名词：difficile → **la difficulté**，efficace → **l'efficacité**，rare → **la rareté**。",
+   "动词的主语变成 **de** 引导的补语：« Le ministre a démissionné » → **la démission du ministre**；施动者可以用 **par** 引出。",
+   "在标题中省略动词：« Les prix de l'énergie augmentent fortement » → **Forte hausse des prix de l'énergie**。",
+   "口语中过度使用名词化会显得笨重：可以改回动词。书面语中名词化便于回指某个观点（« Cette décision… »）。"
+  ],
+  "forme": [
+   "Il manque des enseignants. → **le manque d'enseignants**",
+   "Le ministre a répondu. → **la réponse du ministre**",
+   "Les loyers ont beaucoup augmenté. → **la forte hausse des loyers**"
+  ],
+  "exemples": [
+   {
+    "fr": "Fermeture exceptionnelle de la bibliothèque samedi.",
+    "en": "Library exceptionally closed on Saturday.",
+    "zh": "图书馆周六特别闭馆。"
+   },
+   {
+    "fr": "L'arrestation du suspect par la police a eu lieu à l'aube.",
+    "en": "The suspect was arrested by the police at dawn.",
+    "zh": "警方在黎明时分逮捕了嫌疑人。"
+   },
+   {
+    "fr": "La réduction du temps de travail fait toujours débat.",
+    "en": "Reducing working hours is still a subject of debate.",
+    "zh": "缩短工时至今仍是一个有争议的话题。"
+   },
+   {
+    "fr": "Le gouvernement a annoncé un gel des prix ; cette annonce a surpris les marchés.",
+    "en": "The government announced a price freeze; this announcement surprised the markets.",
+    "zh": "政府宣布冻结物价；这一消息令市场感到意外。"
+   }
+  ],
+  "pieges": [
+   "~~l'augmentement~~ → **l'augmentation**；~~la réduisation~~ → **la réduction**；~~le choisissement~~ → **le choix**：后缀无法凭直觉猜出，请查词典。",
+   "~~la critique du gouvernement~~ 有歧义（谁批评谁？）→ **les critiques formulées par le gouvernement** 或 **les critiques contre le gouvernement**。"
+  ],
+  "astuce": "做双向练习：把报刊标题改写成完整的动词句，再把口语信息改写成标题。"
+ },
+ "disc-nuancer-opinion": {
+  "intro": "给观点留有余地，就是避免说得太绝对：可以缓和语气、限定看法的范围，或先让步再反对。口语辩论和书面议论文都要求这样做。",
+  "regles": [
+   "用谨慎的观点动词来缓和语气：**il me semble que, j'ai l'impression que, j'ai tendance à penser que** + 直陈式。",
+   "限定范围：**dans une certaine mesure, en partie, plus ou moins, dans la plupart des cas, a priori**（= 乍一看）。",
+   "避免以偏概全：**pas forcément, pas nécessairement, pas toujours**；口语中可说 « j'ai pas forcément d'avis tranché »。",
+   "条件式可以缓和语气：**on pourrait dire que, je dirais plutôt que**；否定形式用 **je ne dirais pas que + 虚拟式**。",
+   "先让步再修正：**certes … mais, il est vrai que … cependant, je comprends que + 虚拟式, mais…**"
+  ],
+  "forme": [
+   "改写前：« Les réseaux sociaux rendent les jeunes idiots. »",
+   "改写后：« Il me semble que les réseaux sociaux peuvent, dans une certaine mesure, nuire à la concentration des jeunes. »"
+  ],
+  "exemples": [
+   {
+    "fr": "Il me semble que la mesure arrive un peu tard.",
+    "en": "It seems to me that the measure has come a bit late.",
+    "zh": "我觉得这项措施来得有点晚。"
+   },
+   {
+    "fr": "Le télétravail n'est pas forcément synonyme de productivité.",
+    "en": "Remote work doesn't necessarily mean productivity.",
+    "zh": "远程办公不一定意味着高效率。"
+   },
+   {
+    "fr": "A priori, je suis plutôt pour, mais ça dépend des conditions.",
+    "en": "On the face of it I'm rather in favour, but it depends on the conditions.",
+    "zh": "乍一看我是比较赞成的，但这要看具体条件。"
+   },
+   {
+    "fr": "Je ne dirais pas que c'est inutile, mais c'est coûteux.",
+    "en": "I wouldn't say it's useless, but it is costly.",
+    "zh": "我不会说它没用，但它成本很高。"
+   },
+   {
+    "fr": "Certes, l'IA fait gagner du temps ; elle pose néanmoins de vraies questions.",
+    "en": "Admittedly, AI saves time; it nonetheless raises real questions.",
+    "zh": "诚然，人工智能能节省时间；但它也确实提出了不少值得思考的问题。"
+   }
+  ],
+  "pieges": [
+   "~~Il me semble qu'il soit trop tard.~~ → **Il me semble qu'il est trop tard.**（il me semble que = 直陈式）。",
+   "~~Je ne pense pas que c'est vrai.~~（口语）→ **Je ne pense pas que ce soit vrai.**"
+  ],
+  "astuce": "留有余地并不等于把一切都说得含糊：先保留一句明确表达立场的话，再对它加以限定。"
+ },
+ "disc-metaphores": {
+  "intro": "日常语言充满固定的意象：说音乐是 « une bouée »（救生圈）时，并不是在说溺水。理解这些比喻可以避免误解；使用它们能让表达生动自然。",
+  "regles": [
+   "比喻把一个具体意象的特征转移到某个概念上：« être rouillé »（生锈了）= 荒疏了，就像生锈的物品不再好用一样。",
+   "比喻说法是**固定的**：既不能换词，也不能换冠词（« avoir **un poil** dans la main »，不能说 « un cheveu »）。",
+   "不能逐字翻译：要寻找与这个意思对应的法语表达，而不是照搬英语的意象。",
+   "许多表达属于**通俗口语**（avoir le cafard 心情低落、poser un lapin 放鸽子）：正式写作中应避免，宜用较中性的意象（un tournant 转折点、un frein 制约、un pilier 支柱）。",
+   "技巧：用一个贴切的意象替换平淡的说法，但一次只用一个，以免堆砌。"
+  ],
+  "forme": [
+   "Il est très paresseux. → Il a **un poil dans la main**.（通俗口语）",
+   "Ça coûte très cher. → Ça coûte **les yeux de la tête**.（常用）",
+   "Cette loi marque un changement important. → Cette loi marque **un tournant**.（书面）"
+  ],
+  "exemples": [
+   {
+    "fr": "Depuis son départ, elle a le cafard.",
+    "en": "Since he left, she's been feeling down.",
+    "zh": "自从他走后，她一直闷闷不乐。"
+   },
+   {
+    "fr": "Il m'a posé un lapin hier soir.",
+    "en": "He stood me up last night.",
+    "zh": "他昨晚放了我鸽子。"
+   },
+   {
+    "fr": "Avec ce commentaire, tu as mis de l'huile sur le feu.",
+    "en": "With that comment, you added fuel to the fire.",
+    "zh": "你这句话简直是火上浇油。"
+   },
+   {
+    "fr": "La musique, c'est sa bouée dans la tempête.",
+    "en": "Music is her lifeline in the storm.",
+    "zh": "音乐就是她在风暴中的救命浮木。"
+   },
+   {
+    "fr": "La réforme a été un véritable coup de tonnerre.",
+    "en": "The reform came as a real bombshell.",
+    "zh": "这项改革犹如一声惊雷。"
+   }
+  ],
+  "pieges": [
+   "~~Il pleut des chats et des chiens.~~ → **Il pleut des cordes.**",
+   "~~Je suis sur la clôture.~~ → **J'hésite / Je ne sais pas sur quel pied danser.**"
+  ]
+ },
+ "disc-nuances-sens": {
+  "intro": "有些词表面上相近，意思和用法却不同。区分它们是 B2 阶段的关键标准：正是这一点让表达更准确。",
+  "regles": [
+   "**remords**：做了什么错事而感到内疚；**regret**：没做什么事（或发生了某事）而感到遗憾。",
+   "**amener / emmener**（用于人）：amener = 把某人带到某处；emmener = 离开时把某人一起带走。用于物品：**apporter / emporter**。",
+   "**an / année**：**an** 用在数字后（trois ans）；**année** 表示经历的时间段，常与形容词或序数词连用（une année difficile, la deuxième année）。同样的逻辑：jour / journée, matin / matinée, soir / soirée。",
+   "**savoir**（知道一个事实、会一种技能，后接不定式）/ **connaître**（认识一个人、熟悉一个地方、了解一部作品，后接名词）。",
+   "方法：查词典时关注**搭配**（collocations，即经常一起出现的词），而不仅仅是释义。"
+  ],
+  "exemples": [
+   {
+    "fr": "Il a menti à son ami et il a des remords.",
+    "en": "He lied to his friend and feels guilty about it.",
+    "zh": "他对朋友撒了谎，心里很内疚。"
+   },
+   {
+    "fr": "Elle n'a jamais osé chanter en public : c'est son plus grand regret.",
+    "en": "She never dared to sing in public: it's her biggest regret.",
+    "zh": "她从来不敢在公众面前唱歌：这是她最大的遗憾。"
+   },
+   {
+    "fr": "Tu peux amener ta sœur ce soir, il y aura de la place.",
+    "en": "You can bring your sister tonight, there'll be room.",
+    "zh": "今晚你可以带你妹妹来，有地方坐。"
+   },
+   {
+    "fr": "Pense à emporter ton passeport.",
+    "en": "Remember to take your passport.",
+    "zh": "记得带上你的护照。"
+   },
+   {
+    "fr": "J'ai passé une année formidable à Montréal.",
+    "en": "I had a wonderful year in Montreal.",
+    "zh": "我在蒙特利尔度过了美好的一年。"
+   }
+  ],
+  "pieges": [
+   "~~J'ai vingt années.~~ → **J'ai vingt ans.**",
+   "~~Je connais nager.~~ → **Je sais nager.**",
+   "~~Amène ton parapluie.~~（口语常用）→ 书面语中应说 **apporte / emporte ton parapluie**（物品）。"
+  ],
+  "astuce": "给每一组词配一个个人例句：把词义差别和具体情境联系起来更容易记住。"
+ },
+ "disc-connecteurs": {
+  "intro": "逻辑连接词用来组织文章或发言：它们标示顺序、补充、对比、举例或总结。选得好，论证就清晰易懂。",
+  "regles": [
+   "排列顺序：**d'abord / tout d'abord, ensuite, puis, enfin**；书面语中可用 **premièrement, deuxièmement…**",
+   "补充：**de plus, en outre**（正式）、**par ailleurs**（另一方面）；**d'ailleurs** 用来强化刚刚提出的观点。",
+   "对比：**cependant, toutefois, néanmoins, pourtant**；**en revanche** 用于比较两个方面（**par contre** 在口语中常用，但在讲究的书面语中不推荐）。",
+   "举例与换种说法：**par exemple, notamment, ainsi, autrement dit, c'est-à-dire**。总结：**en somme, en définitive, pour conclure**；口语中用 **bref**。",
+   "连接词位于句首时，后面加逗号；避免每句话都加一个连接词。"
+  ],
+  "forme": [
+   "改写前：« Le vélo est écologique. Il est bon pour la santé. Il est dangereux en ville. »",
+   "改写后：« Le vélo est écologique ; **de plus**, il est bon pour la santé. **En revanche**, il reste dangereux en ville. »"
+  ],
+  "exemples": [
+   {
+    "fr": "Tout d'abord, je présenterai le contexte ; ensuite, j'analyserai les causes.",
+    "en": "First, I'll present the background; then I'll analyse the causes.",
+    "zh": "首先，我将介绍背景；接着，我会分析原因。"
+   },
+   {
+    "fr": "Ce logement est bien situé. En outre, le loyer est raisonnable.",
+    "en": "This flat is well located. Moreover, the rent is reasonable.",
+    "zh": "这套房子位置很好。而且，租金也合理。"
+   },
+   {
+    "fr": "Paris est saturé ; en revanche, les villes moyennes attirent de nouveaux habitants.",
+    "en": "Paris is saturated; on the other hand, medium-sized towns are attracting new residents.",
+    "zh": "巴黎已经饱和；相比之下，中等城市正在吸引新的居民。"
+   },
+   {
+    "fr": "Il n'a pas répondu ; d'ailleurs, il ne répond jamais.",
+    "en": "He didn't reply; in fact, he never does.",
+    "zh": "他没有回复；而且他从来都不回复。"
+   },
+   {
+    "fr": "En somme, la réforme est nécessaire, mais mal préparée.",
+    "en": "In short, the reform is necessary but poorly prepared.",
+    "zh": "总之，这项改革是必要的，但准备不足。"
+   }
+  ],
+  "pieges": [
+   "~~Par ailleurs, il ne répond jamais~~ 想加强语气 → 应用 **D'ailleurs**（par ailleurs = 在另一个方面）。",
+   "~~Enfin~~ 表示 « finalement, après réflexion »（经过思考后，最终）→ 应用 **Finalement / En fin de compte**；**enfin** = 最后，或“终于（等待之后）”。"
+  ]
+ },
+ "disc-registres": {
+  "intro": "同样的意思会因场合不同而用不同方式表达：朋友之间、工作场合、正式信函。能够辨认并选择合适的语域（通俗、通用、正式）是得体表达的关键。",
+  "regles": [
+   "**通俗语域（familier）**：亲友间的口语；省略 « ne »，用 « on » 代替 « nous »，使用 **boulot, bagnole, truc, fric, piger** 等词，疑问句靠语调（« Tu viens ? »）。",
+   "**通用语域（courant）**：中性，几乎适用于所有场合，口语和书面语皆可；使用 « est-ce que » 和标准词汇（travail, voiture, comprendre）。",
+   "**正式语域（soutenu）**：正式书面语、官方讲话；使用主谓倒装（« Viens-tu ? »）、考究的词汇（**se rendre, demeurer, saisir, un emploi, un véhicule**），虚拟式和简单过去时更为常见。",
+   "语域涉及词汇、句法和发音：整段话要保持一致。",
+   "用 tu 还是用 vous 称呼，往往与语域的选择相配合。"
+  ],
+  "forme": [
+   "bagnole → voiture → véhicule",
+   "boulot → travail → emploi",
+   "piger → comprendre → saisir",
+   "J'sais pas. → Je ne sais pas. → Je l'ignore."
+  ],
+  "exemples": [
+   {
+    "fr": "T'as pigé ce qu'il a dit ?",
+    "en": "Did you get what he said?",
+    "zh": "你听懂他说什么了吗？"
+   },
+   {
+    "fr": "Est-ce que tu as compris ce qu'il a dit ?",
+    "en": "Did you understand what he said?",
+    "zh": "你明白他说的话了吗？"
+   },
+   {
+    "fr": "Avez-vous saisi le sens de ses propos ?",
+    "en": "Did you grasp the meaning of his remarks?",
+    "zh": "您领会他这番话的意思了吗？"
+   },
+   {
+    "fr": "Je vous serais reconnaissant de bien vouloir me rappeler.",
+    "en": "I would be grateful if you could call me back.",
+    "zh": "如蒙回电，不胜感激。"
+   }
+  ],
+  "pieges": [
+   "~~Madame, je vous écris car j'ai un souci avec ma bagnole.~~ → **Madame, je vous écris au sujet d'un problème concernant mon véhicule.**（正式信函中不能使用通俗词）。",
+   "在朋友之间使用正式语域（« Je l'ignore »）会显得迂腐或带有讽刺意味：要根据交谈对象调整。"
+  ],
+  "astuce": "拿不准时，选择通用语域：它很少显得不妥。"
+ }
+}

@@ -320,7 +320,7 @@ console.log('== jsdom integration');
 const { JSDOM } = require('jsdom');
 function loadPage(file, before) {
   let html = fs.readFileSync(path.join(PROJ, file), 'utf8');
-  for (const lib of ['exos.js', 'srs.js', 'parcours.js']) {
+  for (const lib of ['exos.js', 'i18n.js', 'srs.js', 'parcours.js']) {
     const code = fs.readFileSync(path.join(PROJ, lib), 'utf8');
     html = html.replace('<script src="' + lib + '"></script>', '<script>' + code + '</script>');
   }
@@ -877,6 +877,110 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     await delay(20);
     ok(!doc.querySelector('.arcade-quiz') && !!doc.getElementById('arcade-start'),
       'salle de jeux : changer de filtre réinitialise le jeu en cours');
+    dom.window.close();
+  }
+
+  console.log('== i18n FR / EN / 中文');
+  {
+    dom = await loadPage('parcours.html');
+    win = dom.window; doc = win.document;
+    await delay(60);
+    const clickL = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(doc.querySelectorAll('.lang-switch [data-lang-btn]').length === 3 &&
+      doc.querySelector('.lang-switch [data-lang-btn="fr"]').classList.contains('on'),
+      'parcours : sélecteur FR / EN / 中文 (FR par défaut)');
+    clickL(doc.querySelector('[data-lang-btn="en"]'));
+    ok(doc.documentElement.lang === 'en' && doc.title === 'A1 → C2 pathway — French grammar' &&
+      doc.querySelector('header h1').textContent === 'The grammar to master, from A1 to C2' &&
+      /All lessons/.test(doc.querySelector('header p[data-i18n-html]').textContent) &&
+      doc.querySelector('.cat h3').textContent === 'Verbs: tense and conjugation' &&
+      doc.querySelector('#niveau-a1 h2').textContent.indexOf('Discovery') >= 0,
+      'parcours EN : titre, en-tête, catégories et niveaux traduits');
+    ok(doc.querySelector('#gp-nom-articles h4').textContent === 'Definite and indefinite articles' &&
+      /and when to use which/.test(doc.querySelector('#gp-nom-articles .sum').textContent) &&
+      doc.querySelector('#gp-nom-articles .gp-more summary').textContent === 'Detailed explanation' &&
+      /Articles go before the noun/.test(doc.querySelector('#gp-nom-articles .ex-intro').textContent) &&
+      /I have a cat/.test(doc.querySelector('#gp-nom-articles .ex-ex .en').textContent) &&
+      doc.querySelector('#gp-questions-est-ce-que .study .lbl').textContent === 'Study in' &&
+      doc.querySelector('#gp-questions-mots .pre span[data-i18n="point.before"]').textContent.trim() === 'Before:',
+      'parcours EN : point, résumé, explication détaillée et prérequis traduits');
+    ok(doc.getElementById('gRank').textContent === 'Level 1 · Curious' &&
+      doc.querySelector('#gWorlds .world-name').textContent === 'Discovery' &&
+      doc.querySelector('#gMission h3').textContent === 'Next mission' &&
+      doc.querySelector('#gQuiz h3').textContent === 'Quick Challenge' &&
+      doc.querySelector('#gBosses h3').textContent === 'World bosses' &&
+      doc.querySelector('#gBosses .boss[data-boss="A1"] .boss-name').textContent === 'The Dragon of Basics',
+      'parcours EN : HUD, mondes, mission, défi et boss traduits');
+    clickL(doc.querySelector('[data-lang-btn="zh"]'));
+    ok(doc.documentElement.lang === 'zh-CN' && doc.querySelector('header h1').textContent === '从 A1 到 C2 需要掌握的语法' &&
+      doc.querySelector('#gp-nom-articles h4').textContent === '定冠词与不定冠词' &&
+      doc.querySelector('#gp-nom-articles .gp-more summary').textContent === '详细讲解' &&
+      /冠词放在名词前面/.test(doc.querySelector('#gp-nom-articles .ex-intro').textContent) &&
+      /我有一只猫/.test(doc.querySelector('#gp-nom-articles .ex-ex .en').textContent) &&
+      doc.getElementById('gRank').textContent === '等级 1 · 好奇者' &&
+      doc.querySelector('#gQuiz h3').textContent === '闪电挑战' &&
+      doc.querySelector('#niveau-a1 h2').textContent.indexOf('入门发现') >= 0 &&
+      win.localStorage.getItem('fr-lang') === 'zh',
+      'parcours 中文 : en-tête, point, explication (exemples zh), HUD et défi traduits');
+    clickL(doc.querySelector('[data-lang-btn="fr"]'));
+    ok(doc.documentElement.lang === 'fr' &&
+      doc.querySelector('#gp-nom-articles h4').textContent === 'Articles définis et indéfinis' &&
+      doc.querySelector('#gp-nom-articles .gp-more summary').textContent === 'Explication détaillée' &&
+      /I have a cat/.test(doc.querySelector('#gp-nom-articles .ex-ex .en').textContent) &&
+      doc.getElementById('gRank').textContent === 'Niveau 1 · Curieux',
+      'parcours FR : retour à la version française d’origine');
+    dom.window.close();
+
+    dom = await loadPage('progres.html', w => w.localStorage.setItem('fr-lang', 'en'));
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(doc.documentElement.lang === 'en' && doc.querySelector('header h1').textContent === 'My progress' &&
+      doc.querySelectorAll('.stat .l')[0].textContent === 'Due' &&
+      doc.querySelector('#prog-nav a').textContent === 'Review' &&
+      doc.querySelector('.quests-head h3').textContent === 'Daily quests' &&
+      doc.querySelector('.q-label').textContent === 'Review 10 cards' &&
+      doc.querySelector('h2[data-i18n="lessonStatus.title"]').textContent === 'Lesson pathway' &&
+      doc.querySelector('.ls-state').textContent === 'Not started' &&
+      doc.querySelector('#arcade .arcade-kicker').textContent === 'Review arcade' &&
+      /^Full catalogue/.test(doc.getElementById('arcade-pool').textContent) &&
+      doc.querySelector('#arcade-tabs [data-game="quiz"] span').textContent === 'Quick Quiz' &&
+      doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === 'Start the quiz' &&
+      doc.querySelector('#forecast .fbar-l').textContent === 'Today' &&
+      doc.querySelector('h2[data-i18n="priv.title"]').textContent === 'My private lessons' &&
+      doc.querySelector('#export').textContent === 'Export my progress (.json)',
+      'progres EN (préférence partagée fr-lang) : stats, nav, quêtes, leçons, jeux, suivi et sauvegarde traduits');
+    clickL(doc.querySelector('[data-lang-btn="zh"]'));
+    ok(doc.querySelector('header h1').textContent === '我的进度' &&
+      doc.querySelectorAll('.stat .l')[0].textContent === '待复习' &&
+      doc.querySelector('.q-label').textContent === '复习 10 张卡片' &&
+      doc.querySelector('#arcade-tabs [data-game="quiz"] span').textContent === '闪电问答' &&
+      doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === '开始问答' &&
+      win.localStorage.getItem('fr-lang') === 'zh',
+      'progres 中文 : tableau de bord, quêtes et onglets Salle de jeux traduits');
+    clickL(doc.getElementById('arcade-start'));
+    ok(/第 1 \/ 5 题/.test(doc.querySelector('.arcade-status').textContent) &&
+      /(英文意思|用法语怎么说)/.test(doc.querySelector('.arcade-prompt').textContent),
+      'Salle de jeux 中文 : question et invite traduites');
+    const deckP = JSON.parse(doc.getElementById('deck').textContent);
+    const p0 = doc.querySelector('.arcade-prompt');
+    const dir0 = p0.getAttribute('data-dir');
+    const q0 = /« (.+) »/.exec(p0.textContent)[1];
+    const opts0 = [...doc.querySelectorAll('#arcade-stage .arcade-opt')];
+    const texts0 = opts0.map(b => b.textContent);
+    const item0 = deckP.items.find(x => dir0 === 'fr'
+      ? (x.t === q0 && texts0.indexOf(x.g) >= 0)
+      : (x.g === q0 && texts0.indexOf(x.t) >= 0));
+    clickL(opts0.find(b => b.textContent === (dir0 === 'fr' ? item0.g : item0.t)));
+    ok(!!doc.querySelector('.arcade-fb.ok') && /回答正确！/.test(doc.querySelector('.arcade-fb').textContent) &&
+      /答对 1 题/.test(doc.querySelector('.arcade-score').textContent) &&
+      doc.querySelector('.arcade-next').textContent === '下一题 →',
+      'Salle de jeux 中文 : bonne réponse → feedback, score et bouton traduits');
+    clickL(doc.querySelector('.arcade-next'));
+    clickL(doc.querySelector('[data-lang-btn="en"]'));
+    ok(/Question 2 \/ 5/.test(doc.querySelector('.arcade-status').textContent) &&
+      /(What does|How do you say)/.test(doc.querySelector('.arcade-prompt').textContent) &&
+      doc.querySelector('.arcade-score').textContent === '1 correct answer',
+      'Salle de jeux EN : changement de langue en pleine partie (question 2 conservée, interface traduite)');
     dom.window.close();
   }
 

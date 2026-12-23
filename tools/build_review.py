@@ -173,7 +173,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#16357a">
-<title>Mes progrès — révisions espacées</title>
+<title data-i18n="page.title">Mes progrès — révisions espacées</title>
 <style>
   :root { --bleu: #16357a; --bleu-clair: #e8eefb; --rouge: #c8102e; --vert: #1e7a46;
           --violet: #6b3fa0; --teal: #0e6b62; --texte: #22262e; --gris: #5c6470;
@@ -315,9 +315,17 @@ TEMPLATE = '''<!DOCTYPE html>
   .prog-nav { position: sticky; top: 0; z-index: 45; background: rgba(255,250,240,.95);
               backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
               border-bottom: 2px solid var(--encre); box-shadow: 0 3px 0 rgba(28,39,66,.08); }
-  .prog-nav-inner { max-width: 860px; margin: 0 auto; padding: .42rem .75rem; display: flex; gap: .4rem;
-                    overflow-x: auto; scrollbar-width: none; }
-  .prog-nav-inner::-webkit-scrollbar { display: none; }
+  .prog-nav-inner { max-width: 860px; margin: 0 auto; padding: .42rem .75rem; display: flex; align-items: center; gap: .55rem; }
+  .prog-nav-links { display: flex; gap: .4rem; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .prog-nav-links::-webkit-scrollbar { display: none; }
+  .lang-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; background: #fff;
+                 border: 2px solid var(--encre); border-radius: 999px; padding: 2px; box-shadow: 0 2px 0 #c8d4ea; }
+  .lang-switch button { font: inherit; font-family: var(--round); font-size: .68rem; font-weight: 800;
+                        border: 0; background: transparent; color: #4d5b73; border-radius: 999px;
+                        padding: .16rem .5rem; min-height: 26px; cursor: pointer; line-height: 1.35; }
+  .lang-switch button:hover { background: #eef5ff; color: var(--encre); }
+  .lang-switch button.on { background: var(--bleu); color: #fff; box-shadow: 0 1px 0 #0b214f; }
+  .lang-switch button:focus-visible { outline: 2px solid #5b8def; outline-offset: 2px; }
   .prog-nav a { flex: 0 0 auto; font-family: var(--round); font-size: .74rem; font-weight: 800; color: var(--encre);
                 text-decoration: none; background: #fff; border: 2px solid var(--encre); border-radius: 999px;
                 padding: .24rem .68rem; box-shadow: 0 2px 0 #c8d4ea;
@@ -618,19 +626,26 @@ TEMPLATE = '''<!DOCTYPE html>
 <body>
 <header>
   <div class="head-inner">
-    <p class="kicker">Français avec un tuteur · Révisions</p>
-    <h1>Mes progrès</h1>
-    <p>Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l'oubliez.
+    <p class="kicker" data-i18n="header.kicker">Français avec un tuteur · Révisions</p>
+    <h1 data-i18n="header.h1">Mes progrès</h1>
+    <p data-i18n-html="header.intro">Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l'oubliez.
     Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous). <a href="index.html">← Toutes les leçons</a> · <a href="parcours.html">Parcours A1 → C2</a> · <a href="#jeux">Salle de jeux</a></p>
   </div>
 </header>
-<nav class="prog-nav" id="prog-nav" aria-label="Sections de Mes progrès">
+<nav class="prog-nav" id="prog-nav" aria-label="Sections de Mes progrès" data-i18n-attr="aria-label:nav.aria">
   <div class="prog-nav-inner">
-    <a href="#review">Réviser</a>
-    <a href="#jeux">Salle de jeux</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#suivi">Suivi</a>
-    <a href="#sauvegarde">Sauvegarde</a>
+    <div class="prog-nav-links">
+      <a href="#review" data-i18n="nav.review">Réviser</a>
+      <a href="#jeux" data-i18n="nav.arcade">Salle de jeux</a>
+      <a href="#parcours" data-i18n="nav.path">Parcours</a>
+      <a href="#suivi" data-i18n="nav.track">Suivi</a>
+      <a href="#sauvegarde" data-i18n="nav.save">Sauvegarde</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Langue / Language / 语言">
+      <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+    </div>
   </div>
 </nav>
 <main>
@@ -638,16 +653,16 @@ TEMPLATE = '''<!DOCTYPE html>
   <div id="resume" class="resume-banner" hidden></div>
 
   <div class="card quests-card" id="quests-card">
-    <div class="quests-head"><h3>Quêtes du jour</h3><span class="note" id="quest-streak"></span></div>
+    <div class="quests-head"><h3 data-i18n="quest.title">Quêtes du jour</h3><span class="note" id="quest-streak"></span></div>
     <div class="quests-list" id="quests"></div>
     <p class="quests-week" id="quests-week"></p>
   </div>
 
   <div class="review-tools">
     <div class="chips" id="filters"></div>
-    <label class="autoplay-opt" title="Jouer automatiquement l’audio de la carte quand la réponse est affichée">
+    <label class="autoplay-opt" title="Jouer automatiquement l’audio de la carte quand la réponse est affichée" data-i18n-attr="title:review.autoplayTitle">
       <input type="checkbox" id="autoplay" role="switch">
-      <span>Lecture auto à l’affichage</span>
+      <span data-i18n="review.autoplay">Lecture auto à l’affichage</span>
     </label>
   </div>
 
@@ -657,104 +672,111 @@ TEMPLATE = '''<!DOCTYPE html>
     <div id="qbody"></div>
   </div>
 
-  <h2 id="jeux">Salle de jeux</h2>
+  <h2 id="jeux" data-i18n="arcade.title">Salle de jeux</h2>
   <div class="card arcade" id="arcade" data-chrono-ms="45000">
     <div class="arcade-top">
       <div class="arcade-host">
         <span class="arcade-piaf" aria-hidden="true"><svg viewBox="0 0 140 140" focusable="false"><path d="M96 94c14 3 24 11 28 24-14 3-28-2-35-12" fill="#2f6fc4" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 62c0-24 18-44 44-44 26 0 46 18 46 44 0 6-1 12-3 17-8 18-27 28-47 28-24 0-40-18-40-45z" fill="#6cc0ff" stroke="#0e2250" stroke-width="3.5"/><path d="M34 44c7-12 19-19 33-20" fill="none" stroke="#d9f0ff" stroke-width="6" stroke-linecap="round" opacity=".85"/><circle cx="85" cy="64" r="5.5" fill="#0e2250"/><circle cx="87" cy="62" r="2" fill="#fff"/><path d="M100 72l20 7-20 8z" fill="#ffc93c" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/><path d="M48 82c10 7 21 9 31 5" fill="none" stroke="#2f6fc4" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><path d="M58 112v9M80 112v9" stroke="#ffb020" stroke-width="4.5" stroke-linecap="round"/><path d="M52 121h12M74 121h12" stroke="#ffb020" stroke-width="4.5" stroke-linecap="round"/></svg></span>
         <div>
-          <p class="arcade-kicker">Arcade des révisions</p>
+          <p class="arcade-kicker" data-i18n="arcade.kicker">Arcade des révisions</p>
           <p class="arcade-sub" id="arcade-pool"></p>
         </div>
       </div>
       <div class="arcade-best" id="arcade-best"></div>
     </div>
-    <div class="arcade-tabs" id="arcade-tabs" role="tablist" aria-label="Jeux de la salle">
-      <button type="button" class="arcade-tab on" data-game="quiz" role="tab" aria-selected="true"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Quiz éclair</button>
-      <button type="button" class="arcade-tab" data-game="match" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2h-3a2 2 0 0 1-4 0H7a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h3a2 2 0 0 1 4 0h3a2 2 0 0 0 2-2v-3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>Association</button>
-      <button type="button" class="arcade-tab" data-game="chrono" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Course au chrono</button>
+    <div class="arcade-tabs" id="arcade-tabs" role="tablist" aria-label="Jeux de la salle" data-i18n-attr="aria-label:arcade.tabsAria">
+      <button type="button" class="arcade-tab on" data-game="quiz" role="tab" aria-selected="true"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="arcade.tab.quiz">Quiz éclair</span></button>
+      <button type="button" class="arcade-tab" data-game="match" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2h-3a2 2 0 0 1-4 0H7a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h3a2 2 0 0 1 4 0h3a2 2 0 0 0 2-2v-3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span data-i18n="arcade.tab.match">Association</span></button>
+      <button type="button" class="arcade-tab" data-game="chrono" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="arcade.tab.chrono">Course au chrono</span></button>
     </div>
     <div class="arcade-stage" id="arcade-stage" role="tabpanel"></div>
   </div>
 
-  <h2 id="parcours">Parcours des leçons</h2>
+  <h2 id="parcours" data-i18n="lessonStatus.title">Parcours des leçons</h2>
   <div class="card" id="lesson-status"></div>
 
-  <h2>Mes leçons privées</h2>
+  <h2 data-i18n="priv.title">Mes leçons privées</h2>
   <div class="card" id="priv">
-    <p class="note" style="margin-top:0;">Vos cours particuliers (tuteur, visio…) : donnez-leur un nom et un lien
+    <p class="note" style="margin-top:0;" data-i18n="priv.desc">Vos cours particuliers (tuteur, visio…) : donnez-leur un nom et un lien
     (visio, document partagé, enregistrement), puis ajoutez les mots vus en cours — ils rejoignent vos révisions,
     ont leur propre filtre et se synchronisent avec votre compte.</p>
     <div id="priv-list"></div>
-    <button class="btn" id="priv-new" type="button">+ Nouvelle leçon privée</button>
+    <button class="btn" id="priv-new" type="button" data-i18n="priv.new">+ Nouvelle leçon privée</button>
     <form id="priv-form" class="pform" hidden>
       <input type="hidden" id="pf-id">
-      <label>Nom de la leçon *
-        <input id="pf-name" required maxlength="120" placeholder="ex. Cours avec Marie — le subjonctif" autocomplete="off"></label>
-      <label>Lien (visio, document, enregistrement…)
+      <label><span data-i18n="priv.nameLabel">Nom de la leçon *</span>
+        <input id="pf-name" required maxlength="120" placeholder="ex. Cours avec Marie — le subjonctif" autocomplete="off" data-i18n-attr="placeholder:priv.namePh"></label>
+      <label><span data-i18n="priv.urlLabel">Lien (visio, document, enregistrement…)</span>
         <input id="pf-url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
-      <label>Date
+      <label><span data-i18n="priv.dateLabel">Date</span>
         <input id="pf-date" type="date"></label>
-      <label>Notes
-        <textarea id="pf-notes" rows="2" maxlength="2000" placeholder="Sujets abordés, devoirs…"></textarea></label>
+      <label><span data-i18n="priv.notesLabel">Notes</span>
+        <textarea id="pf-notes" rows="2" maxlength="2000" placeholder="Sujets abordés, devoirs…" data-i18n-attr="placeholder:priv.notesPh"></textarea></label>
       <div class="row">
-        <button class="btn" type="submit" id="pf-save">Enregistrer</button>
-        <button class="btn ghost" type="button" id="pf-cancel">Annuler</button>
+        <button class="btn" type="submit" id="pf-save" data-i18n="priv.save">Enregistrer</button>
+        <button class="btn ghost" type="button" id="pf-cancel" data-i18n="priv.cancel">Annuler</button>
         <span class="note" id="pf-msg"></span>
       </div>
     </form>
   </div>
 
-  <h2 id="suivi">À venir</h2>
+  <h2 id="suivi" data-i18n="forecast.title">À venir</h2>
   <div class="card">
     <div class="chart" id="forecast"></div>
-    <p class="note">Cartes dues dans chaque période — les retards comptent dans « Auj. ».</p>
+    <p class="note" data-i18n="forecast.note">Cartes dues dans chaque période — les retards comptent dans « Auj. ».</p>
   </div>
 
-  <h2>Historique</h2>
+  <h2 data-i18n="history.title">Historique</h2>
   <div class="card">
     <div class="chart hist" id="history"></div>
-    <p class="note">Révisions notées par jour (14 derniers jours) — le filtre de leçon s'applique.</p>
+    <p class="note" data-i18n="history.note">Révisions notées par jour (14 derniers jours) — le filtre de leçon s'applique.</p>
   </div>
 
-  <h2>Activité récente</h2>
+  <h2 data-i18n="activity.title">Activité récente</h2>
   <div class="card"><table class="act" id="activity"><tbody></tbody></table></div>
 
-  <h2 id="sauvegarde">Sauvegarde</h2>
+  <h2 id="sauvegarde" data-i18n="save.title">Sauvegarde</h2>
   <div class="card">
-    <p class="note">Exportez régulièrement votre fichier de progrès (il est petit) : c'est votre sauvegarde entre appareils.</p>
-    <button class="btn" id="export">Exporter mes progrès (.json)</button>
-    <label class="btn ghost" style="display:inline-block;margin-left:.5rem;">Importer…
+    <p class="note" data-i18n="save.note">Exportez régulièrement votre fichier de progrès (il est petit) : c'est votre sauvegarde entre appareils.</p>
+    <button class="btn" id="export" data-i18n="save.export">Exporter mes progrès (.json)</button>
+    <label class="btn ghost" style="display:inline-block;margin-left:.5rem;"><span data-i18n="save.import">Importer…</span>
       <input type="file" id="import" accept="application/json" style="display:none;">
     </label>
     <span id="backup-msg" class="note"></span>
-    <button class="btn danger" id="reset" style="margin-left:.5rem;">Réinitialiser</button>
+    <button class="btn danger" id="reset" style="margin-left:.5rem;" data-i18n="save.reset">Réinitialiser</button>
     <details class="sync" id="sync">
-      <summary>Synchronisation multi-appareils — Compte Google</summary>
-      <p class="note">Connectez-vous avec Google : vos progrès sont liés à votre compte et vous suivent sur tous vos appareils
+      <summary data-i18n="sync.summary">Synchronisation multi-appareils — Compte Google</summary>
+      <p class="note" data-i18n-html="sync.desc">Connectez-vous avec Google : vos progrès sont liés à votre compte et vous suivent sur tous vos appareils
       (nécessite le Worker Cloudflare connecté, voir <code>cloudflare/README.md</code>).</p>
       <p class="note" id="sync-note" style="display:none;"></p>
       <div id="sync-out" style="display:none;">
         <div id="gsi-btn"></div>
       </div>
       <div id="sync-in" style="display:none;">
-        <p class="note" style="margin:.2rem 0 .6rem;"><img id="sync-avatar" alt="" style="display:none;width:22px;height:22px;border-radius:50%;vertical-align:-6px;margin-right:.35rem;border:1px solid var(--bordure);">Connecté : <b id="sync-email"></b><br><span id="sync-last"></span></p>
-        <button class="btn ghost" id="sync-off">Se déconnecter</button>
+        <p class="note" style="margin:.2rem 0 .6rem;"><img id="sync-avatar" alt="" style="display:none;width:22px;height:22px;border-radius:50%;vertical-align:-6px;margin-right:.35rem;border:1px solid var(--bordure);"><span data-i18n="sync.connected">Connecté : </span><b id="sync-email"></b><br><span id="sync-last"></span></p>
+        <button class="btn ghost" id="sync-off" data-i18n="sync.disconnect">Se déconnecter</button>
       </div>
       <span id="sync-msg" class="note"></span>
     </details>
     <script>if (location.hash === '#sync') document.getElementById('sync').open = true;</script>
   </div>
 </main>
-<footer>Progrès stockés localement (localStorage) par <code>srs.js</code> — composant partagé, réutilisé sur chaque page de leçon.</footer>
+<footer data-i18n-html="footer.text">Progrès stockés localement (localStorage) par <code>srs.js</code> — composant partagé, réutilisé sur chaque page de leçon.</footer>
 
 <script id="deck" type="application/json">{deck}</script>
+<script type="application/json" id="i18n-data">{i18n}</script>
 <script src="config.js"></script>
 <script src="srs.js"></script>
+<script src="i18n.js"></script>
 <script>
 (function () {
   var DECK = JSON.parse(document.getElementById('deck').textContent);
-  var GRADES = ['Encore', 'Difficile', 'Bien', 'Facile'];
+  var UI_I18N = {};
+  try { UI_I18N = JSON.parse(document.getElementById('i18n-data').textContent) || {}; } catch (e) {}
+  function T(key, vars) { return (typeof I18N !== 'undefined' && I18N) ? I18N.t(key, vars) : key; }
+  function lang() { return (typeof I18N !== 'undefined' && I18N) ? I18N.getLang() : 'fr'; }
+  function langLocale() { var l = lang(); return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR'); }
+  var GRADE_KEYS = ['grade.0', 'grade.1', 'grade.2', 'grade.3'];
   var DAY = 86400000;
   var AUTOPLAY_KEY = 'fr-review-autoplay';
   var lessonFilter = '';
@@ -776,7 +798,7 @@ TEMPLATE = '''<!DOCTYPE html>
     }
     if (err === 'auth') {
       SRS.clearSession();
-      document.getElementById('sync-msg').textContent = 'Session expirée — reconnectez-vous.';
+      document.getElementById('sync-msg').textContent = T('sync.expired');
     }
     renderAccount();
   }
@@ -804,12 +826,12 @@ TEMPLATE = '''<!DOCTYPE html>
     var st = SRS.streak(doc);
     var el = document.getElementById('stats');
     el.innerHTML = '';
-    [['À réviser', s.due], ['Nouveaux', s.fresh], ['En cours', s.learning],
-     ['Acquis', s.known], ['Révisions', s.reviews], ['Série (jours)', st]]
+    [['stat.due', s.due], ['stat.new', s.fresh], ['stat.learning', s.learning],
+     ['stat.known', s.known], ['stat.reviews', s.reviews], ['stat.streak', st]]
       .forEach(function (p) {
         var d = document.createElement('div');
         d.className = 'stat';
-        d.innerHTML = '<div class="n">' + p[1] + '</div><div class="l">' + p[0] + '</div>';
+        d.innerHTML = '<div class="n">' + p[1] + '</div><div class="l">' + T(p[0]) + '</div>';
         el.appendChild(d);
       });
   }
@@ -818,7 +840,7 @@ TEMPLATE = '''<!DOCTYPE html>
     for (var i = 0; i < DECK.lessons.length; i++) if (DECK.lessons[i].f === f) return DECK.lessons[i].t;
     if (SRS.isPrivLesson(f)) {
       var L = (doc.priv || {})[f.slice(SRS.privLessonId('').length)];
-      return L && !L.deleted ? L.name : 'Leçon privée';
+      return L && !L.deleted ? L.name : T('filter.privateTitle');
     }
     return String(f || '').replace('lecon-', '').replace('.html', '');
   }
@@ -830,12 +852,12 @@ TEMPLATE = '''<!DOCTYPE html>
     if (SRS.isPrivLesson(lessonFilter) && !privs.some(function (L) { return SRS.privLessonId(L.id) === lessonFilter; })) {
       lessonFilter = '';
     }
-    var opts = [{ f: '', t: 'Toutes les leçons' }].concat(DECK.lessons.map(function (L) { return { f: L.f, t: L.t }; }))
+    var opts = [{ f: '', t: T('filter.all') }].concat(DECK.lessons.map(function (L) { return { f: L.f, t: L.t }; }))
       .concat(privs.map(function (L) { return { f: SRS.privLessonId(L.id), t: L.name, p: true }; }));
     opts.forEach(function (o) {
       var b = document.createElement('button');
       b.className = 'chip' + (o.p ? ' priv' : '') + (lessonFilter === o.f ? ' on' : '');
-      if (o.p) b.title = 'Leçon privée';
+      if (o.p) b.title = T('filter.privateTitle');
       b.textContent = o.t;
       b.addEventListener('click', function () {
         lessonFilter = o.f;
@@ -849,10 +871,10 @@ TEMPLATE = '''<!DOCTYPE html>
   function fmtIvl(ms) {
     if (ms < 0) ms = 0;
     var min = Math.round(ms / 60000);
-    if (min < 60) return min + ' min';
+    if (min < 60) return T('ivl.min', { n: min });
     var h = Math.round(ms / 3600000);
-    if (h < 24) return h + ' h';
-    return Math.round(ms / DAY) + ' j';
+    if (h < 24) return T('ivl.h', { n: h });
+    return T('ivl.d', { n: Math.round(ms / DAY) });
   }
 
   function previewIvl(item, g) {
@@ -867,11 +889,11 @@ TEMPLATE = '''<!DOCTYPE html>
     var eod = new Date();
     eod.setHours(23, 59, 59, 999);
     var bounds = [
-      ['Auj.', eod.getTime(), 0],
-      ['Demain', eod.getTime() + DAY, 0],
-      ['2-3 j', eod.getTime() + 3 * DAY, 0],
-      ['4-7 j', eod.getTime() + 7 * DAY, 0],
-      ['+7 j', Infinity, 0]
+      [T('forecast.today'), eod.getTime(), 0],
+      [T('forecast.tomorrow'), eod.getTime() + DAY, 0],
+      [T('forecast.d23'), eod.getTime() + 3 * DAY, 0],
+      [T('forecast.d47'), eod.getTime() + 7 * DAY, 0],
+      [T('forecast.d7'), Infinity, 0]
     ];
     Object.keys(doc.items).forEach(function (k) {
       var it = doc.items[k];
@@ -907,7 +929,7 @@ TEMPLATE = '''<!DOCTYPE html>
     for (var i = DAYS - 1; i >= 0; i--) {
       var d = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - i);
       idx[dateKey(d)] = buckets.length;
-      buckets.push({ d: d, label: i === 0 ? 'Auj.' : String(d.getDate()), count: 0 });
+      buckets.push({ d: d, label: i === 0 ? T('forecast.today') : String(d.getDate()), count: 0 });
     }
     var since = buckets[0].d.getTime();
     doc.activity.forEach(function (e) {
@@ -922,8 +944,10 @@ TEMPLATE = '''<!DOCTYPE html>
     buckets.forEach(function (b, i) {
       var w = document.createElement('div');
       w.className = 'fbar' + (i === buckets.length - 1 ? ' today' : '');
-      w.title = b.d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
-        + ' : ' + b.count + ' révision(s)';
+      w.title = T('history.tooltip', {
+        date: b.d.toLocaleDateString(langLocale(), { weekday: 'long', day: 'numeric', month: 'long' }),
+        n: b.count
+      });
       var pct = b.count ? Math.max(5, Math.round(100 * b.count / max)) : 0;
       w.innerHTML = '<div class="fbar-n">' + b.count + '</div>'
         + '<div class="fbar-track"><i style="height:' + pct + '%"></i></div>'
@@ -961,10 +985,9 @@ TEMPLATE = '''<!DOCTYPE html>
     if (!queue.length) {
       var deckSize = Object.keys(doc.items).length;
       if (deckSize === 0) {
-        body.innerHTML = '<div class="empty">Votre paquet est vide.<br>'
-          + 'Ouvrez une leçon et ajoutez des mots : bouton <b>« + Ajouter ces N ... »</b> au-dessus d’un tableau,'
-          + ' ou cliquez simplement le haut-parleur d’un mot écouté.'
-          + '<br><br><button class="btn" id="add-all">Ou ajouter tout le catalogue (' + DECK.items.length + ' cartes)</button></div>';
+        body.innerHTML = '<div class="empty">' + T('review.emptyTitle') + '<br>'
+          + T('review.emptyHelp')
+          + '<br><br><button class="btn" id="add-all">' + T('review.addAll', { n: DECK.items.length }) + '</button></div>';
         var ab = document.getElementById('add-all');
         if (ab) {
           ab.addEventListener('click', function () {
@@ -975,7 +998,7 @@ TEMPLATE = '''<!DOCTYPE html>
           });
         }
       } else {
-        body.innerHTML = '<div class="empty">Rien à réviser pour le moment — revenez plus tard !</div>';
+        body.innerHTML = '<div class="empty">' + T('review.nothingDue') + '</div>';
       }
       count.textContent = '';
       bar.style.width = '100%';
@@ -984,7 +1007,7 @@ TEMPLATE = '''<!DOCTYPE html>
     }
     while (pos < queue.length && !doc.items[queue[pos]]) pos++;
     if (pos >= queue.length) {
-      body.innerHTML = '<div class="empty">Session terminée : ' + done + ' carte(s) révisée(s). Bravo !</div>';
+      body.innerHTML = '<div class="empty">' + T('review.sessionDone', { n: done }) + '</div>';
       count.textContent = done + ' / ' + queue.length;
       bar.style.width = '100%';
       next.textContent = '';
@@ -998,19 +1021,21 @@ TEMPLATE = '''<!DOCTYPE html>
     body.innerHTML = '';
     var tag = document.createElement('div');
     tag.className = 'tag';
-    tag.textContent = [lessonTitle(m.lesson), m.type, m.level ? String(m.level).toUpperCase() : '']
+    var typeLbl = T('type.' + m.type);
+    if (typeLbl === 'type.' + m.type) typeLbl = m.type;
+    tag.textContent = [lessonTitle(m.lesson), typeLbl, m.level ? String(m.level).toUpperCase() : '']
       .filter(Boolean).join(' · ');
     body.appendChild(tag);
     var front = document.createElement('div');
     front.className = 'front' + (m.type === 'grammaire' ? ' gram' : '');
     front.textContent = m.gloss || m.term;
-    front.title = 'Cliquer pour afficher la réponse';
+    front.title = T('review.flipTitle');
     front.addEventListener('click', function () { flip(); });
     body.appendChild(front);
     var hint = document.createElement('div');
     hint.className = 'hint';
-    hint.textContent = m.type === 'grammaire' ? 'Rappelez-vous la règle et les exemples'
-      : (m.type === 'expression' ? 'Retrouvez l’expression en français' : 'Dites ce mot en français');
+    hint.textContent = m.type === 'grammaire' ? T('review.hintGrammar')
+      : (m.type === 'expression' ? T('review.hintExpr') : T('review.hintWord'));
     body.appendChild(hint);
     var back = document.createElement('div');
     back.className = 'back' + (m.type === 'grammaire' ? ' gram' : '');
@@ -1027,7 +1052,7 @@ TEMPLATE = '''<!DOCTYPE html>
     if (m.audio) {
       var pb = document.createElement('button');
       pb.className = 'play';
-      pb.textContent = 'Écouter';
+      pb.textContent = T('review.listen');
       pb.addEventListener('click', function () { playAudio(m.audio); });
       back.appendChild(pb);
     }
@@ -1036,24 +1061,24 @@ TEMPLATE = '''<!DOCTYPE html>
     reveal.className = 'reveal';
     var rv = document.createElement('button');
     rv.className = 'btn';
-    rv.textContent = 'Afficher la réponse (espace)';
+    rv.textContent = T('review.showAnswer');
     rv.addEventListener('click', function () { flip(); });
     reveal.appendChild(rv);
     body.appendChild(reveal);
     var grade = document.createElement('div');
     grade.className = 'grade';
-    GRADES.forEach(function (g, i) {
+    GRADE_KEYS.forEach(function (gk, i) {
       var b = document.createElement('button');
       b.className = 'g' + i;
-      b.title = 'Touche ' + (i + 1);
-      b.innerHTML = '<b>' + g + '</b><span class="ivl">' + previewIvl(item, i) + '</span>';
+      b.title = T('grade.keyHint', { n: i + 1 });
+      b.innerHTML = '<b>' + T(gk) + '</b><span class="ivl">' + previewIvl(item, i) + '</span>';
       b.addEventListener('click', function () { doGrade(i); });
       grade.appendChild(b);
     });
     body.appendChild(grade);
     var keys = document.createElement('div');
     keys.className = 'keys';
-    keys.textContent = 'raccourcis : espace = afficher · 1-4 = noter · R = écouter';
+    keys.textContent = T('review.keys');
     body.appendChild(keys);
     var rmRow = document.createElement('div');
     rmRow.className = 'remove-row';
@@ -1061,10 +1086,10 @@ TEMPLATE = '''<!DOCTYPE html>
     var rmBtn = document.createElement('button');
     rmBtn.type = 'button';
     rmBtn.className = 'btn danger';
-    rmBtn.textContent = 'Retirer du paquet';
-    rmBtn.title = 'Retirer cette carte de vos révisions (ré-ajoutable depuis la leçon)';
+    rmBtn.textContent = T('review.remove');
+    rmBtn.title = T('review.removeTitle');
     rmBtn.addEventListener('click', function () {
-      if (!window.confirm('Retirer « ' + m.term + ' » du paquet ? (ré-ajoutable depuis la leçon)')) return;
+      if (!window.confirm(T('review.removeConfirm', { term: m.term }))) return;
       SRS.removeItem(doc, queue[pos]);
       SRS.save(doc);
       pos++;
@@ -1114,15 +1139,15 @@ TEMPLATE = '''<!DOCTYPE html>
     tb.innerHTML = '';
     var acts = doc.activity.slice(-400).reverse().filter(function (e) { return e.k === 'exo'; }).slice(0, 15);
     if (!acts.length) {
-      tb.innerHTML = '<tr><td class="note">Aucune activité pour le moment — faites un exercice dans une leçon !</td></tr>';
+      tb.innerHTML = '<tr><td class="note">' + T('activity.empty') + '</td></tr>';
       return;
     }
     acts.forEach(function (e) {
       var tr = document.createElement('tr');
       var d = new Date(e.t);
       var cls = e.score === e.total ? 'score-ok' : 'score-ko';
-      tr.innerHTML = '<td>' + d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
-        + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '</td>'
+      tr.innerHTML = '<td>' + d.toLocaleDateString(langLocale(), { day: '2-digit', month: 'short' })
+        + ' ' + d.toLocaleTimeString(langLocale(), { hour: '2-digit', minute: '2-digit' }) + '</td>'
         + '<td>' + (e.lesson || '').replace('lecon-', '').replace('.html', '') + '</td>'
         + '<td>' + (e.id || '') + '</td>'
         + '<td class="' + cls + '">' + e.score + '/' + e.total + '</td>';
@@ -1138,7 +1163,7 @@ TEMPLATE = '''<!DOCTYPE html>
     var inn = document.getElementById('sync-in');
     var configured = !!(c.url && c.clientId);
     if (!configured) {
-      note.textContent = 'Synchronisation non configurée — renseignez workerUrl et googleClientId dans config.js (voir cloudflare/README.md). Vos progrès restent sur cet appareil.';
+      note.textContent = T('sync.noteUnconfigured');
       note.style.display = '';
       out.style.display = 'none';
       inn.style.display = 'none';
@@ -1154,8 +1179,8 @@ TEMPLATE = '''<!DOCTYPE html>
       av.onerror = function () { av.style.display = 'none'; };
       var t = SRS.lastSync();
       document.getElementById('sync-last').textContent = t
-        ? 'Dernière synchro : ' + new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-        : 'Aucune synchro réussie pour le moment.';
+        ? T('sync.lastSync', { date: new Date(t).toLocaleString(langLocale(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) })
+        : T('sync.none');
       out.style.display = 'none';
       inn.style.display = '';
     } else {
@@ -1174,7 +1199,7 @@ TEMPLATE = '''<!DOCTYPE html>
     s.onload = cb;
     s.onerror = function () {
       var n = document.getElementById('sync-note');
-      n.textContent = 'Connexion Google indisponible (script bloqué ?).';
+      n.textContent = T('sync.gsiUnavailable');
       n.style.display = '';
     };
     document.head.appendChild(s);
@@ -1211,7 +1236,7 @@ TEMPLATE = '''<!DOCTYPE html>
     if (!iso) return '';
     var p = iso.split('-');
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString(langLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
   function el(tag, cls, text) {
@@ -1248,7 +1273,7 @@ TEMPLATE = '''<!DOCTYPE html>
       var head = el('div', 'ph');
       head.appendChild(el('span', 'pname', L.name));
       if (L.url) {
-        var a = el('a', 'plink', 'Ouvrir le lien ↗');
+        var a = el('a', 'plink', T('priv.openLink'));
         a.href = L.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
@@ -1256,12 +1281,12 @@ TEMPLATE = '''<!DOCTYPE html>
         head.appendChild(a);
       }
       box.appendChild(head);
-      box.appendChild(el('div', 'pmeta', [fmtDate(L.date), keys.length + ' carte(s)', due + ' à réviser']
+      box.appendChild(el('div', 'pmeta', [fmtDate(L.date), T('priv.cards', { n: keys.length }), T('priv.due', { n: due })]
         .filter(Boolean).join(' · ')));
       if (L.notes) box.appendChild(el('div', 'pnotes', L.notes));
 
       var acts = el('div', 'pactions');
-      var rv = smallBtn('Réviser (' + due + ')', '', function () {
+      var rv = smallBtn(T('priv.review', { n: due }), '', function () {
         lessonFilter = lid;
         buildQueue();
         renderAll();
@@ -1271,15 +1296,15 @@ TEMPLATE = '''<!DOCTYPE html>
       rv.className += ' p-review';
       rv.disabled = !due;
       acts.appendChild(rv);
-      acts.appendChild(smallBtn('+ Ajouter des cartes', 'ghost p-add', function () {
+      acts.appendChild(smallBtn(T('priv.addCards'), 'ghost p-add', function () {
         privOpen[L.id] = !privOpen[L.id];
         renderPriv();
         var ta = document.querySelector('.plesson[data-id="' + L.id + '"] textarea');
         if (ta) ta.focus();
       }));
-      acts.appendChild(smallBtn('Modifier', 'ghost p-edit', function () { openForm(L); }));
-      acts.appendChild(smallBtn('Supprimer', 'danger p-del', function () {
-        if (!window.confirm('Supprimer la leçon « ' + L.name + ' » et ses ' + keys.length + ' carte(s) ?')) return;
+      acts.appendChild(smallBtn(T('priv.edit'), 'ghost p-edit', function () { openForm(L); }));
+      acts.appendChild(smallBtn(T('priv.delete'), 'danger p-del', function () {
+        if (!window.confirm(T('priv.deleteConfirm', { name: L.name, n: keys.length }))) return;
         SRS.deletePrivateLesson(doc, L.id);
         if (lessonFilter === lid) lessonFilter = '';
         SRS.save(doc);
@@ -1292,30 +1317,29 @@ TEMPLATE = '''<!DOCTYPE html>
       add.hidden = !privOpen[L.id];
       var ta = document.createElement('textarea');
       ta.rows = 4;
-      ta.placeholder = 'Une carte par ligne :  français = traduction  (= exemple, facultatif)'
-        + String.fromCharCode(10) + 'ex. donner un coup de main = to lend a hand = Tu peux me donner un coup de main ?';
+      ta.placeholder = T('priv.addPh');
       ta.value = privDrafts[L.id] || '';
       ta.addEventListener('input', function () { privDrafts[L.id] = ta.value; });
       add.appendChild(ta);
       var row = el('div', 'pactions');
       var msg = el('span', 'note');
-      row.appendChild(smallBtn('Ajouter à mes révisions', 'p-add-ok', function () {
+      row.appendChild(smallBtn(T('priv.addBtn'), 'p-add-ok', function () {
         var cards = SRS.parseCardLines(ta.value);
-        if (!cards.length) { msg.textContent = 'Écrivez au moins une ligne « français = traduction ».'; return; }
+        if (!cards.length) { msg.textContent = T('priv.needLine'); return; }
         var n = SRS.addPrivateCards(doc, L.id, cards);
         SRS.save(doc);
         privDrafts[L.id] = '';
         privOpen[L.id] = false;
         cardsAdded(n);
       }));
-      row.appendChild(smallBtn('Fermer', 'ghost', function () { privOpen[L.id] = false; renderPriv(); }));
+      row.appendChild(smallBtn(T('priv.close'), 'ghost', function () { privOpen[L.id] = false; renderPriv(); }));
       row.appendChild(msg);
       add.appendChild(row);
       box.appendChild(add);
 
       if (keys.length) {
         var det = el('details', 'pcards');
-        det.appendChild(el('summary', '', 'Voir les cartes (' + keys.length + ')'));
+        det.appendChild(el('summary', '', T('priv.viewCards', { n: keys.length })));
         var ul = el('ul');
         keys.sort(function (x, y) { return String(doc.items[x].meta.term).localeCompare(String(doc.items[y].meta.term), 'fr'); })
           .forEach(function (k) {
@@ -1324,7 +1348,7 @@ TEMPLATE = '''<!DOCTYPE html>
             li.appendChild(el('span', '', m.term + (m.gloss ? ' — ' + m.gloss : '')));
             var x = el('button', '', '×');
             x.type = 'button';
-            x.title = 'Retirer cette carte';
+            x.title = T('priv.removeCardTitle');
             x.addEventListener('click', function () {
               SRS.removeItem(doc, k);
               SRS.save(doc);
@@ -1352,7 +1376,7 @@ TEMPLATE = '''<!DOCTYPE html>
     document.getElementById('pf-date').value = L.date || (L.id ? '' : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10));
     document.getElementById('pf-notes').value = L.notes || '';
     document.getElementById('pf-msg').textContent = '';
-    document.getElementById('pf-save').textContent = L.id ? 'Enregistrer les modifications' : 'Créer la leçon';
+    document.getElementById('pf-save').textContent = L.id ? T('priv.saveEdit') : T('priv.create');
     pform.hidden = false;
     document.getElementById('priv-new').hidden = true;
     document.getElementById('pf-name').focus();
@@ -1373,8 +1397,8 @@ TEMPLATE = '''<!DOCTYPE html>
       date: document.getElementById('pf-date').value,
       notes: document.getElementById('pf-notes').value
     };
-    if (!data.name.trim()) { document.getElementById('pf-msg').textContent = 'Le nom est obligatoire.'; return; }
-    if (rawUrl && !SRS.safeUrl(rawUrl)) { document.getElementById('pf-msg').textContent = 'Lien invalide (http:// ou https://).'; return; }
+    if (!data.name.trim()) { document.getElementById('pf-msg').textContent = T('priv.nameRequired'); return; }
+    if (rawUrl && !SRS.safeUrl(rawUrl)) { document.getElementById('pf-msg').textContent = T('priv.badUrl'); return; }
     var L = SRS.savePrivateLesson(doc, data);
     SRS.save(doc);
     closeForm();
@@ -1403,9 +1427,11 @@ TEMPLATE = '''<!DOCTYPE html>
       var d = document.createElement('div'); d.className = 'quest' + (it.done ? ' done' : '');
       var c = document.createElement('span'); c.className = 'q-check'; c.textContent = it.done ? '✓' : '';
       var b = document.createElement('div'); b.className = 'q-body';
-      var lab = document.createElement('div'); lab.className = 'q-label'; lab.textContent = it.label;
+      var lab = document.createElement('div'); lab.className = 'q-label';
+      var ql = T('quest.' + it.id);
+      lab.textContent = ql === 'quest.' + it.id ? it.label : ql;
       var meta = document.createElement('div'); meta.className = 'q-meta';
-      meta.textContent = it.done ? 'Terminée' : it.value + '/' + it.goal;
+      meta.textContent = it.done ? T('quest.done') : it.value + '/' + it.goal;
       b.appendChild(lab); b.appendChild(meta);
       if (!it.done && it.goal > 0) {
         var bar = document.createElement('div'); bar.className = 'q-bar';
@@ -1415,13 +1441,13 @@ TEMPLATE = '''<!DOCTYPE html>
       d.appendChild(c); d.appendChild(b); wrap.appendChild(d);
     });
     var streak = document.getElementById('quest-streak');
-    if (streak) streak.textContent = q.allDone ? 'Quêtes terminées !' :
-      (q.doneCount + '/3 aujourd’hui' + (q.streak ? ' · série ' + q.streak + ' j' : ''));
+    if (streak) streak.textContent = q.allDone ? T('quest.allDone') :
+      (T('quest.today', { done: q.doneCount }) + (q.streak ? T('quest.streakSuffix', { s: q.streak }) : ''));
     var wk = document.getElementById('quests-week');
     if (wk) {
       wk.innerHTML = '';
-      wk.appendChild(document.createTextNode('Cette semaine : '));
-      var b = document.createElement('b'); b.textContent = q.weekDays + '/' + q.weekGoal + ' jours actifs';
+      wk.appendChild(document.createTextNode(T('quest.weekPrefix')));
+      var b = document.createElement('b'); b.textContent = T('quest.activeDays', { n: q.weekDays, goal: q.weekGoal });
       var wb = document.createElement('span'); wb.className = 'quests-week-bar';
       var wf = document.createElement('i');
       wf.style.width = Math.round(100 * Math.min(q.weekDays, q.weekGoal) / q.weekGoal) + '%';
@@ -1454,20 +1480,22 @@ TEMPLATE = '''<!DOCTYPE html>
     art.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5c2.8-.8 5.2-.5 8 1.2 2.8-1.7 5.2-2 8-1.2v12.4c-2.8-.8-5.2-.5-8 1.2-2.8-1.7-5.2-2-8-1.2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.4" stroke="currentColor" stroke-width="2"/></svg>';
     var copy = document.createElement('span');
     copy.className = 'resume-copy';
-    var k = document.createElement('span'); k.className = 'r-kicker'; k.textContent = 'Reprendre';
+    var k = document.createElement('span'); k.className = 'r-kicker'; k.textContent = T('resume.kicker');
     var title = document.createElement('span'); title.className = 'r-title';
     title.textContent = last.t || lessonTitle(last.f);
     var sub = document.createElement('span'); sub.className = 'r-sub';
-    sub.textContent = last.sl ? 'Section : ' + last.sl : 'Dernière leçon consultée';
+    sub.textContent = last.sl ? T('resume.section', { name: last.sl }) : T('resume.lastLesson');
     var prog = document.createElement('span'); prog.className = 'r-prog';
     var ptxt = document.createElement('span');
-    ptxt.textContent = lp.total ? lp.done + '/' + lp.total + ' exercice' + (lp.total > 1 ? 's' : '') +
-      (lp.status === 'done' ? ' · terminée' : '') : 'Progression enregistrée';
+    ptxt.textContent = lp.total
+      ? T('resume.progress', { done: lp.done, total: lp.total, s: lp.total > 1 ? 's' : '' }) +
+        (lp.status === 'done' ? T('resume.finished') : '')
+      : T('resume.saved');
     var bar = document.createElement('span'); bar.className = 'r-bar';
     var fill = document.createElement('i'); fill.style.width = pct + '%';
     bar.appendChild(fill); prog.appendChild(ptxt); prog.appendChild(bar);
     copy.appendChild(k); copy.appendChild(title); copy.appendChild(sub); copy.appendChild(prog);
-    var go = document.createElement('strong'); go.className = 'r-cta'; go.textContent = 'Continuer →';
+    var go = document.createElement('strong'); go.className = 'r-cta'; go.textContent = T('resume.cta');
     a.appendChild(art); a.appendChild(copy); a.appendChild(go);
     box.appendChild(a);
     box.hidden = false;
@@ -1485,9 +1513,11 @@ TEMPLATE = '''<!DOCTYPE html>
       a.className = 'ls-item' + (lp.status === 'new' ? '' : ' ' + lp.status);
       var b = document.createElement('b'); b.textContent = L.t || L.f;
       var st = document.createElement('span'); st.className = 'ls-state';
-      st.textContent = lp.status === 'done' ? 'Terminée' : (lp.status === 'doing' ? 'En cours' : 'Pas commencée');
+      st.textContent = lp.status === 'done' ? T('lessonStatus.done')
+        : (lp.status === 'doing' ? T('lessonStatus.doing') : T('lessonStatus.new'));
       var meta = document.createElement('span'); meta.className = 'ls-meta';
-      meta.textContent = lp.done + '/' + lp.total + ' exercices · ' + lp.cards + ' carte' + (lp.cards > 1 ? 's' : '');
+      var cardS = lp.cards > 1 || (lang() === 'en' && lp.cards === 0) ? 's' : '';
+      meta.textContent = T('lessonStatus.meta', { done: lp.done, total: lp.total, cards: lp.cards, s: cardS });
       var bar = document.createElement('span'); bar.className = 'ls-bar';
       var fill = document.createElement('i');
       fill.style.width = (lp.total ? Math.round(100 * Math.min(lp.done, lp.total) / lp.total) : 0) + '%';
@@ -1557,14 +1587,20 @@ TEMPLATE = '''<!DOCTYPE html>
     if (catPool.length >= 4) return { items: catPool, source: lessonFilter ? 'filter-catalog' : 'catalog' };
     return { items: arcadeCatalog, source: 'catalog' };
   }
-  function arcadeFmtSec(ms) { return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',') + ' s'; }
+  function arcadeFmtSec(ms) {
+    var sec = (Math.max(0, ms) / 1000).toFixed(1);
+    var l = lang();
+    if (l === 'zh') return sec + ' 秒';
+    if (l === 'en') return sec + ' s';
+    return sec.replace('.', ',') + ' s';
+  }
   function arcadeBestLine() {
     var b = arcadeStore.best || {};
     var bits = [];
     if (b.quiz && typeof b.quiz.score === 'number') bits.push('⚡ ' + b.quiz.score + '/' + b.quiz.total);
     if (typeof b.match === 'number') bits.push('🧩 ' + arcadeFmtSec(b.match));
-    if (typeof b.chrono === 'number') bits.push('⏱ ' + b.chrono + ' pts');
-    return bits.length ? 'Records : ' + bits.join(' · ') : 'Pas encore de record — à toi de jouer !';
+    if (typeof b.chrono === 'number') bits.push('⏱ ' + T('arcade.chrono.pts', { n: b.chrono }));
+    return bits.length ? T('arcade.records', { list: bits.join(' · ') }) : T('arcade.noRecord');
   }
   function arcadeRecordBest(game, value) {
     var b = arcadeStore.best || (arcadeStore.best = {});
@@ -1621,7 +1657,7 @@ TEMPLATE = '''<!DOCTYPE html>
       var left = Math.max(0, st.endsAt - Date.now());
       st.remaining = left;
       var ct = document.getElementById('arcade-time');
-      if (ct) ct.textContent = '⏱ ' + Math.ceil(left / 1000) + ' s';
+      if (ct) ct.textContent = '⏱ ' + T('arcade.sec', { n: Math.ceil(left / 1000) });
       var bar = document.getElementById('arcade-bar');
       if (bar) bar.style.width = Math.round(100 * left / st.duration) + '%';
       var meter = document.getElementById('arcade-meter');
@@ -1764,15 +1800,9 @@ TEMPLATE = '''<!DOCTYPE html>
   function arcadePromptEl(q) {
     var p = el('div', 'arcade-prompt');
     p.setAttribute('data-dir', q.dir);
-    if (q.dir === 'fr') {
-      p.appendChild(document.createTextNode('Que signifie '));
-      p.appendChild(el('span', 'arcade-em', '« ' + q.item.term + ' »'));
-      p.appendChild(document.createTextNode(' ?'));
-    } else {
-      p.appendChild(document.createTextNode('Comment dit-on '));
-      p.appendChild(el('span', 'arcade-em', '« ' + q.item.gloss + ' »'));
-      p.appendChild(document.createTextNode(' en français ?'));
-    }
+    p.textContent = q.dir === 'fr'
+      ? T('arcade.quiz.promptFr', { q: q.item.term })
+      : T('arcade.quiz.promptEn', { q: q.item.gloss });
     return p;
   }
   function arcadeOptionsEl(q, answered, onPick) {
@@ -1795,17 +1825,18 @@ TEMPLATE = '''<!DOCTYPE html>
   function renderArcadeIntro(game) {
     var box = el('div', 'arcade-intro');
     if (game === 'quiz') {
-      box.appendChild(el('p', null, 'Cinq questions éclair pour traduire les mots et expressions — dans les deux sens, avec quatre propositions.'));
-      box.appendChild(el('p', 'arcade-rule', '5 questions · 1 point par bonne réponse · feedback immédiat'));
+      box.appendChild(el('p', null, T('arcade.quiz.intro')));
+      box.appendChild(el('p', 'arcade-rule', T('arcade.quiz.rule')));
     } else if (game === 'match') {
-      box.appendChild(el('p', null, 'Associe chaque mot ou expression française à sa traduction. Le plus vite possible, sans te tromper !'));
-      box.appendChild(el('p', 'arcade-rule', '5 paires (ou moins selon tes cartes) · le chrono tourne · les erreurs sont comptées'));
+      box.appendChild(el('p', null, T('arcade.match.intro')));
+      box.appendChild(el('p', 'arcade-rule', T('arcade.match.rule')));
     } else {
-      box.appendChild(el('p', null, 'Un maximum de traductions en 45 secondes. Bonne réponse = question suivante ; erreur = tu perds du temps.'));
-      box.appendChild(el('p', 'arcade-rule', '45 secondes · 1 point par bonne réponse · les erreurs ralentissent le rythme'));
+      box.appendChild(el('p', null, T('arcade.chrono.intro')));
+      box.appendChild(el('p', 'arcade-rule', T('arcade.chrono.rule')));
     }
     var actions = el('div', 'arcade-actions');
-    var start = el('button', 'btn arcade-btn', game === 'quiz' ? 'Lancer le quiz' : (game === 'match' ? 'Lancer l’association' : 'Lancer la course'));
+    var start = el('button', 'btn arcade-btn',
+      game === 'quiz' ? T('arcade.quiz.start') : (game === 'match' ? T('arcade.match.start') : T('arcade.chrono.start')));
     start.type = 'button';
     start.id = 'arcade-start';
     start.addEventListener('click', function () {
@@ -1819,28 +1850,30 @@ TEMPLATE = '''<!DOCTYPE html>
   }
   function renderArcadeDone(st) {
     var box = el('div', 'arcade-done');
-    if (st.isNew) box.appendChild(el('span', 'arcade-record', '★ Nouveau record'));
+    if (st.isNew) box.appendChild(el('span', 'arcade-record', T('arcade.done.record')));
     var title, score, desc;
     if (st.game === 'quiz') {
-      title = st.score === st.qs.length ? 'Sans faute ! 🏆' : (st.score >= 3 ? 'Bien joué !' : 'À retenter !');
+      title = st.score === st.qs.length ? T('arcade.done.quizPerfect') : (st.score >= 3 ? T('arcade.done.quizGood') : T('arcade.done.quizRetry'));
       score = st.score + ' / ' + st.qs.length;
-      desc = st.score === st.qs.length ? 'Toutes les traductions sont justes.' : 'Rejoue pour faire mieux !';
+      desc = st.score === st.qs.length ? T('arcade.done.quizPerfectDesc') : T('arcade.done.quizDesc');
     } else if (st.game === 'match') {
-      title = 'Tout associé ! 🧩';
+      title = T('arcade.done.matchTitle');
       score = arcadeFmtSec(st.elapsed);
-      var errs = st.errors ? st.errors + ' erreur' + (st.errors > 1 ? 's' : '') : 'Aucune erreur';
-      desc = errs + (st.isNew ? ' · meilleur temps !' : ' · record : ' + arcadeFmtSec(arcadeStore.best.match));
+      var errs = st.errors ? T('arcade.match.errors', { n: st.errors, s: st.errors > 1 ? 's' : '' }) : T('arcade.done.matchErrorsNone');
+      desc = st.isNew ? T('arcade.done.matchBest', { errs: errs })
+        : T('arcade.done.matchRecord', { errs: errs, record: arcadeFmtSec(arcadeStore.best.match) });
     } else {
-      title = 'Temps écoulé ! ⏱';
-      score = st.score + ' pt' + (st.score > 1 ? 's' : '');
-      var mis = st.mistakes ? st.mistakes + ' erreur' + (st.mistakes > 1 ? 's' : '') : 'Aucune erreur';
-      desc = mis + (st.isNew ? ' · meilleur score !' : ' · record : ' + arcadeStore.best.chrono + ' pts');
+      title = T('arcade.done.chronoTitle');
+      score = T('arcade.chrono.score', { n: st.score, s: st.score > 1 ? 's' : '' });
+      var mis = st.mistakes ? T('arcade.match.errors', { n: st.mistakes, s: st.mistakes > 1 ? 's' : '' }) : T('arcade.done.matchErrorsNone');
+      desc = st.isNew ? T('arcade.done.chronoBest', { errs: mis })
+        : T('arcade.done.chronoRecord', { errs: mis, record: arcadeStore.best.chrono });
     }
     box.appendChild(el('div', 'arcade-done-title', title));
     box.appendChild(el('div', 'arcade-done-score', score));
     box.appendChild(el('p', null, desc));
     var actions = el('div', 'arcade-actions');
-    var replay = el('button', 'btn arcade-btn', 'Rejouer');
+    var replay = el('button', 'btn arcade-btn', T('arcade.done.replay'));
     replay.type = 'button';
     replay.addEventListener('click', function () {
       if (st.game === 'quiz') startArcadeQuiz();
@@ -1848,7 +1881,7 @@ TEMPLATE = '''<!DOCTYPE html>
       else startArcadeChrono();
     });
     actions.appendChild(replay);
-    var other = el('button', 'btn ghost', 'Changer de jeu');
+    var other = el('button', 'btn ghost', T('arcade.done.change'));
     other.type = 'button';
     other.addEventListener('click', function () {
       arcadeGame = st.game === 'quiz' ? 'match' : (st.game === 'match' ? 'chrono' : 'quiz');
@@ -1864,7 +1897,7 @@ TEMPLATE = '''<!DOCTYPE html>
     var q = st.qs[st.idx];
     var wrap = el('div', 'arcade-quiz');
     var status = el('div', 'arcade-status');
-    status.appendChild(el('span', null, 'Question ' + (st.idx + 1) + ' / ' + st.qs.length));
+    status.appendChild(el('span', null, T('arcade.quiz.question', { i: st.idx + 1, n: st.qs.length })));
     var dots = el('span', 'arcade-dots');
     for (var i = 0; i < st.qs.length; i++) {
       var c = 'arcade-dot';
@@ -1874,23 +1907,24 @@ TEMPLATE = '''<!DOCTYPE html>
       dots.appendChild(el('span', c));
     }
     status.appendChild(dots);
-    status.appendChild(el('span', 'arcade-score', st.score + ' bonne' + (st.score > 1 ? 's' : '') + ' réponse' + (st.score > 1 ? 's' : '')));
+    status.appendChild(el('span', 'arcade-score', T('arcade.quiz.score', { n: st.score, s: st.score > 1 ? 's' : '' })));
     wrap.appendChild(status);
     wrap.appendChild(arcadePromptEl(q));
     wrap.appendChild(arcadeOptionsEl(q, st.answered, arcadeQuizAnswer));
     if (st.answered !== null) {
       var good = st.answered === q.correct;
       var fb = el('div', 'arcade-fb ' + (good ? 'ok' : 'ko'));
-      fb.appendChild(document.createTextNode(good ? 'Bonne réponse !' : 'La bonne réponse est : « ' + q.answer + ' ».'));
+      fb.appendChild(document.createTextNode(good ? T('arcade.quiz.correct') : T('arcade.quiz.wrong', { answer: q.answer })));
       if (q.item.audio) {
-        var pb = el('button', 'play', 'Écouter');
+        var pb = el('button', 'play', T('arcade.quiz.listen'));
         pb.type = 'button';
         pb.addEventListener('click', function () { playAudio(q.item.audio); });
         fb.appendChild(pb);
       }
       wrap.appendChild(fb);
       var actions = el('div', 'arcade-actions');
-      var next = el('button', 'btn arcade-btn arcade-next', st.idx === st.qs.length - 1 ? 'Voir le score' : 'Question suivante →');
+      var next = el('button', 'btn arcade-btn arcade-next',
+        st.idx === st.qs.length - 1 ? T('arcade.quiz.seeScore') : T('arcade.quiz.next'));
       next.type = 'button';
       next.addEventListener('click', arcadeQuizNext);
       actions.appendChild(next);
@@ -1901,11 +1935,13 @@ TEMPLATE = '''<!DOCTYPE html>
   function renderArcadeMatch(stage, st) {
     var wrap = el('div', 'arcade-match');
     var status = el('div', 'arcade-status');
-    status.appendChild(el('span', null, st.found + ' / ' + st.pairs.length + ' paires'));
+    status.appendChild(el('span', null, T('arcade.match.pairs', { found: st.found, total: st.pairs.length })));
     var timeEl = el('span', 'arcade-time', '⏱ ' + arcadeFmtSec(st.elapsed));
     timeEl.id = 'arcade-time';
     status.appendChild(timeEl);
-    status.appendChild(el('span', 'arcade-score', st.errors ? st.errors + ' erreur' + (st.errors > 1 ? 's' : '') : 'Sans faute'));
+    status.appendChild(el('span', 'arcade-score', st.errors
+      ? T('arcade.match.errors', { n: st.errors, s: st.errors > 1 ? 's' : '' })
+      : T('arcade.match.noError')));
     wrap.appendChild(status);
     var board = el('div', 'match-board');
     function addColumn(title, side, list) {
@@ -1924,12 +1960,12 @@ TEMPLATE = '''<!DOCTYPE html>
       });
       return col;
     }
-    board.appendChild(addColumn('Mots & expressions', 'left', st.left));
-    board.appendChild(addColumn('Traductions', 'right', st.right));
+    board.appendChild(addColumn(T('arcade.match.leftHead'), 'left', st.left));
+    board.appendChild(addColumn(T('arcade.match.rightHead'), 'right', st.right));
     wrap.appendChild(board);
     if (st.bad) {
       var fb = el('div', 'arcade-fb ko');
-      fb.appendChild(document.createTextNode('Pas la bonne paire — réessaie !'));
+      fb.appendChild(document.createTextNode(T('arcade.match.wrong')));
       wrap.appendChild(fb);
     }
     stage.appendChild(wrap);
@@ -1937,14 +1973,14 @@ TEMPLATE = '''<!DOCTYPE html>
   function renderArcadeChrono(stage, st) {
     var wrap = el('div', 'arcade-chrono');
     var status = el('div', 'arcade-status');
-    status.appendChild(el('span', null, 'Course au chrono'));
+    status.appendChild(el('span', null, T('arcade.chrono.label')));
     var left = Math.max(0, st.endsAt - Date.now());
     if (st.phase === 'play') st.remaining = left;
     var shown = st.phase === 'play' ? left : st.remaining;
-    var timeEl = el('span', 'arcade-time', '⏱ ' + Math.ceil(shown / 1000) + ' s');
+    var timeEl = el('span', 'arcade-time', '⏱ ' + T('arcade.sec', { n: Math.ceil(shown / 1000) }));
     timeEl.id = 'arcade-time';
     status.appendChild(timeEl);
-    status.appendChild(el('span', 'arcade-score', st.score + ' pt' + (st.score > 1 ? 's' : '')));
+    status.appendChild(el('span', 'arcade-score', T('arcade.chrono.score', { n: st.score, s: st.score > 1 ? 's' : '' })));
     wrap.appendChild(status);
     var meter = el('div', 'arcade-meter' + (shown <= 10000 ? ' hot' : ''));
     meter.id = 'arcade-meter';
@@ -1957,10 +1993,10 @@ TEMPLATE = '''<!DOCTYPE html>
     wrap.appendChild(arcadeOptionsEl(st.q, st.answered, arcadeChronoAnswer));
     if (st.answered !== null) {
       var fb = el('div', 'arcade-fb ko');
-      fb.appendChild(document.createTextNode('Raté ! La bonne réponse est : « ' + st.q.answer + ' ».'));
+      fb.appendChild(document.createTextNode(T('arcade.chrono.wrong', { answer: st.q.answer })));
       wrap.appendChild(fb);
       var actions = el('div', 'arcade-actions');
-      var next = el('button', 'btn arcade-btn arcade-next', 'Continuer →');
+      var next = el('button', 'btn arcade-btn arcade-next', T('arcade.chrono.continue'));
       next.type = 'button';
       next.addEventListener('click', arcadeChronoContinue);
       actions.appendChild(next);
@@ -1971,10 +2007,10 @@ TEMPLATE = '''<!DOCTYPE html>
   function renderArcadePoolLabel(pool) {
     var src = pool.source;
     if (src === 'filter-saved' || src === 'filter-catalog') {
-      return 'Cartes de « ' + lessonTitle(lessonFilter) + ' » (' + pool.items.length + ')';
+      return T('arcade.poolFiltered', { title: lessonTitle(lessonFilter), n: pool.items.length });
     }
-    if (src === 'saved') return 'Tes cartes à réviser (' + pool.items.length + ' cartes)';
-    return 'Catalogue complet (' + pool.items.length + ' cartes)';
+    if (src === 'saved') return T('arcade.poolSaved', { n: pool.items.length });
+    return T('arcade.poolCatalog', { n: pool.items.length });
   }
   function renderArcade() {
     var stage = document.getElementById('arcade-stage');
@@ -2035,6 +2071,7 @@ TEMPLATE = '''<!DOCTYPE html>
     a.href = URL.createObjectURL(blob);
     a.download = 'progres-francais-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
+    document.getElementById('backup-msg').textContent = T('save.exported');
   });
   document.getElementById('import').addEventListener('change', function (e) {
     var f = e.target.files[0];
@@ -2043,11 +2080,11 @@ TEMPLATE = '''<!DOCTYPE html>
     r.onload = function () {
       try {
         doc = SRS.importJSON(r.result, doc);
-        document.getElementById('backup-msg').textContent = 'Progrès importés.';
+        document.getElementById('backup-msg').textContent = T('save.imported');
         buildQueue();
         renderAll();
       } catch (err) {
-        document.getElementById('backup-msg').textContent = ' Fichier illisible.';
+        document.getElementById('backup-msg').textContent = ' ' + T('save.badFile');
       }
     };
     r.readAsText(f);
@@ -2057,13 +2094,13 @@ TEMPLATE = '''<!DOCTYPE html>
       if (typeof google !== 'undefined' && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
     } catch (e) {}
     SRS.clearSession();
-    document.getElementById('sync-msg').textContent = 'Déconnecté.';
+    document.getElementById('sync-msg').textContent = T('sync.disconnected');
     renderAccount();
   });
   document.getElementById('reset').addEventListener('click', function () {
-    if (!confirm('Effacer tout votre historique de révision (et vos leçons privées) ?')) return;
+    if (!confirm(T('save.resetConfirm'))) return;
     doc = SRS.reset();
-    document.getElementById('backup-msg').textContent = 'Progrès réinitialisés.';
+    document.getElementById('backup-msg').textContent = T('save.resetDone');
     buildQueue();
     renderAll();
   });
@@ -2108,6 +2145,13 @@ TEMPLATE = '''<!DOCTYPE html>
     setActive();
   })();
 
+  var progressLangReady = false;
+  if (typeof I18N !== 'undefined' && I18N) {
+    I18N.init(UI_I18N, function () {
+      if (progressLangReady) { renderAll(); renderAccount(); }
+    });
+  }
+  progressLangReady = true;
   buildQueue();
   renderAll();
   initGoogle();
@@ -2120,7 +2164,10 @@ TEMPLATE = '''<!DOCTYPE html>
 
 def main():
     deck = build_deck()
+    ui_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'i18n', 'ui-progres.json')
+    ui = json.load(open(ui_path, encoding='utf-8')) if os.path.exists(ui_path) else {'fr': {}, 'en': {}, 'zh': {}}
     doc = TEMPLATE.replace('{deck}', json.dumps(deck, ensure_ascii=False, separators=(',', ':')))
+    doc = doc.replace('{i18n}', json.dumps(ui, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     open(OUT, 'w', encoding='utf-8').write(doc)
     vocab = sum(1 for i in deck['items'] if i['ty'] == 'mot')
     exprs = sum(1 for i in deck['items'] if i['ty'] == 'expression')

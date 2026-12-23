@@ -1,0 +1,799 @@
+{
+ "temps-futur-anterieur": {
+  "intro": "The future perfect presents an action as completed at a given moment in the future, or before another future action. It is also used to make a supposition about a past fact.",
+  "regles": [
+   "Formation: **avoir** or **être** in the future simple + past participle, with the same auxiliary and agreement rules as the passé composé.",
+   "Anteriority in the future: after **quand, lorsque, dès que, aussitôt que, une fois que, après que**, the future perfect is used for the action completed before the main action in the future.",
+   "Action completed by a deadline: **d'ici / avant / dans** + date + future perfect (“D'ici juin, j'aurai terminé ma thèse” = By June, I will have finished my thesis).",
+   "Supposition about the past (spoken and standard written French): “Il n'est pas là ? Il aura raté son train.” = he has probably missed his train.",
+   "Anticipated assessment, especially in the press: “Ce gouvernement n'aura duré que six mois.” (= This government will have lasted only six months.)"
+  ],
+  "forme": [
+   "j'**aurai fini**, tu **auras fini**, il **aura fini**…",
+   "je **serai parti(e)**, nous **serons parti(e)s**…",
+   "**quand / dès que** + future perfect → future simple"
+  ],
+  "exemples": [
+   {
+    "fr": "Dès que tu auras reçu le contrat, envoie-le-moi signé.",
+    "en": "As soon as you've received the contract, send it back to me signed."
+   },
+   {
+    "fr": "D'ici la fin de l'année, nous aurons rénové toutes les salles.",
+    "en": "By the end of the year, we will have renovated all the rooms."
+   },
+   {
+    "fr": "Elle ne répond pas : elle aura oublié son téléphone au bureau.",
+    "en": "She's not answering: she must have left her phone at the office."
+   },
+   {
+    "fr": "Une fois que les enfants seront couchés, on pourra parler tranquillement.",
+    "en": "Once the kids are in bed, we'll be able to talk in peace."
+   }
+  ],
+  "pieges": [
+   "~~Quand j'ai fini, je t'appellerai.~~ → **Quand j'aurai fini, je t'appellerai.** (French marks future time in the subordinate clause, unlike English).",
+   "~~Dès que je finirai, je partirai.~~ is not wrong, but if the action must be completed first, prefer **dès que j'aurai fini**."
+  ],
+  "astuce": "If English says “will have done” or “once I've done” about the future, think future perfect."
+ },
+ "temps-concordance": {
+  "intro": "When reporting speech or thoughts in the past (“il a dit que…”), the tenses of the reported clause shift into the past. This is sequence of tenses, essential in writing and in any narrative.",
+  "regles": [
+   "If the introductory verb is in the present or future (il dit, il dira), the tenses do not change.",
+   "If the introductory verb is in the past (il a dit, il disait, il avait dit), the present becomes **imparfait**, the passé composé becomes **plus-que-parfait** (past perfect), the future becomes **conditionnel présent**, and the future perfect becomes **conditionnel passé**.",
+   "The imparfait, plus-que-parfait, conditional and subjunctive do not change.",
+   "The imperative becomes **de + infinitive**: “Viens !” → Il m'a dit **de venir**.",
+   "Time and place markers adapt: aujourd'hui → **ce jour-là**, demain → **le lendemain**, hier → **la veille**, ici → **là**, la semaine prochaine → **la semaine suivante**."
+  ],
+  "forme": [
+   "“Je suis malade.” → il a dit qu'il **était** malade",
+   "“J'ai fini.” → qu'il **avait fini**",
+   "“Je viendrai.” → qu'il **viendrait**",
+   "“J'aurai fini lundi.” → qu'il **aurait fini** le lundi"
+  ],
+  "exemples": [
+   {
+    "fr": "La ministre a affirmé que la réforme entrerait en vigueur le mois suivant.",
+    "en": "The minister stated that the reform would come into effect the following month."
+   },
+   {
+    "fr": "Il m'a expliqué qu'il avait perdu ses clés la veille.",
+    "en": "He explained to me that he had lost his keys the day before."
+   },
+   {
+    "fr": "Je pensais que tu aurais terminé avant midi.",
+    "en": "I thought you would have finished before noon."
+   },
+   {
+    "fr": "Elle nous a demandé de ne pas faire de bruit.",
+    "en": "She asked us not to make any noise."
+   }
+  ],
+  "pieges": [
+   "~~Il a dit qu'il viendra demain.~~ → **Il a dit qu'il viendrait le lendemain.** (in speech, “qu'il viendra demain” is used if “demain” is still in the future for the speaker).",
+   "~~Il m'a dit que je viens.~~ → **Il m'a dit de venir.** (reported order = de + infinitive)."
+  ],
+  "astuce": "If the reported fact is still true, the present remains possible: “Il m'a dit que la Terre est ronde.”"
+ },
+ "hypothese-si-passe": {
+  "intro": "The unreal past hypothesis imagines what would have happened if circumstances had been different. It is used to express regret or reproach, or to rewrite history.",
+  "regles": [
+   "Basic structure: **si + plus-que-parfait**, **conditionnel passé** in the main clause. Both facts are past and did not happen.",
+   "Never use a conditional after **si**: the conditional goes in the main clause only.",
+   "Mixed hypothesis with a present consequence: **si + plus-que-parfait → conditionnel présent** (“Si j'avais accepté ce poste, je vivrais à Lyon”).",
+   "Mixed hypothesis with a permanent condition: **si + imparfait → conditionnel passé** (“Si j'étais plus prudent, je n'aurais pas eu cet accident”).",
+   "In formal French, the pluperfect subjunctive also appears (“S'il eût su…”), for recognition only."
+  ],
+  "forme": [
+   "**si** + avais / étais + past participle → **aurais / serais** + past participle",
+   "**si** + plus-que-parfait → conditionnel présent (present consequence)"
+  ],
+  "exemples": [
+   {
+    "fr": "Si j'avais su, je ne serais pas venu.",
+    "en": "If I had known, I wouldn't have come."
+   },
+   {
+    "fr": "Si le gouvernement avait agi plus tôt, la crise aurait pu être évitée.",
+    "en": "If the government had acted sooner, the crisis could have been avoided."
+   },
+   {
+    "fr": "Si tu m'avais prévenu, je t'aurais attendu.",
+    "en": "If you had told me, I would have waited for you."
+   },
+   {
+    "fr": "Si elle n'avait pas raté ce train, elle ne serait pas là aujourd'hui.",
+    "en": "If she hadn't missed that train, she wouldn't be here today."
+   }
+  ],
+  "pieges": [
+   "~~Si j'aurais su, …~~ → **Si j'avais su, …** (very common in informal speech, but incorrect).",
+   "~~Si tu m'avais appelé, je viendrais hier.~~ → **je serais venu hier**: a past consequence calls for the conditionnel passé."
+  ],
+  "astuce": "For a regret without “si”, think of **j'aurais dû / j'aurais pu / j'aurais aimé** + infinitive."
+ },
+ "mode-subj-expressions": {
+  "intro": "Beyond “il faut que”, the subjunctive is used as soon as the fact is considered rather than stated: necessity, doubt, possibility, emotion, and after certain conjunctions.",
+  "regles": [
+   "Necessity and will: **il faut que, il est nécessaire / indispensable que, je veux que, j'exige que**.",
+   "Doubt and possibility: **je doute que, il est possible que, il se peut que, il y a une probabilité pour que**; also **je ne pense pas / ne crois pas que** and **penses-tu que ?** in writing.",
+   "Emotion and judgement: **je suis content / déçu que, j'ai peur que, je regrette que, il est dommage / normal que**.",
+   "Conjunctions: **bien que, pour que, avant que, à moins que, sans que, à condition que, jusqu'à ce que**.",
+   "If the subject is the same in both clauses, use the infinitive: ~~je suis content que je vienne~~ → **je suis content de venir**."
+  ],
+  "forme": [
+   "subjunctive: il est possible que / je doute que / bien que / avant que",
+   "indicative: il est probable que / je pense que / j'espère que / après que"
+  ],
+  "exemples": [
+   {
+    "fr": "Il est possible que le projet soit reporté à l'année prochaine.",
+    "en": "It's possible the project will be postponed until next year."
+   },
+   {
+    "fr": "Je doute qu'ils puissent tenir les délais.",
+    "en": "I doubt they'll be able to meet the deadlines."
+   },
+   {
+    "fr": "Je ne pense pas que ce soit une bonne idée.",
+    "en": "I don't think it's a good idea."
+   },
+   {
+    "fr": "Partons avant qu'il fasse nuit.",
+    "en": "Let's leave before it gets dark."
+   },
+   {
+    "fr": "On regrette que la réunion n'ait pas eu lieu.",
+    "en": "We regret that the meeting didn't take place."
+   }
+  ],
+  "pieges": [
+   "Il est probable qu'il vienne → standard usage prefers **il est probable qu'il viendra**: strong probability takes the indicative, simple possibility the subjunctive (“il est possible qu'il vienne”).",
+   "~~Après qu'il soit parti~~ → **après qu'il est parti** (indicative in standard usage; the subjunctive is widespread but criticized).",
+   "~~J'espère qu'il vienne.~~ → **J'espère qu'il viendra.**"
+  ],
+  "astuce": "After **avant que** and **à moins que**, formal writing often adds an expletive “ne” with no negative meaning: “avant qu'il ne soit trop tard”."
+ },
+ "mode-subj-passe": {
+  "intro": "The past subjunctive is used in the same contexts as the present subjunctive, but for an action already completed, prior to the main verb or to a reference point.",
+  "regles": [
+   "Formation: **avoir** or **être** in the present subjunctive + past participle (que j'**aie fini**, qu'elle **soit partie**).",
+   "It expresses anteriority: the action is finished at the time of the main verb (“Je suis ravi que vous **soyez venus**”).",
+   "It also expresses completion in the future: “Il faut que tu **aies rendu** ton dossier avant vendredi.”",
+   "The tense of the main verb changes nothing: choose the present or past subjunctive according to the chronological relationship, not sequence of tenses.",
+   "Same subject: use the past infinitive (“Je suis content **d'avoir réussi**”)."
+  ],
+  "forme": [
+   "que j'**aie** / tu **aies** / il **ait** / nous **ayons** / vous **ayez** / ils **aient** + past participle",
+   "que je **sois** / tu **sois** / il **soit** / nous **soyons** / vous **soyez** / ils **soient** + past participle"
+  ],
+  "exemples": [
+   {
+    "fr": "Je suis content qu'il soit venu à la fête.",
+    "en": "I'm glad he came to the party."
+   },
+   {
+    "fr": "Il est dommage que vous n'ayez pas pu assister à la conférence.",
+    "en": "It's a pity you weren't able to attend the conference."
+   },
+   {
+    "fr": "Bien qu'elle ait beaucoup travaillé, elle a échoué à l'examen.",
+    "en": "Although she worked hard, she failed the exam."
+   },
+   {
+    "fr": "Il y a une forte probabilité pour que l'incendie ait été provoqué.",
+    "en": "It is highly likely that the fire was started deliberately."
+   }
+  ],
+  "pieges": [
+   "~~Je suis désolé que tu as attendu.~~ → **Je suis désolé que tu aies attendu.**",
+   "~~Je ne crois pas qu'il est venu.~~ → **Je ne crois pas qu'il soit venu.**",
+   "~~qu'il aie~~ → **qu'il ait** (no -e in the 3rd person)."
+  ]
+ },
+ "mod-devoir-probabilite": {
+  "intro": "To say that something is likely or about to happen, French uses verbal constructions rather than adverbs: devoir of probability, être sur le point de, risquer de.",
+  "regles": [
+   "**devoir + infinitive** can express a strong probability: “Il doit y avoir une erreur” = there is surely a mistake. Only context distinguishes probability from obligation.",
+   "In the past: **avoir dû + infinitive** or **devoir avoir + past participle** (“Il a dû oublier” / “Il doit avoir oublié” = he has probably forgotten).",
+   "**devrait + infinitive**: what is expected or planned (“Le colis devrait arriver demain”).",
+   "**être sur le point de + infinitive**: imminence, the action is about to happen very soon.",
+   "**risquer de + infinitive**: possibility, usually of an unwanted event (“Tu risques de te faire mal”)."
+  ],
+  "forme": [
+   "il **doit** + infinitive = he is surely …",
+   "il **a dû** + infinitive = he surely …",
+   "**être sur le point de** + infinitive",
+   "**risquer de** + infinitive"
+  ],
+  "exemples": [
+   {
+    "fr": "Il n'y a personne ; ils doivent être en vacances.",
+    "en": "Nobody's home; they must be on holiday."
+   },
+   {
+    "fr": "Elle a dû se tromper d'adresse.",
+    "en": "She must have got the address wrong."
+   },
+   {
+    "fr": "Ce sont des métiers qui sont sur le point d'être menacés.",
+    "en": "These are jobs that are about to be threatened."
+   },
+   {
+    "fr": "Avec ces embouteillages, on risque d'arriver en retard.",
+    "en": "With this traffic, we might well arrive late."
+   }
+  ],
+  "pieges": [
+   "~~Je suis sur le point à partir.~~ → **Je suis sur le point de partir.**",
+   "~~Il risque qu'il pleuve.~~ → **Il risque de pleuvoir.** (or **il se peut qu'il pleuve**)."
+  ],
+  "astuce": "“Il risque de gagner” is heard in informal speech for a positive event; in writing, prefer **il pourrait bien gagner**."
+ },
+ "verbe-faire-causatif": {
+  "intro": "With faire + infinitive, the subject does not perform the action themself: they have someone else do it. With se faire + infinitive, the subject undergoes the action or has it done for them.",
+  "regles": [
+   "**faire + infinitive**: causative. “Je fais réparer ma voiture” = a mechanic repairs it.",
+   "The agent is introduced by **à** or **par**: “Je fais lire ce roman **à** mes élèves”; “Il a fait construire la maison **par** un architecte”.",
+   "Pronouns go before **faire**, not before the infinitive: “Je **la** fais réparer”, “Je **le leur** fais lire”. In the affirmative imperative: “Fais-**la** réparer”.",
+   "**se faire + infinitive**: the subject undergoes the action (se faire voler, se faire engueuler, se faire avoir = to be tricked, informal) or benefits from it (se faire couper les cheveux).",
+   "In the passé composé, the participle **fait** followed by an infinitive remains invariable: “Elle s'est **fait** opérer”."
+  ],
+  "forme": [
+   "**faire** + infinitive + direct object (+ **à / par** + agent)",
+   "**se faire** + infinitive",
+   "pronoun + **faire** + infinitive: je **le** fais faire"
+  ],
+  "exemples": [
+   {
+    "fr": "On a fait venir un plombier en urgence.",
+    "en": "We got a plumber to come out urgently."
+   },
+   {
+    "fr": "Ce film m'a fait pleurer.",
+    "en": "That film made me cry."
+   },
+   {
+    "fr": "Je me suis fait voler mon vélo devant la gare.",
+    "en": "I had my bike stolen outside the station."
+   },
+   {
+    "fr": "Fais attention, tu vas te faire avoir.",
+    "en": "Be careful, you're going to get ripped off."
+   }
+  ],
+  "pieges": [
+   "~~Elle s'est faite avoir.~~ → **Elle s'est fait avoir.** (participle invariable before an infinitive).",
+   "~~Je fais le réparer.~~ → **Je le fais réparer.**",
+   "~~J'ai réparé ma voiture~~ (if it was the mechanic) → **J'ai fait réparer ma voiture.**"
+  ],
+  "astuce": "**laisser + infinitive** works the same way, but without the idea of constraint: “Laisse-le parler”."
+ },
+ "verbe-participe-present": {
+  "intro": "The present participle (ending in -ant) expresses an action linked to a noun; it belongs mainly to writing and formal French. The verbal adjective, of the same origin, describes a quality and agrees.",
+  "regles": [
+   "The present participle is **invariable** and often equivalent to a relative clause (“les étudiants **ayant** réussi” = who have passed) or a cause (“**Étant** malade, il est resté chez lui”).",
+   "**ayant / étant + past participle** marks an earlier action: “**Ayant terminé** son rapport, elle est partie”.",
+   "The verbal adjective describes a quality, agrees, and can be preceded by **très**: “des remarques **blessantes**”.",
+   "Test: an object complement or adverb after the word → present participle (“des arguments **convainquant** le jury”); a quality → adjective (“des arguments **convaincants**”).",
+   "Some verbal adjectives have a different spelling: convainquant / **convaincant**, fatiguant / **fatigant**, provoquant / **provocant**, négligeant / **négligent**, précédant / **précédent**, différant / **différent**."
+  ],
+  "forme": [
+   "present participle: stem of **nous** in the present + **-ant** (nous finiss-ons → finissant)",
+   "irregulars: **ayant, étant, sachant**",
+   "perfect participle: **ayant / étant** + past participle"
+  ],
+  "exemples": [
+   {
+    "fr": "Les candidats ayant obtenu la moyenne seront convoqués à l'oral.",
+    "en": "Candidates who obtained a pass mark will be called for the oral exam."
+   },
+   {
+    "fr": "Ne sachant pas quoi répondre, il a changé de sujet.",
+    "en": "Not knowing what to say, he changed the subject."
+   },
+   {
+    "fr": "C'est un travail fatigant mais passionnant.",
+    "en": "It's tiring but fascinating work."
+   },
+   {
+    "fr": "En fatiguant ses élèves, on n'obtient rien.",
+    "en": "You achieve nothing by wearing your students out."
+   }
+  ],
+  "pieges": [
+   "~~des arguments convainquants~~ → **des arguments convaincants**.",
+   "~~les personnes habitantes à Paris~~ → **les personnes habitant à Paris** (invariable participle).",
+   "~~Étant en retard, le professeur m'a puni.~~ → **Comme j'étais en retard, le professeur m'a puni.** (the participle refers to the subject of the sentence)."
+  ]
+ },
+ "pron-relatifs-composes": {
+  "intro": "After a preposition, lequel and its variants are used to link two sentences. These relative pronouns are essential for precise writing and careful speech.",
+  "regles": [
+   "**lequel, laquelle, lesquels, lesquelles** agree with the antecedent and follow a preposition: avec, pour, sur, dans, par, sans…",
+   "**à** contracts: **auquel, auxquels, auxquelles** (but **à laquelle**). E.g.: penser à, participer à, grâce à.",
+   "**de** contracts: **duquel, desquels, desquelles** (but **de laquelle**), especially after a phrase ending in “de”: à côté de, près de, au cours de, à cause de.",
+   "For a person, **preposition + qui** is more common: “la collègue **avec qui** je travaille”.",
+   "**dont** replaces “de + antecedent” only if there is no prepositional phrase: we say “le film **dont** je parle” but “le parc **près duquel** j'habite”."
+  ],
+  "forme": [
+   "preposition + **lequel / laquelle / lesquels / lesquelles**",
+   "à + lequel → **auquel** ; à + lesquel(le)s → **auxquel(le)s**",
+   "de + lequel → **duquel** ; de + lesquel(le)s → **desquel(le)s**"
+  ],
+  "exemples": [
+   {
+    "fr": "C'est la raison pour laquelle j'ai démissionné.",
+    "en": "That's the reason why I resigned."
+   },
+   {
+    "fr": "Le colloque auquel j'ai participé était passionnant.",
+    "en": "The conference I took part in was fascinating."
+   },
+   {
+    "fr": "Voici le logiciel grâce auquel nous avons gagné du temps.",
+    "en": "Here is the software thanks to which we saved time."
+   },
+   {
+    "fr": "La réunion au cours de laquelle la décision a été prise n'a duré qu'une heure.",
+    "en": "The meeting during which the decision was made lasted only an hour."
+   }
+  ],
+  "pieges": [
+   "~~la raison pour que je suis parti~~ → **la raison pour laquelle je suis parti**.",
+   "~~la maison à côté dont j'habite~~ → **la maison à côté de laquelle j'habite**.",
+   "~~les questions auxquels~~ → **les questions auxquelles** (agreement with the antecedent)."
+  ],
+  "astuce": "With a neutral antecedent (ce, rien, quelque chose), use **quoi**: “ce **à quoi** je pense”."
+ },
+ "phrase-cause": {
+  "intro": "To justify a fact, French has many causal connectors that are not interchangeable: each brings a nuance (obviousness, known fact, reproach, lack) and a register.",
+  "regles": [
+   "**parce que**: neutral cause, answers “pourquoi ?”. **puisque**: a cause already known to the listener or obvious, sometimes with irritation.",
+   "**comme**: cause placed **at the start of the sentence**, never after the main clause.",
+   "**vu que** and **étant donné que** present an established fact; vu que is very common in speech, étant donné que is more formal.",
+   "With a noun: **grâce à** (positive result), **à cause de** (negative or neutral), **en raison de** (formal, administrative), **faute de** + noun without an article or infinitive (for lack of).",
+   "**sous prétexte que / de**: a cause presented as false or questionable; **à force de** + infinitive or noun: cause through repetition."
+  ],
+  "forme": [
+   "**parce que / puisque / vu que / étant donné que** + indicative",
+   "**Comme** + indicative, at the start of the sentence",
+   "**grâce à / à cause de / en raison de** + noun",
+   "**faute de** + noun without an article / infinitive"
+  ],
+  "exemples": [
+   {
+    "fr": "Comme il pleuvait, le match a été reporté.",
+    "en": "As it was raining, the match was postponed."
+   },
+   {
+    "fr": "Étant donné que c'est gratuit pour moi, je l'utilise.",
+    "en": "Given that it's free for me, I use it."
+   },
+   {
+    "fr": "Le vol a été annulé en raison d'une grève des contrôleurs.",
+    "en": "The flight was cancelled due to an air traffic controllers' strike."
+   },
+   {
+    "fr": "Faute de moyens, l'association a dû fermer.",
+    "en": "For lack of funding, the association had to close."
+   },
+   {
+    "fr": "Il n'est pas venu sous prétexte qu'il était malade.",
+    "en": "He didn't come, claiming he was ill."
+   }
+  ],
+  "pieges": [
+   "~~Le match est annulé, comme il pleut.~~ → **Comme il pleut, le match est annulé.**",
+   "~~Grâce à la neige, l'école est fermée.~~ → **À cause de la neige…** (unless ironic or genuinely good news).",
+   "~~faute du temps~~ → **faute de temps**."
+  ]
+ },
+ "phrase-consequence": {
+  "intro": "Expressing consequence shows the result of a fact. Beyond “donc”, you can vary the connector according to register and whether you want to emphasise intensity.",
+  "regles": [
+   "Simple connectors: **donc**, **alors** (spoken), **du coup** (informal), **c'est pourquoi**, **par conséquent** (formal, written).",
+   "**si bien que** and **de sorte que** + **indicative** introduce a real result.",
+   "Intensity + consequence: **si / tellement** + adjective or adverb + **que**; **tant de / tellement de** + noun + **que**; verb + **tant / tellement que**.",
+   "**d'où** + noun: a very concise consequence, typical of writing (“d'où son retard”).",
+   "**de sorte que** + subjunctive expresses a purpose, not a consequence: keep the two clearly distinct."
+  ],
+  "forme": [
+   "**si bien que / de sorte que** + indicative",
+   "**si / tellement** + adj. / adv. + **que**",
+   "**tant de / tellement de** + noun + **que**",
+   "**d'où** + noun"
+  ],
+  "exemples": [
+   {
+    "fr": "Les trains étaient en grève, si bien que j'ai dû télétravailler.",
+    "en": "The trains were on strike, so I had to work from home."
+   },
+   {
+    "fr": "Il parlait tellement vite que personne ne le comprenait.",
+    "en": "He was talking so fast that nobody could understand him."
+   },
+   {
+    "fr": "Il y avait tant de monde qu'on n'a pas pu entrer.",
+    "en": "There were so many people that we couldn't get in."
+   },
+   {
+    "fr": "Les loyers ont flambé, d'où l'exode vers les villes moyennes.",
+    "en": "Rents have soared, hence the exodus to medium-sized towns."
+   }
+  ],
+  "pieges": [
+   "~~Il a plu, de sorte que le match soit annulé.~~ → **de sorte que le match a été annulé** (result = indicative).",
+   "~~si de travail que~~ → **tellement de travail que** (before a noun: tant de / tellement de).",
+   "~~d'où il est parti~~ → **d'où son départ** (d'où + noun)."
+  ],
+  "astuce": "“Du coup” is everywhere in speech; in writing, replace it with **par conséquent** or **c'est pourquoi**."
+ },
+ "phrase-concession": {
+  "intro": "Concession allows you to admit a fact while maintaining your main point. It is a central tool of argumentation, both spoken and written.",
+  "regles": [
+   "**bien que / quoique + subjunctive**: formal register, mainly written.",
+   "**malgré + noun**: never followed by “que” in standard usage or by a conjugated verb.",
+   "**même si + indicative**: very common; never a conditional after si.",
+   "**alors que / tandis que + indicative**: opposition between two simultaneous facts.",
+   "Adverbs: **pourtant, cependant, néanmoins, toutefois** (increasingly formal); **quand même** (spoken, after the verb); **avoir beau + infinitive** (“J'ai beau essayer, je n'y arrive pas”)."
+  ],
+  "forme": [
+   "**bien que** + subjunctive",
+   "**malgré** + noun",
+   "**même si / alors que** + indicative",
+   "**avoir beau** + infinitive, + main clause"
+  ],
+  "exemples": [
+   {
+    "fr": "Bien que les revendications soient légitimes, les violences restent inacceptables.",
+    "en": "Although the demands are legitimate, the violence remains unacceptable."
+   },
+   {
+    "fr": "Malgré la pluie, la manifestation a rassemblé des milliers de personnes.",
+    "en": "Despite the rain, the demonstration drew thousands of people."
+   },
+   {
+    "fr": "Même si c'est cher, ça vaut le coup.",
+    "en": "Even if it's expensive, it's worth it."
+   },
+   {
+    "fr": "Il est fatigué ; il continue quand même.",
+    "en": "He's tired; he keeps going anyway."
+   },
+   {
+    "fr": "J'ai beau lui expliquer, il ne comprend pas.",
+    "en": "No matter how much I explain, he doesn't understand."
+   }
+  ],
+  "pieges": [
+   "~~Malgré qu'il pleut~~ → **bien qu'il pleuve** (or **malgré la pluie**).",
+   "~~Bien qu'il est malade~~ → **bien qu'il soit malade**.",
+   "~~Même si j'aurais le temps~~ → **même si j'avais le temps**."
+  ]
+ },
+ "phrase-condition": {
+  "intro": "To state a condition, you don't have to use si: other conjunctions specify whether it is a necessary condition, an exception or a simple eventuality.",
+  "regles": [
+   "**à condition que + subjunctive** / **à condition de + infinitive** (same subject): necessary condition.",
+   "**pourvu que + subjunctive**: sufficient condition (formal); on its own at the start of a sentence, it expresses a wish (“Pourvu qu'il fasse beau !”).",
+   "**à moins que + subjunctive** / **à moins de + infinitive**: exception = unless. **sauf si** is used with the indicative.",
+   "**au cas où + conditional** and **en cas de + noun**: eventuality, precaution.",
+   "In speech, **si jamais + indicative** is equivalent to “au cas où”; **avec / sans + noun** can also express a condition (“Sans toi, j'aurais abandonné”)."
+  ],
+  "forme": [
+   "**à condition que / pourvu que / à moins que** + subjunctive",
+   "**au cas où** + conditional",
+   "**en cas de** + noun without an article",
+   "**sauf si / si jamais** + indicative"
+  ],
+  "exemples": [
+   {
+    "fr": "Je te prête ma voiture à condition que tu me la rendes demain.",
+    "en": "I'll lend you my car on condition that you give it back tomorrow."
+   },
+   {
+    "fr": "Prends un parapluie au cas où il pleuvrait.",
+    "en": "Take an umbrella in case it rains."
+   },
+   {
+    "fr": "Nous partirons à huit heures, à moins qu'il y ait un contretemps.",
+    "en": "We'll leave at eight, unless something comes up."
+   },
+   {
+    "fr": "En cas d'incendie, utilisez l'escalier.",
+    "en": "In case of fire, use the stairs."
+   },
+   {
+    "fr": "Si jamais tu passes à Lyon, fais-moi signe.",
+    "en": "If you ever come through Lyon, let me know."
+   }
+  ],
+  "pieges": [
+   "~~au cas où il pleut~~ → **au cas où il pleuvrait**.",
+   "~~à condition qu'il vient~~ → **à condition qu'il vienne**.",
+   "The “ne” in **à moins qu'il ne vienne** (formal) is not a negation: the sentence means “unless he comes”. For “unless he doesn't come”, you need **à moins qu'il ne vienne pas**."
+  ]
+ },
+ "phrase-mise-en-relief": {
+  "intro": "Mise en relief isolates an element of the sentence to highlight it: it is the important information, the one you contrast or correct. Very common in both speech and argumentative writing.",
+  "regles": [
+   "**c'est … qui** highlights the subject; **c'est … que** highlights any other element (object, place, time, etc.).",
+   "With a preposition, it stays before the element: “C'est **à toi** que je parle”, “C'est **de ça** que je parle”.",
+   "**ce qui …, c'est** (subject); **ce que …, c'est** (object); **ce dont …, c'est** (verb + de); **ce à quoi …, c'est** (verb + à): first you announce, then you reveal.",
+   "After **c'est moi / toi / nous qui**, the verb agrees with the pronoun: “C'est nous qui **avons** raison”.",
+   "In the plural, **ce sont … qui** belongs to careful writing; **c'est eux** is common in speech."
+  ],
+  "forme": [
+   "**C'est** + element + **qui / que** + rest of the sentence",
+   "**Ce qui / Ce que / Ce dont** + clause, **c'est** + element",
+   "**C'est là que / C'est alors que** …"
+  ],
+  "exemples": [
+   {
+    "fr": "Ce qui est paradoxal, c'est qu'il y a des professeurs sans poste.",
+    "en": "What's paradoxical is that there are teachers without a post."
+   },
+   {
+    "fr": "C'est en 2008 que la crise a éclaté.",
+    "en": "It was in 2008 that the crisis broke out."
+   },
+   {
+    "fr": "Ce dont j'ai besoin, c'est d'un peu de calme.",
+    "en": "What I need is a bit of peace and quiet."
+   },
+   {
+    "fr": "C'est là que le débat devient vraiment intéressant.",
+    "en": "That's where the debate gets really interesting."
+   },
+   {
+    "fr": "Ce n'est pas le prix qui me dérange, c'est le délai.",
+    "en": "It's not the price that bothers me, it's the lead time."
+   }
+  ],
+  "pieges": [
+   "~~C'est moi qui a raison.~~ → **C'est moi qui ai raison.**",
+   "~~C'est de ça dont je parle.~~ → **C'est de ça que je parle** (or **C'est ça dont je parle**).",
+   "~~Ce que j'ai besoin, c'est…~~ → **Ce dont j'ai besoin, c'est…** (avoir besoin **de**)."
+  ],
+  "astuce": "In speech, highlighting is also done by dislocation: “Le café, je l'adore.” / “Moi, je pense que…”"
+ },
+ "disc-nominalisation": {
+  "intro": "Nominalisation turns a verb or adjective into a noun. It is the hallmark of written French, the press and headlines: a denser, more neutral and more impersonal style.",
+  "regles": [
+   "A verb becomes a noun, often with a suffix: **-tion** (augmenter → l'augmentation), **-ment** (licencier → le licenciement), **-age** (nettoyer → le nettoyage), **-ure** (ouvrir → l'ouverture), or without a suffix (refuser → le refus, baisser → la baisse).",
+   "An adjective also becomes a noun: difficile → **la difficulté**, efficace → **l'efficacité**, rare → **la rareté**.",
+   "The subject of the verb becomes a complement in **de**: “Le ministre a démissionné” → **la démission du ministre**; the agent can be introduced by **par**.",
+   "In headlines, the verb is dropped: “Les prix de l'énergie augmentent fortement” → **Forte hausse des prix de l'énergie**.",
+   "In speech, excessive nominalisation sounds heavy: go back to verbs. In writing, it helps pick up an idea (“Cette décision…”)."
+  ],
+  "forme": [
+   "Il manque des enseignants. → **le manque d'enseignants**",
+   "Le ministre a répondu. → **la réponse du ministre**",
+   "Les loyers ont beaucoup augmenté. → **la forte hausse des loyers**"
+  ],
+  "exemples": [
+   {
+    "fr": "Fermeture exceptionnelle de la bibliothèque samedi.",
+    "en": "Library exceptionally closed on Saturday."
+   },
+   {
+    "fr": "L'arrestation du suspect par la police a eu lieu à l'aube.",
+    "en": "The suspect was arrested by the police at dawn."
+   },
+   {
+    "fr": "La réduction du temps de travail fait toujours débat.",
+    "en": "Reducing working hours is still a subject of debate."
+   },
+   {
+    "fr": "Le gouvernement a annoncé un gel des prix ; cette annonce a surpris les marchés.",
+    "en": "The government announced a price freeze; this announcement surprised the markets."
+   }
+  ],
+  "pieges": [
+   "~~l'augmentement~~ → **l'augmentation** ; ~~la réduisation~~ → **la réduction** ; ~~le choisissement~~ → **le choix**: the suffix cannot be guessed, check the dictionary.",
+   "~~la critique du gouvernement~~ is ambiguous (who is criticizing whom?) → **les critiques formulées par le gouvernement** or **les critiques contre le gouvernement**."
+  ],
+  "astuce": "Practise in both directions: turn a press headline into a full sentence, then a spoken message into a headline."
+ },
+ "disc-nuancer-opinion": {
+  "intro": "Nuancing your opinion means avoiding being categorical: you soften it, limit the scope of your view or concede before disagreeing. This is expected in spoken debate and in written essays.",
+  "regles": [
+   "Soften with a cautious opinion verb: **il me semble que, j'ai l'impression que, j'ai tendance à penser que** + indicative.",
+   "Limit the scope: **dans une certaine mesure, en partie, plus ou moins, dans la plupart des cas, a priori** (= at first sight).",
+   "Reject a generalisation: **pas forcément, pas nécessairement, pas toujours**; in speech, “j'ai pas forcément d'avis tranché”.",
+   "The conditional softens: **on pourrait dire que, je dirais plutôt que**; in the negative, **je ne dirais pas que + subjunctive**.",
+   "Concede then correct: **certes … mais, il est vrai que … cependant, je comprends que + subjunctive, mais…**"
+  ],
+  "forme": [
+   "Before: “Les réseaux sociaux rendent les jeunes idiots.”",
+   "After: “Il me semble que les réseaux sociaux peuvent, dans une certaine mesure, nuire à la concentration des jeunes.”"
+  ],
+  "exemples": [
+   {
+    "fr": "Il me semble que la mesure arrive un peu tard.",
+    "en": "It seems to me that the measure has come a bit late."
+   },
+   {
+    "fr": "Le télétravail n'est pas forcément synonyme de productivité.",
+    "en": "Remote work doesn't necessarily mean productivity."
+   },
+   {
+    "fr": "A priori, je suis plutôt pour, mais ça dépend des conditions.",
+    "en": "On the face of it I'm rather in favour, but it depends on the conditions."
+   },
+   {
+    "fr": "Je ne dirais pas que c'est inutile, mais c'est coûteux.",
+    "en": "I wouldn't say it's useless, but it is costly."
+   },
+   {
+    "fr": "Certes, l'IA fait gagner du temps ; elle pose néanmoins de vraies questions.",
+    "en": "Admittedly, AI saves time; it nonetheless raises real questions."
+   }
+  ],
+  "pieges": [
+   "~~Il me semble qu'il soit trop tard.~~ → **Il me semble qu'il est trop tard.** (il me semble que = indicative).",
+   "~~Je ne pense pas que c'est vrai.~~ (informal speech) → **Je ne pense pas que ce soit vrai.**"
+  ],
+  "astuce": "Nuancing is not about softening everything: keep one clear sentence stating your position, then qualify it."
+ },
+ "disc-metaphores": {
+  "intro": "Everyday language is full of fixed images: we are not talking about drowning when we say music is “une bouée”. Understanding them prevents misinterpretation; using them makes speech vivid and natural.",
+  "regles": [
+   "A metaphor transfers the features of a concrete image to an idea: “être rouillé” = to have lost the habit, just as a rusty object no longer works well.",
+   "Figurative expressions are **fixed**: neither the words nor the articles change (“avoir **un poil** dans la main”, not “un cheveu”).",
+   "They cannot be translated word for word: look for the French equivalent of the idea, not of the English image.",
+   "Many are **informal** (avoir le cafard, poser un lapin): avoid them in formal writing, where more neutral images are preferred (un tournant, un frein, un pilier).",
+   "Technique: replace a flat formulation with a suitable image, but only one at a time, so as not to overload it."
+  ],
+  "forme": [
+   "Il est très paresseux. → Il a **un poil dans la main**. (informal)",
+   "Ça coûte très cher. → Ça coûte **les yeux de la tête**. (common)",
+   "Cette loi marque un changement important. → Cette loi marque **un tournant**. (written)"
+  ],
+  "exemples": [
+   {
+    "fr": "Depuis son départ, elle a le cafard.",
+    "en": "Since he left, she's been feeling down."
+   },
+   {
+    "fr": "Il m'a posé un lapin hier soir.",
+    "en": "He stood me up last night."
+   },
+   {
+    "fr": "Avec ce commentaire, tu as mis de l'huile sur le feu.",
+    "en": "With that comment, you added fuel to the fire."
+   },
+   {
+    "fr": "La musique, c'est sa bouée dans la tempête.",
+    "en": "Music is her lifeline in the storm."
+   },
+   {
+    "fr": "La réforme a été un véritable coup de tonnerre.",
+    "en": "The reform came as a real bombshell."
+   }
+  ],
+  "pieges": [
+   "~~Il pleut des chats et des chiens.~~ → **Il pleut des cordes.**",
+   "~~Je suis sur la clôture.~~ → **J'hésite / Je ne sais pas sur quel pied danser.**"
+  ]
+ },
+ "disc-nuances-sens": {
+  "intro": "Words that look similar do not have the same meaning or the same use. Distinguishing them is a key criterion at B2 level: it is what makes expression precise.",
+  "regles": [
+   "**remords**: you did something and feel guilty; **regret**: you did not do something (or something happened) and you feel sad about it.",
+   "**amener / emmener** (people): amener = to take someone to a place; emmener = to take someone with you when you leave. For objects: **apporter / emporter**.",
+   "**an / année**: **an** with a number (trois ans); **année** for lived duration, with an adjective or ordinal (une année difficile, la deuxième année). Same logic: jour / journée, matin / matinée, soir / soirée.",
+   "**savoir** (a fact, a skill, + infinitive) / **connaître** (a person, a place, a work, + noun).",
+   "Method: check **collocations** (words that go together) in a dictionary rather than just the definition."
+  ],
+  "exemples": [
+   {
+    "fr": "Il a menti à son ami et il a des remords.",
+    "en": "He lied to his friend and feels guilty about it."
+   },
+   {
+    "fr": "Elle n'a jamais osé chanter en public : c'est son plus grand regret.",
+    "en": "She never dared to sing in public: it's her biggest regret."
+   },
+   {
+    "fr": "Tu peux amener ta sœur ce soir, il y aura de la place.",
+    "en": "You can bring your sister tonight, there'll be room."
+   },
+   {
+    "fr": "Pense à emporter ton passeport.",
+    "en": "Remember to take your passport."
+   },
+   {
+    "fr": "J'ai passé une année formidable à Montréal.",
+    "en": "I had a wonderful year in Montreal."
+   }
+  ],
+  "pieges": [
+   "~~J'ai vingt années.~~ → **J'ai vingt ans.**",
+   "~~Je connais nager.~~ → **Je sais nager.**",
+   "~~Amène ton parapluie.~~ (common speech) → in writing, **apporte / emporte ton parapluie** (object)."
+  ],
+  "astuce": "Note each pair with a personal example: you remember a nuance better when you associate it with a situation."
+ },
+ "disc-connecteurs": {
+  "intro": "Logical connectors organise a text or a presentation: they announce an order, add, oppose, illustrate or conclude. Well chosen, they make reasoning easy to follow.",
+  "regles": [
+   "Ordering: **d'abord / tout d'abord, ensuite, puis, enfin**; in writing, **premièrement, deuxièmement…**",
+   "Adding: **de plus, en outre** (formal), **par ailleurs** (another aspect); **d'ailleurs** reinforces the idea you have just put forward.",
+   "Opposing: **cependant, toutefois, néanmoins, pourtant**; **en revanche** compares two elements (**par contre**, common in speech, is discouraged in careful writing).",
+   "Illustrating and rephrasing: **par exemple, notamment, ainsi, autrement dit, c'est-à-dire**. Concluding: **en somme, en définitive, pour conclure**; **bref** in speech.",
+   "At the start of a sentence, the connector is followed by a comma; avoid putting one in every sentence."
+  ],
+  "forme": [
+   "Before: “Le vélo est écologique. Il est bon pour la santé. Il est dangereux en ville.”",
+   "After: “Le vélo est écologique ; **de plus**, il est bon pour la santé. **En revanche**, il reste dangereux en ville.”"
+  ],
+  "exemples": [
+   {
+    "fr": "Tout d'abord, je présenterai le contexte ; ensuite, j'analyserai les causes.",
+    "en": "First, I'll present the background; then I'll analyse the causes."
+   },
+   {
+    "fr": "Ce logement est bien situé. En outre, le loyer est raisonnable.",
+    "en": "This flat is well located. Moreover, the rent is reasonable."
+   },
+   {
+    "fr": "Paris est saturé ; en revanche, les villes moyennes attirent de nouveaux habitants.",
+    "en": "Paris is saturated; on the other hand, medium-sized towns are attracting new residents."
+   },
+   {
+    "fr": "Il n'a pas répondu ; d'ailleurs, il ne répond jamais.",
+    "en": "He didn't reply; in fact, he never does."
+   },
+   {
+    "fr": "En somme, la réforme est nécessaire, mais mal préparée.",
+    "en": "In short, the reform is necessary but poorly prepared."
+   }
+  ],
+  "pieges": [
+   "~~Par ailleurs, il ne répond jamais~~ to reinforce → **D'ailleurs** (par ailleurs = on another point).",
+   "~~Enfin~~ to mean “finalement, après réflexion” → **Finalement / En fin de compte**; **enfin** = lastly or “at last, after waiting”."
+  ]
+ },
+ "disc-registres": {
+  "intro": "The same message is expressed differently depending on the situation: among friends, at work, in an official letter. Recognising and choosing the register (informal, standard, formal) is essential to be appropriate.",
+  "regles": [
+   "**Informal (familier)**: spoken among close friends and family; “ne” dropped, “on” for “nous”, words like **boulot, bagnole, truc, fric, piger**, questions by intonation (“Tu viens ?”).",
+   "**Standard (courant)**: neutral, suitable almost everywhere, in speech and writing; “est-ce que”, standard vocabulary (travail, voiture, comprendre).",
+   "**Formal (soutenu)**: formal writing, official speeches; inversion (“Viens-tu ?”), refined vocabulary (**se rendre, demeurer, saisir, un emploi, un véhicule**), subjunctive and passé simple more frequent.",
+   "Register concerns vocabulary, syntax and pronunciation: stay consistent throughout a message.",
+   "Using tu or vous often goes hand in hand with the choice of register."
+  ],
+  "forme": [
+   "bagnole → voiture → véhicule",
+   "boulot → travail → emploi",
+   "piger → comprendre → saisir",
+   "J'sais pas. → Je ne sais pas. → Je l'ignore."
+  ],
+  "exemples": [
+   {
+    "fr": "T'as pigé ce qu'il a dit ?",
+    "en": "Did you get what he said?"
+   },
+   {
+    "fr": "Est-ce que tu as compris ce qu'il a dit ?",
+    "en": "Did you understand what he said?"
+   },
+   {
+    "fr": "Avez-vous saisi le sens de ses propos ?",
+    "en": "Did you grasp the meaning of his remarks?"
+   },
+   {
+    "fr": "Je vous serais reconnaissant de bien vouloir me rappeler.",
+    "en": "I would be grateful if you could call me back."
+   }
+  ],
+  "pieges": [
+   "~~Madame, je vous écris car j'ai un souci avec ma bagnole.~~ → **Madame, je vous écris au sujet d'un problème concernant mon véhicule.** (no informal words in a formal letter).",
+   "Formal register in speech among friends (“Je l'ignore”) sounds pedantic or ironic: adapt to your listener."
+  ],
+  "astuce": "When in doubt, choose the standard register: it is rarely out of place."
+ }
+}

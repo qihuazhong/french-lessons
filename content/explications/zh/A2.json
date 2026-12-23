@@ -1,0 +1,389 @@
+{
+  "temps-passe-compose": {
+    "intro": "复合过去时（passé composé）用来讲述过去已经完成的动作：一个事件、故事中的一个情节。它是口语中最常用的过去时态。",
+    "regles": [
+      "构成：**avoir** 或 **être** 的现在时 + **过去分词**：j'ai mangé, je suis parti。",
+      "大多数动词用 **avoir**。代词式动词（je me suis levé）以及十来个表示移动或状态变化的动词用 **être**：aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, devenir……",
+      "用 **être** 时，过去分词与主语进行性数配合：elle est partie, ils sont arrivés, elles sont venues。",
+      "规则过去分词：-er → **-é**（parlé），-ir → 通常为 **-i**（fini）。常见不规则过去分词：fait, pris, mis, dit, vu, eu, été, voulu, pu, venu。",
+      "否定词围绕助动词：je **n'**ai **pas** compris。"
+    ],
+    "forme": [
+      "avoir：j'ai parlé · tu as parlé · il a parlé · nous avons parlé · vous avez parlé · ils ont parlé",
+      "être：je suis allé(e) · tu es allé(e) · il est allé · elle est allée · nous sommes allé(e)s · ils sont allés",
+      "monter, descendre, sortir + 宾语 → 用 avoir：elle a descendu la poubelle"
+    ],
+    "exemples": [
+      {"fr": "Hier, j'ai regardé un film avec ma sœur.", "en": "Yesterday, I watched a film with my sister.", "zh": "昨天，我和姐姐看了一部电影。"},
+      {"fr": "Elle est descendue du bus devant la gare.", "en": "She got off the bus in front of the station.", "zh": "她在火车站前下了公交车。"},
+      {"fr": "On s'est levés tôt pour prendre le train.", "en": "We got up early to catch the train.", "zh": "我们早早起床去赶火车。"},
+      {"fr": "Tu as fini tes devoirs ?", "en": "Have you finished your homework?", "zh": "你做完作业了吗？"},
+      {"fr": "Je n'ai pas compris la question.", "en": "I didn't understand the question.", "zh": "我没听懂这个问题。"}
+    ],
+    "pieges": [
+      "~~J'ai allé au cinéma~~ → Je **suis** allé au cinéma。",
+      "~~Elle est parti~~ → Elle est parti**e**（与 être 配合）。",
+      "~~Je n'ai mangé pas~~ → Je **n'ai pas** mangé：否定词要围绕助动词。"
+    ],
+    "astuce": "想象一座房子：人们进进出出、上楼、下楼、到达、离开……这些“être 之家”的动词都用 être。"
+  },
+  "temps-imparfait": {
+    "intro": "未完成过去时（imparfait）用来描写过去的场景（背景、人物、情况），也用来谈论过去的习惯：Quand j'étais petit, je jouais au foot。",
+    "regles": [
+      "构成：取现在时 **nous** 的词干，去掉 -ons，再加上 **-ais, -ais, -ait, -ions, -iez, -aient**：nous finissons → je finissais。",
+      "唯一的例外：**être** → j'**ét**ais。",
+      "它可以用来描写（Il faisait beau）、表示状态（J'étais fatigué）或过去的习惯（Le dimanche, on allait chez ma grand-mère）。",
+      "口语中，-ais、-ait 和 -aient 的发音相同。"
+    ],
+    "forme": [
+      "parler：je parlais · tu parlais · il parlait · nous parlions · vous parliez · ils parlaient",
+      "être：j'étais · tu étais · il était · nous étions · vous étiez · ils étaient",
+      "avoir → j'avais · faire → je faisais · aller → j'allais"
+    ],
+    "exemples": [
+      {"fr": "Quand j'étais petit, j'habitais à la campagne.", "en": "When I was little, I lived in the countryside.", "zh": "我小时候住在乡下。"},
+      {"fr": "Il faisait très froid ce matin-là.", "en": "It was very cold that morning.", "zh": "那天早上特别冷。"},
+      {"fr": "Avant, on allait à la plage tous les étés.", "en": "We used to go to the beach every summer.", "zh": "以前，我们每年夏天都去海滩。"},
+      {"fr": "Elle avait les cheveux longs à l'époque.", "en": "She had long hair back then.", "zh": "那时她留着长发。"}
+    ],
+    "pieges": [
+      "~~je mangais~~ → je **mangeais**；~~je commencais~~ → je **commençais**（保留 nous 词干中的 e 和 ç）。",
+      "~~Quand j'ai été petit~~ → Quand **j'étais** petit（描写 = 用未完成过去时）。"
+    ],
+    "astuce": "讲故事时：未完成过去时铺陈背景，复合过去时推动故事发展（Il pleuvait quand je suis sorti）。"
+  },
+  "temps-futur-simple": {
+    "intro": "简单将来时（futur simple）用来谈论计划、预测和承诺。它在书面语中更常见；口语中人们常用最近将来时（futur proche）。",
+    "regles": [
+      "构成：**动词不定式** + 词尾 **-ai, -as, -a, -ons, -ez, -ont**：parler → je parlerai，finir → je finirai。",
+      "以 -re 结尾的动词：去掉词尾的 -e：prendre → je **prendr**ai。",
+      "常见不规则词干：être → **ser-**，avoir → **aur-**，aller → **ir-**，faire → **fer-**，venir → **viendr-**，pouvoir → **pourr-**，vouloir → **voudr-**，voir → **verr-**，devoir → **devr-**。",
+      "它常与 **quand** + 将来时连用：Quand je serai grand, je serai médecin。"
+    ],
+    "forme": [
+      "parler：je parlerai · tu parleras · il parlera · nous parlerons · vous parlerez · ils parleront",
+      "être：je serai · avoir：j'aurai · aller：j'irai · faire：je ferai"
+    ],
+    "exemples": [
+      {"fr": "Demain, il fera beau dans le sud.", "en": "Tomorrow, the weather will be nice in the south.", "zh": "明天，南部天气会很好。"},
+      {"fr": "Je t'appellerai ce soir.", "en": "I'll call you tonight.", "zh": "我今晚给你打电话。"},
+      {"fr": "L'année prochaine, on ira au Portugal.", "en": "Next year, we'll go to Portugal.", "zh": "明年我们要去葡萄牙。"},
+      {"fr": "Quand tu auras le temps, tu pourras m'aider ?", "en": "When you have time, will you be able to help me?", "zh": "你有空的时候，能帮我一下吗？"}
+    ],
+    "pieges": [
+      "~~Quand je suis grand, je serai…~~ → Quand je **serai** grand（quand 后面用将来时）。",
+      "~~je allerai~~ → **j'irai**。"
+    ],
+    "astuce": "这些词尾很像现在时的动词 avoir：(j')ai, (tu) as, (il) a, (ils) ont。"
+  },
+  "temps-passe-recent": {
+    "intro": "要表达一个动作刚刚结束，用 venir de + 动词不定式。要表达某事正在发生，用 être en train de + 动词不定式。",
+    "regles": [
+      "现在时的 **venir de** + 动词不定式 = 刚刚发生的过去：Je viens de manger（= 几分钟前）。",
+      "**être en train de** + 动词不定式 = 正在进行的动作：Je suis en train de cuisiner。",
+      "元音前用 **d'**：il vient **d'**arriver，je suis en train **d'**écrire。",
+      "代词式动词中，代词随主语变化：je viens de **me** réveiller。"
+    ],
+    "forme": [
+      "venir：je viens · tu viens · il vient · nous venons · vous venez · ils viennent + de + 动词不定式",
+      "être en train de + 动词不定式：je suis en train de lire"
+    ],
+    "exemples": [
+      {"fr": "Le train vient de partir.", "en": "The train has just left.", "zh": "火车刚刚开走。"},
+      {"fr": "Je viens d'arriver, je suis devant la gare.", "en": "I've just arrived, I'm in front of the station.", "zh": "我刚到，现在在火车站前面。"},
+      {"fr": "Désolé, je peux pas parler, je suis en train de conduire.", "en": "Sorry, I can't talk, I'm driving.", "zh": "抱歉，我现在不能说话，我正在开车。"},
+      {"fr": "Les enfants sont en train de jouer dans le jardin.", "en": "The children are playing in the garden.", "zh": "孩子们正在花园里玩。"}
+    ],
+    "pieges": [
+      "~~Je suis venu de manger~~ → Je **viens de** manger（venir 保持现在时）。",
+      "~~Je viens de France~~ ≠ 最近过去时：venir de + **地点** = 来自；venir de + **动词不定式** = 最近过去时。"
+    ],
+    "astuce": "英语对照：venir de = “have just”，être en train de = “be …ing”。"
+  },
+  "modes-imperatif": {
+    "intro": "命令式用来发出命令、提出建议、给出指示或发出邀请。它没有主语：Viens ! Écoutez !",
+    "regles": [
+      "只有三个人称：**tu**、**nous**、**vous**，由现在时变来：tu viens → **viens**，nous partons → **partons**，vous écoutez → **écoutez**。",
+      "-er 结尾动词（以及 aller）：tu 形式不加 -s：tu parles → **parle**，tu vas → **va**。",
+      "不规则形式：être → **sois, soyons, soyez**；avoir → **aie, ayons, ayez**。",
+      "代词式动词：代词用连字符放在动词**后面**：**lève-toi**，**dépêchez-vous**。否定时代词回到动词前面：**ne t'inquiète pas**。"
+    ],
+    "forme": [
+      "parler：parle · parlons · parlez — finir：finis · finissons · finissez",
+      "肯定式：assieds-toi · 否定式：ne t'assieds pas"
+    ],
+    "exemples": [
+      {"fr": "Ferme la porte, s'il te plaît.", "en": "Close the door, please.", "zh": "请把门关上。"},
+      {"fr": "Allons au parc cet après-midi !", "en": "Let's go to the park this afternoon!", "zh": "今天下午我们去公园吧！"},
+      {"fr": "Tournez à gauche après la pharmacie.", "en": "Turn left after the pharmacy.", "zh": "过了药店后向左转。"},
+      {"fr": "Ne t'inquiète pas, tout va bien.", "en": "Don't worry, everything's fine.", "zh": "别担心，一切都好。"},
+      {"fr": "Soyez prudents sur la route.", "en": "Be careful on the road.", "zh": "路上注意安全。"}
+    ],
+    "pieges": [
+      "~~Manges ta soupe !~~ → **Mange** ta soupe !（-er 动词不加 -s）。",
+      "~~Toi lève !~~ / ~~Te lève !~~ → **Lève-toi !**"
+    ],
+    "astuce": "为了更礼貌，可以加上 s'il te plaît / s'il vous plaît，或使用条件式（Tu pourrais… ?）。"
+  },
+  "modes-cond-politesse": {
+    "intro": "条件式能让请求更礼貌、更委婉。在商店、咖啡馆、工作场合，或与不认识的人交谈时都会用到。",
+    "regles": [
+      "三个关键形式：**je voudrais**（vouloir）、**j'aimerais**（aimer）、**pourriez-vous / tu pourrais**（pouvoir）。",
+      "构成：将来时词干 + 未完成过去时词尾：je voudr**ais**，nous pourr**ions**。",
+      "**je voudrais** 比 **je veux** 更礼貌：在咖啡馆里，人们说 Je voudrais un café。",
+      "**Pourriez-vous** + 动词不定式？/ **Vous pourriez** + 动词不定式？用来请求帮忙；对朋友用 **est-ce que tu pourrais**。",
+      "也可用来提建议：Tu **devrais** te reposer。"
+    ],
+    "forme": [
+      "vouloir：je voudrais · tu voudrais · il voudrait · nous voudrions · vous voudriez · ils voudraient",
+      "pouvoir：je pourrais · vous pourriez — aimer：j'aimerais — devoir：tu devrais"
+    ],
+    "exemples": [
+      {"fr": "Bonjour, je voudrais deux croissants, s'il vous plaît.", "en": "Hello, I'd like two croissants, please.", "zh": "你好，我想要两个可颂，谢谢。"},
+      {"fr": "Pourriez-vous parler plus lentement ?", "en": "Could you speak more slowly?", "zh": "您能说慢一点吗？"},
+      {"fr": "J'aimerais réserver une table pour quatre.", "en": "I'd like to book a table for four.", "zh": "我想预订一张四人桌。"},
+      {"fr": "Tu pourrais m'aider à porter ça ?", "en": "Could you help me carry this?", "zh": "你能帮我搬一下这个吗？"}
+    ],
+    "pieges": [
+      "~~Je veux un café~~（在咖啡馆）→ **Je voudrais** un café：je veux 听起来不礼貌。",
+      "礼貌请求时，不用 ~~je voudrai~~（简单将来时）→ je **voudrais**（带 -s）：书写时注意词尾。"
+    ]
+  },
+  "pronoms-cod-coi": {
+    "intro": "宾语人称代词用来代替已经提到过的名词，避免重复。它们放在动词前面。",
+    "regles": [
+      "**COD**（直接宾语：动词 + 名词，无介词）：**le, la, l', les**：Je vois Marie → Je **la** vois。",
+      "**COI**（间接宾语：动词 + **à** + 人）：**lui**（单数）、**leur**（复数）：Je parle à Paul → Je **lui** parle。",
+      "**me, te, nous, vous** 既可作 COD 也可作 COI：Il **me** regarde，il **me** parle。",
+      "位置：变位动词前（je **le** connais），不定式前（je vais **le** faire），复合过去时的助动词前（je **l'**ai vu）。",
+      "常见搭配 à + 人的动词：parler, téléphoner, donner, dire, demander, répondre, écrire à quelqu'un。"
+    ],
+    "forme": [
+      "COD：me · te · le / la (l') · nous · vous · les",
+      "COI：me · te · lui · nous · vous · leur",
+      "je le vois · je ne le vois pas · je vais le voir · je l'ai vu"
+    ],
+    "exemples": [
+      {"fr": "Tu connais Sophie ? — Oui, je la connais bien.", "en": "Do you know Sophie? — Yes, I know her well.", "zh": "你认识索菲吗？——认识，我跟她很熟。"},
+      {"fr": "J'ai téléphoné à mes parents, je leur ai dit la nouvelle.", "en": "I phoned my parents, I told them the news.", "zh": "我给父母打了电话，把这个消息告诉了他们。"},
+      {"fr": "Ce film, je vais le regarder ce soir.", "en": "That film, I'm going to watch it tonight.", "zh": "这部电影我今晚要看。"},
+      {"fr": "Tu peux me passer le sel ?", "en": "Can you pass me the salt?", "zh": "你能把盐递给我吗？"}
+    ],
+    "pieges": [
+      "~~Je parle lui~~ / ~~Je le parle~~ → Je **lui** parle（parler **à** quelqu'un = COI）。",
+      "~~Je leurs donne~~ → je **leur** donne：代词 leur 永远不加 -s。",
+      "~~Je vois le~~ → Je **le** vois（代词放在动词前）。"
+    ]
+  },
+  "pronoms-y-lieu": {
+    "intro": "y 和 en 是两个非常常用的小代词。在这个级别，y 主要代替地点，en 主要代替数量。",
+    "regles": [
+      "**y** 代替已提到的地点（à, en, dans, chez… + 地点）：Tu vas à Paris ? — Oui, j'**y** vais。",
+      "**en** 代替带 du、de la、des 的名词，或带数字、数量的名词：Tu veux du café ? — Oui, j'**en** veux。Tu as des enfants ? — J'**en** ai deux。",
+      "有数字或数量时，句末要重复数字：j'en ai **deux**，j'en prends **beaucoup**。",
+      "两者都放在变位动词前，或不定式前：je vais **y** aller。",
+      "需要记住的固定表达：**il y a**、**on y va**、**il y en a**。"
+    ],
+    "forme": [
+      "à / en / dans + 地点 → y：je vais à la plage → j'y vais",
+      "du / de la / des / 数字 + 名词 → en：j'achète trois pommes → j'en achète trois",
+      "否定：je n'y vais pas · je n'en veux pas"
+    ],
+    "exemples": [
+      {"fr": "Tu vas à la salle de sport ? — Oui, j'y vais le lundi.", "en": "Do you go to the gym? — Yes, I go there on Mondays.", "zh": "你去健身房吗？——去，我每周一去。"},
+      {"fr": "Il ne veut pas y aller.", "en": "He doesn't want to go there.", "zh": "他不想去那里。"},
+      {"fr": "Des tomates ? J'en prends un kilo, s'il vous plaît.", "en": "Tomatoes? I'll take a kilo, please.", "zh": "西红柿？请给我来一公斤。"},
+      {"fr": "Il y en a encore dans le frigo.", "en": "There's still some left in the fridge.", "zh": "冰箱里还有一些。"}
+    ],
+    "pieges": [
+      "Tu as des enfants ? — ~~Oui, j'en ai.~~（想说两个）→ Oui, j'en ai **deux**：句末要保留数字。",
+      "Tu vas au marché ? — ~~Oui, je vais.~~ → Oui, **j'y vais**：aller 需要地点或 y。"
+    ],
+    "astuce": "On y va !（= 我们走吧！）大概是法国最常用的带 y 的句子了。"
+  },
+  "pronoms-relatifs-simples": {
+    "intro": "关系代词连接两个句子，避免重复名词：le film que j'ai vu（我看过的电影），la ville où j'habite（我住的城市）。",
+    "regles": [
+      "**qui** 代替后面动词的**主语**：J'ai un ami. Il habite à Nice. → J'ai un ami **qui** habite à Nice。",
+      "**que**（qu'）代替 **COD**：Le film est super. J'ai vu ce film. → Le film **que** j'ai vu est super。",
+      "**où** 代替**地点**或**时间**：la ville **où** j'habite，le jour **où** je suis arrivé。",
+      "qui 后面通常直接跟动词；que 后面跟主语 + 动词。"
+    ],
+    "forme": [
+      "名词 + qui + 动词：la fille qui chante",
+      "名词 + que + 主语 + 动词：la chanson que j'écoute",
+      "地点 / 时间 + où + 主语 + 动词：le café où on se retrouve"
+    ],
+    "exemples": [
+      {"fr": "C'est le restaurant qui est près de la gare.", "en": "It's the restaurant that's near the station.", "zh": "就是那家靠近火车站的餐厅。"},
+      {"fr": "Le livre que tu m'as prêté est génial.", "en": "The book you lent me is great.", "zh": "你借给我的那本书太棒了。"},
+      {"fr": "Lyon, c'est la ville où je suis né.", "en": "Lyon is the city where I was born.", "zh": "里昂是我出生的城市。"},
+      {"fr": "Je me souviens du jour où on s'est rencontrés.", "en": "I remember the day we met.", "zh": "我记得我们相遇的那天。"}
+    ],
+    "pieges": [
+      "~~Le livre qui j'ai lu~~ → Le livre **que** j'ai lu（j' 已经是主语了）。",
+      "~~La ville que j'habite~~ → La ville **où** j'habite。",
+      "~~l'homme qu'arrive~~ → l'homme **qui** arrive：que 在元音前省音（qu'il），但 qui 永不省音。"
+    ],
+    "astuce": "英语中可以省略“that”（the book you lent me）；法语中的 que 不能省略。"
+  },
+  "neg-adverbes": {
+    "intro": "在 ne… pas 之外，还有其他否定词可以让表达更精确：jamais（时间）、rien（事物）、personne（人）、plus（变化）。",
+    "regles": [
+      "**ne… jamais** = 从不、任何时候都不：Je **ne** bois **jamais** de café。",
+      "**ne… rien** = 什么也不；**ne… personne** = 没有人、不任何人：Je **ne** vois **rien**，je **ne** connais **personne**。",
+      "**ne… plus** = 不再（以前是，现在不是）：Il **n'**habite **plus** ici。",
+      "细微差别：**pas du tout**（= 完全不）、**pas vraiment**（不太）、**pas trop**（不太多，语气更缓和）。",
+      "和 ne… pas 一样，口语中 **ne** 经常省略：J'ai rien compris。On a plus de pain。"
+    ],
+    "forme": [
+      "ne + 动词 + jamais / rien / personne / plus",
+      "复合过去时：je n'ai jamais vu · je n'ai rien vu · je n'ai vu personne（personne 放在过去分词后）",
+      "简短回答：Jamais. · Rien. · Personne. · Pas du tout."
+    ],
+    "exemples": [
+      {"fr": "Je ne suis jamais allé au Canada.", "en": "I've never been to Canada.", "zh": "我从来没去过加拿大。"},
+      {"fr": "Il n'y a personne à la maison.", "en": "There's nobody at home.", "zh": "家里没有人。"},
+      {"fr": "J'ai rien compris au film.", "en": "I didn't understand anything in the film.", "zh": "这部电影我完全没看懂。"},
+      {"fr": "Désolé, on n'a plus de croissants.", "en": "Sorry, we don't have any croissants left.", "zh": "抱歉，我们已经没有可颂了。"},
+      {"fr": "Tu es fâché ? — Non, pas du tout.", "en": "Are you angry? — No, not at all.", "zh": "你生气了吗？——没有，一点也没有。"}
+    ],
+    "pieges": [
+      "~~Je ne vois pas personne~~ → Je ne vois **personne**（不能同时再加 pas）。",
+      "~~Je n'ai personne vu~~ → Je n'ai vu **personne**（但：je n'ai **rien** vu）。"
+    ]
+  },
+  "questions-inversion": {
+    "intro": "主谓倒装时，主语代词放在动词后面：Voulez-vous… ? 这是正式语体的疑问形式，尤其用于书面语和正式场合。",
+    "regles": [
+      "形式：动词 + **连字符** + 主语代词：**Parlez-vous** français ?",
+      "如果第三人称单数动词以元音结尾，为便于发音要加 **-t-**：Où **va-t-il** ? **Aime-t-elle** le jazz ?",
+      "主语是名词时，保留名词并加上代词：**Paul vient-il** ce soir ?",
+      "复合过去时中倒装助动词：**As-tu** fini ?",
+      "一些固定形式即使口语中也很常用：Comment allez-vous ? Quelle heure est-il ? Voulez-vous… ?"
+    ],
+    "forme": [
+      "动词-代词 ?：Venez-vous ? · Pouvez-vous m'aider ?",
+      "疑问词 + 动词-代词 ?：Où habitez-vous ?",
+      "第三人称 + 元音：a-t-il · parle-t-elle · va-t-on"
+    ],
+    "exemples": [
+      {"fr": "Pouvez-vous m'indiquer la gare, s'il vous plaît ?", "en": "Could you show me the way to the station, please?", "zh": "请问您能告诉我去火车站怎么走吗？"},
+      {"fr": "Où habite-t-il maintenant ?", "en": "Where does he live now?", "zh": "他现在住在哪里？"},
+      {"fr": "Avez-vous des questions ?", "en": "Do you have any questions?", "zh": "你们有问题吗？"},
+      {"fr": "Comment s'appelle-t-elle ?", "en": "What is her name?", "zh": "她叫什么名字？"}
+    ],
+    "pieges": [
+      "~~Parle-il français ?~~ → **Parle-t-il** français ?",
+      "~~Est-ce que voulez-vous… ?~~ → **Voulez-vous… ?** 或 **Est-ce que vous voulez… ?**：两种疑问形式不能混用。"
+    ],
+    "astuce": "朋友之间口语中，倒装可能显得太正式：更常用语调疑问（Tu viens ?）。"
+  },
+  "nom-comparatif": {
+    "intro": "比较级比较两个事物或两个人；最高级指出一个群体中最高或最低的程度。",
+    "regles": [
+      "比较级：**plus**（更 +）、**moins**（更 -）、**aussi**（一样 =）+ 形容词或副词 + **que**：Paris est plus grand que Lyon。",
+      "修饰名词：**plus de / moins de / autant de** + 名词 + que：J'ai moins de temps que toi。",
+      "最高级：**le / la / les plus**（或 moins）+ 形容词：C'est la ville la plus belle。冠词要跟名词性数配合。",
+      "不规则形式：bon → **meilleur**（le meilleur）；bien → **mieux**（le mieux）。meilleur 有性数变化：meilleure, meilleurs。",
+      "**meilleur** 修饰名词（un meilleur film）；**mieux** 修饰动词（il chante mieux）。"
+    ],
+    "forme": [
+      "plus / moins / aussi + 形容词 + que",
+      "plus de / moins de / autant de + 名词 + que",
+      "le / la / les + plus / moins + 形容词（+ de）：le plus grand du monde",
+      "bon → meilleur → le meilleur · bien → mieux → le mieux"
+    ],
+    "exemples": [
+      {"fr": "Le train est plus rapide que le bus.", "en": "The train is faster than the bus.", "zh": "火车比公交车快。"},
+      {"fr": "Ma sœur est aussi grande que moi.", "en": "My sister is as tall as me.", "zh": "我姐姐和我一样高。"},
+      {"fr": "C'est le meilleur restaurant du quartier.", "en": "It's the best restaurant in the neighbourhood.", "zh": "这是这个街区最好的餐厅。"},
+      {"fr": "Tu parles mieux français que l'année dernière.", "en": "You speak French better than last year.", "zh": "你法语说得比去年好了。"},
+      {"fr": "Il y a moins de monde le matin.", "en": "There are fewer people in the morning.", "zh": "早上人少一些。"}
+    ],
+    "pieges": [
+      "~~plus bon~~ → **meilleur**；~~plus bien~~ → **mieux**。",
+      "~~Il chante meilleur que moi~~ → Il chante **mieux** que moi（修饰动词 → 用 mieux）。"
+    ],
+    "astuce": "最高级后面，比较范围用 de 引出：le plus grand **du** monde（不用 « dans le monde »）。"
+  },
+  "nom-quantite": {
+    "intro": "数量表达用来说明某样东西有多少，但不给出确切数字：beaucoup de, un peu de, trop de……",
+    "regles": [
+      "数量表达后面用 **de**（或 **d'**）+ 名词，**不加冠词**：beaucoup **de** gens，un peu **d'**eau。",
+      "常见表达：**beaucoup de**（多）、**trop de**（过多）、**assez de**（足够）、**un peu de**（少量，不可数）、**peu de**（很少）、**plein de**（口语 = 很多）。",
+      "确切数量遵循同样的规则：un kilo **de** pommes，une bouteille **d'**eau，un verre **de** vin。",
+      "**un peu de** 是肯定的（有一些）；**peu de** 是否定的（几乎没有）。"
+    ],
+    "forme": [
+      "beaucoup / trop / assez / peu / un peu / plein + de + 名词",
+      "un kilo de · une bouteille de · un paquet de · une tranche de + 名词"
+    ],
+    "exemples": [
+      {"fr": "Il y a beaucoup de monde dans le métro ce matin.", "en": "There are a lot of people in the metro this morning.", "zh": "今天早上地铁里人很多。"},
+      {"fr": "Tu veux un peu de lait dans ton café ?", "en": "Do you want a little milk in your coffee?", "zh": "你的咖啡里要加一点牛奶吗？"},
+      {"fr": "J'ai pas assez d'argent pour ce voyage.", "en": "I don't have enough money for this trip.", "zh": "这次旅行我的钱不够。"},
+      {"fr": "Elle a plein d'amis à Montréal.", "en": "She has loads of friends in Montreal.", "zh": "她在蒙特利尔有很多朋友。"},
+      {"fr": "Je voudrais un kilo de tomates, s'il vous plaît.", "en": "I'd like a kilo of tomatoes, please.", "zh": "请给我来一公斤西红柿。"}
+    ],
+    "pieges": [
+      "~~beaucoup des amis~~ → beaucoup **d'**amis。",
+      "~~un peu de pommes~~ → un peu 主要与不可数名词连用；可数名词要用 **quelques** pommes。"
+    ],
+    "astuce": "数量词会“吞掉”冠词：du lait → un peu de lait，des amis → beaucoup d'amis。"
+  },
+  "prep-temps": {
+    "intro": "这些小词用来把动作定位在时间里：从什么时候起、多久以前、持续多久、多久之后、用多长时间。",
+    "regles": [
+      "**depuis** + 时长或日期：动作在过去开始并**持续**到现在，用现在时：J'habite ici **depuis** trois ans。",
+      "**il y a** + 时长：过去的某个时间点，动作**已完成**（用复合过去时）：Je suis arrivé **il y a** deux jours。",
+      "**pendant** + 时长：动作持续的全部时间：J'ai dormi **pendant** dix heures。",
+      "**dans** + 时长：**将来**的某个时间点：Le film commence **dans** dix minutes。",
+      "**en** + 时长：完成某事所需的时间：J'ai fait le gâteau **en** une heure。"
+    ],
+    "forme": [
+      "depuis + 现在时 → 持续中",
+      "il y a + 复合过去时 → 已结束",
+      "dans + 将来时 → 从现在起"
+    ],
+    "exemples": [
+      {"fr": "J'apprends le français depuis six mois.", "en": "I've been learning French for six months.", "zh": "我学法语已经六个月了。"},
+      {"fr": "On s'est rencontrés il y a dix ans.", "en": "We met ten years ago.", "zh": "我们是十年前认识的。"},
+      {"fr": "Pendant les vacances, j'ai beaucoup lu.", "en": "During the holidays, I read a lot.", "zh": "假期期间我读了很多书。"},
+      {"fr": "Le bus arrive dans cinq minutes.", "en": "The bus is arriving in five minutes.", "zh": "公交车五分钟后到。"},
+      {"fr": "Il a fini le marathon en quatre heures.", "en": "He finished the marathon in four hours.", "zh": "他用四个小时跑完了马拉松。"}
+    ],
+    "pieges": [
+      "~~J'habite ici pour trois ans~~ / ~~J'ai habité ici depuis trois ans~~ → J'habite ici **depuis** trois ans（用现在时）。",
+      "~~Je pars en deux jours~~（= 后天）→ Je pars **dans** deux jours。"
+    ],
+    "astuce": "英语对照：depuis = “for/since” + 持续，il y a = “ago”，dans = “in”（将来）。"
+  },
+  "phrase-cause-simple": {
+    "intro": "要解释原因或说明结果，可以使用简单的连接词。",
+    "regles": [
+      "**parce que** 回答“pourquoi ?”（为什么）；放在结果之后：Je reste chez moi **parce que** je suis malade。",
+      "**car** 意思相同，但更书面、更正式；它永远不放在句首。",
+      "**comme** 放在**句首**，在结果之前：**Comme** il pleut, on reste à la maison。",
+      "表达结果：**donc**（中性）、**alors**（更口语）、**c'est pour ça que**（口语，强调因果联系）：Il pleut, **donc** on reste à la maison。",
+      "元音前要省音：parce **qu'**il…；c'est pour ça **qu'**on…"
+    ],
+    "forme": [
+      "结果 + parce que / car + 原因",
+      "Comme + 原因, 结果",
+      "原因 + donc / alors / c'est pour ça que + 结果"
+    ],
+    "exemples": [
+      {"fr": "Je suis en retard parce que j'ai raté le bus.", "en": "I'm late because I missed the bus.", "zh": "我迟到了，因为我错过了公交车。"},
+      {"fr": "Comme il fait beau, on mange dehors.", "en": "Since the weather's nice, we're eating outside.", "zh": "天气很好，所以我们在外面吃。"},
+      {"fr": "J'étais fatigué, alors je suis rentré tôt.", "en": "I was tired, so I went home early.", "zh": "我当时很累，所以就早早回家了。"},
+      {"fr": "Elle adore l'Italie, c'est pour ça qu'elle apprend l'italien.", "en": "She loves Italy, that's why she's learning Italian.", "zh": "她特别喜欢意大利，所以她正在学意大利语。"},
+      {"fr": "Le magasin est fermé car c'est un jour férié.", "en": "The shop is closed because it's a public holiday.", "zh": "商店关门了，因为今天是公共假日。"}
+    ],
+    "pieges": [
+      "~~Car il pleut, je reste ici~~ → **Comme** il pleut, je reste ici（car 不能放在句首）。",
+      "~~parce que de la pluie~~ → **à cause de** la pluie（parce que 后面要跟带动词的句子）。"
+    ],
+    "astuce": "Pourquoi ? → Parce que… 提问和回答要配套使用。"
+  }
+}

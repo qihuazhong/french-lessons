@@ -1,0 +1,463 @@
+{
+  "temps-passe-simple": {
+    "intro": "简单过去时（passé simple）是书面叙事的时态：小说、故事、传记、历史叙述以及某些报刊文章。在口语中，它由复合过去时（passé composé）取代。",
+    "regles": [
+      "它表示一个**已完成且与现在割裂**的动作；在叙事中，它推动情节发展，而未完成过去时（imparfait）则描写背景。",
+      "**文学及正式书面**语域。在 C1 水平，必须能够毫不犹豫地**辨认**所有人称的变位，并会在书面叙事中**使用**第三人称（il、ils）形式。",
+      "第一人称和第二人称复数（nous parlâmes、vous fîtes）即使书面也很少使用：可以避开它们。",
+      "叙述同一系列事件时，不要把简单过去时和复合过去时混用：选定一种时态体系并保持一致。"
+    ],
+    "forme": [
+      "-er 动词：-ai, -as, -a, -âmes, -âtes, -èrent（il parla、ils parlèrent）",
+      "-i 类：-is, -is, -it, -îmes, -îtes, -irent（il finit、il prit、il fit、il mit）",
+      "-u 类：-us, -us, -ut, -ûmes, -ûtes, -urent（il eut、il fut、il put、il vécut）",
+      "-in 类：venir → il vint、ils vinrent；tenir → il tint",
+      "需记住：naître → il naquit；mourir → il mourut；voir → il vit"
+    ],
+    "exemples": [
+      {
+        "fr": "Elle ouvrit la porte, hésita un instant, puis entra sans un mot.",
+        "en": "She opened the door, hesitated for a moment, then went in without a word.",
+        "zh": "她打开门，犹豫了片刻，然后一言不发地走了进去。"
+      },
+      {
+        "fr": "Il pleuvait depuis le matin lorsque le train s'arrêta en rase campagne.",
+        "en": "It had been raining since the morning when the train stopped in the middle of nowhere.",
+        "zh": "从早上起就一直在下雨，这时火车在空旷的乡野停了下来。"
+      },
+      {
+        "fr": "Le compositeur naquit à Lyon en 1803 et mourut à Paris soixante ans plus tard.",
+        "en": "The composer was born in Lyon in 1803 and died in Paris sixty years later.",
+        "zh": "这位作曲家 1803 年生于里昂，六十年后在巴黎去世。"
+      },
+      {
+        "fr": "Ils vinrent nous voir le lendemain et ne firent aucune allusion à la dispute.",
+        "en": "They came to see us the next day and made no mention of the argument.",
+        "zh": "他们第二天来看我们，对那场争执只字未提。"
+      }
+    ],
+    "pieges": [
+      "不要混淆 **il fut**（être）、**il fit**（faire）和 **il eut**（avoir）：~~il fut une promenade~~ → il **fit** une promenade。",
+      "第一人称中，**je parlai**（简单过去时）≠ **je parlais**（未完成过去时）：只差一个字母，体貌意义就不同。",
+      "**Il vit** 可能是 vivre 的现在时，也可能是 voir 的简单过去时：要看上下文（叙述时态）来判断。"
+    ],
+    "astuce": "阅读时留意第三人称单数：动词词尾的 -a、-it 或 -ut 几乎总是简单过去时的标志。"
+  },
+  "temps-participe-compose": {
+    "intro": "复合分词（ayant fait、étant parti）表示先于主句动词完成的动作。它可以在书面句子中压缩时间状语从句或原因状语从句。",
+    "regles": [
+      "它常替代 **après que / comme / puisque + 动词**：“Ayant terminé son rapport, elle est partie” = Après avoir terminé / Comme elle avait terminé…",
+      "用 **étant** 时，分词与主语一致；用 **ayant** 时，遵循 avoir 的配合规则（与前置直接宾语一致）。",
+      "分词的隐含主语必须**与主句动词的主语相同**。",
+      "**书面、正式或行政**语域（新闻、报告、议论文）：在书面语中要**主动使用**，在自发口语中较少见。",
+      "否定：**n'ayant pas** compris、**n'étant jamais** venu。被动形式：**ayant été** + 过去分词。"
+    ],
+    "forme": [
+      "ayant + 过去分词（ayant fini、ayant pris）",
+      "étant + 配合后的过去分词（étant arrivé·e·s）",
+      "ayant été + 过去分词（被动：ayant été élu）"
+    ],
+    "exemples": [
+      {
+        "fr": "Ayant perdu son passeport, il a dû renoncer au voyage.",
+        "en": "Having lost his passport, he had to give up the trip.",
+        "zh": "因为丢了护照，他不得不放弃这次旅行。"
+      },
+      {
+        "fr": "Étant arrivées en avance, les deux candidates ont pu relire leurs notes.",
+        "en": "Having arrived early, the two candidates were able to go over their notes.",
+        "zh": "两位候选人提前到达，因此得以重新温习笔记。"
+      },
+      {
+        "fr": "N'ayant reçu aucune réponse, l'association a saisi la justice.",
+        "en": "Having received no reply, the association took the matter to court.",
+        "zh": "由于没有收到任何答复，该协会向法院提起了诉讼。"
+      },
+      {
+        "fr": "Ayant été réélu de justesse, le maire a promis de changer de méthode.",
+        "en": "Having been narrowly re-elected, the mayor promised to change his approach.",
+        "zh": "市长以微弱优势连任后，承诺改变工作方法。"
+      }
+    ],
+    "pieges": [
+      "悬垂分词：~~Ayant raté le train, mon patron m'a appelé~~（这样就成了老板没赶上火车！）→ Ayant raté le train, **j'ai appelé** mon patron。",
+      "不要随意选择助动词：~~ayant parti~~ → **étant parti**；~~étant fini son travail~~ → **ayant fini** son travail。"
+    ],
+    "astuce": "如果能用同一主语把分词替换成“après avoir / après être + 过去分词”，句子就是正确的。"
+  },
+  "nom-accord-participe": {
+    "intro": "除基本规则外，过去分词的配合在正式书面语中还有一些具体难点：前置直接宾语、代词式动词、分词后接不定式。在任何书面文本中都必须**主动掌握**这些规则。",
+    "regles": [
+      "与 **avoir** 连用时，分词与**位于动词之前的直接宾语**配合（que、la、les、lesquelles……）：“les lettres que j'ai **écrites**”。与 **en** 连用时不配合：“des lettres, j'en ai écrit”。",
+      "自反或相互意义的代词式动词：如果直接宾语位于动词之前，分词与之配合。“Elle s'est **lavée**”（se 是直接宾语），但“Elle s'est **lavé** les mains”（直接宾语是 les mains，位于动词之后）；“Ils se sont **parlé**”（se 是间接宾语）。",
+      "纯代词式动词（s'évanouir、se souvenir、s'enfuir）：与主语一致。“Elles se sont **souvenues** de tout.”",
+      "分词 + 不定式：如果前置直接宾语**执行**不定式的动作，分词就要配合：“la chanteuse que j'ai **entendue** chanter”，但“la chanson que j'ai **entendu** chanter”。",
+      "**Fait** + 不定式保持不变：“elle s'est **fait** couper les cheveux”。无人称动词亦如此：“les chaleurs qu'il a **fait**”。"
+    ],
+    "forme": [
+      "avoir + 前置直接宾语 → 与直接宾语配合",
+      "se = 直接宾语 → 配合；se = 间接宾语（parler à、téléphoner à、plaire à）→ 不变",
+      "fait + 不定式 → 不变；laissé + 不定式 → 不变（1990 年拼写修正）"
+    ],
+    "exemples": [
+      {
+        "fr": "Les décisions qu'a prises le conseil ont surpris tout le monde.",
+        "en": "The decisions the council made surprised everyone.",
+        "zh": "理事会做出的决定让所有人都感到惊讶。"
+      },
+      {
+        "fr": "Elles se sont écrit pendant dix ans sans jamais se rencontrer.",
+        "en": "They wrote to each other for ten years without ever meeting.",
+        "zh": "十年来她们一直通信，却从未见过面。"
+      },
+      {
+        "fr": "Les deux ministres se sont succédé à la tribune.",
+        "en": "The two ministers took the floor one after the other.",
+        "zh": "两位部长先后在讲台上发言。"
+      },
+      {
+        "fr": "Elle s'est fait opérer la semaine dernière.",
+        "en": "She had an operation last week.",
+        "zh": "她上周做了手术。"
+      }
+    ],
+    "pieges": [
+      "~~Ils se sont téléphonés~~ → ils se sont **téléphoné**（téléphoner **à** quelqu'un：se 是间接宾语）。",
+      "~~La robe qu'elle s'est faite faire~~ → la robe qu'elle s'est **fait** faire（fait + 不定式永远不变）。",
+      "~~Les efforts qu'il a fallus~~ → les efforts qu'il a **fallu**（无人称动词：不变）。"
+    ]
+  },
+  "mode-subj-relatives": {
+    "intro": "在关系从句中，虚拟式表示先行词的存在或真实性不确定、尚在寻找之中，或被视作例外。直陈式则陈述一个事实。",
+    "regles": [
+      "先行词是**正在寻找、希望得到或假设的**对象时：“Je cherche un appartement qui **soit** calme”（我不知道这样的公寓是否存在）≠“J'ai trouvé un appartement qui **est** calme”。",
+      "表示**否定**或对存在提出**疑问**时：“Il n'y a personne qui **puisse** l'aider”；“Connais-tu quelqu'un qui **sache** le russe ?”",
+      "在**最高级**或 **le seul、l'unique、le premier、le dernier** 之后：“C'est le meilleur roman que j'**aie** lu.” 若要强调客观事实，仍可用直陈式。",
+      "语域：**通用至正式**。要**主动使用**，尤其是在书面语中；在非正式口语中，最高级后常用直陈式。"
+    ],
+    "forme": [
+      "chercher / vouloir / avoir besoin de + un(e) … qui + 虚拟式",
+      "il n'y a rien / personne / aucun… qui + 虚拟式",
+      "le seul / le premier / le meilleur… que + 虚拟式"
+    ],
+    "exemples": [
+      {
+        "fr": "L'entreprise recrute un ingénieur qui ait au moins cinq ans d'expérience.",
+        "en": "The company is hiring an engineer with at least five years' experience.",
+        "zh": "这家公司正在招聘一名至少有五年经验的工程师。"
+      },
+      {
+        "fr": "Il n'existe aucune étude qui prouve un tel lien.",
+        "en": "There is no study that proves such a link.",
+        "zh": "没有任何研究能证明这种关联。"
+      },
+      {
+        "fr": "C'est la seule personne qui me comprenne vraiment.",
+        "en": "She is the only person who truly understands me.",
+        "zh": "她是唯一真正理解我的人。"
+      },
+      {
+        "fr": "Y a-t-il un médecin qui puisse se déplacer ce soir ?",
+        "en": "Is there a doctor who can come out tonight?",
+        "zh": "今晚有能出诊的医生吗？"
+      }
+    ],
+    "pieges": [
+      "~~C'est le plus beau film que j'ai jamais vu~~（正式书面语中）→ que j'**aie** jamais vu。",
+      "如果先行词是已知且真实存在的，就不要用虚拟式：~~J'ai un voisin qui sache réparer les vélos~~ → qui **sait**。"
+    ],
+    "astuce": "问问自己：“这东西确定存在吗？”如果答案是否定的或“还不确定”，就考虑用虚拟式。"
+  },
+  "neg-expletif": {
+    "intro": "赘余词 ne（ne explétif）是一个没有否定意义的“ne”，出现在某些连词和动词之后。它属于**正式语域**，从来不是必须的。",
+    "regles": [
+      "它出现在 **avant que、à moins que、de peur que、de crainte que** 之后：“Partons avant qu'il **ne** pleuve.”",
+      "用于肯定形式的**恐惧**类动词之后（**craindre que、avoir peur que、redouter que**），以及 **empêcher que、éviter que** 之后。",
+      "用于**不等比较**（后接直陈式）：“C'est plus difficile qu'on **ne** le croit.”",
+      "它不改变句意：有无赘余词 ne，句子表达的意思相同。在日常口语中常常省略。",
+      "用法：必须能够**辨认**，并可在正式书面语（议论文、正式书信）中酌情**使用**。"
+    ],
+    "forme": [
+      "avant que / à moins que / de peur que + (**ne**) + 虚拟式",
+      "craindre que / avoir peur que + (**ne**) + 虚拟式",
+      "plus / moins / autre… que + (**ne**) + 直陈式"
+    ],
+    "exemples": [
+      {
+        "fr": "Je crains qu'il ne soit déjà trop tard.",
+        "en": "I fear it may already be too late.",
+        "zh": "我担心已经太晚了。"
+      },
+      {
+        "fr": "Nous signerons demain, à moins que la direction ne change d'avis.",
+        "en": "We will sign tomorrow, unless management changes its mind.",
+        "zh": "我们明天签约，除非管理层改变主意。"
+      },
+      {
+        "fr": "Il a fermé la fenêtre de peur que les papiers ne s'envolent.",
+        "en": "He closed the window for fear the papers would blow away.",
+        "zh": "他关上窗户，生怕纸张被风吹走。"
+      },
+      {
+        "fr": "La réforme coûtera plus cher que le gouvernement ne l'avait annoncé.",
+        "en": "The reform will cost more than the government had announced.",
+        "zh": "这项改革的成本将高于政府此前宣布的数额。"
+      }
+    ],
+    "pieges": [
+      "赘余词 ne 不是否定词：“Je crains qu'il **ne** vienne” = 我担心他会来；要表示否定，必须用 **ne… pas**：“Je crains qu'il ne vienne **pas**”。",
+      "按照规范，不要在 **sans que** 或 **après que** 之后使用：~~sans qu'il ne le sache~~ → sans qu'il le **sache**。"
+    ],
+    "astuce": "检验方法：去掉 ne，如果意思不变，它就是赘余词 ne。"
+  },
+  "phrase-hypothese-avancee": {
+    "intro": "除了“si”和“à condition que”之外，正式法语还有一些能细化假设的表达：让步假设、最低条件、存疑的假定。它们在书面论证中非常有用。",
+    "regles": [
+      "**Quand bien même** + 条件式：让步假设，相当于“即使”。“Quand bien même il s'excuserait, je ne lui ferais plus confiance.”",
+      "**Pour peu que** + 虚拟式：只需一个极小的条件即可。“Pour peu qu'il fasse beau, la terrasse sera pleine.”",
+      "**À supposer que / en supposant que / en admettant que** + 虚拟式：设想一种情况，以便考察其后果。",
+      "**Si tant est que** + 虚拟式：表示说话人颇感怀疑的条件。“Il réussira, si tant est qu'il travaille.”",
+      "**正式**语域（议论文、评论文章、演讲）：在书面语中要**主动使用**；口语中宜用“même si”或“si jamais”。"
+    ],
+    "forme": [
+      "quand bien même + 条件式",
+      "pour peu que / à supposer que / si tant est que + 虚拟式",
+      "au cas où + 条件式"
+    ],
+    "exemples": [
+      {
+        "fr": "Quand bien même la loi serait votée, elle resterait inapplicable.",
+        "en": "Even if the law were passed, it would remain unenforceable.",
+        "zh": "即便这项法律获得通过，也仍将无法执行。"
+      },
+      {
+        "fr": "Pour peu qu'on l'encourage, cet élève peut faire des merveilles.",
+        "en": "With just a little encouragement, this pupil can work wonders.",
+        "zh": "只要稍加鼓励，这个学生就能创造奇迹。"
+      },
+      {
+        "fr": "À supposer que les chiffres soient exacts, le déficit aurait doublé.",
+        "en": "Assuming the figures are accurate, the deficit has apparently doubled.",
+        "zh": "假定这些数字准确，赤字已经翻了一番。"
+      },
+      {
+        "fr": "Le projet sera prêt en juin, si tant est que les crédits arrivent à temps.",
+        "en": "The project will be ready in June, provided the funding actually arrives in time.",
+        "zh": "如果资金确实能及时到位，项目将于六月完成。"
+      }
+    ],
+    "pieges": [
+      "~~Quand bien même il vienne~~ → quand bien même il **viendrait**（用条件式，而非虚拟式）。",
+      "~~Si tant est qu'il est d'accord~~ → si tant est qu'il **soit** d'accord；同样，~~au cas où il pleuve~~ → au cas où il **pleuvrait**。"
+    ],
+    "astuce": "Si tant est que 表达一种带讽刺意味的怀疑：这是一种委婉的说法，意思是“这可完全说不准”。"
+  },
+  "disc-passif-effacement": {
+    "intro": "隐去施动者，就是描述一个事实而不说明谁应对此负责。这是新闻、行政机关和政治话语中常见的文体选择，必须学会**识别**并有意识地**运用**。",
+    "regles": [
+      "**无施动者的被动句**：“Des erreurs ont été commises.” “par……”补语消失了，我们不知道是谁做的。",
+      "泛指代词 **on**：“On a fermé l'usine.” 施动者存在，但很模糊。",
+      "**无人称结构**：“Il a été décidé que……”“Il est prévu de……”：决定似乎不知从何而来。",
+      "**被动意义的代词式动词**与**名词化**：“Le projet s'est arrêté”“La fermeture du site a été annoncée”：动作变成了一个没有施动者的事件。",
+      "批判性阅读时，要始终追问**谁**被隐去了、**为什么**；写作时，只在施动者未知、显而易见或有意处于次要地位的情况下使用这些结构。"
+    ],
+    "forme": [
+      "être + 过去分词（不带“par”）",
+      "il a été + 过去分词 + que / de",
+      "se + 被动意义的动词（se vendre、se décider）"
+    ],
+    "exemples": [
+      {
+        "fr": "Des tirs ont été entendus près de la frontière dans la nuit.",
+        "en": "Shots were heard near the border during the night.",
+        "zh": "夜间边境附近传来枪声。"
+      },
+      {
+        "fr": "Il a été décidé de reporter la réunion à une date ultérieure.",
+        "en": "It has been decided to postpone the meeting to a later date.",
+        "zh": "已决定将会议推迟到日后举行。"
+      },
+      {
+        "fr": "Des erreurs ont pu être commises dans la gestion du dossier.",
+        "en": "Mistakes may have been made in handling the case.",
+        "zh": "案件处理过程中可能出过错误。"
+      },
+      {
+        "fr": "La suppression de deux cents postes a été annoncée hier.",
+        "en": "The cutting of two hundred jobs was announced yesterday.",
+        "zh": "昨天宣布将裁撤两百个岗位。"
+      }
+    ],
+    "pieges": [
+      "在无人称结构中，一律保持阳性单数：~~il ont été décidées des mesures~~ → il **a été décidé** des mesures / des mesures **ont été décidées**。",
+      "隐去施动者的被动句中的“on”并不是表示“我们”的“on”：“On a licencié vingt salariés”并不意味着说话者本人解雇了人。"
+    ]
+  },
+  "disc-modalisation": {
+    "intro": "情态化，就是表明自己对所说内容的确定程度或保持的距离。这在新闻、议论文以及任何措辞有分寸的表达中都不可或缺。",
+    "regles": [
+      "**新闻条件式**：用于未经证实的信息。“Le suspect **aurait** quitté le pays” = 据某些消息来源称，但并无保证。",
+      "表示可能性的**副词**：sans doute、probablement、vraisemblablement、apparemment、certainement。它们的语气强弱不同：vraisemblablement 比 certainement 更审慎。",
+      "**动词与短语**：sembler、paraître、il semblerait que、il y a de fortes chances pour que + 虚拟式；**il paraît que** 用于转述传闻。",
+      "**明确消息来源**：selon、d'après、aux dires de、de l'aveu même de……可以让你不必为信息的真实性负责。",
+      "**新闻及正式**语域：阅读时要能**辨认**，并主动**运用**以表达分寸，但不要堆砌标记，以致什么都不敢肯定。"
+    ],
+    "forme": [
+      "条件式现在时 / 过去时 = 未经核实的信息",
+      "il semble que + 直陈式或虚拟式；il me semble que + 直陈式",
+      "il y a de fortes chances pour que + 虚拟式"
+    ],
+    "exemples": [
+      {
+        "fr": "L'incendie aurait été provoqué par un court-circuit, selon les premiers éléments de l'enquête.",
+        "en": "According to the initial findings of the investigation, the fire was reportedly caused by a short circuit.",
+        "zh": "根据初步调查结果，火灾据称是由短路引起的。"
+      },
+      {
+        "fr": "Les négociations reprendront vraisemblablement la semaine prochaine.",
+        "en": "Negotiations will in all likelihood resume next week.",
+        "zh": "谈判很可能下周恢复。"
+      },
+      {
+        "fr": "Il paraît que le directeur va démissionner.",
+        "en": "Apparently the director is going to resign.",
+        "zh": "据说主任要辞职了。"
+      },
+      {
+        "fr": "Cette mesure peut sembler injuste, mais elle répond à une urgence réelle.",
+        "en": "This measure may seem unfair, but it responds to a genuine emergency.",
+        "zh": "这项措施可能显得不公正，但它是为了应对真实的紧急情况。"
+      }
+    ],
+    "pieges": [
+      "**Sans doute** = 很可能，并非“毫无疑问”：要表达确定，请说 **sans aucun doute** 或 **assurément**。",
+      "新闻条件式不是假设：“Le ministre aurait menti”的意思不是 ~~il mentirait si…~~，而是**据说他撒了谎**。"
+    ]
+  },
+  "disc-inversion-stylistique": {
+    "intro": "在陈述句中，出于文体需要，或当某些副词位于句首时，主语可以放在动词之后。这种倒装是**正式书面语**的典型特征：新闻、随笔、文学。",
+    "regles": [
+      "在句首的 **peut-être、sans doute、aussi**（= 因此）、**à peine、ainsi、encore**（= 然而）、**du moins、tout au plus** 之后：“Peut-être **viendra-t-il**。” 如果主语是名词，要用代词复指：“Peut-être Paul viendra-t-il。”",
+      "在**关系从句**和**比较从句**中可用简单倒装，以使句子平衡：“la maison qu'**habitait** mon grand-père”。",
+      "表示存在或承接的动词置于句首：“**Reste** à savoir……”“**Viennent** ensuite les questions financières”“Ainsi **naquit** le projet”。",
+      "在引语的**插入句**中，倒装是必须的：“Je refuse, **déclare-t-elle**。”",
+      "在正式书面语中要能**辨认**并**使用**；口语中更常用 **peut-être que / sans doute que** + 正常语序。"
+    ],
+    "forme": [
+      "peut-être / sans doute / aussi / à peine + 动词 + -t- + 代词",
+      "副词 + 名词主语 + 动词 + 复指代词（复杂倒装）",
+      "reste / restent / viennent + 主语"
+    ],
+    "exemples": [
+      {
+        "fr": "Sans doute faudra-t-il revoir l'ensemble du projet.",
+        "en": "No doubt the whole project will have to be reviewed.",
+        "zh": "恐怕必须重新审视整个项目。"
+      },
+      {
+        "fr": "À peine le ministre avait-il pris la parole que la salle se mit à siffler.",
+        "en": "The minister had barely begun to speak when the audience started booing.",
+        "zh": "部长刚一开口，全场就响起了嘘声。"
+      },
+      {
+        "fr": "Les sondages étaient mauvais ; aussi le candidat a-t-il changé de stratégie.",
+        "en": "The polls were bad, so the candidate changed his strategy.",
+        "zh": "民调结果不佳，因此候选人改变了策略。"
+      },
+      {
+        "fr": "Restent deux questions que le rapport laisse sans réponse.",
+        "en": "There remain two questions that the report leaves unanswered.",
+        "zh": "还有两个问题报告没有给出答案。"
+      }
+    ],
+    "pieges": [
+      "~~Peut-être il viendra~~ → Peut-être **viendra-t-il** 或 Peut-être **qu'il** viendra。",
+      "句首的 **Aussi** 意思是**因此**，并引起倒装：~~Aussi il est parti~~（= 他也走了？）→ Aussi **est-il** parti。"
+    ],
+    "astuce": "把 peut-être 或 sans doute 放在动词之后（“Il viendra peut-être”），既能避免倒装，又不失规范。"
+  },
+  "disc-argumenter": {
+    "intro": "构建论证，就是有逻辑地组织从论点到结论的思维，并用准确的连接词引导读者。这是 C1 水平议论文、综合写作和辩论的核心能力。",
+    "regles": [
+      "典型结构：**论点**（我所维护的观点）、以例子说明的**论据**、**让步**（承认对方有部分道理）、**反驳**，最后是明确回答问题的**结论**。",
+      "让步为反驳作铺垫：**certes / il est vrai que / sans doute… mais / toutefois / il n'en reste pas moins que**。",
+      "用于反驳或推进论证：**or** 引出一个与推理相矛盾或对其加以补充的事实；**en réalité、loin de、contrairement à ce que l'on pourrait croire**。",
+      "用于总结：**en définitive、somme toute、dès lors、c'est pourquoi**。避免机械地重复“en conclusion”。",
+      "**正式**语域：在书面语和正式口语中都要**主动使用**；变换连接词，并确认每个连接词都表达真正的逻辑关系。"
+    ],
+    "forme": [
+      "certes X, mais Y / il est vrai que X ; toutefois Y",
+      "X ; or Y ; donc Z（三步推理）",
+      "d'une part… d'autre part ; non seulement… mais encore"
+    ],
+    "exemples": [
+      {
+        "fr": "Certes, le télétravail réduit les déplacements ; il n'en reste pas moins qu'il isole les salariés.",
+        "en": "Admittedly, remote work reduces commuting; the fact remains that it isolates employees.",
+        "zh": "诚然，远程办公减少了通勤；但它终究会让员工与外界隔绝。"
+      },
+      {
+        "fr": "Tout citoyen doit payer l'impôt ; or ces entreprises y échappent légalement : la loi est donc en cause.",
+        "en": "Every citizen must pay taxes; yet these companies avoid them legally, so the law itself is at fault.",
+        "zh": "每个公民都必须纳税；然而这些企业却能合法避税：因此问题出在法律本身。"
+      },
+      {
+        "fr": "Loin de freiner la croissance, cette mesure pourrait la stimuler.",
+        "en": "Far from slowing growth, this measure could stimulate it.",
+        "zh": "这项措施非但不会抑制增长，反而可能刺激增长。"
+      },
+      {
+        "fr": "En définitive, la question n'est pas de savoir si l'on doit agir, mais comment.",
+        "en": "Ultimately, the question is not whether we should act, but how.",
+        "zh": "归根结底，问题不在于是否要采取行动，而在于如何行动。"
+      }
+    ],
+    "pieges": [
+      "**En effet** 用于证实前面的内容，并不表示“en fait”或“vraiment”：~~En effet, je ne suis pas d'accord~~ → **En fait**, je ne suis pas d'accord。",
+      "**Or** 既不是“ou”，也不是“donc”：它引出一个新要素，推动推理或使其发生转折。",
+      "在正式书面语中，宜用 **en revanche** 而非被认为较为口语化的 **par contre**。"
+    ]
+  },
+  "disc-reformuler": {
+    "intro": "改写（reformuler）可以明确、纠正或压缩一段话；概括（résumer）则是用更少的词保留其要点。这些能力在口语和综合考试中都至关重要。",
+    "regles": [
+      "为了**阐释清楚**：c'est-à-dire、autrement dit、en d'autres termes、**à savoir**（引出列表或确切说明）、**soit**（用于定义、计算）。",
+      "为了**纠正或进一步强调**：ou plutôt、du moins、plus exactement、**voire**（甚至）。",
+      "为了**概括压缩**：bref、en somme、en un mot、pour résumer、en résumé。**Bref** 较口语化；在正式书面语中，宜用 **en somme** 或 **en définitive**。",
+      "概括一篇文章：按照观点的顺序，**不要引用**，不添加任何内容也不发表评论，用总体观点取代例子，使用**名词化**以节省字数。",
+      "**通用至正式**语域：在口语（为了让人听懂）和书面语中都要**主动使用**。"
+    ],
+    "forme": [
+      "X, autrement dit / en d'autres termes Y",
+      "X, voire Y（Y 比 X 程度更强）",
+      "X, à savoir A, B et C"
+    ],
+    "exemples": [
+      {
+        "fr": "Le projet est suspendu, autrement dit il ne verra probablement jamais le jour.",
+        "en": "The project has been suspended; in other words, it will probably never see the light of day.",
+        "zh": "该项目已暂停，换句话说，它可能永远不会实现了。"
+      },
+      {
+        "fr": "Cette réforme est inutile, voire dangereuse.",
+        "en": "This reform is pointless, even dangerous.",
+        "zh": "这项改革毫无用处，甚至很危险。"
+      },
+      {
+        "fr": "Trois pays ont refusé de signer, à savoir la Hongrie, la Pologne et l'Autriche.",
+        "en": "Three countries refused to sign, namely Hungary, Poland and Austria.",
+        "zh": "有三个国家拒绝签署，即匈牙利、波兰和奥地利。"
+      },
+      {
+        "fr": "Les prix montent, les salaires stagnent, les loyers explosent : en somme, le pouvoir d'achat recule.",
+        "en": "Prices are rising, wages are stagnating and rents are soaring: in short, purchasing power is falling.",
+        "zh": "物价上涨，工资停滞，房租飞涨：总而言之，购买力在下降。"
+      }
+    ],
+    "pieges": [
+      "~~Voir même~~ → **voire**（没有“voir”词尾的 e，而且“voire même”被认为重复冗余）。",
+      "在议论文或综合写作中，**bref** 显得口语化：~~Bref, la réforme a échoué~~ → **En somme**, la réforme a échoué。"
+    ],
+    "astuce": "写摘要时，原文的每一段都应浓缩为一两句话：先找出其主要观点，然后不看原文把它重新表述出来。"
+  }
+}

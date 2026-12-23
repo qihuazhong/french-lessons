@@ -39,6 +39,7 @@ page's side panel keeps only « Mes progrès », « Parcours A1 → C2 » and
 ├── exos.css, exos.js      shared interactive-exercise component
 ├── favicon.svg, favicon.ico, apple-touch-icon.png  Piaf favicon (SVG, ICO 16–64, Apple 180)
 ├── dialogue.js             line-by-line audio dialogue player + jeu de rôle / shadowing
+├── i18n.js                shared FR / EN / 中文 runtime for parcours.html + progres.html
 ├── srs.js                 spaced-repetition engine (shared)
 ├── config.js              workerUrl + Google Client ID (sync, public)
 ├── progres.html           review page (generated deck, localStorage-first)
@@ -62,7 +63,8 @@ page's side panel keeps only « Mes progrès », « Parcours A1 → C2 » and
 │   ├── test_dialogue.js   jeu de rôle / shadowing tests (jsdom)
 │   └── test_srs.js        scheduler + review-page tests (jsdom)
 ├── content/curriculum.json  CEFR grammar inventory A1–C2 (roadmap source)
-├── content/explications/  detailed explanation per point, one JSON per level
+├── content/i18n/          UI dictionaries + EN/中文 curriculum metadata
+├── content/explications/  detailed explanation per point, one JSON per level (fr source + en/ and zh/ translations)
 ├── audio-accueil-client/  clips audio du dialogue 1/7 (mots, expressions, français parlé)
 ├── audio-accueil-client-2/  clips audio du dialogue 2/7
 ├── audio-accueil-client-3/  clips audio du dialogue 3/7
@@ -213,6 +215,21 @@ each lesson (« + Ajouter ces N point(s) de grammaire »): the card shows the ru
 title, the back its explanation and examples. Once
 the answer is shown, « Retirer du paquet » removes a card from the deck (confirm
 first; re-addable from the lesson — the removal syncs across devices).
+
+**Multi-language (FR / EN / 中文)** — `parcours.html` and `progres.html` share
+the `i18n.js` runtime and a compact **FR · EN · 中文** switch in their sticky
+navigation bar. The choice is saved locally in `fr-lang` (also honoured via
+`?lang=en|zh`), so it carries from the pathway to My progress and back. On
+`parcours.html` it switches the whole interface, grammar point titles/summaries,
+categories, level descriptions, bosses, HUD/mission/quiz/badges, and the
+**detailed explanations** (rules, forms, pitfalls, tips; French examples keep
+their English gloss in EN and get a Chinese translation in 中文). On
+`progres.html` it translates the dashboard, stats, quests, review card, private
+lessons, forecast/history/activity, backup/sync UI and the whole **Salle de jeux**
+(including live quiz prompts and feedback). UI dictionaries live in
+`content/i18n/ui-parcours.json` and `content/i18n/ui-progres.json`; curriculum
+metadata in `content/i18n/curriculum-en.json` / `curriculum-zh.json`; explanation
+translations in `content/explications/en/<LEVEL>.json` and `zh/<LEVEL>.json`.
 
 **Salle de jeux** (on progres.html, just after the review card; also linked in
 the header): three arcade mini-games built from the words and expressions of

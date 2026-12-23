@@ -1,0 +1,322 @@
+{
+  "mode-subj-imparfait": {
+    "intro": "虚拟式的未完成过去时和愈过去时属于文学语言。它们出现在经典小说、某些随笔中，偶尔也见于严肃报刊：最重要的是要能**辨认**它们。",
+    "regles": [
+      "在**文学性的时态配合**中，当主句动词是过去时，从句要用虚拟式未完成过去时（同时性）或愈过去时（先时性）：« Il fallait qu'il **partît** »；« Je doutais qu'elle **eût compris** »。",
+      "在日常语言中，它们被虚拟式**现在时**和**过去时**取代：« Il fallait qu'il parte. »",
+      "只有**第三人称单数**（qu'il fût, qu'il eût, qu'elle vînt）在正式书面语中仍然存活，尤其见于一些固定表达：**fût-ce**（即使是）、**ne fût-ce que**（哪怕只是）、**eût-il**（即便他）。",
+      "主动使用：仅限非常正式的书面语和第三人称单数；其他人称（que nous chantassions）如今显得过于文雅，甚至滑稽。"
+    ],
+    "forme": [
+      "虚拟式未完成过去时 = 简单过去时词干 + -sse, -sses, -ât / -ît / -ût, -ssions, -ssiez, -ssent",
+      "qu'il chantât, qu'il finît, qu'il prît, qu'il fût, qu'il eût, qu'il vînt",
+      "虚拟式愈过去时 = qu'il eût / qu'il fût + 过去分词（qu'il eût dit, qu'il fût venu）"
+    ],
+    "exemples": [
+      {
+        "fr": "Elle exigea qu'on lui rendît sa lettre sur-le-champ.",
+        "en": "She demanded that her letter be returned to her at once.",
+        "zh": "她要求立刻把信还给她。"
+      },
+      {
+        "fr": "Bien qu'il eût tout préparé, rien ne se passa comme prévu.",
+        "en": "Although he had prepared everything, nothing went as planned.",
+        "zh": "尽管他做好了一切准备，事情却没有按计划发展。"
+      },
+      {
+        "fr": "Il refusa de céder, ne fût-ce qu'un instant.",
+        "en": "He refused to give in, even for a moment.",
+        "zh": "他拒绝让步，哪怕是一刻也不行。"
+      },
+      {
+        "fr": "Il fallait qu'une décision fût prise avant l'hiver.",
+        "en": "A decision had to be made before winter.",
+        "zh": "必须在冬天到来之前做出决定。"
+      }
+    ],
+    "pieges": [
+      "不要混淆 **il fut**（简单过去时，直陈式）和 **qu'il fût**（虚拟式未完成过去时）：两者仅靠长音符区分。同样还有 **il chanta** / **qu'il chantât**。",
+      "不要在口语中随意使用这些形式：~~Je voulais que vous vinssiez~~ → Je voulais que vous **veniez**。"
+    ],
+    "astuce": "在文本中，« que » 之后以 -ât、-ît 或 -ût 结尾的动词几乎总是虚拟式未完成过去时：在心里把它转换成虚拟式现在时即可。"
+  },
+  "temps-litteraires": {
+    "intro": "先过去时和条件式过去时第二式补全了文学时态体系。它们主要出现在用简单过去时叙述的故事和正式散文中，重点是**辨认**。",
+    "regles": [
+      "**先过去时**（eut fini, fut parti）表示在简单过去时的另一动作**之前刚刚**完成的动作，尤其用于 **dès que、lorsque、quand、aussitôt que、après que、à peine… que** 之后。",
+      "它由**简单过去时**的助动词 + 过去分词构成，助动词的选择和性数配合规则与复合过去时相同。",
+      "**条件式过去时第二式**与虚拟式愈过去时形式相同：« Il **eût été** préférable » = 那本来会更好。",
+      "在文学性的假设句中，它可以出现在两个分句里：« S'il l'**eût su**, il **fût venu** » = 如果他早知道，他就会来了。",
+      "主动使用：在简单过去时写成的叙述中使用先过去时；在非常正式的书面语中使用固定表达 **il eût été + 形容词**。其余场合只需辨认。"
+    ],
+    "forme": [
+      "先过去时：eus, eus, eut, eûmes, eûtes, eurent + 过去分词",
+      "或：fus, fus, fut, fûmes, fûtes, furent + 配合的过去分词",
+      "条件式过去时第二式：eût / fût + 过去分词"
+    ],
+    "exemples": [
+      {
+        "fr": "Dès qu'il eut terminé son discours, la salle se leva pour l'applaudir.",
+        "en": "As soon as he had finished his speech, the audience rose to applaud him.",
+        "zh": "他刚一结束演讲，全场便起立鼓掌。"
+      },
+      {
+        "fr": "Lorsqu'elle fut sortie, ils restèrent un long moment silencieux.",
+        "en": "Once she had left, they remained silent for a long time.",
+        "zh": "她离开之后，他们沉默了很久。"
+      },
+      {
+        "fr": "Il eût été plus sage d'attendre les résultats de l'enquête.",
+        "en": "It would have been wiser to wait for the results of the inquiry.",
+        "zh": "等待调查结果本是更明智的做法。"
+      },
+      {
+        "fr": "Qui l'eût cru ?",
+        "en": "Who would have thought it?",
+        "zh": "谁能想得到呢？"
+      }
+    ],
+    "pieges": [
+      "**Il eut**（先过去时，直陈式，无长音符）≠ **il eût**（条件式第二式或虚拟式，带长音符）：~~Dès qu'il eût fini~~ → dès qu'il **eut** fini。",
+      "**Après que** 后接直陈式：~~après qu'il eût fini~~（错误的虚拟式）→ après qu'il **eut** fini（先过去时）。"
+    ],
+    "astuce": "在简单过去时的叙述中，先过去时所扮演的角色，相当于愈过去时之于复合过去时：它标示紧接在前的那一步。"
+  },
+  "neg-litteraire": {
+    "intro": "在正式语言中，某些动词和表达只用 **ne** 而不用 pas，就能表达真正的否定。这是书面和文学语体的鲜明标志。",
+    "regles": [
+      "当 **cesser、oser、pouvoir、savoir** 后接不定式时，pas 可以省略：« Il **ne cesse de** pleuvoir »、« Je **n'ose** le croire »、« Je **ne puis** accepter »。",
+      "**Je ne saurais** + 不定式 = 我不能（表示礼貌或强调的说法）：« Je ne saurais vous dire à quel point je regrette. »",
+      "在一些固定表达中：**si je ne me trompe**（如果我没弄错）、**qu'à cela ne tienne**（那没关系）、**n'importe**（无所谓）、**il n'est pas de** + 名词（= 没有），以及在 **il y a / voilà / depuis** + 时段后接复合时态时：« Il y a des années que je ne l'ai vu. »",
+      "**正式或文学**语体：je ne saurais、je n'ose、il ne cesse de 应当**主动使用**于书面语和正式口语；其余表达主要需要**辨认**。"
+    ],
+    "forme": [
+      "ne + cesser / oser / pouvoir / savoir + 不定式",
+      "je ne saurais + 不定式 = 我不能",
+      "il y a / voilà + 时长 + que + ne + 复合时态"
+    ],
+    "exemples": [
+      {
+        "fr": "Le chômage ne cesse d'augmenter depuis le début de l'année.",
+        "en": "Unemployment has been rising steadily since the start of the year.",
+        "zh": "自年初以来，失业率不断上升。"
+      },
+      {
+        "fr": "Je ne saurais trop vous recommander la prudence.",
+        "en": "I cannot recommend caution to you strongly enough.",
+        "zh": "我再怎么劝您谨慎也不为过。"
+      },
+      {
+        "fr": "Elle n'osait lever les yeux vers lui.",
+        "en": "She did not dare raise her eyes to him.",
+        "zh": "她不敢抬眼看他。"
+      },
+      {
+        "fr": "Si je ne me trompe, la séance devait commencer à dix heures.",
+        "en": "If I'm not mistaken, the session was supposed to start at ten.",
+        "zh": "如果我没记错，会议本该十点开始。"
+      }
+    ],
+    "pieges": [
+      "**Je ne saurais** 不是“je ne saurais pas”那种“不知道”的意思，而是“我不能”：« Je ne saurais accepter » = 我不能接受。",
+      "不要一概而论：其他动词后 pas 仍然必须保留：~~Je ne veux le faire~~ → je ne veux **pas** le faire。"
+    ]
+  },
+  "phrase-ellipse": {
+    "intro": "省略删除语境中不言自明的内容；复杂的从属结构把多个层次的句子嵌套起来。掌握这两者，才能写出紧凑而有节奏的文章，这是报刊和随笔的典型风格。",
+    "regles": [
+      "**名词句**：没有变位动词，常见于标题、笔记和新闻文体：« Grève à la RATP : trafic très perturbé. »",
+      "并列或比较中的**动词省略**：« L'un réclame la réforme, l'autre son abandon. » 省略的动词必须相同。",
+      "**分词从句**（分词有自己的主语）：« Le dîner terminé, chacun rentra chez soi. »；**独立同位语**：« Ancien ministre, il connaît bien le dossier. »",
+      "**插入语**和**嵌套**：可以把关系从句插入补语从句，把插入语放进从句，条件是句子仍然清晰可读，且每个成分都明确地依附于正确的词。",
+      "**正式书面和新闻**语体：要**主动产出**，并重读检查各成分的归属。"
+    ],
+    "forme": [
+      "名词 + 补语（+ ：+ 名词）：名词句",
+      "主语 A + 动词 + 补语，主语 B + 补语（动词省略）",
+      "名词 + 过去分词，主句（分词从句）"
+    ],
+    "exemples": [
+      {
+        "fr": "Hausse record des prix de l'énergie : les ménages inquiets.",
+        "en": "Record rise in energy prices: households worried.",
+        "zh": "能源价格创纪录上涨：家庭忧心忡忡。"
+      },
+      {
+        "fr": "Les uns y voient une chance, les autres une menace.",
+        "en": "Some see it as an opportunity, others as a threat.",
+        "zh": "有人从中看到机遇，有人看到威胁。"
+      },
+      {
+        "fr": "Les résultats connus, le ministre a présenté sa démission.",
+        "en": "Once the results were known, the minister tendered his resignation.",
+        "zh": "结果公布后，部长递交了辞呈。"
+      },
+      {
+        "fr": "Le rapport, dont les conclusions, affirme-t-on au ministère, seraient accablantes, sera publié lundi.",
+        "en": "The report, whose conclusions are said at the ministry to be damning, will be published on Monday.",
+        "zh": "这份报告将于周一公布；据部里称，其结论将极为不利。"
+      }
+    ],
+    "pieges": [
+      "同位语归属错误：~~Ancien ministre, son livre fait scandale~~（书是前部长吗？）→ Ancien ministre, **il** publie un livre qui fait scandale。",
+      "插入语中必须用主谓倒装：~~« Je refuse », il a dit~~ → « Je refuse », **a-t-il dit**。",
+      "省略要求动词相同：~~Il aime le cinéma, elle à la montagne~~ → elle **préfère aller** à la montagne。"
+    ]
+  },
+  "disc-implicite": {
+    "intro": "很大一部分意思并不明说：它被预设、被暗示，或者通过反话表达。在 C2 级别，要能在报刊、对话和文学作品中**识别**这些手法，并懂得有分寸地**运用**。",
+    "regles": [
+      "**预设**：句子视为理所当然的信息。« Il a arrêté de fumer » 预设他以前抽烟。**暗示**：听话人需要从情境中推断的内容（« Il fait froid ici » = 把窗关上）。",
+      "**反语**（讽刺）：说与所想相反的话，靠语境、语调或引号来提示：面对一场惨败时说 « Bravo, quelle organisation ! »。",
+      "**曲言**（低调陈述）：少说以暗示更多：« Ce n'est pas mauvais » = 很好；« Il n'est pas bête » = 他很聪明。",
+      "**委婉语**：淡化令人不快的现实：« Il nous a quittés »（他去世了）、« un plan social »（裁员计划）、« un demandeur d'emploi »（失业者）。",
+      "曲言和委婉语在口语中非常常见：要**主动使用**；书面讽刺则需谨慎，因为它可能被误解。"
+    ],
+    "forme": [
+      "曲言：ne… pas + 反义词（pas mal, pas bête, pas inutile）",
+      "反语：表面赞美 + 失败的情境"
+    ],
+    "exemples": [
+      {
+        "fr": "Ce n'était pas la meilleure idée du siècle.",
+        "en": "It wasn't exactly the best idea of the century.",
+        "zh": "这可不是本世纪最好的主意。"
+      },
+      {
+        "fr": "Merci pour ton aide, vraiment, je ne sais pas ce que j'aurais fait sans toi.",
+        "en": "Thanks for your help, really, I don't know what I'd have done without you. (said ironically to someone who did nothing)",
+        "zh": "真的很感谢你的帮忙，没有你我真不知道该怎么办。（对什么也没做的人说的反话）"
+      },
+      {
+        "fr": "L'entreprise a annoncé une « réorganisation de ses effectifs ».",
+        "en": "The company announced a restructuring of its workforce (i.e. job cuts).",
+        "zh": "公司宣布进行“人员重组”。"
+      },
+      {
+        "fr": "Même le président a fini par reconnaître ses erreurs.",
+        "en": "Even the president ended up admitting his mistakes.",
+        "zh": "连总统最终也承认了自己的错误。"
+      }
+    ],
+    "pieges": [
+      "不要把曲言按字面理解：« **pas mal** » = 相当好，« **pas terrible** » = 不怎么样，« **pas évident** » = 很难。",
+      "预设很难反驳：对 « Avez-vous cessé de tricher ? » 回答 « non »，就等于承认自己以前作弊。必须否定问题本身。"
+    ]
+  },
+  "disc-figures": {
+    "intro": "修辞格赋予话语力量与层次。在 C2 级别，要能在文学或政治文本中**识别**它们，并懂得在随笔或演讲中审慎地**运用**其中几种。",
+    "regles": [
+      "**夸张**：富有表现力的夸大（« Je te l'ai dit mille fois »）。**矛盾修辞**：把两个相互矛盾的词放在同一个词组中（« un silence assourdissant »）。",
+      "**对照**：句中两个概念的并置对立（« Il était riche de promesses, pauvre de résultats »）。矛盾修辞是浓缩在一个词组里的对照。",
+      "**交错配列**：交叉结构 A-B / B-A（« Il faut travailler pour vivre, et non vivre pour travailler »）。**首语重复**：在连续句子或诗行的开头重复同一个词。",
+      "其他有用的修辞格：**层递**（程度递增）、**借代**（« boire un verre »、« l'Élysée a réagi »）、**拟人**、**假省笔**（声称自己不会说某事）。",
+      "语体：**文学、演说和新闻**；在写作中，一个用得恰当的修辞格胜过堆砌。"
+    ],
+    "forme": [
+      "交错配列：A B / B A",
+      "首语重复：X…, X…, X…",
+      "矛盾修辞：名词 + 反义形容词"
+    ],
+    "exemples": [
+      {
+        "fr": "Nous voulons une école qui instruit, une école qui protège, une école qui libère.",
+        "en": "We want a school that educates, a school that protects, a school that sets free.",
+        "zh": "我们要的是一所教书育人的学校，一所保护学生的学校，一所让人解放的学校。"
+      },
+      {
+        "fr": "Cette ville morte grouille pourtant d'une vie secrète.",
+        "en": "This dead town nevertheless teems with a secret life.",
+        "zh": "这座死寂的城市却涌动着隐秘的生机。"
+      },
+      {
+        "fr": "Je ne parlerai pas de ses mensonges, ni de ses promesses oubliées.",
+        "en": "I will not mention his lies, nor his forgotten promises.",
+        "zh": "我不会提他的谎言，也不会提他那些被遗忘的承诺。"
+      },
+      {
+        "fr": "Matignon a démenti l'information dans la soirée.",
+        "en": "The Prime Minister's office denied the report in the evening.",
+        "zh": "马提尼翁府（总理府）当晚否认了这一消息。"
+      }
+    ],
+    "pieges": [
+      "不要混淆**矛盾修辞**（同一个词组内的矛盾：« une douce violence »）与**对照**（句子两部分之间的对立）。",
+      "**Anaphore** 有两个意思：修辞学中指句首重复；语法学中指回指已提到词语的代词。要说明语境。"
+    ],
+    "astuce": "分析一个修辞格时，先说出它的名称，然后一定要解释它的**效果**：强调、惊讶、讽刺、情感。只说名称是不够的。"
+  },
+  "disc-variations": {
+    "intro": "法语因地区、社会阶层和场合而异。在 C2 级别，要能**理解**这些变体（比利时、瑞士、魁北克、非洲、俚语、verlan），并懂得**调整**自己的语体，而不做生硬的模仿。",
+    "regles": [
+      "**地域差异**：在比利时和瑞士用 **septante**（70）和 **nonante**（90）；瑞士法语区部分地区用 **huitante**（80）。在比利时、瑞士和魁北克，**déjeuner、dîner、souper** 往往分别指早餐、午餐和晚餐。",
+      "在**魁北克**：**courriel**（电子邮件）、**magasiner**（逛街购物）、**char**（汽车，口语）、**blonde**（女朋友）。这些词在各自语境中完全正常。",
+      "**俚语**和**口语**：fric（钱）、bagnole（汽车）、boulot（工作）、flic（警察）、bouquin（书）。",
+      "**Verlan**（音节倒置俚语）：颠倒音节，多用于年轻人：**meuf**（femme，女人）、**relou**（lourd，烦人）、**chelou**（louche，可疑）、**vénère**（énervé，恼火）、**ouf**（fou，疯狂）。",
+      "使用：广泛地**辨认**；只有在你掌握语境和语体时才**使用**。在正式写作中，请保持标准语。"
+    ],
+    "exemples": [
+      {
+        "fr": "En Belgique, on vous dira que le film commence à vingt heures et dure nonante minutes.",
+        "en": "In Belgium, people will tell you the film starts at 8 p.m. and lasts ninety minutes.",
+        "zh": "在比利时，人们会告诉你电影晚上八点开始，时长九十分钟。"
+      },
+      {
+        "fr": "On va magasiner samedi, tu viens avec nous ?",
+        "en": "We're going shopping on Saturday, are you coming with us? (Quebec)",
+        "zh": "我们周六去逛街，你跟我们一起去吗？"
+      },
+      {
+        "fr": "Il est trop relou, ce mec, il me prend la tête depuis ce matin.",
+        "en": "This guy is so annoying, he's been bugging me since this morning.",
+        "zh": "这家伙太烦人了，从早上起就一直缠着我。"
+      },
+      {
+        "fr": "J'ai pas un rond, je peux pas me payer une nouvelle bagnole.",
+        "en": "I'm broke, I can't afford a new car.",
+        "zh": "我一分钱都没有，买不起新车。"
+      }
+    ],
+    "pieges": [
+      "不要混用语体：~~Monsieur le directeur, ce projet est vraiment chelou~~ → ce projet **me semble étrange**。",
+      "注意地域性的假朋友：在蒙特利尔或布鲁塞尔约 « dîner »，通常是在**中午**。"
+    ],
+    "astuce": "学习 verlan 时，把原词倒过来想：« relou » 来自 « lourd »，« chelou » 来自 « louche »。"
+  },
+  "disc-precision-lexicale": {
+    "intro": "在 C2 级别，文章的质量取决于**用词精准**：替换万能的词、避免形近词混淆、掌握罕见的习语，并领会文字游戏。这是写作和重读的功夫。",
+    "regles": [
+      "用精确的动词替换**万能动词**（faire, dire, mettre, avoir, il y a）：faire un effort → **fournir** un effort；dire → **affirmer, soutenir, admettre, prétendre**（最后一个暗含怀疑）。",
+      "区分**形近词**：éminent / imminent、conjecture（推测）/ conjoncture（形势）、perpétrer（犯下）/ perpétuer（使延续）、infraction / effraction、prodige / prodigue。",
+      "按确切含义和语体使用**习语**：**avoir maille à partir avec**（与……有纠纷）、**ménager la chèvre et le chou**（两边都不得罪）、**tomber de Charybde en Scylla**（每况愈下）。",
+      "识别报刊标题和口号中的**文字游戏**（双关语、一语双关）：它们依靠同音或一词多义。",
+      "语体：大多数罕见表达属于**正式**语体；要**主动使用**，但要自然，不要堆砌。"
+    ],
+    "exemples": [
+      {
+        "fr": "Le gouvernement a longtemps ménagé la chèvre et le chou avant de trancher.",
+        "en": "The government long tried to please everyone before making a decision.",
+        "zh": "政府在做出决断之前，长久以来一直试图两边讨好。"
+      },
+      {
+        "fr": "Les cambrioleurs sont entrés par effraction et ont commis plusieurs infractions.",
+        "en": "The burglars broke in and committed several offences.",
+        "zh": "窃贼破门而入，犯下了多起违法行为。"
+      },
+      {
+        "fr": "Dans la conjoncture actuelle, toute prévision relève de la conjecture.",
+        "en": "In the current economic situation, any forecast is mere guesswork.",
+        "zh": "在当前形势下，任何预测都不过是猜测。"
+      },
+      {
+        "fr": "Le maire a eu maille à partir avec les commerçants du centre-ville.",
+        "en": "The mayor clashed with the town-centre shopkeepers.",
+        "zh": "市长与市中心的商家发生了纠纷。"
+      }
+    ],
+    "pieges": [
+      "~~Un attentat a été perpétué~~ → un attentat a été **perpétré**（perpétuer = 使延续）。",
+      "~~Un magasin bien achalandé~~（意为“货品充足”）被规范用法视为不当：**achalandé** 本义是“顾客很多的”。应说 un magasin **bien approvisionné**。"
+    ]
+  }
+}

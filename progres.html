@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#16357a">
-<title>Mes progrès — révisions espacées</title>
+<title data-i18n="page.title">Mes progrès — révisions espacées</title>
 <style>
   :root { --bleu: #16357a; --bleu-clair: #e8eefb; --rouge: #c8102e; --vert: #1e7a46;
           --violet: #6b3fa0; --teal: #0e6b62; --texte: #22262e; --gris: #5c6470;
@@ -149,9 +149,17 @@
   .prog-nav { position: sticky; top: 0; z-index: 45; background: rgba(255,250,240,.95);
               backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
               border-bottom: 2px solid var(--encre); box-shadow: 0 3px 0 rgba(28,39,66,.08); }
-  .prog-nav-inner { max-width: 860px; margin: 0 auto; padding: .42rem .75rem; display: flex; gap: .4rem;
-                    overflow-x: auto; scrollbar-width: none; }
-  .prog-nav-inner::-webkit-scrollbar { display: none; }
+  .prog-nav-inner { max-width: 860px; margin: 0 auto; padding: .42rem .75rem; display: flex; align-items: center; gap: .55rem; }
+  .prog-nav-links { display: flex; gap: .4rem; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .prog-nav-links::-webkit-scrollbar { display: none; }
+  .lang-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; background: #fff;
+                 border: 2px solid var(--encre); border-radius: 999px; padding: 2px; box-shadow: 0 2px 0 #c8d4ea; }
+  .lang-switch button { font: inherit; font-family: var(--round); font-size: .68rem; font-weight: 800;
+                        border: 0; background: transparent; color: #4d5b73; border-radius: 999px;
+                        padding: .16rem .5rem; min-height: 26px; cursor: pointer; line-height: 1.35; }
+  .lang-switch button:hover { background: #eef5ff; color: var(--encre); }
+  .lang-switch button.on { background: var(--bleu); color: #fff; box-shadow: 0 1px 0 #0b214f; }
+  .lang-switch button:focus-visible { outline: 2px solid #5b8def; outline-offset: 2px; }
   .prog-nav a { flex: 0 0 auto; font-family: var(--round); font-size: .74rem; font-weight: 800; color: var(--encre);
                 text-decoration: none; background: #fff; border: 2px solid var(--encre); border-radius: 999px;
                 padding: .24rem .68rem; box-shadow: 0 2px 0 #c8d4ea;
@@ -452,19 +460,26 @@
 <body>
 <header>
   <div class="head-inner">
-    <p class="kicker">Français avec un tuteur · Révisions</p>
-    <h1>Mes progrès</h1>
-    <p>Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l'oubliez.
+    <p class="kicker" data-i18n="header.kicker">Français avec un tuteur · Révisions</p>
+    <h1 data-i18n="header.h1">Mes progrès</h1>
+    <p data-i18n-html="header.intro">Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l'oubliez.
     Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous). <a href="index.html">← Toutes les leçons</a> · <a href="parcours.html">Parcours A1 → C2</a> · <a href="#jeux">Salle de jeux</a></p>
   </div>
 </header>
-<nav class="prog-nav" id="prog-nav" aria-label="Sections de Mes progrès">
+<nav class="prog-nav" id="prog-nav" aria-label="Sections de Mes progrès" data-i18n-attr="aria-label:nav.aria">
   <div class="prog-nav-inner">
-    <a href="#review">Réviser</a>
-    <a href="#jeux">Salle de jeux</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#suivi">Suivi</a>
-    <a href="#sauvegarde">Sauvegarde</a>
+    <div class="prog-nav-links">
+      <a href="#review" data-i18n="nav.review">Réviser</a>
+      <a href="#jeux" data-i18n="nav.arcade">Salle de jeux</a>
+      <a href="#parcours" data-i18n="nav.path">Parcours</a>
+      <a href="#suivi" data-i18n="nav.track">Suivi</a>
+      <a href="#sauvegarde" data-i18n="nav.save">Sauvegarde</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Langue / Language / 语言">
+      <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+    </div>
   </div>
 </nav>
 <main>
@@ -472,16 +487,16 @@
   <div id="resume" class="resume-banner" hidden></div>
 
   <div class="card quests-card" id="quests-card">
-    <div class="quests-head"><h3>Quêtes du jour</h3><span class="note" id="quest-streak"></span></div>
+    <div class="quests-head"><h3 data-i18n="quest.title">Quêtes du jour</h3><span class="note" id="quest-streak"></span></div>
     <div class="quests-list" id="quests"></div>
     <p class="quests-week" id="quests-week"></p>
   </div>
 
   <div class="review-tools">
     <div class="chips" id="filters"></div>
-    <label class="autoplay-opt" title="Jouer automatiquement l’audio de la carte quand la réponse est affichée">
+    <label class="autoplay-opt" title="Jouer automatiquement l’audio de la carte quand la réponse est affichée" data-i18n-attr="title:review.autoplayTitle">
       <input type="checkbox" id="autoplay" role="switch">
-      <span>Lecture auto à l’affichage</span>
+      <span data-i18n="review.autoplay">Lecture auto à l’affichage</span>
     </label>
   </div>
 
@@ -491,104 +506,111 @@
     <div id="qbody"></div>
   </div>
 
-  <h2 id="jeux">Salle de jeux</h2>
+  <h2 id="jeux" data-i18n="arcade.title">Salle de jeux</h2>
   <div class="card arcade" id="arcade" data-chrono-ms="45000">
     <div class="arcade-top">
       <div class="arcade-host">
         <span class="arcade-piaf" aria-hidden="true"><svg viewBox="0 0 140 140" focusable="false"><path d="M96 94c14 3 24 11 28 24-14 3-28-2-35-12" fill="#2f6fc4" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 62c0-24 18-44 44-44 26 0 46 18 46 44 0 6-1 12-3 17-8 18-27 28-47 28-24 0-40-18-40-45z" fill="#6cc0ff" stroke="#0e2250" stroke-width="3.5"/><path d="M34 44c7-12 19-19 33-20" fill="none" stroke="#d9f0ff" stroke-width="6" stroke-linecap="round" opacity=".85"/><circle cx="85" cy="64" r="5.5" fill="#0e2250"/><circle cx="87" cy="62" r="2" fill="#fff"/><path d="M100 72l20 7-20 8z" fill="#ffc93c" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/><path d="M48 82c10 7 21 9 31 5" fill="none" stroke="#2f6fc4" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><path d="M58 112v9M80 112v9" stroke="#ffb020" stroke-width="4.5" stroke-linecap="round"/><path d="M52 121h12M74 121h12" stroke="#ffb020" stroke-width="4.5" stroke-linecap="round"/></svg></span>
         <div>
-          <p class="arcade-kicker">Arcade des révisions</p>
+          <p class="arcade-kicker" data-i18n="arcade.kicker">Arcade des révisions</p>
           <p class="arcade-sub" id="arcade-pool"></p>
         </div>
       </div>
       <div class="arcade-best" id="arcade-best"></div>
     </div>
-    <div class="arcade-tabs" id="arcade-tabs" role="tablist" aria-label="Jeux de la salle">
-      <button type="button" class="arcade-tab on" data-game="quiz" role="tab" aria-selected="true"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Quiz éclair</button>
-      <button type="button" class="arcade-tab" data-game="match" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2h-3a2 2 0 0 1-4 0H7a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h3a2 2 0 0 1 4 0h3a2 2 0 0 0 2-2v-3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>Association</button>
-      <button type="button" class="arcade-tab" data-game="chrono" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Course au chrono</button>
+    <div class="arcade-tabs" id="arcade-tabs" role="tablist" aria-label="Jeux de la salle" data-i18n-attr="aria-label:arcade.tabsAria">
+      <button type="button" class="arcade-tab on" data-game="quiz" role="tab" aria-selected="true"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="arcade.tab.quiz">Quiz éclair</span></button>
+      <button type="button" class="arcade-tab" data-game="match" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2h-3a2 2 0 0 1-4 0H7a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h3a2 2 0 0 1 4 0h3a2 2 0 0 0 2-2v-3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span data-i18n="arcade.tab.match">Association</span></button>
+      <button type="button" class="arcade-tab" data-game="chrono" role="tab" aria-selected="false"><svg class="arcade-tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="arcade.tab.chrono">Course au chrono</span></button>
     </div>
     <div class="arcade-stage" id="arcade-stage" role="tabpanel"></div>
   </div>
 
-  <h2 id="parcours">Parcours des leçons</h2>
+  <h2 id="parcours" data-i18n="lessonStatus.title">Parcours des leçons</h2>
   <div class="card" id="lesson-status"></div>
 
-  <h2>Mes leçons privées</h2>
+  <h2 data-i18n="priv.title">Mes leçons privées</h2>
   <div class="card" id="priv">
-    <p class="note" style="margin-top:0;">Vos cours particuliers (tuteur, visio…) : donnez-leur un nom et un lien
+    <p class="note" style="margin-top:0;" data-i18n="priv.desc">Vos cours particuliers (tuteur, visio…) : donnez-leur un nom et un lien
     (visio, document partagé, enregistrement), puis ajoutez les mots vus en cours — ils rejoignent vos révisions,
     ont leur propre filtre et se synchronisent avec votre compte.</p>
     <div id="priv-list"></div>
-    <button class="btn" id="priv-new" type="button">+ Nouvelle leçon privée</button>
+    <button class="btn" id="priv-new" type="button" data-i18n="priv.new">+ Nouvelle leçon privée</button>
     <form id="priv-form" class="pform" hidden>
       <input type="hidden" id="pf-id">
-      <label>Nom de la leçon *
-        <input id="pf-name" required maxlength="120" placeholder="ex. Cours avec Marie — le subjonctif" autocomplete="off"></label>
-      <label>Lien (visio, document, enregistrement…)
+      <label><span data-i18n="priv.nameLabel">Nom de la leçon *</span>
+        <input id="pf-name" required maxlength="120" placeholder="ex. Cours avec Marie — le subjonctif" autocomplete="off" data-i18n-attr="placeholder:priv.namePh"></label>
+      <label><span data-i18n="priv.urlLabel">Lien (visio, document, enregistrement…)</span>
         <input id="pf-url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
-      <label>Date
+      <label><span data-i18n="priv.dateLabel">Date</span>
         <input id="pf-date" type="date"></label>
-      <label>Notes
-        <textarea id="pf-notes" rows="2" maxlength="2000" placeholder="Sujets abordés, devoirs…"></textarea></label>
+      <label><span data-i18n="priv.notesLabel">Notes</span>
+        <textarea id="pf-notes" rows="2" maxlength="2000" placeholder="Sujets abordés, devoirs…" data-i18n-attr="placeholder:priv.notesPh"></textarea></label>
       <div class="row">
-        <button class="btn" type="submit" id="pf-save">Enregistrer</button>
-        <button class="btn ghost" type="button" id="pf-cancel">Annuler</button>
+        <button class="btn" type="submit" id="pf-save" data-i18n="priv.save">Enregistrer</button>
+        <button class="btn ghost" type="button" id="pf-cancel" data-i18n="priv.cancel">Annuler</button>
         <span class="note" id="pf-msg"></span>
       </div>
     </form>
   </div>
 
-  <h2 id="suivi">À venir</h2>
+  <h2 id="suivi" data-i18n="forecast.title">À venir</h2>
   <div class="card">
     <div class="chart" id="forecast"></div>
-    <p class="note">Cartes dues dans chaque période — les retards comptent dans « Auj. ».</p>
+    <p class="note" data-i18n="forecast.note">Cartes dues dans chaque période — les retards comptent dans « Auj. ».</p>
   </div>
 
-  <h2>Historique</h2>
+  <h2 data-i18n="history.title">Historique</h2>
   <div class="card">
     <div class="chart hist" id="history"></div>
-    <p class="note">Révisions notées par jour (14 derniers jours) — le filtre de leçon s'applique.</p>
+    <p class="note" data-i18n="history.note">Révisions notées par jour (14 derniers jours) — le filtre de leçon s'applique.</p>
   </div>
 
-  <h2>Activité récente</h2>
+  <h2 data-i18n="activity.title">Activité récente</h2>
   <div class="card"><table class="act" id="activity"><tbody></tbody></table></div>
 
-  <h2 id="sauvegarde">Sauvegarde</h2>
+  <h2 id="sauvegarde" data-i18n="save.title">Sauvegarde</h2>
   <div class="card">
-    <p class="note">Exportez régulièrement votre fichier de progrès (il est petit) : c'est votre sauvegarde entre appareils.</p>
-    <button class="btn" id="export">Exporter mes progrès (.json)</button>
-    <label class="btn ghost" style="display:inline-block;margin-left:.5rem;">Importer…
+    <p class="note" data-i18n="save.note">Exportez régulièrement votre fichier de progrès (il est petit) : c'est votre sauvegarde entre appareils.</p>
+    <button class="btn" id="export" data-i18n="save.export">Exporter mes progrès (.json)</button>
+    <label class="btn ghost" style="display:inline-block;margin-left:.5rem;"><span data-i18n="save.import">Importer…</span>
       <input type="file" id="import" accept="application/json" style="display:none;">
     </label>
     <span id="backup-msg" class="note"></span>
-    <button class="btn danger" id="reset" style="margin-left:.5rem;">Réinitialiser</button>
+    <button class="btn danger" id="reset" style="margin-left:.5rem;" data-i18n="save.reset">Réinitialiser</button>
     <details class="sync" id="sync">
-      <summary>Synchronisation multi-appareils — Compte Google</summary>
-      <p class="note">Connectez-vous avec Google : vos progrès sont liés à votre compte et vous suivent sur tous vos appareils
+      <summary data-i18n="sync.summary">Synchronisation multi-appareils — Compte Google</summary>
+      <p class="note" data-i18n-html="sync.desc">Connectez-vous avec Google : vos progrès sont liés à votre compte et vous suivent sur tous vos appareils
       (nécessite le Worker Cloudflare connecté, voir <code>cloudflare/README.md</code>).</p>
       <p class="note" id="sync-note" style="display:none;"></p>
       <div id="sync-out" style="display:none;">
         <div id="gsi-btn"></div>
       </div>
       <div id="sync-in" style="display:none;">
-        <p class="note" style="margin:.2rem 0 .6rem;"><img id="sync-avatar" alt="" style="display:none;width:22px;height:22px;border-radius:50%;vertical-align:-6px;margin-right:.35rem;border:1px solid var(--bordure);">Connecté : <b id="sync-email"></b><br><span id="sync-last"></span></p>
-        <button class="btn ghost" id="sync-off">Se déconnecter</button>
+        <p class="note" style="margin:.2rem 0 .6rem;"><img id="sync-avatar" alt="" style="display:none;width:22px;height:22px;border-radius:50%;vertical-align:-6px;margin-right:.35rem;border:1px solid var(--bordure);"><span data-i18n="sync.connected">Connecté : </span><b id="sync-email"></b><br><span id="sync-last"></span></p>
+        <button class="btn ghost" id="sync-off" data-i18n="sync.disconnect">Se déconnecter</button>
       </div>
       <span id="sync-msg" class="note"></span>
     </details>
     <script>if (location.hash === '#sync') document.getElementById('sync').open = true;</script>
   </div>
 </main>
-<footer>Progrès stockés localement (localStorage) par <code>srs.js</code> — composant partagé, réutilisé sur chaque page de leçon.</footer>
+<footer data-i18n-html="footer.text">Progrès stockés localement (localStorage) par <code>srs.js</code> — composant partagé, réutilisé sur chaque page de leçon.</footer>
 
 <script id="deck" type="application/json">{"lessons":[{"f":"lecon-opinions-impopulaires.html","t":"259 · Les opinions impopulaires","n":59,"x":8},{"f":"lecon-ai.html","t":"199 · L'IA au quotidien","n":54,"x":9},{"f":"lecon-dommage.html","t":"Dommage · Bigflo & Oli","n":53,"x":9},{"f":"lecon-france.html","t":"Actualité · La colère des lycéens","n":73,"x":12},{"f":"lecon-accueil-client.html","t":"Dialogue · Accueil client 1/7","n":19,"x":4},{"f":"lecon-accueil-client-2.html","t":"Dialogue · Accueil client 2/7","n":19,"x":4},{"f":"lecon-accueil-client-3.html","t":"Dialogue · Accueil client 3/7","n":19,"x":4}],"items":[{"t":"les œufs","g":"eggs","e":"Je déteste les œufs.","a":"audio/v001.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"digérer","g":"to digest","e":"Je ne peux pas les digérer.","a":"audio/v002.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"la salle de sport","g":"the gym","e":"J'aime pas la salle de sport, alors que tout le monde y va.","a":"audio/v003.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"sympa","g":"nice, friendly","e":"Je la trouve sympa.","a":"audio/v004.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"moche","g":"ugly","e":"C'est moche, les crocs.","a":"audio/v005.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"un film d'horreur","g":"a horror film","e":"Je déteste les films d'horreur.","a":"audio/v006.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"avoir peur","g":"to be scared","e":"Je n'aime pas avoir peur.","a":"audio/v007.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"la honte","g":"shame, embarrassment","e":"Pour un Breton, c'est un peu la honte.","a":"audio/v008.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"les cornichons","g":"gherkins, pickles","e":"Les cornichons sont beaucoup critiqués.","a":"audio/v009.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"un passant, une passante","g":"a passer-by","e":"Nous allons demander aux passants de nous partager, de vous partager leurs opinions impopulaires.","a":"audio/v010.m4a","lv":"a2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"grignoter","g":"to nibble, to snack","e":"J'adore prendre des petits sachets de radis dans le train, par exemple, et les grignoter.","a":"audio/v011.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"les fruits de mer","g":"seafood","e":"Les fruits de mer, pour moi, c'est un peu aussi… trop, trop. Trop surcoté.","a":"audio/v012.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"surcoté","g":"overrated","e":"Trop surcoté.","a":"audio/v013.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"un calvaire","g":"an ordeal, a nightmare","e":"Pour beaucoup de Parisiens, c'est un calvaire.","a":"audio/v014.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"l'intimité","g":"intimacy, closeness","e":"Des endroits où il y a de l'intimité.","a":"audio/v015.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"la solitude","g":"loneliness","e":"Je vis seul, donc je suis confronté à la solitude.","a":"audio/v016.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"s'ennuyer","g":"to get bored","e":"Moi, je m'ennuie en fait avec la house.","a":"audio/v017.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"les bermudas","g":"Bermuda shorts","e":"Les bermudas… oui, ça revient hyper à la mode.","a":"audio/v018.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"une doudoune","g":"a puffer jacket","e":"Les doudounes sans manches. Je capte pas.","a":"audio/v019.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"revenir à la mode","g":"to come back in style","e":"Ça revient hyper à la mode.","a":"audio/v020.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"les extrémités","g":"extremities (hands, feet…)","e":"Là où on a le plus froid, c'est vraiment les extrémités.","a":"audio/v021.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"rater","g":"to miss (an episode)","e":"Abonnez-vous pour ne rater aucun de nos futurs épisodes.","a":"audio/v022.m4a","lv":"b1","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"un roman de gare","g":"a pulp / airport novel","e":"Ce genre de trucs. Des romans de gare. On peut peut-être appeler ça comme ça.","a":"audio/v023.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"appliqué","g":"careful, diligent","e":"Je trouve que c'est pas très appliqué.","a":"audio/v024.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"rédiger","g":"to write (a text)","e":"Pas très appliqué dans la façon de rédiger.","a":"audio/v025.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"les péripéties","g":"plot twists, ups and downs","e":"C'est attendu au niveau du style, au niveau des péripéties.","a":"audio/v026.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"avec les tripes","g":"with guts, with real feeling","e":"J'aime bien la littérature qui est faite avec les tripes.","a":"audio/v027.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"la maturation","g":"maturing (process)","e":"Il n'y a pas assez de temps de fabrication, de maturation.","a":"audio/v028.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"méprisant","g":"disdainful, contemptuous","e":"C'est un peu méprisant, parce que c'est le même argument de ceux qui disent que le jazz, c'est la musique d'ascenseur.","a":"audio/v029.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"une armature","g":"a (metal) framework","e":"Un peu comme la tour Eiffel, des armatures.","a":"audio/v030.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"être confronté à","g":"to be faced with","e":"Je suis confronté à la solitude.","a":"audio/v031.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"casanier, casanière","g":"a homebody","e":"Je préfère quand c'est cosy, quand c'est plus serré. Donc un petit peu plus casanière.","a":"audio/v032.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"les rythmiques","g":"rhythms, grooves","e":"Il y a des rythmiques aussi, comme ça, un peu électro.","a":"audio/v033.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"la musique d'ascenseur","g":"elevator music","e":"Le jazz, c'est la musique d'ascenseur.","a":"audio/v034.m4a","lv":"b2","ty":"mot","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"C'est pas mon truc","g":"It's not my thing","e":"","a":"audio/v035.m4a","lv":"a2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"C'est vraiment génial","g":"It's really great","e":"","a":"audio/v036.m4a","lv":"a2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"J'ai du mal avec","g":"I struggle with…","e":"","a":"audio/v037.m4a","lv":"a2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Ça me plaît, Ça me plaît pas","g":"I like it / I don't like it","e":"","a":"audio/v038.m4a","lv":"a2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"C'est un calvaire","g":"It's a nightmare / an ordeal","e":"","a":"audio/v039.m4a","lv":"b1","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"J'avoue que…","g":"I admit that…","e":"","a":"audio/v040.m4a","lv":"b1","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Je capte pas le délire","g":"I don't get what the fuss is about (le délire = the craze)","e":"","a":"audio/v041.m4a","lv":"b1","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Ça fait débat","g":"It's debatable, it divides people","e":"","a":"audio/v042.m4a","lv":"b1","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Ça va à personne","g":"It suits nobody","e":"","a":"audio/v043.m4a","lv":"b1","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Être à la page","g":"To be with it, up to date","e":"","a":"audio/v044.m4a","lv":"b1","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"C'est un peu la honte","g":"It's kind of embarrassing","e":"","a":"audio/v045.m4a","lv":"b1","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"crier quelque chose sur tous les toits","g":"to shout sth from the rooftops","e":"","a":"audio/v046.m4a","lv":"b2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"faire quelque chose avec les tripes","g":"to do sth with guts, with real feeling","e":"","a":"audio/v047.m4a","lv":"b2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Ça se trouve…","g":"Maybe, possibly…","e":"","a":"audio/v048.m4a","lv":"b2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"J'arrive pas à accrocher","g":"I can't get into it","e":"","a":"audio/v049.m4a","lv":"b2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Je peux comprendre que…","g":"I can understand that… (diplomatic concession)","e":"","a":"audio/v050.m4a","lv":"b2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"Ça me fait chier","g":"It pisses me off","e":"","a":"audio/v051.m4a","lv":"b2","ty":"expression","l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G1 — Dire ses goûts : l'échelle des verbes","k":"gram:a2:G1","g":"","e":"Verbe — Force — Exemple\nj'adore — +++ — « J'adore prendre le métro. »\nj'aime bien — ++ — « J'aime bien rester chez moi. »\nje n'aime pas (trop) — – — « J'aime pas trop le rap. »\nje déteste — –– — « Je déteste les œufs. »\nDevant un nom, n'oubliez pas l'article : j'adore le métro, j'aime les radis, je déteste les œufs. Devant un verbe, l'infinitif : j'aime grignoter.","a":"","lv":"a2","ty":"grammaire","gp":["disc-gouts"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G2 — Poser la question avec l'intonation","k":"gram:a2:G2","g":"","e":"À l'oral, pas besoin de « est-ce que » : on monte la voix à la fin.\n• « Tu aimes la house ? » « Vous aimez les crocs ? »\n• Pour demander l'avis général, il suffit de nommer le thème : « Et Star Wars ? » « Et la mode ? »","a":"","lv":"a2","ty":"grammaire","gp":["questions-intonation"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G1 — Les pronoms y et en","k":"gram:b1:G1","g":"","e":"y remplace un lieu ou une chose « à… » ; en remplace une quantité (du, des, quelques…). Les deux se placent devant le verbe.\ntout le monde + y + va → tout le monde y va\n• « J'aime pas la salle de sport, alors que tout le monde y va. »\n• « J'aime pas trop le rap… j'en ai pas beaucoup écouté. »\n• « Il y en a quelques-unes que j'aime bien. » (= quelques lignes de métro)","a":"","lv":"b1","ty":"grammaire","gp":["pron-y-en"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G2 — même si vs alors que","k":"gram:b1:G2","g":"","e":"même si = concession ; alors que = opposition, contraste (« whereas »).\n• « Même si on ne se parle pas, on est proche. »\n• « J'adore le métro, alors que pour beaucoup de Parisiens, c'est un calvaire. »","a":"","lv":"b1","ty":"grammaire","gp":["phrase-opposition"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G3 — se faire + infinitif","k":"gram:b1:G3","g":"","e":"Pour dire qu'on subit une action : le sujet reçoit l'action.\nse faire + infinitif → je me fais engueuler = I get told off\n• « Je déteste me faire engueuler. »\n• « Dans le rap, souvent, on a l'impression de se faire engueuler. »\n• Au passé : « Je me suis fait gronder. » Le participe « fait » ne s'accorde pas.","a":"","lv":"b1","ty":"grammaire","gp":["verbe-faire-causatif"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G1 — il faut que + subjonctif","k":"gram:b2:G1","g":"","e":"« il faut que » est toujours suivi du subjonctif. À l'oral, on omet souvent « il » et on utilise l'infinitif.\nil faudrait que j'en écoute (subjonctif)\n• « Peut-être qu'il faudrait que j'en écoute pour apprécier. »\n• « Faut se forcer » = il faut se forcer (infinitif, sans « que »).\n• « Il faut faire très attention avec ce que vous dites. »","a":"","lv":"b2","ty":"grammaire","gp":["mode-subj-il-faut-que"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G2 — Le conditionnel passé : aurait dû / aurait pu","k":"gram:b2:G2","g":"","e":"Pour le regret ou le reproche : avoir au conditionnel + participe passé (+ infinitif après dû / pu).\nça (n')aurait pas dû l'être = it shouldn't have been\n• « Les crocs ? Ça aurait pas dû l'être [à la mode]. » — le petit l' = « populaire ».\n• « J'aurais dû partir plus tôt. » « On aurait pu aller au cinéma. »","a":"","lv":"b2","ty":"grammaire","gp":["cond-passe"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"G3 — Varier les verbes d'opinion","k":"gram:b2:G3","g":"","e":"Un avis nuancé, c'est d'abord un avis formulé de plusieurs façons :\n• je trouve ça + adjectif : « Je trouve ça marrant. »\n• je trouve que + phrase : « Je trouve que c'est pas très appliqué. »\n• j'ai l'impression que / de : « On a l'impression de se faire engueuler. »\n• j'avoue que : « J'avoue que j'ai pris la ligne 1 aujourd'hui. »\n• je peux comprendre que + subjonctif : « Je peux comprendre que ça gêne mes voisins. »","a":"","lv":"b2","ty":"grammaire","gp":["disc-opinion","disc-nuancer-opinion"],"l":"lecon-opinions-impopulaires.html","lt":"259 · Les opinions impopulaires"},{"t":"l'intelligence artificielle","g":"artificial intelligence (AI)","e":"Est-ce que vous avez déjà utilisé l'intelligence artificielle ?","a":"audio-ai/v001.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"les passants","g":"passers-by","e":"On va aller demander aux passants s'ils utilisent l'intelligence artificielle dans leur vie de tous les jours.","a":"audio-ai/v002.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"poser une question","g":"to ask a question","e":"Vous avez jamais posé de questions à ChatGPT ?","a":"audio-ai/v003.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"les devoirs","g":"homework","e":"Est-ce que ça vous est déjà arrivé de faire des devoirs…","a":"audio-ai/v004.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"les études","g":"studies","e":"Ça vous aide pour les études ?","a":"audio-ai/v005.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"gratuit","g":"free (no cost)","e":"Étant donné que c'est gratuit pour moi, j'utilise.","a":"audio-ai/v006.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"un logiciel","g":"a software","e":"Qu'est-ce que vous connaissez comme logiciel d'intelligence artificielle ?","a":"audio-ai/v007.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"effrayant","g":"scary, frightening","e":"Déjà, je trouve ça effrayant.","a":"audio-ai/v008.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"les réseaux sociaux","g":"social media","e":"Des trends sur les réseaux sociaux, c'est assez pratique pour ça.","a":"audio-ai/v009.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"la vie de tous les jours","g":"everyday life","e":"Est-ce que vous utilisez l'intelligence artificielle dans la vie de tous les jours ?","a":"audio-ai/v010.m4a","lv":"a2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"s'en servir","g":"to use it","e":"Je m'en sers un petit peu dans mon travail.","a":"audio-ai/v011.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"se tenir au courant","g":"to keep up to date","e":"Des posts pour me tenir au courant.","a":"audio-ai/v012.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"les trends","g":"trends","e":"Bah aussi des… comment dire… des trends.","a":"audio-ai/v013.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"une librairie","g":"a bookshop (faux ami ! = library → une bibliothèque)","e":"Je suis chargée de communication dans une librairie.","a":"audio-ai/v014.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"un avis tranché","g":"a strong, clear-cut opinion","e":"J'ai pas forcément d'avis tranché.","a":"audio-ai/v015.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"la page blanche","g":"the blank page (writer's block)","e":"Ça peut empêcher le syndrome de la page blanche.","a":"audio-ai/v016.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"remplacer","g":"to replace (someone)","e":"Ça pourrait du coup remplacer des écrivains ?","a":"audio-ai/v017.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"menacer","g":"to threaten","e":"Et quelles sont les professions alors qui pourraient être menacées ?","a":"audio-ai/v018.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"rédiger","g":"to write (a text)","e":"Ça peut rédiger des articles entiers.","a":"audio-ai/v019.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"un DM","g":"a homework assignment ( devoir maison )","e":"En terminale, j'ai dû faire un DM de philo.","a":"audio-ai/v020.m4a","lv":"b1","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"réfractaire","g":"resistant (to), against","e":"Pas réfractaire, mais pas d'occasion pour l'instant.","a":"audio-ai/v021.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"un péril imminent","g":"an imminent peril","e":"Un péril imminent pour eux.","a":"audio-ai/v022.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"écorcher un mot","g":"to mispronounce / garble a word","e":"Si je n'écorche pas le mot.","a":"audio-ai/v023.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"une dérive","g":"a drift, a harmful excess","e":"Vous pensez que ça peut avoir des dérives ?","a":"audio-ai/v024.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"le vécu","g":"lived experience","e":"Il nous reste notre vécu, nos sensations.","a":"audio-ai/v025.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"une dissertation","g":"a (French-style) essay","e":"Si c'est pour faire des dissertations, ce genre de choses, ça empêche de réfléchir.","a":"audio-ai/v026.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"un juriste","g":"a legal professional","e":"En premier lieu, les juristes aussi.","a":"audio-ai/v027.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"se pencher sur","g":"to look into (something)","e":"Je m'y penche pas plus que ça.","a":"audio-ai/v028.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"un arnaqueur","g":"a crook, a hustler","e":"Les arnaqueurs principaux, en fait, de la civilisation humaine.","a":"audio-ai/v029.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"le boulot","g":"work, the job","e":"Pour le boulot, ou les études ?","a":"audio-ai/v030.m4a","lv":"b2","ty":"mot","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"Est-ce que vous utilisez…","g":"Do you use…? (polite question with est-ce que)","e":"","a":"audio-ai/v031.m4a","lv":"a2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"Pas du tout","g":"Not at all","e":"","a":"audio-ai/v032.m4a","lv":"a2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"Jamais","g":"Never","e":"","a":"audio-ai/v033.m4a","lv":"a2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"J'en vois pas l'utilité","g":"I don't see the point","e":"","a":"audio-ai/v034.m4a","lv":"a2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"J'en suis pas là","g":"I'm not there yet","e":"","a":"audio-ai/v035.m4a","lv":"b1","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"Pas plus que ça","g":"Not more than that, not really","e":"","a":"audio-ai/v036.m4a","lv":"b1","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"Ça sert à quoi ?","g":"What's it for? What's the point?","e":"","a":"audio-ai/v037.m4a","lv":"b1","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"En général","g":"Generally, usually","e":"","a":"audio-ai/v038.m4a","lv":"b1","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"Mettre un petit like","g":"To leave a like","e":"","a":"audio-ai/v039.m4a","lv":"b1","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"Je suis votre mauvais client","g":"I'm not your ideal customer (playful line, said by someone who doesn't buy/use the product)","e":"","a":"audio-ai/v040.m4a","lv":"b1","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"tirer son épingle du jeu","g":"to come out on top, to survive cleverly","e":"","a":"audio-ai/v041.m4a","lv":"b2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"tant qu'à le faire…","g":"since we're doing it anyway…","e":"","a":"audio-ai/v042.m4a","lv":"b2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"ça fait le travail à la place de…","g":"it does the work in someone's place","e":"","a":"audio-ai/v043.m4a","lv":"b2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"empêcher de réfléchir par soi-même","g":"to prevent someone from thinking for themselves","e":"","a":"audio-ai/v044.m4a","lv":"b2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"être sur le point de…","g":"to be about to (do something)","e":"","a":"audio-ai/v045.m4a","lv":"b2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"se dire que…","g":"to face the fact that…, to tell oneself…","e":"","a":"audio-ai/v046.m4a","lv":"b2","ty":"expression","l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G1 — Poser une question avec « est-ce que »","k":"gram:a2:G1","g":"","e":"La structure la plus simple et la plus polie pour poser une question :\nEst-ce que + sujet + verbe ? → Est-ce que vous utilisez l'IA ?\n• « Est-ce que vous utilisez l'intelligence artificielle ? »\n• « Est-ce que ça vous aide pour les études ? »\nÀ l'oral, l'intonation suffit souvent (on monte la voix) — très fréquent dans la rue :\n• « Vous faites quoi dans la vie ? » « Ça s'écrit comment ? »","a":"","lv":"a2","ty":"grammaire","gp":["questions-est-ce-que"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G2 — Les négations : pas du tout, jamais, pas plus que ça","k":"gram:a2:G2","g":"","e":"Trois façons de dire « non », du plus doux au plus catégorique :\n• pas du tout : « Non, pas du tout. » (= absolument pas)\n• jamais : « Non, jamais posé une question à ChatGPT. »\n• pas plus que ça : « Non, pas plus que ça. » (= un peu, sans plus)\nÀ l'oral, on omet presque toujours « ne » — voir la section 5 !","a":"","lv":"a2","ty":"grammaire","gp":["neg-adverbes"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G1 — Les pronoms en et y","k":"gram:b1:G1","g":"","e":"en remplace « de + chose » ou une quantité ; y remplace « à + chose » ou un lieu. Tous les deux se placent devant le verbe.\nje me sers de l'IA → je m'en sers / je pense à l'IA → j'y pense\n• « Je m'en sers un petit peu dans mon travail. » (= je me sers de l'IA)\n• « J'en vois pas l'utilité. » (= je ne vois pas l'utilité de l'IA)\n• « Je m'y penche pas plus que ça. » (= je ne me penche pas sur l'IA)\n• « Les médecins, on y pense jamais. » (= on ne pense jamais aux médecins)","a":"","lv":"b1","ty":"grammaire","gp":["pron-y-en"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G2 — Le gérondif : « en » + participe présent","k":"gram:b1:G2","g":"","e":"Pour exprimer la manière ou la simultanéité : en + radical de « nous » + -ant.\nnous compliquons → en compliquant / nous utilisons → en utilisant\n• « Les juristes compliquent les choses » → « …ils survivent en compliquant les choses. »\n• « On progresse en demandant des explications et en utilisant un logiciel. »","a":"","lv":"b1","ty":"grammaire","gp":["verbe-gerondif"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G3 — Le conditionnel présent : la possibilité","k":"gram:b1:G3","g":"","e":"Pour parler d'une possibilité ou d'une hypothèse : infinitif + -ais, -ait, -ions, -iez, -aient.\nça peut servir → ça pourrait servir\n• « Ça pourrait servir » / « Ça pourrait être utile. »\n• « Ça pourrait remplacer des écrivains ? »\n• « Les professions qui pourraient être menacées. »","a":"","lv":"b1","ty":"grammaire","gp":["cond-present"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G1 — Exprimer la cause : vu que, étant donné que, puisque, comme","k":"gram:b2:G1","g":"","e":"Quatre connecteurs pour justifier — de plus en plus formels. Vu que et étant donné que sont très fréquents à l'oral.\n• « Vu que j'enseigne les sciences, c'est pas très adapté. »\n• « Étant donné que c'est gratuit pour moi, j'utilise. »\n• « C'est terrible parce que c'est ce qui nous restait. » (le plus neutre)\nAstuce Comme se place toujours en début de phrase : « Comme j'enseigne les sciences, c'est pas adapté. » — jamais en fin.","a":"","lv":"b2","ty":"grammaire","gp":["phrase-cause"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G2 — « il doit y avoir » et l'imminence","k":"gram:b2:G2","g":"","e":"devoir exprime ici une forte probabilité : « il doit y avoir » = « il y a sûrement ».\n• « Il doit y avoir PhotoMath — ça doit être une IA, je pense. »\n• « Ça doit être une IA. » (= probablement)\nEt pour ce qui va arriver très bientôt :\nêtre sur le point de + infinitif → sur le point d'être menacés\n• « Ce sont des métiers qui sont sur le point d'être menacés. »","a":"","lv":"b2","ty":"grammaire","gp":["mod-devoir-probabilite"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"G3 — Nuancer son opinion","k":"gram:b2:G3","g":"","e":"Pour ne pas avoir l'air trop catégorique, les francophones adoucissent leur avis :\n• il me semble que : « Il me semble que récemment il y a un logiciel qui génère des vidéos. »\n• j'ai pas forcément d'avis tranché : « Je sais pas, j'ai pas forcément d'avis tranché. »\n• enfin / je sais pas : « Enfin… ouais, ça fait le travail à la place de l'étudiant, c'est pas forcément super. »\n• j'espère pas : « Est-ce que ça pourrait remplacer des écrivains ? — Ah, j'espère pas ! »","a":"","lv":"b2","ty":"grammaire","gp":["disc-nuancer-opinion"],"l":"lecon-ai.html","lt":"199 · L'IA au quotidien"},{"t":"dommage","g":"a pity, too bad","e":"On a tous dit : “Ah c'est dommage, ah c'est dommage…”","a":"audio-dommage/v001.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"timide","g":"shy","e":"Mais Louis, il est timide et elle, elle est si belle.","a":"audio-dommage/v002.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"sourire","g":"to smile","e":"Une fois elle lui a souri quand elle est descendue.","a":"audio-dommage/v003.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"une voix","g":"a voice","e":"Yasmine a une belle voix, elle sait qu'elle est douée.","a":"audio-dommage/v004.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"un métier","g":"a job, a profession","e":"Mais son père lui répétait : “Trouve-toi un vrai métier.”","a":"audio-dommage/v005.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"le canapé","g":"the sofa","e":"Diego est affalé au fond du canapé.","a":"audio-dommage/v006.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"triste","g":"sad","e":"Diego est triste, il ne veut rien faire de sa nuit.","a":"audio-dommage/v007.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"la lune","g":"the moon","e":"Comme souvent, seule la Lune viendra lui tenir compagnie.","a":"audio-dommage/v008.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"une soirée","g":"a party, an evening out","e":"C'était à cette soirée que t'allais la rencontrer.","a":"audio-dommage/v009.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"la dernière fois","g":"the last time","e":"Ah c'est dommage, c'est p't'être la dernière fois !","a":"audio-dommage/v010.m4a","lv":"a2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"affalé","g":"slumped, sprawled","e":"Diego est affalé au fond du canapé.","a":"audio-dommage/v011.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"engueuler","g":"to tell off, to yell at","e":"Il engueule son p'tit frère quand il passe devant la télé.","a":"audio-dommage/v012.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"suivre","g":"to follow","e":"Ses amis sont sortis, il ne les a pas suivis.","a":"audio-dommage/v013.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"déprimer","g":"to feel down, to be depressed","e":"Il déprime de ne pas trouver la femme de sa vie.","a":"audio-dommage/v014.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"se tromper","g":"to be wrong, to make a mistake","e":"Mais mon pauvre Diego, tu t'es tellement trompé.","a":"audio-dommage/v015.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"doué","g":"gifted, talented","e":"Yasmine a une belle voix, elle sait qu'elle est douée.","a":"audio-dommage/v016.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"une usine","g":"a factory","e":"Ça lui arrive de chanter quand elle travaille à l'usine.","a":"audio-dommage/v017.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"les projecteurs","g":"stage lights, spotlights","e":"Parfois elle s'imagine sous la lumière des projecteurs.","a":"audio-dommage/v018.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"la routine","g":"the routine","e":"Mais Yasmine est rouillée, coincée dans la routine.","a":"audio-dommage/v019.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"un compliment","g":"a compliment","e":"Sur la scène à recevoir les compliments et les jets de fleurs.","a":"audio-dommage/v020.m4a","lv":"b1","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"un remords","g":"remorse, guilt (about something done)","e":"Vaut mieux vivre avec des remords qu'avec des regrets.","a":"audio-dommage/v021.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"un regret","g":"a regret (about something not done)","e":"Vaut mieux vivre avec des remords qu'avec des regrets.","a":"audio-dommage/v022.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"un parfum","g":"a perfume, a scent","e":"Il croisa cette même fille, avec son doux parfum.","a":"audio-dommage/v023.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"une bouée","g":"a lifebuoy (ici : ce qui sauve)","e":"Dans la tempête de sa vie, la musique est sa bouée.","a":"audio-dommage/v024.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"rouillé","g":"rusty (ici : qui a perdu l'habitude)","e":"Mais Yasmine est rouillée.","a":"audio-dommage/v025.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"coincé","g":"stuck (in)","e":"Coincée dans la routine.","a":"audio-dommage/v026.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"la mairie","g":"the town hall (où l'on se marie en France)","e":"Elle repense à la mairie, cette décision qu'elle a prise.","a":"audio-dommage/v027.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"élever","g":"to raise (a child)","e":"Elle avait un avenir, un fils à élever.","a":"audio-dommage/v028.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"la scène","g":"the stage","e":"Sur la scène à recevoir les compliments et les jets de fleurs.","a":"audio-dommage/v029.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"les mélodies","g":"melodies, tunes","e":"Face à ses mélodies, le monde est à ses pieds.","a":"audio-dommage/v030.m4a","lv":"b2","ty":"mot","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"C'est dommage !","g":"That's too bad! What a pity!","e":"","a":"audio-dommage/v031.m4a","lv":"a2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"C'est p't'être la dernière fois","g":"It might be the last time (p't'être = peut-être à l'oral)","e":"","a":"audio-dommage/v032.m4a","lv":"a2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"Trouve-toi un vrai métier !","g":"Get yourself a real job! (impératif pronominal : trouve-toi)","e":"","a":"audio-dommage/v033.m4a","lv":"a2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"Mon pauvre !","g":"You poor thing! (sympathy)","e":"","a":"audio-dommage/v034.m4a","lv":"a2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"au fond de lui","g":"deep down (inside him) (chanté : au fond d'lui)","e":"","a":"audio-dommage/v035.m4a","lv":"b1","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"y aller","g":"to go (there), to dare to go","e":"","a":"audio-dommage/v036.m4a","lv":"b1","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"ça lui arrive de","g":"she sometimes does…, it happens to her to…","e":"","a":"audio-dommage/v037.m4a","lv":"b1","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"trouver la femme de sa vie","g":"to find the woman of one's life","e":"","a":"audio-dommage/v038.m4a","lv":"b1","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"comme tous les matins","g":"like every morning","e":"","a":"audio-dommage/v039.m4a","lv":"b1","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"recevoir des jets de fleurs","g":"to receive showers of flowers","e":"","a":"audio-dommage/v040.m4a","lv":"b1","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"Vaut mieux… que…","g":"it's better to… than… (= il vaut mieux)","e":"","a":"audio-dommage/v041.m4a","lv":"b2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"crois-moi","g":"believe me, take my word for it","e":"","a":"audio-dommage/v042.m4a","lv":"b2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"collé au fond de son siège","g":"glued to the back of one's seat (immobilisé par la timidité)","e":"","a":"audio-dommage/v043.m4a","lv":"b2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"le monde est à ses pieds","g":"the world is at one's feet","e":"","a":"audio-dommage/v044.m4a","lv":"b2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"s'imaginer","g":"to picture oneself, to imagine oneself","e":"","a":"audio-dommage/v045.m4a","lv":"b2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"tenir compagnie à quelqu'un","g":"to keep someone company","e":"","a":"audio-dommage/v046.m4a","lv":"b2","ty":"expression","l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"G1 — Le pronom y : y aller, y penser","k":"gram:a2:G1","g":"","e":"y remplace un lieu ou une idée déjà connue (« à ça », « à cet endroit »). Il se place devant le verbe.\naller + y → y aller / penser + y → y penser\n• « Il ne veut pas y aller. » (= aller parler à la fille, aller à la soirée)\n• « Elle veut même pas y penser. » (= penser à ça)","a":"","lv":"a2","ty":"grammaire","gp":["pronoms-y-lieu","pron-y-en"],"l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"G2 — Le passé composé des verbes du quotidien","k":"gram:a2:G2","g":"","e":"La chanson raconte avec des verbes très courants : sourire (avec avoir), descendre (avec être !) et revoir.\n• « Une fois, elle lui a souri. » (sourire → auxiliaire avoir)\n• « Quand elle est descendue du bus… » (descendre → auxiliaire être + accord : descendue)\n• « Il ne l'a jamais revue. » (le « l' » = la fille → revue)\nAstuce Descendre se conjugue avec être quand il n'y a pas de complément d'objet : « elle est descendue » — mais « elle a descendu la poubelle ».","a":"","lv":"a2","ty":"grammaire","gp":["temps-passe-compose"],"l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"G1 — Le conditionnel passé : il aurait dû… (le regret)","k":"gram:b1:G1","g":"","e":"Toute la chanson tourne autour de cette structure. Formation : avoir au conditionnel + dû + infinitif.\nil aurait dû y aller / elle aurait dû le faire\nPersonne — Forme — Exemple\nje — j'aurais dû — « J'aurais dû lui parler. »\ntu — tu aurais dû — « Tu t'es trompé ? Tu aurais dû essayer. »\nil/elle — il/elle aurait dû — « Il aurait dû y aller. » (la chanson !)\nnous — nous aurions dû — « Nous aurions dû y penser. »\nvous — vous auriez dû — « Vous auriez dû venir ! »\nils/elles — ils/elles auraient dû — « Ils auraient dû se parler. »\nLes petits pronoms (y, le, la) se placent devant l'infinitif : « il aurait dû y aller », « elle aurait dû le faire ».","a":"","lv":"b1","ty":"grammaire","gp":["cond-passe"],"l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"G2 — Le présent de narration","k":"gram:b1:G2","g":"","e":"Pour raconter une histoire de façon vivante, on peut tout dire au présent — même des choses passées. La chanson le fait :\n• « Louis prend son bus, comme tous les matins. »\n• « Diego est affalé au fond du canapé. Il engueule son petit frère. »\nPuis pour un événement précis : « Une fois, elle lui a souri. » = passé composé. Le mélange présent (décor) + passé composé (événement) raconte toute l'histoire.","a":"","lv":"b1","ty":"grammaire","gp":["temps-present-narration"],"l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"G1 — Les métaphores du quotidien","k":"gram:b2:G1","g":"","e":"La chanson transforme des images simples en émotions. Table des métaphores :\nL'image — Ce qu'elle veut dire\n« la musique est sa bouée » — La musique la sauve, comme une bouée sauve de la noyade.\n« Yasmine est rouillée » — Elle a perdu l'habitude, elle n'ose plus chanter (comme un objet rouillé).\n« coincée dans la routine » — Elle est bloquée, elle ne peut plus avancer.\n« dans la tempête de sa vie » — Dans les difficultés de sa vie.\n« collé au fond de son siège » — Immobilisé par la timidité — impossible de bouger.\n« le monde est à ses pieds » — Elle pourrait tout réussir, tout le monde l'admire.","a":"","lv":"b2","ty":"grammaire","gp":["disc-metaphores"],"l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"G2 — Remords ou regrets ?","k":"gram:b2:G2","g":"","e":"La phrase finale joue sur une différence importante :\n• un remords : on l'a fait, et on se sent coupable. « Il a menti, et il a des remords. »\n• un regret : on ne l'a pas fait, et on est triste de ne pas l'avoir fait. « Elle n'a jamais osé chanter : quel regret ! »\nLe message de la chanson : entre les deux, vaut mieux agir et vivre avec des remords, que rester passif et vivre avec des regrets.","a":"","lv":"b2","ty":"grammaire","gp":["disc-nuances-sens"],"l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"G3 — « Vaut mieux X que Y »","k":"gram:b2:G3","g":"","e":"Comparer deux actions avec des infinitifs (à l'oral, on omet « il ») :\n(Il) vaut mieux + infinitif + que + infinitif\n• « Vaut mieux vivre avec des remords qu'avec des regrets. » (le vers final !)\n• « Vaut mieux essayer et se tromper que ne rien faire. »","a":"","lv":"b2","ty":"grammaire","gp":["disc-preference"],"l":"lecon-dommage.html","lt":"Dommage · Bigflo & Oli"},{"t":"un lycée","g":"a high school (15–18 ans)","e":"Le mouvement a commencé dans un lycée de la banlieue parisienne.","a":"audio-france/v001.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un lycéen","g":"a high-school student","e":"Un lycéen ou une lycéenne, c'est un élève qui va au lycée.","a":"audio-france/v002.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un professeur","g":"a teacher (prof = familier)","e":"On a plus de profs !","a":"audio-france/v003.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"manifester","g":"to protest, to demonstrate","e":"Pourquoi ces lycéens manifestent ?","a":"audio-france/v004.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"en colère","g":"angry","e":"On est vraiment en colère.","a":"audio-france/v005.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"fatigué","g":"tired","e":"Je suis vraiment fatigué tous les jours.","a":"audio-france/v006.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"les notes","g":"grades, marks","e":"Nos notes sont sur nos téléphones.","a":"audio-france/v007.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un examen","g":"an exam","e":"Le baccalauréat, c'est l'examen le plus important de la vie d'un élève.","a":"audio-france/v008.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"la police","g":"the police","e":"On parle beaucoup de la manière dont la police intervient.","a":"audio-france/v009.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"faire peur","g":"to be scary, to frighten","e":"Son regard fait un peu peur.","a":"audio-france/v010.m4a","lv":"a2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"les revendications","g":"demands, claims","e":"Très vite, les revendications se sont multipliées.","a":"audio-france/v011.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"surchargé","g":"overloaded, overcrowded","e":"Les classes sont surchargées.","a":"audio-france/v012.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"dégradé","g":"damaged, deteriorated","e":"Mon lycée est dégradé.","a":"audio-france/v013.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"des locaux","g":"premises, facilities","e":"Certains manifestent pour qu'on ait de meilleurs locaux.","a":"audio-france/v014.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"manquant","g":"missing","e":"Des professeurs toujours manquants.","a":"audio-france/v015.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"déformer","g":"to distort","e":"Les médias peuvent déformer ce qui se passe réellement.","a":"audio-france/v016.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"la colère","g":"anger","e":"On sent la colère des lycéens.","a":"audio-france/v017.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un affrontement","g":"a clash, a confrontation","e":"Des manifestants, des affrontements, beaucoup de révoltes.","a":"audio-france/v018.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un blessé","g":"an injured person","e":"Il y a des policiers blessés, des lycéens blessés.","a":"audio-france/v019.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un budget","g":"a budget","e":"Il faudrait une réforme plus globale et surtout plus de budget.","a":"audio-france/v020.m4a","lv":"b1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"dégénérer","g":"to turn violent, to degenerate","e":"Pourquoi certaines manifestations ont dégénéré ?","a":"audio-france/v021.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"les forces de l'ordre","g":"the police, law enforcement","e":"Une grenade utilisée par les forces de l'ordre.","a":"audio-france/v022.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"les gaz lacrymogènes","g":"tear gas","e":"Des gaz lacrymogènes, des CRS qui portent des casques, des poubelles en feu…","a":"audio-france/v023.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"vandalisé","g":"vandalized","e":"Des établissements ont été vandalisés ou partiellement incendiés.","a":"audio-france/v024.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un procureur","g":"a public prosecutor","e":"Une réponse immédiate du procureur de la République.","a":"audio-france/v025.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"déplorable","g":"deplorable, awful","e":"Il y a certaines conditions de travail qui sont assez déplorables.","a":"audio-france/v026.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"la légitimité","g":"legitimacy","e":"…malgré la légitimité des revendications actuelles.","a":"audio-france/v027.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"l'enjeu","g":"the stakes, the issue","e":"Les problématiques, les enjeux et les revendications.","a":"audio-france/v028.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"le bac","g":"the French high-school diploma","e":"À 18 ans, on passe le bac.","a":"audio-france/v029.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"une formation","g":"a study programme, a training course","e":"Candidater pour des formations après le bac.","a":"audio-france/v030.m4a","lv":"b2","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"factuel","g":"factual, based on facts","e":"Ce n'est pas un exercice facile d'essayer d'être factuel.","a":"audio-france/v031.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"insalubre","g":"unsanitary, unfit for use","e":"Les bâtiments sont insalubres.","a":"audio-france/v032.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"généraliser","g":"to generalize","e":"Afin de ne pas généraliser.","a":"audio-france/v033.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"infime","g":"tiny, minuscule","e":"Juste une infime partie de ce qui se passe.","a":"audio-france/v034.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"coexister","g":"to coexist","e":"Il y a plusieurs réalités qui coexistent.","a":"audio-france/v035.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"anxiogène","g":"anxiety-inducing","e":"Ça peut être aussi assez anxiogène.","a":"audio-france/v036.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"proportionné","g":"proportionate","e":"Nécessaire et proportionné.","a":"audio-france/v037.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"l'usage","g":"the use (of something)","e":"Comment savoir si l'usage de la force est nécessaire et proportionné ?","a":"audio-france/v038.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"la sensation","g":"the feeling, the impression","e":"On a la sensation que la France entière est en train de brûler.","a":"audio-france/v039.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"une réalité","g":"a reality","e":"Il y a plusieurs réalités qui coexistent.","a":"audio-france/v040.m4a","lv":"c1","ty":"mot","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"Est-ce que tout va bien ?","g":"Is everything OK?","e":"","a":"audio-france/v041.m4a","lv":"a2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"Tout va bien.","g":"Everything is fine.","e":"","a":"audio-france/v042.m4a","lv":"a2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"On n'a plus de profs !","g":"We don't have any teachers left! (à l'oral : on a plus )","e":"","a":"audio-france/v043.m4a","lv":"a2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"Je vous remercie.","g":"Thank you. (plus formel que merci )","e":"","a":"audio-france/v044.m4a","lv":"a2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"tomber en ruine","g":"to be falling apart","e":"","a":"audio-france/v045.m4a","lv":"b1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"se faire entendre","g":"to make one's voice heard","e":"","a":"audio-france/v046.m4a","lv":"b1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"être pris au sérieux","g":"to be taken seriously","e":"","a":"audio-france/v047.m4a","lv":"b1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"prendre de l'ampleur","g":"to grow, to gain momentum (il = le mouvement)","e":"","a":"audio-france/v048.m4a","lv":"b1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"à répétition","g":"repeated, one after another","e":"","a":"audio-france/v049.m4a","lv":"b1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"profiter de","g":"to make the most of, to enjoy","e":"","a":"audio-france/v050.m4a","lv":"b1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"se tirer une balle dans le pied","g":"to shoot oneself in the foot","e":"","a":"audio-france/v051.m4a","lv":"b2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"faire le tour du sujet","g":"to cover the topic, to go over everything","e":"","a":"audio-france/v052.m4a","lv":"b2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"garder un esprit critique","g":"to keep a critical mind","e":"","a":"audio-france/v053.m4a","lv":"b2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"se faire son propre avis","g":"to make up one's own mind","e":"","a":"audio-france/v054.m4a","lv":"b2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"ne pas se fier à","g":"not to trust, not to rely on","e":"","a":"audio-france/v055.m4a","lv":"b2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"prendre parti","g":"to take sides","e":"","a":"audio-france/v056.m4a","lv":"b2","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"à l'instant T","g":"at the present moment, right now","e":"","a":"audio-france/v057.m4a","lv":"c1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"être noyé d'informations","g":"to be flooded with information","e":"","a":"audio-france/v058.m4a","lv":"c1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"tenir à","g":"to be keen to, to insist on","e":"","a":"audio-france/v059.m4a","lv":"c1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"soulever des questions","g":"to raise questions","e":"","a":"audio-france/v060.m4a","lv":"c1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"il y a une forte probabilité pour que","g":"there is a strong probability that… (+ subjonctif)","e":"","a":"audio-france/v061.m4a","lv":"c1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"à l'origine","g":"originally, at the beginning","e":"","a":"audio-france/v062.m4a","lv":"c1","ty":"expression","l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G1 — Poser des questions : pourquoi, comment, est-ce que","k":"gram:a2:G1","g":"","e":"Les mots interrogatifs de la vidéo, pour demander des explications :\nPourquoi + est-ce que… ? / Comment… ? / Est-ce que… ?\n• « Pourquoi ces lycéens manifestent ? »\n• « Est-ce que tout va bien ? »\n• « Comment on est passé de la canicule à l'automne ? »","a":"","lv":"a2","ty":"grammaire","gp":["questions-mots","questions-est-ce-que"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G2 — Le verbe avoir de la vie quotidienne","k":"gram:a2:G2","g":"","e":"« avoir » sert à tout dire, sans conjuguer un autre verbe :\n• avoir 15 ans : « Un lycéen, c'est un élève qui a généralement entre 15 et 18 ans. »\n• avoir cours : « Les élèves avaient cours de 8h à 18h. »\n• avoir besoin : « On a besoin de plus de budget. »\n• avoir un contrôle : « On a énormément de contrôles. » (= des examens pendant l'année)","a":"","lv":"a2","ty":"grammaire","gp":["verbe-avoir-expressions"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G1 — La négation avancée : plus, aucun, depuis","k":"gram:b1:G1","g":"","e":"La vidéo insiste sur ce qui manque — l'occasion de réviser la négation :\n• ne… plus : « On n'a plus de prof ! » (= avant, oui ; maintenant, non)\n• ne… aucun : « Il n'y a absolument aucun danger à vivre à Paris. » (aucun s'accorde : aucune / aucun)\n• depuis + présent négatif : « Je n'ai pas de professeur de français depuis 3 mois. » (= la situation continue)\nAstuce À l'oral, le « ne » disparaît : « On a plus de prof ! » — c'est exactement ce que crient les lycéens.","a":"","lv":"b1","ty":"grammaire","gp":["neg-avancee"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G2 — Exprimer le but : pour, pour que, afin de","k":"gram:b1:G2","g":"","e":"Trois structures, selon ce qui suit :\npour + infinitif · afin de + infinitif (soutenu) · pour que + subjonctif\n• « Ils manifestent pour faire entendre leurs revendications. » (même sujet)\n• « Afin de ne pas généraliser… » (très soutenu, écrit)\n• « Le ministre a créé un formulaire pour que les lycéens puissent s'exprimer. » (sujets différents → subjonctif !)","a":"","lv":"b1","ty":"grammaire","gp":["phrase-but"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G3 — Le passif : quand on ne dit pas qui agit","k":"gram:b1:G3","g":"","e":"Très utilisé dans l'actualité : être + participe passé.\nDes élèves ont vandalisé des établissements. → Des établissements ont été vandalisés.\n• « Des établissements ont été vandalisés ou partiellement incendiés. »\n• « L'utilisation de grenades n'était plus autorisée. »\n• « Une grenade utilisée par les forces de l'ordre. » (avec l'agent : par + qqn)","a":"","lv":"b1","ty":"grammaire","gp":["verbe-passif"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G1 — La concession : malgré, alors que, bien que, même si","k":"gram:b2:G1","g":"","e":"Pour admettre un fait tout en gardant son idée principale :\n• malgré + nom : « …malgré la légitimité des revendications actuelles. » (malgré ne prend jamais « que » ni le subjonctif !)\n• alors que : « Ce n'est pas facile d'apprendre alors que les classes sont surchargées. » (contraste)\n• bien que + subjonctif : « Bien que les revendications soient légitimes, les dégradations ne sont pas acceptables. » (soutenu)\n• même si : « Même si l'usage de la force est parfois nécessaire, il doit rester proportionné. »","a":"","lv":"b2","ty":"grammaire","gp":["phrase-concession"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G2 — La nominalisation : le style de la presse","k":"gram:b2:G2","g":"","e":"Le français de l'information transforme les verbes en noms — plus dense, plus neutre :\nPhrase verbale (à l'oral) — Nominalisation (à l'écrit / à la télé)\nIl manque des enseignants. — le manque d'enseignants\nOn utilise la force. — l'usage de la force\nLe ministre a répondu. — la réponse du ministre\nOn utilise des grenades. — l'utilisation de grenades","a":"","lv":"b2","ty":"grammaire","gp":["disc-nominalisation"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G3 — Le subjonctif après la nécessité et la probabilité","k":"gram:b2:G3","g":"","e":"Après il faut que, pour que et il y a une probabilité pour que : subjonctif — présent ou passé !\n• « Il faut que je puisse vous expliquer ce qui se passe. »\n• « Le formulaire, pour que les lycéens s'expriment de manière formelle. »\n• « Il y a une forte probabilité pour que sa blessure ait été causée par une grenade. » (subjonctif passé : ait été + participe)","a":"","lv":"b2","ty":"grammaire","gp":["mode-subj-expressions"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G1 — Le passif journalistique : qui efface-t-on ?","k":"gram:c1:G1","g":"","e":"Dans « des établissements ont été vandalisés », il n'y a pas d'agent. Ce n'est pas un hasard : le passif sans agent sert à décrire un fait sans désigner le responsable.\n• « Sa blessure a probablement été causée par une grenade. » — avec agent, quand la responsabilité est en jeu.\n• « L'utilisation de grenades n'était plus autorisée. » — le passif « sans sujet » devient une décision anonyme.\nAnalyse Repérez, dans un article, les passifs sans agent : demandez-vous toujours qui est effacé — un individu, une institution, une responsabilité ?","a":"","lv":"c1","ty":"grammaire","gp":["disc-passif-effacement"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G2 — La modalisation : nuancer sans mentir","k":"gram:c1:G2","g":"","e":"Le registre de Nelly est remarquable : jamais catégorique. Voici ses outils de nuance (que vous pouvez voler !) :\nOutil — Effet\n« Il y a une forte probabilité pour que… » — affirme une très haute chance, sans certitude\n« Sans doute que des manifestations auront lieu. » — hypothèse raisonnable\n« On peut avoir l'impression que… » / « on a la sensation que… » — distingue la perception de la réalité\n« Ça peut paraître effrayant. » — reconnaît une apparence sans la valider","a":"","lv":"c1","ty":"grammaire","gp":["disc-modalisation"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"G3 — La mise en relief : ce qui… c'est / c'est… que","k":"gram:c1:G3","g":"","e":"Pour souligner une information, le français la « met en relief » :\nCe qui est paradoxal, c'est que… / C'est là que… / C'est un peu… de faire ça\n• « Ce qui est paradoxal, c'est qu'il y a plus de 3 000 professeurs sans poste. »\n• « Tu comprends que c'est là que le débat devient beaucoup plus grave. »\n• « C'est un peu se tirer une balle dans le pied de faire ce genre de choses. »","a":"","lv":"c1","ty":"grammaire","gp":["phrase-mise-en-relief"],"l":"lecon-france.html","lt":"Actualité · La colère des lycéens"},{"t":"un bureau","g":"an office","e":"Sébastien, vous pouvez passer dans mon bureau, s’il vous plaît ?","a":"audio-accueil-client/v001.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"confier","g":"to entrust","e":"Oui, j’ai une mission importante à vous confier.","a":"audio-accueil-client/v002.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"s’agir de","g":"to be about, to concern","e":"Oui, de quoi s’agit-il ?","a":"audio-accueil-client/v003.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"rendre visite à","g":"to pay a visit to","e":"Vous savez que notre client japonais doit nous rendre visite la semaine prochaine.","a":"audio-accueil-client/v004.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"s’occuper de","g":"to take care of","e":"Et comme je sais que vous parlez japonais, vous allez vous occuper de l’organisation de son séjour.","a":"audio-accueil-client/v005.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"le séjour","g":"the stay","e":"Vous avez jusqu’à vendredi pour préparer son séjour.","a":"audio-accueil-client/v006.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"couramment","g":"fluently","e":"Je, je ne parle pas couramment japonais, je connais seulement quelques mots.","a":"audio-accueil-client/v007.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"apprécier","g":"to appreciate, to like","e":"Oui, et c’est déjà beaucoup. Notre client va apprécier.","a":"audio-accueil-client/v008.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"un souvenir inoubliable","g":"an unforgettable memory","e":"Oui ! Je veux qu’il garde un souvenir inoubliable de son séjour à Paris.","a":"audio-accueil-client/v009.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"le programme","g":"the schedule, the programme","e":"Entendu, je vous envoie le programme dès qu’il est prêt.","a":"audio-accueil-client/v010.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"J’arrive tout de suite.","g":"I’ll be right there.","e":"","a":"audio-accueil-client/v011.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"Vous vouliez me voir ?","g":"You wanted to see me? (imparfait de politesse)","e":"","a":"audio-accueil-client/v012.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"De quoi s’agit-il ?","g":"What is it about? (registre soutenu)","e":"","a":"audio-accueil-client/v013.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"Entendu.","g":"Understood. / All right.","e":"","a":"audio-accueil-client/v014.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"Je compte sur vous.","g":"I’m counting on you.","e":"","a":"audio-accueil-client/v015.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"Alors, faites-ça bien !","g":"Do it well! / Make a good job of it!","e":"","a":"audio-accueil-client/v016.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"G1 — Vouloir que + subjonctif","k":"gram:b1:G1","g":"","e":"Pour exprimer une volonté, vouloir que et il faut que demandent le subjonctif quand le sujet change.\nJe veux que + sujet + subjonctif · Il faut que + sujet + subjonctif\n• « Oui ! Je veux qu’il garde un souvenir inoubliable de son séjour à Paris. » (il garde → qu’il garde)\n• « La directrice veut que Sébastien organise le séjour. » (organiser → organise)\n• « Il faut que vous prépariez le programme avant vendredi. » (préparer → prépariez)\nAstuce Même sujet : infinitif, « Je veux garder un souvenir… ». Sujets différents : que + subjonctif, « Je veux qu’il garde… ».","a":"","lv":"b1","ty":"grammaire","gp":["mode-subj-il-faut-que"],"l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"G2 — Situer dans le temps : dès que, pendant, jusqu’à","k":"gram:b1:G2","g":"","e":"Trois outils pour préciser le moment, la durée et la limite :\n• dès que = aussitôt que, immédiatement quand : « Je vous envoie le programme dès qu’il est prêt. »\n• pendant + durée : « Je dois l’accompagner pendant ces trois jours ? »\n• jusqu’à + limite : « Vous avez jusqu’à vendredi pour préparer son séjour. »\n• le + date : « Il arrive le 15 et repart le 18. »\nAstuce Après dès que, on garde le présent pour parler du futur : « Dès qu’il est prêt, je vous l’envoie. »","a":"","lv":"b1","ty":"grammaire","gp":["phrase-temps"],"l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"G3 — La question par inversion","k":"gram:b1:G3","g":"","e":"Deux façons de poser une question sans « est-ce que » : l’intonation (très courante à l’oral) et l’inversion (plus soutenue).\n• « De quoi s’agit-il ? » = De quoi est-ce qu’il s’agit ? (inversion du verbe et du sujet, avec un t euphonique)\n• « Vous vouliez me voir ? » = question par intonation : le sujet reste devant le verbe.\n• « Je dois l’accompagner pendant ces trois jours ? » — encore l’intonation, pour vérifier une mission.\nVerbe + sujet : Parlez-vous japonais ? · Vouliez-vous me voir ?\nAstuce À l’écrit professionnel, l’inversion fait plus soigné : « Vouliez-vous me voir ? » plutôt que « Vous vouliez me voir ? ».","a":"","lv":"b1","ty":"grammaire","gp":["questions-inversion"],"l":"lecon-accueil-client.html","lt":"Dialogue · Accueil client 1/7"},{"t":"accueillir","g":"to welcome, to host","e":"Madame Bougrab m’a chargé d’accueillir un client important.","a":"audio-accueil-client-2/v001.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"s’occuper de","g":"to take care of","e":"Je dois m’occuper de son séjour.","a":"audio-accueil-client-2/v002.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"le séjour","g":"the stay","e":"Ben, commence par faire la liste de tout ce que tu vas devoir faire durant son séjour.","a":"audio-accueil-client-2/v003.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"suffisamment","g":"enough, sufficiently","e":"Un peu, mais pas suffisamment pour tenir une conversation professionnelle.","a":"audio-accueil-client-2/v004.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"tenir une conversation","g":"to hold a conversation","e":"Un peu, mais pas suffisamment pour tenir une conversation professionnelle.","a":"audio-accueil-client-2/v005.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"se mettre au travail","g":"to get down to work","e":"Et bien, qu’est-ce que tu attends pour te mettre au travail ?","a":"audio-accueil-client-2/v006.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"vérifier","g":"to check","e":"Vérifie toutes les informations relatives à son arrivée : heure d’arrivée, numéro de vol, aéroport.","a":"audio-accueil-client-2/v007.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"réserver","g":"to book, to reserve","e":"Réserve un hôtel, note toutes les réunions prévues dans l’entreprise, prépare une… deux sorties en fonction de la météo.","a":"audio-accueil-client-2/v008.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"une réunion","g":"a meeting","e":"Réserve un hôtel, note toutes les réunions prévues dans l’entreprise, prépare une… deux sorties en fonction de la météo.","a":"audio-accueil-client-2/v009.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"la météo","g":"the weather","e":"Réserve un hôtel, note toutes les réunions prévues dans l’entreprise, prépare une… deux sorties en fonction de la météo.","a":"audio-accueil-client-2/v010.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"Tu en fais une tête !","g":"You look glum! / You look down! (familier)","e":"","a":"audio-accueil-client-2/v011.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"Qu’est-ce qui t’arrive ?","g":"What’s wrong? / What’s going on?","e":"","a":"audio-accueil-client-2/v012.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"Quel honneur !","g":"What an honour!","e":"","a":"audio-accueil-client-2/v013.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"si ça coince","g":"if things get stuck / if you get stuck (familier)","e":"","a":"audio-accueil-client-2/v014.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"un coup de main","g":"a helping hand","e":"","a":"audio-accueil-client-2/v015.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"par quoi commencer","g":"where to start","e":"","a":"audio-accueil-client-2/v016.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"G1 — Le conditionnel de politesse","k":"gram:b1:G1","g":"","e":"Pour demander un service avec tact : tu pourrais est plus poli que tu peux.\nInfinitif + terminaisons de l’imparfait : -ais, -ais, -ait, -ions, -iez, -aient\n• « Tu pourrais me donner un coup de main ? » (pouvoir → pourrais)\n• « Tu voudrais relire mon programme ? » (vouloir → voudrais)\n• « Pourriez-vous m’envoyer la liste des réunions ? » (vouvoiement poli)\nAstuce « Tu peux… ? » est direct ; « Tu pourrais… ? » adoucit la demande ; « Pourriez-vous… ? » est très poli, surtout avec un supérieur ou un client.","a":"","lv":"b1","ty":"grammaire","gp":["modes-cond-politesse"],"l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"G2 — L’impératif pour donner des conseils","k":"gram:b1:G2","g":"","e":"Maggy enchaîne les conseils à l’impératif : pas de sujet, verbe direct, ton dynamique.\ntu : commence, vérifie, réserve, note, prépare · nous : commençons · vous : commencez\n• « Ben, commence par faire la liste de tout ce que tu vas devoir faire… »\n• « Vérifie toutes les informations relatives à son arrivée… »\n• « Réserve un hôtel, note toutes les réunions prévues dans l’entreprise, prépare une… deux sorties… »\nAstuce À la 2e personne du singulier, les verbes en -er (et aller) perdent le s : tu vérifies → vérifie ! Mais être → sois, avoir → aie, faire → fais.","a":"","lv":"b1","ty":"grammaire","gp":["modes-imperatif"],"l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"G3 — Le futur simple et le futur proche","k":"gram:b1:G3","g":"","e":"Pour anticiper le séjour : deux formes de futur.\n• Futur proche : aller au présent + infinitif — « Tu ne vas pas lui proposer de visiter le Louvre par un temps magnifique… »\n• Futur simple : infinitif + -ai, -as, -a, -ons, -ez, -ont — « Tu pourras toujours utiliser l’anglais si ça coince. » (pouvoir → pourr-)\n• « Il arrivera lundi. » (futur simple) — dans le dialogue, on entend « Il arrive lundi » : le présent suffit pour une date programmée.\nAstuce Après si, on garde le présent et on met le futur dans l’autre partie : « Si ça coince, tu pourras utiliser l’anglais. »","a":"","lv":"b1","ty":"grammaire","gp":["temps-futur-simple","temps-futur-proche"],"l":"lecon-accueil-client-2.html","lt":"Dialogue · Accueil client 2/7"},{"t":"un programme","g":"a programme, a schedule","e":"Bonjour, Madame. Je vous apporte le programme pour le séjour de monsieur Suzuki.","a":"audio-accueil-client-3/v001.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"une chambre","g":"a room","e":"Vous lui avez réservé une chambre au Sofitel ?","a":"audio-accueil-client-3/v002.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"une promenade","g":"a walk, a ride","e":"Très bien, et le soir vous lui proposez une promenade sur la Seine en bateau mouche ?","a":"audio-accueil-client-3/v003.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"un bateau-mouche","g":"a sightseeing boat on the Seine","e":"Très bien, et le soir vous lui proposez une promenade sur la Seine en bateau mouche ?","a":"audio-accueil-client-3/v004.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"un projet","g":"a plan","e":"Et s’il n’a pas de projet particulier alors je lui proposerai la promenade en bateau mouche.","a":"audio-accueil-client-3/v005.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"le lendemain","g":"the next day","e":"Et le lendemain, visite de l’entreprise…","a":"audio-accueil-client-3/v006.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"accompagner","g":"to accompany, to go with","e":"Le soir, vous l’accompagnez au Moulin Rouge ?","a":"audio-accueil-client-3/v007.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"une place","g":"a seat, a place","e":"D’accord, je vais tout de suite réserver une place supplémentaire.","a":"audio-accueil-client-3/v008.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"supplémentaire","g":"extra, additional","e":"D’accord, je vais tout de suite réserver une place supplémentaire.","a":"audio-accueil-client-3/v009.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"attentivement","g":"carefully, attentively","e":"Merci, je vais lire attentivement votre programme et je vous appelle si je vois quelque chose à modifier.","a":"audio-accueil-client-3/v010.m4a","lv":"b1","ty":"mot","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"s’en sortir","g":"to manage, to pull it off","e":"","a":"audio-accueil-client-3/v011.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"Voyons…","g":"Let’s see… (en lisant, en vérifiant)","e":"","a":"audio-accueil-client-3/v012.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"En fait, …","g":"Actually… / In fact…","e":"","a":"audio-accueil-client-3/v013.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"tout de suite","g":"right away, immediately","e":"","a":"audio-accueil-client-3/v014.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"quelque chose à modifier","g":"something to change","e":"","a":"audio-accueil-client-3/v015.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"Je vous apporte…","g":"Here is… / I’m bringing you…","e":"","a":"audio-accueil-client-3/v016.m4a","lv":"b1","ty":"expression","l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"G1 — L’hypothèse avec « si »","k":"gram:b1:G1","g":"","e":"Avec si, le français garde le présent dans la condition et met le futur (ou le présent) dans la conséquence.\nSi + présent → futur simple / présent\n• « Et s’il n’a pas de projet particulier, alors je lui proposerai la promenade en bateau mouche. » (si + présent → futur)\n• « Je vous appelle si je vois quelque chose à modifier. » (présent + présent)\n• « Si le client aime le Louvre, nous organiserons une sortie. »\nAstuce Jamais de futur après si quand il exprime une condition : on dit « s’il vient » (pas « s’il viendra »).","a":"","lv":"b1","ty":"grammaire","gp":["hypothese-si"],"l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"G2 — Les pronoms compléments : le, la, les / lui, leur","k":"gram:b1:G2","g":"","e":"Les pronoms COD (le, la, les) remplacent une chose ; les pronoms COI (lui, leur) remplacent « à + personne ». Ils se placent devant le verbe.\nje le / la / les… · je lui / leur… · je vous… / je lui…\n• « Bonjour, Madame. Je vous apporte le programme… » (à vous)\n• « Vous lui avez réservé une chambre au Sofitel ? » (lui = à M. Suzuki)\n• « Je compte lui demander ce qu’il aimerait faire… » (demander à quelqu’un)\n• « Le soir, vous l’accompagnez au Moulin Rouge ? » (l’ = le client, COD)\nAstuce « Je le vois » (COD) / « Je lui parle » (COI : parler à quelqu’un). Avec une personne, demandez-vous s’il y a à : si oui → lui / leur.","a":"","lv":"b1","ty":"grammaire","gp":["pronoms-cod-coi"],"l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"},{"t":"G3 — Les pronoms « y » et « en »","k":"gram:b1:G3","g":"","e":"y remplace un lieu ou « à + chose » ; en remplace « de + chose » ou une quantité.\naller au Moulin Rouge → j’y vais · se sortir de quelque chose → s’en sortir\n• « En fait, je n’y suis jamais allée… » (y = au Moulin Rouge)\n• « Alors, vous vous en êtes sorti ? » (en = de cette mission, de cette situation)\n• « Je vais au Moulin Rouge. — Oui, j’y vais aussi. »\nAstuce Y et en se placent eux aussi devant le verbe conjugué : « je n’y suis jamais allée », « je m’en occupe ».","a":"","lv":"b1","ty":"grammaire","gp":["pron-y-en"],"l":"lecon-accueil-client-3.html","lt":"Dialogue · Accueil client 3/7"}]}</script>
+<script type="application/json" id="i18n-data">{"fr":{"page.title":"Mes progrès — révisions espacées","header.kicker":"Français avec un tuteur · Révisions","header.h1":"Mes progrès","header.intro":"Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l'oubliiez. Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous). <a href=\"index.html\">← Toutes les leçons<\/a> · <a href=\"parcours.html\">Parcours A1 → C2<\/a> · <a href=\"#jeux\">Salle de jeux<\/a>","nav.review":"Réviser","nav.arcade":"Salle de jeux","nav.path":"Parcours","nav.track":"Suivi","nav.save":"Sauvegarde","stat.due":"À réviser","stat.new":"Nouveaux","stat.learning":"En cours","stat.known":"Acquis","stat.reviews":"Révisions","stat.streak":"Série (jours)","resume.kicker":"Reprendre","resume.section":"Section : {name}","resume.lastLesson":"Dernière leçon consultée","resume.progress":"{done}/{total} exercice{s}","resume.finished":" · terminée","resume.saved":"Progression enregistrée","resume.cta":"Continuer →","quest.title":"Quêtes du jour","quest.rev":"Réviser 10 cartes","quest.exo":"Réussir un exercice à 80 %","quest.quiz":"Terminer le Défi éclair","quest.done":"Terminée","quest.weekPrefix":"Cette semaine : ","quest.activeDays":"{n}/{goal} jours actifs","quest.allDone":"Quêtes terminées !","quest.today":"{done}/3 aujourd’hui","quest.streakSuffix":" · série {s} j","quest.justDone":"Quêtes du jour terminées ! Série : {s} j","review.autoplayTitle":"Jouer automatiquement l’audio de la carte quand la réponse est affichée","review.autoplay":"Lecture auto à l’affichage","filter.all":"Toutes les leçons","filter.privateTitle":"Leçon privée","type.mot":"mot","type.expression":"expression","type.grammaire":"grammaire","review.emptyTitle":"Votre paquet est vide.","review.emptyHelp":"Ouvrez une leçon et ajoutez des mots : bouton <b>« + Ajouter ces N ... »<\/b> au-dessus d’un tableau, ou cliquez simplement le haut-parleur d’un mot écouté.","review.addAll":"Ou ajouter tout le catalogue ({n} cartes)","review.nothingDue":"Rien à réviser pour le moment — revenez plus tard !","review.sessionDone":"Session terminée : {n} carte(s) révisée(s). Bravo !","review.hintGrammar":"Rappelez-vous la règle et les exemples","review.hintExpr":"Retrouvez l’expression en français","review.hintWord":"Dites ce mot en français","review.showAnswer":"Afficher la réponse (espace)","review.listen":"Écouter","review.remove":"Retirer du paquet","review.removeConfirm":"Retirer « {term} » du paquet ? (ré-ajoutable depuis la leçon)","review.keys":"raccourcis : espace = afficher · 1-4 = noter · R = écouter","grade.0":"Encore","grade.1":"Difficile","grade.2":"Bien","grade.3":"Facile","grade.keyHint":"Touche {n}","ivl.min":"{n} min","ivl.h":"{n} h","ivl.d":"{n} j","lessonStatus.title":"Parcours des leçons","lessonStatus.done":"Terminée","lessonStatus.doing":"En cours","lessonStatus.new":"Pas commencée","lessonStatus.meta":"{done}/{total} exercices · {cards} carte{s}","forecast.title":"À venir","forecast.note":"Cartes dues dans chaque période — les retards comptent dans « Auj. ».","forecast.today":"Auj.","forecast.tomorrow":"Demain","forecast.d23":"2-3 j","forecast.d47":"4-7 j","forecast.d7":"+7 j","history.title":"Historique","history.note":"Révisions notées par jour (14 derniers jours) — le filtre de leçon s’applique.","history.tooltip":"{date} : {n} révision(s)","activity.title":"Activité récente","activity.empty":"Aucune activité pour le moment — faites un exercice dans une leçon !","save.title":"Sauvegarde","save.note":"Exportez régulièrement votre fichier de progrès (il est petit) : c'est votre sauvegarde entre appareils.","save.export":"Exporter mes progrès (.json)","save.import":"Importer…","save.reset":"Réinitialiser","save.resetConfirm":"Effacer tout votre historique de révision (et vos leçons privées) ?","save.exported":"Progrès exportés.","save.imported":"Progrès importés.","save.badFile":"Fichier illisible.","save.resetDone":"Progrès réinitialisés.","sync.summary":"Synchronisation multi-appareils — Compte Google","sync.desc":"Connectez-vous avec Google : vos progrès sont liés à votre compte et vous suivent sur tous vos appareils (nécessite le Worker Cloudflare connecté, voir <code>cloudflare/README.md<\/code>).","sync.connected":"Connecté : ","sync.disconnect":"Se déconnecter","sync.noteUnconfigured":"Synchronisation non configurée — renseignez workerUrl et googleClientId dans config.js (voir cloudflare/README.md). Vos progrès restent sur cet appareil.","sync.lastSync":"Dernière synchro : {date}","sync.none":"Aucune synchro réussie pour le moment.","sync.gsiUnavailable":"Connexion Google indisponible (script bloqué ?).","sync.expired":"Session expirée — reconnectez-vous.","sync.disconnected":"Déconnecté.","footer.text":"Progrès stockés localement (localStorage) par <code>srs.js<\/code> — composant partagé, réutilisé sur chaque page de leçon.","priv.title":"Mes leçons privées","priv.desc":"Vos cours particuliers (tuteur, visio…) : donnez-leur un nom et un lien (visio, document partagé, enregistrement), puis ajoutez les mots vus en cours — ils rejoignent vos révisions, ont leur propre filtre et se synchronisent avec votre compte.","priv.new":"+ Nouvelle leçon privée","priv.nameLabel":"Nom de la leçon *","priv.namePh":"ex. Cours avec Marie — le subjonctif","priv.urlLabel":"Lien (visio, document, enregistrement…)","priv.dateLabel":"Date","priv.notesLabel":"Notes","priv.notesPh":"Sujets abordés, devoirs…","priv.save":"Enregistrer","priv.saveEdit":"Enregistrer les modifications","priv.create":"Créer la leçon","priv.cancel":"Annuler","priv.nameRequired":"Le nom est obligatoire.","priv.badUrl":"Lien invalide (http:// ou https://).","priv.openLink":"Ouvrir le lien ↗","priv.review":"Réviser ({n})","priv.addCards":"+ Ajouter des cartes","priv.edit":"Modifier","priv.delete":"Supprimer","priv.deleteConfirm":"Supprimer la leçon « {name} » et ses {n} carte(s) ?","priv.cards":"{n} carte(s)","priv.due":"{n} à réviser","priv.addPh":"Une carte par ligne :  français = traduction  (= exemple, facultatif)\nex. donner un coup de main = to lend a hand = Tu peux me donner un coup de main ?","priv.addBtn":"Ajouter à mes révisions","priv.close":"Fermer","priv.needLine":"Écrivez au moins une ligne « français = traduction ».","priv.viewCards":"Voir les cartes ({n})","priv.removeCardTitle":"Retirer cette carte","arcade.kicker":"Arcade des révisions","arcade.poolCatalog":"Catalogue complet ({n} cartes)","arcade.poolSaved":"Tes cartes à réviser ({n} cartes)","arcade.poolFiltered":"Cartes de « {title} » ({n})","arcade.noRecord":"Pas encore de record — à toi de jouer !","arcade.records":"Records : {list}","arcade.tab.quiz":"Quiz éclair","arcade.tab.match":"Association","arcade.tab.chrono":"Course au chrono","arcade.quiz.intro":"Cinq questions éclair pour traduire les mots et expressions — dans les deux sens, avec quatre propositions.","arcade.quiz.rule":"5 questions · 1 point par bonne réponse · feedback immédiat","arcade.quiz.start":"Lancer le quiz","arcade.match.intro":"Associe chaque mot ou expression française à sa traduction. Le plus vite possible, sans te tromper !","arcade.match.rule":"5 paires (ou moins selon tes cartes) · le chrono tourne · les erreurs sont comptées","arcade.match.start":"Lancer l’association","arcade.chrono.intro":"Un maximum de traductions en 45 secondes. Bonne réponse = question suivante ; erreur = tu perds du temps.","arcade.chrono.rule":"45 secondes · 1 point par bonne réponse · les erreurs ralentissent le rythme","arcade.chrono.start":"Lancer la course","arcade.quiz.question":"Question {i} / {n}","arcade.quiz.score":"{n} bonne{s} réponse{s}","arcade.quiz.promptFr":"Que signifie « {q} » ?","arcade.quiz.promptEn":"Comment dit-on « {q} » en français ?","arcade.quiz.correct":"Bonne réponse !","arcade.quiz.wrong":"La bonne réponse est : « {answer}  ».","arcade.quiz.listen":"Écouter","arcade.quiz.next":"Question suivante →","arcade.quiz.seeScore":"Voir le score","arcade.match.pairs":"{found} / {total} paires","arcade.match.noError":"Sans faute","arcade.match.errors":"{n} erreur{s}","arcade.match.leftHead":"Mots & expressions","arcade.match.rightHead":"Traductions","arcade.match.wrong":"Pas la bonne paire — réessaie !","arcade.chrono.label":"Course au chrono","arcade.chrono.score":"{n} pt{s}","arcade.chrono.continue":"Continuer →","arcade.chrono.wrong":"Raté ! La bonne réponse est : « {answer}  ».","arcade.done.record":"★ Nouveau record","arcade.done.quizPerfect":"Sans faute ! 🏆","arcade.done.quizGood":"Bien joué !","arcade.done.quizRetry":"À retenter !","arcade.done.quizPerfectDesc":"Toutes les traductions sont justes.","arcade.done.quizDesc":"Rejoue pour faire mieux !","arcade.done.matchTitle":"Tout associé ! 🧩","arcade.done.matchErrorsNone":"Aucune erreur","arcade.done.matchBest":"{errs} · meilleur temps !","arcade.done.matchRecord":"{errs} · record : {record}","arcade.done.chronoTitle":"Temps écoulé ! ⏱","arcade.done.chronoBest":"{errs} · meilleur score !","arcade.done.chronoRecord":"{errs} · record : {record} pts","arcade.done.replay":"Rejouer","arcade.done.change":"Changer de jeu","review.removeTitle":"Retirer cette carte de vos révisions (ré-ajoutable depuis la leçon)","arcade.sec":"{n} s","arcade.chrono.pts":"{n} pts","review.flipTitle":"Cliquer pour afficher la réponse","arcade.tabsAria":"Jeux de la salle","arcade.title":"Salle de jeux","nav.aria":"Sections de Mes progrès"},"en":{"page.title":"My progress — spaced repetition","header.kicker":"French with a tutor · Review","header.h1":"My progress","header.intro":"Your words and expressions are reviewed with spaced repetition: each card comes back just before you forget it. Your data stays in this browser (and can be synced below). <a href=\"index.html\">← All lessons<\/a> · <a href=\"parcours.html\">A1 → C2 pathway<\/a> · <a href=\"#jeux\">Game room<\/a>","nav.review":"Review","nav.arcade":"Game room","nav.path":"Pathway","nav.track":"Tracking","nav.save":"Backup","stat.due":"Due","stat.new":"New","stat.learning":"Learning","stat.known":"Known","stat.reviews":"Reviews","stat.streak":"Streak (days)","resume.kicker":"Resume","resume.section":"Section: {name}","resume.lastLesson":"Last visited lesson","resume.progress":"{done}/{total} exercise{s}","resume.finished":" · complete","resume.saved":"Progress saved","resume.cta":"Continue →","quest.title":"Daily quests","quest.rev":"Review 10 cards","quest.exo":"Score 80% on an exercise","quest.quiz":"Complete the Quick Challenge","quest.done":"Done","quest.weekPrefix":"This week: ","quest.activeDays":"{n}/{goal} active days","quest.allDone":"Quests complete!","quest.today":"{done}/3 today","quest.streakSuffix":" · {s}-day streak","quest.justDone":"Daily quests complete! Streak: {s} days","review.autoplayTitle":"Automatically play the card audio when the answer is shown","review.autoplay":"Auto-play on reveal","filter.all":"All lessons","filter.privateTitle":"Private lesson","type.mot":"word","type.expression":"expression","type.grammaire":"grammar","review.emptyTitle":"Your deck is empty.","review.emptyHelp":"Open a lesson and add words: use the <b>« + Add these N ... »<\/b> button above a table, or simply click the speaker next to a word you hear.","review.addAll":"Or add the whole catalogue ({n} cards)","review.nothingDue":"Nothing to review right now — come back later!","review.sessionDone":"Session complete: {n} card(s) reviewed. Well done!","review.hintGrammar":"Recall the rule and examples","review.hintExpr":"Find the French expression","review.hintWord":"Say this word in French","review.showAnswer":"Show answer (space)","review.listen":"Listen","review.remove":"Remove from deck","review.removeConfirm":"Remove « {term} » from the deck? (can be re-added from the lesson)","review.keys":"shortcuts: space = show · 1-4 = grade · R = listen","grade.0":"Again","grade.1":"Hard","grade.2":"Good","grade.3":"Easy","grade.keyHint":"Key {n}","ivl.min":"{n} min","ivl.h":"{n} h","ivl.d":"{n} d","lessonStatus.title":"Lesson pathway","lessonStatus.done":"Complete","lessonStatus.doing":"In progress","lessonStatus.new":"Not started","lessonStatus.meta":"{done}/{total} exercises · {cards} card{s}","forecast.title":"Upcoming","forecast.note":"Cards due in each period — overdue cards count in “Today”.","forecast.today":"Today","forecast.tomorrow":"Tomorrow","forecast.d23":"2-3 d","forecast.d47":"4-7 d","forecast.d7":"+7 d","history.title":"History","history.note":"Reviews graded per day (last 14 days) — the lesson filter applies.","history.tooltip":"{date}: {n} review(s)","activity.title":"Recent activity","activity.empty":"No activity yet — do an exercise in a lesson!","save.title":"Backup","save.note":"Export your progress file regularly (it is small): it is your backup across devices.","save.export":"Export my progress (.json)","save.import":"Import…","save.reset":"Reset","save.resetConfirm":"Erase all your review history (and your private lessons)?","save.exported":"Progress exported.","save.imported":"Progress imported.","save.badFile":"Unreadable file.","save.resetDone":"Progress reset.","sync.summary":"Multi-device sync — Google account","sync.desc":"Sign in with Google: your progress is linked to your account and follows you on all your devices (requires the connected Cloudflare Worker, see <code>cloudflare/README.md<\/code>).","sync.connected":"Signed in: ","sync.disconnect":"Sign out","sync.noteUnconfigured":"Sync is not configured — set workerUrl and googleClientId in config.js (see cloudflare/README.md). Your progress stays on this device.","sync.lastSync":"Last sync: {date}","sync.none":"No successful sync yet.","sync.gsiUnavailable":"Google sign-in unavailable (script blocked?).","sync.expired":"Session expired — sign in again.","sync.disconnected":"Signed out.","footer.text":"Progress stored locally (localStorage) by <code>srs.js<\/code> — a shared component reused on every lesson page.","priv.title":"My private lessons","priv.desc":"Your private lessons (tutor, video call…): give them a name and a link (video call, shared document, recording), then add the words seen in class — they join your reviews, get their own filter and sync with your account.","priv.new":"+ New private lesson","priv.nameLabel":"Lesson name *","priv.namePh":"e.g. Lesson with Marie — subjunctive","priv.urlLabel":"Link (video call, document, recording…)","priv.dateLabel":"Date","priv.notesLabel":"Notes","priv.notesPh":"Topics covered, homework…","priv.save":"Save","priv.saveEdit":"Save changes","priv.create":"Create lesson","priv.cancel":"Cancel","priv.nameRequired":"Name is required.","priv.badUrl":"Invalid link (http:// or https://).","priv.openLink":"Open link ↗","priv.review":"Review ({n})","priv.addCards":"+ Add cards","priv.edit":"Edit","priv.delete":"Delete","priv.deleteConfirm":"Delete lesson « {name} » and its {n} card(s)?","priv.cards":"{n} card(s)","priv.due":"{n} due","priv.addPh":"One card per line:  French = translation  (= example, optional)\ne.g. donner un coup de main = to lend a hand = Tu peux me donner un coup de main ?","priv.addBtn":"Add to my reviews","priv.close":"Close","priv.needLine":"Write at least one line “French = translation”.","priv.viewCards":"View cards ({n})","priv.removeCardTitle":"Remove this card","arcade.kicker":"Review arcade","arcade.poolCatalog":"Full catalogue ({n} cards)","arcade.poolSaved":"Your cards to review ({n} cards)","arcade.poolFiltered":"Cards from « {title} » ({n})","arcade.noRecord":"No record yet — your turn!","arcade.records":"Records: {list}","arcade.tab.quiz":"Quick Quiz","arcade.tab.match":"Matching","arcade.tab.chrono":"Beat the Clock","arcade.quiz.intro":"Five quick questions to translate words and expressions — both ways, with four choices.","arcade.quiz.rule":"5 questions · 1 point per correct answer · instant feedback","arcade.quiz.start":"Start the quiz","arcade.match.intro":"Match each French word or expression with its translation. As fast as you can, without mistakes!","arcade.match.rule":"5 pairs (or fewer depending on your cards) · the clock runs · mistakes are counted","arcade.match.start":"Start matching","arcade.chrono.intro":"As many translations as possible in 45 seconds. Correct answer = next question; mistake = you lose time.","arcade.chrono.rule":"45 seconds · 1 point per correct answer · mistakes slow you down","arcade.chrono.start":"Start the rush","arcade.quiz.question":"Question {i} / {n}","arcade.quiz.score":"{n} correct answer{s}","arcade.quiz.promptFr":"What does « {q} » mean?","arcade.quiz.promptEn":"How do you say « {q} » in French?","arcade.quiz.correct":"Correct!","arcade.quiz.wrong":"The correct answer is: « {answer} ».","arcade.quiz.listen":"Listen","arcade.quiz.next":"Next question →","arcade.quiz.seeScore":"See score","arcade.match.pairs":"{found} / {total} pairs","arcade.match.noError":"No mistakes","arcade.match.errors":"{n} mistake{s}","arcade.match.leftHead":"Words & expressions","arcade.match.rightHead":"Translations","arcade.match.wrong":"Not the right pair — try again!","arcade.chrono.label":"Beat the Clock","arcade.chrono.score":"{n} pt{s}","arcade.chrono.continue":"Continue →","arcade.chrono.wrong":"Missed! The correct answer is: « {answer} ».","arcade.done.record":"★ New record","arcade.done.quizPerfect":"Flawless! 🏆","arcade.done.quizGood":"Well done!","arcade.done.quizRetry":"Try again!","arcade.done.quizPerfectDesc":"Every translation is correct.","arcade.done.quizDesc":"Play again to do better!","arcade.done.matchTitle":"All matched! 🧩","arcade.done.matchErrorsNone":"No mistakes","arcade.done.matchBest":"{errs} · best time!","arcade.done.matchRecord":"{errs} · record: {record}","arcade.done.chronoTitle":"Time's up! ⏱","arcade.done.chronoBest":"{errs} · best score!","arcade.done.chronoRecord":"{errs} · record: {record} pts","arcade.done.replay":"Play again","arcade.done.change":"Change game","review.removeTitle":"Remove this card from your reviews (can be re-added from the lesson)","arcade.sec":"{n} s","arcade.chrono.pts":"{n} pts","review.flipTitle":"Click to show the answer","arcade.tabsAria":"Game room games","arcade.title":"Game room","nav.aria":"My progress sections"},"zh":{"page.title":"我的进度 — 间隔复习","header.kicker":"跟导师学法语 · 复习","header.h1":"我的进度","header.intro":"你的单词和表达会按间隔复习：每张卡片都会在你快要忘记之前再次出现。数据保存在当前浏览器中（也可在下方同步）。<a href=\"index.html\">← 全部课程<\/a> · <a href=\"parcours.html\">A1 → C2 学习路径<\/a> · <a href=\"#jeux\">游戏厅<\/a>","nav.review":"复习","nav.arcade":"游戏厅","nav.path":"学习路径","nav.track":"学习追踪","nav.save":"备份","stat.due":"待复习","stat.new":"新卡片","stat.learning":"学习中","stat.known":"已掌握","stat.reviews":"复习次数","stat.streak":"连续天数","resume.kicker":"继续学习","resume.section":"章节：{name}","resume.lastLesson":"上次查看的课程","resume.progress":"{done}/{total} 个练习","resume.finished":" · 已完成","resume.saved":"进度已保存","resume.cta":"继续 →","quest.title":"每日任务","quest.rev":"复习 10 张卡片","quest.exo":"练习正确率达到 80%","quest.quiz":"完成闪电挑战","quest.done":"已完成","quest.weekPrefix":"本周：","quest.activeDays":"{n}/{goal} 个活跃日","quest.allDone":"任务全部完成！","quest.today":"今日 {done}/3","quest.streakSuffix":" · 连续 {s} 天","quest.justDone":"每日任务完成！连续 {s} 天","review.autoplayTitle":"显示答案时自动播放卡片音频","review.autoplay":"显示时自动播放","filter.all":"全部课程","filter.privateTitle":"私人课程","type.mot":"单词","type.expression":"表达","type.grammaire":"语法","review.emptyTitle":"你的卡组是空的。","review.emptyHelp":"打开一门课程并添加单词：点击表格上方的 <b>「+ 添加这 N 个……」<\/b> 按钮，或直接点击听到单词旁的喇叭。","review.addAll":"或添加整个词库（{n} 张卡片）","review.nothingDue":"目前没有需要复习的内容 — 请稍后再来！","review.sessionDone":"本轮结束：已复习 {n} 张卡片。太棒了！","review.hintGrammar":"回忆规则和例句","review.hintExpr":"回忆法语表达","review.hintWord":"用法语说出这个词","review.showAnswer":"显示答案（空格键）","review.listen":"听发音","review.remove":"从卡组移除","review.removeConfirm":"将「{term}」从卡组移除？（可在课程中重新添加）","review.keys":"快捷键：空格 = 显示 · 1-4 = 评分 · R = 听发音","grade.0":"重来","grade.1":"困难","grade.2":"良好","grade.3":"简单","grade.keyHint":"按键 {n}","ivl.min":"{n} 分钟","ivl.h":"{n} 小时","ivl.d":"{n} 天","lessonStatus.title":"课程进度","lessonStatus.done":"已完成","lessonStatus.doing":"进行中","lessonStatus.new":"未开始","lessonStatus.meta":"{done}/{total} 个练习 · {cards} 张卡片","forecast.title":"即将到来","forecast.note":"各时间段到期的卡片 — 逾期卡片计入「今天」。","forecast.today":"今天","forecast.tomorrow":"明天","forecast.d23":"2-3 天","forecast.d47":"4-7 天","forecast.d7":"+7 天","history.title":"历史记录","history.note":"每日复习评分次数（最近 14 天）— 受课程筛选影响。","history.tooltip":"{date}：{n} 次复习","activity.title":"最近活动","activity.empty":"暂无活动 — 去完成课程中的练习吧！","save.title":"备份","save.note":"请定期导出你的进度文件（文件很小）：这是你跨设备备份的方式。","save.export":"导出我的进度（.json）","save.import":"导入…","save.reset":"重置","save.resetConfirm":"清除所有复习历史（以及私人课程）？","save.exported":"进度已导出。","save.imported":"进度已导入。","save.badFile":"文件无法读取。","save.resetDone":"进度已重置。","sync.summary":"多设备同步 — Google 账户","sync.desc":"使用 Google 登录：你的进度会与账户绑定，并在所有设备上同步（需要配置 Cloudflare Worker，见 <code>cloudflare/README.md<\/code>）。","sync.connected":"已登录：","sync.disconnect":"退出登录","sync.noteUnconfigured":"尚未配置同步 — 请在 config.js 中填写 workerUrl 和 googleClientId（见 cloudflare/README.md）。你的进度仅保存在当前设备。","sync.lastSync":"上次同步：{date}","sync.none":"尚未成功同步。","sync.gsiUnavailable":"Google 登录不可用（脚本被拦截？）。","sync.expired":"会话已过期 — 请重新登录。","sync.disconnected":"已退出登录。","footer.text":"进度由 <code>srs.js<\/code> 保存在本地（localStorage）— 所有课程页面共用的组件。","priv.title":"我的私人课程","priv.desc":"你的私人课程（辅导、视频课等）：为其命名并添加链接（视频、共享文档、录音），再添加课堂上出现的单词 — 它们会加入复习，拥有独立筛选，并与账户同步。","priv.new":"+ 新建私人课程","priv.nameLabel":"课程名称 *","priv.namePh":"例如：与 Marie 的课 — 虚拟式","priv.urlLabel":"链接（视频、文档、录音等）","priv.dateLabel":"日期","priv.notesLabel":"笔记","priv.notesPh":"课堂主题、作业……","priv.save":"保存","priv.saveEdit":"保存修改","priv.create":"创建课程","priv.cancel":"取消","priv.nameRequired":"名称为必填项。","priv.badUrl":"链接无效（需以 http:// 或 https:// 开头）。","priv.openLink":"打开链接 ↗","priv.review":"复习（{n}）","priv.addCards":"+ 添加卡片","priv.edit":"编辑","priv.delete":"删除","priv.deleteConfirm":"删除课程「{name}」及其 {n} 张卡片？","priv.cards":"{n} 张卡片","priv.due":"{n} 张待复习","priv.addPh":"每行一张卡片：法语 = 释义（= 例句，可选）\n例如：donner un coup de main = to lend a hand = Tu peux me donner un coup de main ?","priv.addBtn":"加入我的复习","priv.close":"关闭","priv.needLine":"请至少写一行「法语 = 释义」。","priv.viewCards":"查看卡片（{n}）","priv.removeCardTitle":"移除此卡片","arcade.kicker":"复习街机厅","arcade.poolCatalog":"完整词库（{n} 张卡片）","arcade.poolSaved":"你的待复习卡片（{n} 张）","arcade.poolFiltered":"「{title}」的卡片（{n}）","arcade.noRecord":"还没有记录 — 来挑战吧！","arcade.records":"记录：{list}","arcade.tab.quiz":"闪电问答","arcade.tab.match":"配对","arcade.tab.chrono":"限时冲刺","arcade.quiz.intro":"五道快速问答，双向翻译单词和表达 — 每题四个选项。","arcade.quiz.rule":"5 道题 · 答对 1 题得 1 分 · 即时反馈","arcade.quiz.start":"开始问答","arcade.match.intro":"将每个法语单词或表达与释义配对。越快越准越好！","arcade.match.rule":"5 组配对（根据卡片数量可能更少）· 计时进行 · 记录错误","arcade.match.start":"开始配对","arcade.chrono.intro":"45 秒内尽可能多地完成翻译。答对进入下一题；答错会浪费时间。","arcade.chrono.rule":"45 秒 · 答对 1 题得 1 分 · 错误会拖慢节奏","arcade.chrono.start":"开始冲刺","arcade.quiz.question":"第 {i} / {n} 题","arcade.quiz.score":"答对 {n} 题","arcade.quiz.promptFr":"« {q} » 的英文意思是？","arcade.quiz.promptEn":"« {q} » 用法语怎么说？","arcade.quiz.correct":"回答正确！","arcade.quiz.wrong":"正确答案是：「{answer}」。","arcade.quiz.listen":"听发音","arcade.quiz.next":"下一题 →","arcade.quiz.seeScore":"查看得分","arcade.match.pairs":"{found} / {total} 组","arcade.match.noError":"零失误","arcade.match.errors":"{n} 次错误","arcade.match.leftHead":"单词与表达","arcade.match.rightHead":"释义","arcade.match.wrong":"配对错误 — 再试一次！","arcade.chrono.label":"限时冲刺","arcade.chrono.score":"{n} 分","arcade.chrono.continue":"继续 →","arcade.chrono.wrong":"答错了！正确答案是：「{answer}」。","arcade.done.record":"★ 新纪录","arcade.done.quizPerfect":"全部正确！🏆","arcade.done.quizGood":"表现不错！","arcade.done.quizRetry":"再来一次！","arcade.done.quizPerfectDesc":"所有翻译都正确。","arcade.done.quizDesc":"再玩一次，争取更好成绩！","arcade.done.matchTitle":"全部配对成功！🧩","arcade.done.matchErrorsNone":"零失误","arcade.done.matchBest":"{errs} · 最佳时间！","arcade.done.matchRecord":"{errs} · 记录：{record}","arcade.done.chronoTitle":"时间到！⏱","arcade.done.chronoBest":"{errs} · 最高分！","arcade.done.chronoRecord":"{errs} · 记录：{record} 分","arcade.done.replay":"再玩一次","arcade.done.change":"切换游戏","review.removeTitle":"从复习中移除此卡片（可在课程中重新添加）","arcade.sec":"{n} 秒","arcade.chrono.pts":"{n} 分","review.flipTitle":"点击显示答案","arcade.tabsAria":"游戏厅游戏","arcade.title":"游戏厅","nav.aria":"我的进度页面导航"}}</script>
 <script src="config.js"></script>
 <script src="srs.js"></script>
+<script src="i18n.js"></script>
 <script>
 (function () {
   var DECK = JSON.parse(document.getElementById('deck').textContent);
-  var GRADES = ['Encore', 'Difficile', 'Bien', 'Facile'];
+  var UI_I18N = {};
+  try { UI_I18N = JSON.parse(document.getElementById('i18n-data').textContent) || {}; } catch (e) {}
+  function T(key, vars) { return (typeof I18N !== 'undefined' && I18N) ? I18N.t(key, vars) : key; }
+  function lang() { return (typeof I18N !== 'undefined' && I18N) ? I18N.getLang() : 'fr'; }
+  function langLocale() { var l = lang(); return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR'); }
+  var GRADE_KEYS = ['grade.0', 'grade.1', 'grade.2', 'grade.3'];
   var DAY = 86400000;
   var AUTOPLAY_KEY = 'fr-review-autoplay';
   var lessonFilter = '';
@@ -610,7 +632,7 @@
     }
     if (err === 'auth') {
       SRS.clearSession();
-      document.getElementById('sync-msg').textContent = 'Session expirée — reconnectez-vous.';
+      document.getElementById('sync-msg').textContent = T('sync.expired');
     }
     renderAccount();
   }
@@ -638,12 +660,12 @@
     var st = SRS.streak(doc);
     var el = document.getElementById('stats');
     el.innerHTML = '';
-    [['À réviser', s.due], ['Nouveaux', s.fresh], ['En cours', s.learning],
-     ['Acquis', s.known], ['Révisions', s.reviews], ['Série (jours)', st]]
+    [['stat.due', s.due], ['stat.new', s.fresh], ['stat.learning', s.learning],
+     ['stat.known', s.known], ['stat.reviews', s.reviews], ['stat.streak', st]]
       .forEach(function (p) {
         var d = document.createElement('div');
         d.className = 'stat';
-        d.innerHTML = '<div class="n">' + p[1] + '</div><div class="l">' + p[0] + '</div>';
+        d.innerHTML = '<div class="n">' + p[1] + '</div><div class="l">' + T(p[0]) + '</div>';
         el.appendChild(d);
       });
   }
@@ -652,7 +674,7 @@
     for (var i = 0; i < DECK.lessons.length; i++) if (DECK.lessons[i].f === f) return DECK.lessons[i].t;
     if (SRS.isPrivLesson(f)) {
       var L = (doc.priv || {})[f.slice(SRS.privLessonId('').length)];
-      return L && !L.deleted ? L.name : 'Leçon privée';
+      return L && !L.deleted ? L.name : T('filter.privateTitle');
     }
     return String(f || '').replace('lecon-', '').replace('.html', '');
   }
@@ -664,12 +686,12 @@
     if (SRS.isPrivLesson(lessonFilter) && !privs.some(function (L) { return SRS.privLessonId(L.id) === lessonFilter; })) {
       lessonFilter = '';
     }
-    var opts = [{ f: '', t: 'Toutes les leçons' }].concat(DECK.lessons.map(function (L) { return { f: L.f, t: L.t }; }))
+    var opts = [{ f: '', t: T('filter.all') }].concat(DECK.lessons.map(function (L) { return { f: L.f, t: L.t }; }))
       .concat(privs.map(function (L) { return { f: SRS.privLessonId(L.id), t: L.name, p: true }; }));
     opts.forEach(function (o) {
       var b = document.createElement('button');
       b.className = 'chip' + (o.p ? ' priv' : '') + (lessonFilter === o.f ? ' on' : '');
-      if (o.p) b.title = 'Leçon privée';
+      if (o.p) b.title = T('filter.privateTitle');
       b.textContent = o.t;
       b.addEventListener('click', function () {
         lessonFilter = o.f;
@@ -683,10 +705,10 @@
   function fmtIvl(ms) {
     if (ms < 0) ms = 0;
     var min = Math.round(ms / 60000);
-    if (min < 60) return min + ' min';
+    if (min < 60) return T('ivl.min', { n: min });
     var h = Math.round(ms / 3600000);
-    if (h < 24) return h + ' h';
-    return Math.round(ms / DAY) + ' j';
+    if (h < 24) return T('ivl.h', { n: h });
+    return T('ivl.d', { n: Math.round(ms / DAY) });
   }
 
   function previewIvl(item, g) {
@@ -701,11 +723,11 @@
     var eod = new Date();
     eod.setHours(23, 59, 59, 999);
     var bounds = [
-      ['Auj.', eod.getTime(), 0],
-      ['Demain', eod.getTime() + DAY, 0],
-      ['2-3 j', eod.getTime() + 3 * DAY, 0],
-      ['4-7 j', eod.getTime() + 7 * DAY, 0],
-      ['+7 j', Infinity, 0]
+      [T('forecast.today'), eod.getTime(), 0],
+      [T('forecast.tomorrow'), eod.getTime() + DAY, 0],
+      [T('forecast.d23'), eod.getTime() + 3 * DAY, 0],
+      [T('forecast.d47'), eod.getTime() + 7 * DAY, 0],
+      [T('forecast.d7'), Infinity, 0]
     ];
     Object.keys(doc.items).forEach(function (k) {
       var it = doc.items[k];
@@ -741,7 +763,7 @@
     for (var i = DAYS - 1; i >= 0; i--) {
       var d = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - i);
       idx[dateKey(d)] = buckets.length;
-      buckets.push({ d: d, label: i === 0 ? 'Auj.' : String(d.getDate()), count: 0 });
+      buckets.push({ d: d, label: i === 0 ? T('forecast.today') : String(d.getDate()), count: 0 });
     }
     var since = buckets[0].d.getTime();
     doc.activity.forEach(function (e) {
@@ -756,8 +778,10 @@
     buckets.forEach(function (b, i) {
       var w = document.createElement('div');
       w.className = 'fbar' + (i === buckets.length - 1 ? ' today' : '');
-      w.title = b.d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
-        + ' : ' + b.count + ' révision(s)';
+      w.title = T('history.tooltip', {
+        date: b.d.toLocaleDateString(langLocale(), { weekday: 'long', day: 'numeric', month: 'long' }),
+        n: b.count
+      });
       var pct = b.count ? Math.max(5, Math.round(100 * b.count / max)) : 0;
       w.innerHTML = '<div class="fbar-n">' + b.count + '</div>'
         + '<div class="fbar-track"><i style="height:' + pct + '%"></i></div>'
@@ -795,10 +819,9 @@
     if (!queue.length) {
       var deckSize = Object.keys(doc.items).length;
       if (deckSize === 0) {
-        body.innerHTML = '<div class="empty">Votre paquet est vide.<br>'
-          + 'Ouvrez une leçon et ajoutez des mots : bouton <b>« + Ajouter ces N ... »</b> au-dessus d’un tableau,'
-          + ' ou cliquez simplement le haut-parleur d’un mot écouté.'
-          + '<br><br><button class="btn" id="add-all">Ou ajouter tout le catalogue (' + DECK.items.length + ' cartes)</button></div>';
+        body.innerHTML = '<div class="empty">' + T('review.emptyTitle') + '<br>'
+          + T('review.emptyHelp')
+          + '<br><br><button class="btn" id="add-all">' + T('review.addAll', { n: DECK.items.length }) + '</button></div>';
         var ab = document.getElementById('add-all');
         if (ab) {
           ab.addEventListener('click', function () {
@@ -809,7 +832,7 @@
           });
         }
       } else {
-        body.innerHTML = '<div class="empty">Rien à réviser pour le moment — revenez plus tard !</div>';
+        body.innerHTML = '<div class="empty">' + T('review.nothingDue') + '</div>';
       }
       count.textContent = '';
       bar.style.width = '100%';
@@ -818,7 +841,7 @@
     }
     while (pos < queue.length && !doc.items[queue[pos]]) pos++;
     if (pos >= queue.length) {
-      body.innerHTML = '<div class="empty">Session terminée : ' + done + ' carte(s) révisée(s). Bravo !</div>';
+      body.innerHTML = '<div class="empty">' + T('review.sessionDone', { n: done }) + '</div>';
       count.textContent = done + ' / ' + queue.length;
       bar.style.width = '100%';
       next.textContent = '';
@@ -832,19 +855,21 @@
     body.innerHTML = '';
     var tag = document.createElement('div');
     tag.className = 'tag';
-    tag.textContent = [lessonTitle(m.lesson), m.type, m.level ? String(m.level).toUpperCase() : '']
+    var typeLbl = T('type.' + m.type);
+    if (typeLbl === 'type.' + m.type) typeLbl = m.type;
+    tag.textContent = [lessonTitle(m.lesson), typeLbl, m.level ? String(m.level).toUpperCase() : '']
       .filter(Boolean).join(' · ');
     body.appendChild(tag);
     var front = document.createElement('div');
     front.className = 'front' + (m.type === 'grammaire' ? ' gram' : '');
     front.textContent = m.gloss || m.term;
-    front.title = 'Cliquer pour afficher la réponse';
+    front.title = T('review.flipTitle');
     front.addEventListener('click', function () { flip(); });
     body.appendChild(front);
     var hint = document.createElement('div');
     hint.className = 'hint';
-    hint.textContent = m.type === 'grammaire' ? 'Rappelez-vous la règle et les exemples'
-      : (m.type === 'expression' ? 'Retrouvez l’expression en français' : 'Dites ce mot en français');
+    hint.textContent = m.type === 'grammaire' ? T('review.hintGrammar')
+      : (m.type === 'expression' ? T('review.hintExpr') : T('review.hintWord'));
     body.appendChild(hint);
     var back = document.createElement('div');
     back.className = 'back' + (m.type === 'grammaire' ? ' gram' : '');
@@ -861,7 +886,7 @@
     if (m.audio) {
       var pb = document.createElement('button');
       pb.className = 'play';
-      pb.textContent = 'Écouter';
+      pb.textContent = T('review.listen');
       pb.addEventListener('click', function () { playAudio(m.audio); });
       back.appendChild(pb);
     }
@@ -870,24 +895,24 @@
     reveal.className = 'reveal';
     var rv = document.createElement('button');
     rv.className = 'btn';
-    rv.textContent = 'Afficher la réponse (espace)';
+    rv.textContent = T('review.showAnswer');
     rv.addEventListener('click', function () { flip(); });
     reveal.appendChild(rv);
     body.appendChild(reveal);
     var grade = document.createElement('div');
     grade.className = 'grade';
-    GRADES.forEach(function (g, i) {
+    GRADE_KEYS.forEach(function (gk, i) {
       var b = document.createElement('button');
       b.className = 'g' + i;
-      b.title = 'Touche ' + (i + 1);
-      b.innerHTML = '<b>' + g + '</b><span class="ivl">' + previewIvl(item, i) + '</span>';
+      b.title = T('grade.keyHint', { n: i + 1 });
+      b.innerHTML = '<b>' + T(gk) + '</b><span class="ivl">' + previewIvl(item, i) + '</span>';
       b.addEventListener('click', function () { doGrade(i); });
       grade.appendChild(b);
     });
     body.appendChild(grade);
     var keys = document.createElement('div');
     keys.className = 'keys';
-    keys.textContent = 'raccourcis : espace = afficher · 1-4 = noter · R = écouter';
+    keys.textContent = T('review.keys');
     body.appendChild(keys);
     var rmRow = document.createElement('div');
     rmRow.className = 'remove-row';
@@ -895,10 +920,10 @@
     var rmBtn = document.createElement('button');
     rmBtn.type = 'button';
     rmBtn.className = 'btn danger';
-    rmBtn.textContent = 'Retirer du paquet';
-    rmBtn.title = 'Retirer cette carte de vos révisions (ré-ajoutable depuis la leçon)';
+    rmBtn.textContent = T('review.remove');
+    rmBtn.title = T('review.removeTitle');
     rmBtn.addEventListener('click', function () {
-      if (!window.confirm('Retirer « ' + m.term + ' » du paquet ? (ré-ajoutable depuis la leçon)')) return;
+      if (!window.confirm(T('review.removeConfirm', { term: m.term }))) return;
       SRS.removeItem(doc, queue[pos]);
       SRS.save(doc);
       pos++;
@@ -948,15 +973,15 @@
     tb.innerHTML = '';
     var acts = doc.activity.slice(-400).reverse().filter(function (e) { return e.k === 'exo'; }).slice(0, 15);
     if (!acts.length) {
-      tb.innerHTML = '<tr><td class="note">Aucune activité pour le moment — faites un exercice dans une leçon !</td></tr>';
+      tb.innerHTML = '<tr><td class="note">' + T('activity.empty') + '</td></tr>';
       return;
     }
     acts.forEach(function (e) {
       var tr = document.createElement('tr');
       var d = new Date(e.t);
       var cls = e.score === e.total ? 'score-ok' : 'score-ko';
-      tr.innerHTML = '<td>' + d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
-        + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '</td>'
+      tr.innerHTML = '<td>' + d.toLocaleDateString(langLocale(), { day: '2-digit', month: 'short' })
+        + ' ' + d.toLocaleTimeString(langLocale(), { hour: '2-digit', minute: '2-digit' }) + '</td>'
         + '<td>' + (e.lesson || '').replace('lecon-', '').replace('.html', '') + '</td>'
         + '<td>' + (e.id || '') + '</td>'
         + '<td class="' + cls + '">' + e.score + '/' + e.total + '</td>';
@@ -972,7 +997,7 @@
     var inn = document.getElementById('sync-in');
     var configured = !!(c.url && c.clientId);
     if (!configured) {
-      note.textContent = 'Synchronisation non configurée — renseignez workerUrl et googleClientId dans config.js (voir cloudflare/README.md). Vos progrès restent sur cet appareil.';
+      note.textContent = T('sync.noteUnconfigured');
       note.style.display = '';
       out.style.display = 'none';
       inn.style.display = 'none';
@@ -988,8 +1013,8 @@
       av.onerror = function () { av.style.display = 'none'; };
       var t = SRS.lastSync();
       document.getElementById('sync-last').textContent = t
-        ? 'Dernière synchro : ' + new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-        : 'Aucune synchro réussie pour le moment.';
+        ? T('sync.lastSync', { date: new Date(t).toLocaleString(langLocale(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) })
+        : T('sync.none');
       out.style.display = 'none';
       inn.style.display = '';
     } else {
@@ -1008,7 +1033,7 @@
     s.onload = cb;
     s.onerror = function () {
       var n = document.getElementById('sync-note');
-      n.textContent = 'Connexion Google indisponible (script bloqué ?).';
+      n.textContent = T('sync.gsiUnavailable');
       n.style.display = '';
     };
     document.head.appendChild(s);
@@ -1045,7 +1070,7 @@
     if (!iso) return '';
     var p = iso.split('-');
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString(langLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
   function el(tag, cls, text) {
@@ -1082,7 +1107,7 @@
       var head = el('div', 'ph');
       head.appendChild(el('span', 'pname', L.name));
       if (L.url) {
-        var a = el('a', 'plink', 'Ouvrir le lien ↗');
+        var a = el('a', 'plink', T('priv.openLink'));
         a.href = L.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
@@ -1090,12 +1115,12 @@
         head.appendChild(a);
       }
       box.appendChild(head);
-      box.appendChild(el('div', 'pmeta', [fmtDate(L.date), keys.length + ' carte(s)', due + ' à réviser']
+      box.appendChild(el('div', 'pmeta', [fmtDate(L.date), T('priv.cards', { n: keys.length }), T('priv.due', { n: due })]
         .filter(Boolean).join(' · ')));
       if (L.notes) box.appendChild(el('div', 'pnotes', L.notes));
 
       var acts = el('div', 'pactions');
-      var rv = smallBtn('Réviser (' + due + ')', '', function () {
+      var rv = smallBtn(T('priv.review', { n: due }), '', function () {
         lessonFilter = lid;
         buildQueue();
         renderAll();
@@ -1105,15 +1130,15 @@
       rv.className += ' p-review';
       rv.disabled = !due;
       acts.appendChild(rv);
-      acts.appendChild(smallBtn('+ Ajouter des cartes', 'ghost p-add', function () {
+      acts.appendChild(smallBtn(T('priv.addCards'), 'ghost p-add', function () {
         privOpen[L.id] = !privOpen[L.id];
         renderPriv();
         var ta = document.querySelector('.plesson[data-id="' + L.id + '"] textarea');
         if (ta) ta.focus();
       }));
-      acts.appendChild(smallBtn('Modifier', 'ghost p-edit', function () { openForm(L); }));
-      acts.appendChild(smallBtn('Supprimer', 'danger p-del', function () {
-        if (!window.confirm('Supprimer la leçon « ' + L.name + ' » et ses ' + keys.length + ' carte(s) ?')) return;
+      acts.appendChild(smallBtn(T('priv.edit'), 'ghost p-edit', function () { openForm(L); }));
+      acts.appendChild(smallBtn(T('priv.delete'), 'danger p-del', function () {
+        if (!window.confirm(T('priv.deleteConfirm', { name: L.name, n: keys.length }))) return;
         SRS.deletePrivateLesson(doc, L.id);
         if (lessonFilter === lid) lessonFilter = '';
         SRS.save(doc);
@@ -1126,30 +1151,29 @@
       add.hidden = !privOpen[L.id];
       var ta = document.createElement('textarea');
       ta.rows = 4;
-      ta.placeholder = 'Une carte par ligne :  français = traduction  (= exemple, facultatif)'
-        + String.fromCharCode(10) + 'ex. donner un coup de main = to lend a hand = Tu peux me donner un coup de main ?';
+      ta.placeholder = T('priv.addPh');
       ta.value = privDrafts[L.id] || '';
       ta.addEventListener('input', function () { privDrafts[L.id] = ta.value; });
       add.appendChild(ta);
       var row = el('div', 'pactions');
       var msg = el('span', 'note');
-      row.appendChild(smallBtn('Ajouter à mes révisions', 'p-add-ok', function () {
+      row.appendChild(smallBtn(T('priv.addBtn'), 'p-add-ok', function () {
         var cards = SRS.parseCardLines(ta.value);
-        if (!cards.length) { msg.textContent = 'Écrivez au moins une ligne « français = traduction ».'; return; }
+        if (!cards.length) { msg.textContent = T('priv.needLine'); return; }
         var n = SRS.addPrivateCards(doc, L.id, cards);
         SRS.save(doc);
         privDrafts[L.id] = '';
         privOpen[L.id] = false;
         cardsAdded(n);
       }));
-      row.appendChild(smallBtn('Fermer', 'ghost', function () { privOpen[L.id] = false; renderPriv(); }));
+      row.appendChild(smallBtn(T('priv.close'), 'ghost', function () { privOpen[L.id] = false; renderPriv(); }));
       row.appendChild(msg);
       add.appendChild(row);
       box.appendChild(add);
 
       if (keys.length) {
         var det = el('details', 'pcards');
-        det.appendChild(el('summary', '', 'Voir les cartes (' + keys.length + ')'));
+        det.appendChild(el('summary', '', T('priv.viewCards', { n: keys.length })));
         var ul = el('ul');
         keys.sort(function (x, y) { return String(doc.items[x].meta.term).localeCompare(String(doc.items[y].meta.term), 'fr'); })
           .forEach(function (k) {
@@ -1158,7 +1182,7 @@
             li.appendChild(el('span', '', m.term + (m.gloss ? ' — ' + m.gloss : '')));
             var x = el('button', '', '×');
             x.type = 'button';
-            x.title = 'Retirer cette carte';
+            x.title = T('priv.removeCardTitle');
             x.addEventListener('click', function () {
               SRS.removeItem(doc, k);
               SRS.save(doc);
@@ -1186,7 +1210,7 @@
     document.getElementById('pf-date').value = L.date || (L.id ? '' : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10));
     document.getElementById('pf-notes').value = L.notes || '';
     document.getElementById('pf-msg').textContent = '';
-    document.getElementById('pf-save').textContent = L.id ? 'Enregistrer les modifications' : 'Créer la leçon';
+    document.getElementById('pf-save').textContent = L.id ? T('priv.saveEdit') : T('priv.create');
     pform.hidden = false;
     document.getElementById('priv-new').hidden = true;
     document.getElementById('pf-name').focus();
@@ -1207,8 +1231,8 @@
       date: document.getElementById('pf-date').value,
       notes: document.getElementById('pf-notes').value
     };
-    if (!data.name.trim()) { document.getElementById('pf-msg').textContent = 'Le nom est obligatoire.'; return; }
-    if (rawUrl && !SRS.safeUrl(rawUrl)) { document.getElementById('pf-msg').textContent = 'Lien invalide (http:// ou https://).'; return; }
+    if (!data.name.trim()) { document.getElementById('pf-msg').textContent = T('priv.nameRequired'); return; }
+    if (rawUrl && !SRS.safeUrl(rawUrl)) { document.getElementById('pf-msg').textContent = T('priv.badUrl'); return; }
     var L = SRS.savePrivateLesson(doc, data);
     SRS.save(doc);
     closeForm();
@@ -1237,9 +1261,11 @@
       var d = document.createElement('div'); d.className = 'quest' + (it.done ? ' done' : '');
       var c = document.createElement('span'); c.className = 'q-check'; c.textContent = it.done ? '✓' : '';
       var b = document.createElement('div'); b.className = 'q-body';
-      var lab = document.createElement('div'); lab.className = 'q-label'; lab.textContent = it.label;
+      var lab = document.createElement('div'); lab.className = 'q-label';
+      var ql = T('quest.' + it.id);
+      lab.textContent = ql === 'quest.' + it.id ? it.label : ql;
       var meta = document.createElement('div'); meta.className = 'q-meta';
-      meta.textContent = it.done ? 'Terminée' : it.value + '/' + it.goal;
+      meta.textContent = it.done ? T('quest.done') : it.value + '/' + it.goal;
       b.appendChild(lab); b.appendChild(meta);
       if (!it.done && it.goal > 0) {
         var bar = document.createElement('div'); bar.className = 'q-bar';
@@ -1249,13 +1275,13 @@
       d.appendChild(c); d.appendChild(b); wrap.appendChild(d);
     });
     var streak = document.getElementById('quest-streak');
-    if (streak) streak.textContent = q.allDone ? 'Quêtes terminées !' :
-      (q.doneCount + '/3 aujourd’hui' + (q.streak ? ' · série ' + q.streak + ' j' : ''));
+    if (streak) streak.textContent = q.allDone ? T('quest.allDone') :
+      (T('quest.today', { done: q.doneCount }) + (q.streak ? T('quest.streakSuffix', { s: q.streak }) : ''));
     var wk = document.getElementById('quests-week');
     if (wk) {
       wk.innerHTML = '';
-      wk.appendChild(document.createTextNode('Cette semaine : '));
-      var b = document.createElement('b'); b.textContent = q.weekDays + '/' + q.weekGoal + ' jours actifs';
+      wk.appendChild(document.createTextNode(T('quest.weekPrefix')));
+      var b = document.createElement('b'); b.textContent = T('quest.activeDays', { n: q.weekDays, goal: q.weekGoal });
       var wb = document.createElement('span'); wb.className = 'quests-week-bar';
       var wf = document.createElement('i');
       wf.style.width = Math.round(100 * Math.min(q.weekDays, q.weekGoal) / q.weekGoal) + '%';
@@ -1288,20 +1314,22 @@
     art.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5c2.8-.8 5.2-.5 8 1.2 2.8-1.7 5.2-2 8-1.2v12.4c-2.8-.8-5.2-.5-8 1.2-2.8-1.7-5.2-2-8-1.2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.4" stroke="currentColor" stroke-width="2"/></svg>';
     var copy = document.createElement('span');
     copy.className = 'resume-copy';
-    var k = document.createElement('span'); k.className = 'r-kicker'; k.textContent = 'Reprendre';
+    var k = document.createElement('span'); k.className = 'r-kicker'; k.textContent = T('resume.kicker');
     var title = document.createElement('span'); title.className = 'r-title';
     title.textContent = last.t || lessonTitle(last.f);
     var sub = document.createElement('span'); sub.className = 'r-sub';
-    sub.textContent = last.sl ? 'Section : ' + last.sl : 'Dernière leçon consultée';
+    sub.textContent = last.sl ? T('resume.section', { name: last.sl }) : T('resume.lastLesson');
     var prog = document.createElement('span'); prog.className = 'r-prog';
     var ptxt = document.createElement('span');
-    ptxt.textContent = lp.total ? lp.done + '/' + lp.total + ' exercice' + (lp.total > 1 ? 's' : '') +
-      (lp.status === 'done' ? ' · terminée' : '') : 'Progression enregistrée';
+    ptxt.textContent = lp.total
+      ? T('resume.progress', { done: lp.done, total: lp.total, s: lp.total > 1 ? 's' : '' }) +
+        (lp.status === 'done' ? T('resume.finished') : '')
+      : T('resume.saved');
     var bar = document.createElement('span'); bar.className = 'r-bar';
     var fill = document.createElement('i'); fill.style.width = pct + '%';
     bar.appendChild(fill); prog.appendChild(ptxt); prog.appendChild(bar);
     copy.appendChild(k); copy.appendChild(title); copy.appendChild(sub); copy.appendChild(prog);
-    var go = document.createElement('strong'); go.className = 'r-cta'; go.textContent = 'Continuer →';
+    var go = document.createElement('strong'); go.className = 'r-cta'; go.textContent = T('resume.cta');
     a.appendChild(art); a.appendChild(copy); a.appendChild(go);
     box.appendChild(a);
     box.hidden = false;
@@ -1319,9 +1347,11 @@
       a.className = 'ls-item' + (lp.status === 'new' ? '' : ' ' + lp.status);
       var b = document.createElement('b'); b.textContent = L.t || L.f;
       var st = document.createElement('span'); st.className = 'ls-state';
-      st.textContent = lp.status === 'done' ? 'Terminée' : (lp.status === 'doing' ? 'En cours' : 'Pas commencée');
+      st.textContent = lp.status === 'done' ? T('lessonStatus.done')
+        : (lp.status === 'doing' ? T('lessonStatus.doing') : T('lessonStatus.new'));
       var meta = document.createElement('span'); meta.className = 'ls-meta';
-      meta.textContent = lp.done + '/' + lp.total + ' exercices · ' + lp.cards + ' carte' + (lp.cards > 1 ? 's' : '');
+      var cardS = lp.cards > 1 || (lang() === 'en' && lp.cards === 0) ? 's' : '';
+      meta.textContent = T('lessonStatus.meta', { done: lp.done, total: lp.total, cards: lp.cards, s: cardS });
       var bar = document.createElement('span'); bar.className = 'ls-bar';
       var fill = document.createElement('i');
       fill.style.width = (lp.total ? Math.round(100 * Math.min(lp.done, lp.total) / lp.total) : 0) + '%';
@@ -1391,14 +1421,20 @@
     if (catPool.length >= 4) return { items: catPool, source: lessonFilter ? 'filter-catalog' : 'catalog' };
     return { items: arcadeCatalog, source: 'catalog' };
   }
-  function arcadeFmtSec(ms) { return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',') + ' s'; }
+  function arcadeFmtSec(ms) {
+    var sec = (Math.max(0, ms) / 1000).toFixed(1);
+    var l = lang();
+    if (l === 'zh') return sec + ' 秒';
+    if (l === 'en') return sec + ' s';
+    return sec.replace('.', ',') + ' s';
+  }
   function arcadeBestLine() {
     var b = arcadeStore.best || {};
     var bits = [];
     if (b.quiz && typeof b.quiz.score === 'number') bits.push('⚡ ' + b.quiz.score + '/' + b.quiz.total);
     if (typeof b.match === 'number') bits.push('🧩 ' + arcadeFmtSec(b.match));
-    if (typeof b.chrono === 'number') bits.push('⏱ ' + b.chrono + ' pts');
-    return bits.length ? 'Records : ' + bits.join(' · ') : 'Pas encore de record — à toi de jouer !';
+    if (typeof b.chrono === 'number') bits.push('⏱ ' + T('arcade.chrono.pts', { n: b.chrono }));
+    return bits.length ? T('arcade.records', { list: bits.join(' · ') }) : T('arcade.noRecord');
   }
   function arcadeRecordBest(game, value) {
     var b = arcadeStore.best || (arcadeStore.best = {});
@@ -1455,7 +1491,7 @@
       var left = Math.max(0, st.endsAt - Date.now());
       st.remaining = left;
       var ct = document.getElementById('arcade-time');
-      if (ct) ct.textContent = '⏱ ' + Math.ceil(left / 1000) + ' s';
+      if (ct) ct.textContent = '⏱ ' + T('arcade.sec', { n: Math.ceil(left / 1000) });
       var bar = document.getElementById('arcade-bar');
       if (bar) bar.style.width = Math.round(100 * left / st.duration) + '%';
       var meter = document.getElementById('arcade-meter');
@@ -1598,15 +1634,9 @@
   function arcadePromptEl(q) {
     var p = el('div', 'arcade-prompt');
     p.setAttribute('data-dir', q.dir);
-    if (q.dir === 'fr') {
-      p.appendChild(document.createTextNode('Que signifie '));
-      p.appendChild(el('span', 'arcade-em', '« ' + q.item.term + ' »'));
-      p.appendChild(document.createTextNode(' ?'));
-    } else {
-      p.appendChild(document.createTextNode('Comment dit-on '));
-      p.appendChild(el('span', 'arcade-em', '« ' + q.item.gloss + ' »'));
-      p.appendChild(document.createTextNode(' en français ?'));
-    }
+    p.textContent = q.dir === 'fr'
+      ? T('arcade.quiz.promptFr', { q: q.item.term })
+      : T('arcade.quiz.promptEn', { q: q.item.gloss });
     return p;
   }
   function arcadeOptionsEl(q, answered, onPick) {
@@ -1629,17 +1659,18 @@
   function renderArcadeIntro(game) {
     var box = el('div', 'arcade-intro');
     if (game === 'quiz') {
-      box.appendChild(el('p', null, 'Cinq questions éclair pour traduire les mots et expressions — dans les deux sens, avec quatre propositions.'));
-      box.appendChild(el('p', 'arcade-rule', '5 questions · 1 point par bonne réponse · feedback immédiat'));
+      box.appendChild(el('p', null, T('arcade.quiz.intro')));
+      box.appendChild(el('p', 'arcade-rule', T('arcade.quiz.rule')));
     } else if (game === 'match') {
-      box.appendChild(el('p', null, 'Associe chaque mot ou expression française à sa traduction. Le plus vite possible, sans te tromper !'));
-      box.appendChild(el('p', 'arcade-rule', '5 paires (ou moins selon tes cartes) · le chrono tourne · les erreurs sont comptées'));
+      box.appendChild(el('p', null, T('arcade.match.intro')));
+      box.appendChild(el('p', 'arcade-rule', T('arcade.match.rule')));
     } else {
-      box.appendChild(el('p', null, 'Un maximum de traductions en 45 secondes. Bonne réponse = question suivante ; erreur = tu perds du temps.'));
-      box.appendChild(el('p', 'arcade-rule', '45 secondes · 1 point par bonne réponse · les erreurs ralentissent le rythme'));
+      box.appendChild(el('p', null, T('arcade.chrono.intro')));
+      box.appendChild(el('p', 'arcade-rule', T('arcade.chrono.rule')));
     }
     var actions = el('div', 'arcade-actions');
-    var start = el('button', 'btn arcade-btn', game === 'quiz' ? 'Lancer le quiz' : (game === 'match' ? 'Lancer l’association' : 'Lancer la course'));
+    var start = el('button', 'btn arcade-btn',
+      game === 'quiz' ? T('arcade.quiz.start') : (game === 'match' ? T('arcade.match.start') : T('arcade.chrono.start')));
     start.type = 'button';
     start.id = 'arcade-start';
     start.addEventListener('click', function () {
@@ -1653,28 +1684,30 @@
   }
   function renderArcadeDone(st) {
     var box = el('div', 'arcade-done');
-    if (st.isNew) box.appendChild(el('span', 'arcade-record', '★ Nouveau record'));
+    if (st.isNew) box.appendChild(el('span', 'arcade-record', T('arcade.done.record')));
     var title, score, desc;
     if (st.game === 'quiz') {
-      title = st.score === st.qs.length ? 'Sans faute ! 🏆' : (st.score >= 3 ? 'Bien joué !' : 'À retenter !');
+      title = st.score === st.qs.length ? T('arcade.done.quizPerfect') : (st.score >= 3 ? T('arcade.done.quizGood') : T('arcade.done.quizRetry'));
       score = st.score + ' / ' + st.qs.length;
-      desc = st.score === st.qs.length ? 'Toutes les traductions sont justes.' : 'Rejoue pour faire mieux !';
+      desc = st.score === st.qs.length ? T('arcade.done.quizPerfectDesc') : T('arcade.done.quizDesc');
     } else if (st.game === 'match') {
-      title = 'Tout associé ! 🧩';
+      title = T('arcade.done.matchTitle');
       score = arcadeFmtSec(st.elapsed);
-      var errs = st.errors ? st.errors + ' erreur' + (st.errors > 1 ? 's' : '') : 'Aucune erreur';
-      desc = errs + (st.isNew ? ' · meilleur temps !' : ' · record : ' + arcadeFmtSec(arcadeStore.best.match));
+      var errs = st.errors ? T('arcade.match.errors', { n: st.errors, s: st.errors > 1 ? 's' : '' }) : T('arcade.done.matchErrorsNone');
+      desc = st.isNew ? T('arcade.done.matchBest', { errs: errs })
+        : T('arcade.done.matchRecord', { errs: errs, record: arcadeFmtSec(arcadeStore.best.match) });
     } else {
-      title = 'Temps écoulé ! ⏱';
-      score = st.score + ' pt' + (st.score > 1 ? 's' : '');
-      var mis = st.mistakes ? st.mistakes + ' erreur' + (st.mistakes > 1 ? 's' : '') : 'Aucune erreur';
-      desc = mis + (st.isNew ? ' · meilleur score !' : ' · record : ' + arcadeStore.best.chrono + ' pts');
+      title = T('arcade.done.chronoTitle');
+      score = T('arcade.chrono.score', { n: st.score, s: st.score > 1 ? 's' : '' });
+      var mis = st.mistakes ? T('arcade.match.errors', { n: st.mistakes, s: st.mistakes > 1 ? 's' : '' }) : T('arcade.done.matchErrorsNone');
+      desc = st.isNew ? T('arcade.done.chronoBest', { errs: mis })
+        : T('arcade.done.chronoRecord', { errs: mis, record: arcadeStore.best.chrono });
     }
     box.appendChild(el('div', 'arcade-done-title', title));
     box.appendChild(el('div', 'arcade-done-score', score));
     box.appendChild(el('p', null, desc));
     var actions = el('div', 'arcade-actions');
-    var replay = el('button', 'btn arcade-btn', 'Rejouer');
+    var replay = el('button', 'btn arcade-btn', T('arcade.done.replay'));
     replay.type = 'button';
     replay.addEventListener('click', function () {
       if (st.game === 'quiz') startArcadeQuiz();
@@ -1682,7 +1715,7 @@
       else startArcadeChrono();
     });
     actions.appendChild(replay);
-    var other = el('button', 'btn ghost', 'Changer de jeu');
+    var other = el('button', 'btn ghost', T('arcade.done.change'));
     other.type = 'button';
     other.addEventListener('click', function () {
       arcadeGame = st.game === 'quiz' ? 'match' : (st.game === 'match' ? 'chrono' : 'quiz');
@@ -1698,7 +1731,7 @@
     var q = st.qs[st.idx];
     var wrap = el('div', 'arcade-quiz');
     var status = el('div', 'arcade-status');
-    status.appendChild(el('span', null, 'Question ' + (st.idx + 1) + ' / ' + st.qs.length));
+    status.appendChild(el('span', null, T('arcade.quiz.question', { i: st.idx + 1, n: st.qs.length })));
     var dots = el('span', 'arcade-dots');
     for (var i = 0; i < st.qs.length; i++) {
       var c = 'arcade-dot';
@@ -1708,23 +1741,24 @@
       dots.appendChild(el('span', c));
     }
     status.appendChild(dots);
-    status.appendChild(el('span', 'arcade-score', st.score + ' bonne' + (st.score > 1 ? 's' : '') + ' réponse' + (st.score > 1 ? 's' : '')));
+    status.appendChild(el('span', 'arcade-score', T('arcade.quiz.score', { n: st.score, s: st.score > 1 ? 's' : '' })));
     wrap.appendChild(status);
     wrap.appendChild(arcadePromptEl(q));
     wrap.appendChild(arcadeOptionsEl(q, st.answered, arcadeQuizAnswer));
     if (st.answered !== null) {
       var good = st.answered === q.correct;
       var fb = el('div', 'arcade-fb ' + (good ? 'ok' : 'ko'));
-      fb.appendChild(document.createTextNode(good ? 'Bonne réponse !' : 'La bonne réponse est : « ' + q.answer + ' ».'));
+      fb.appendChild(document.createTextNode(good ? T('arcade.quiz.correct') : T('arcade.quiz.wrong', { answer: q.answer })));
       if (q.item.audio) {
-        var pb = el('button', 'play', 'Écouter');
+        var pb = el('button', 'play', T('arcade.quiz.listen'));
         pb.type = 'button';
         pb.addEventListener('click', function () { playAudio(q.item.audio); });
         fb.appendChild(pb);
       }
       wrap.appendChild(fb);
       var actions = el('div', 'arcade-actions');
-      var next = el('button', 'btn arcade-btn arcade-next', st.idx === st.qs.length - 1 ? 'Voir le score' : 'Question suivante →');
+      var next = el('button', 'btn arcade-btn arcade-next',
+        st.idx === st.qs.length - 1 ? T('arcade.quiz.seeScore') : T('arcade.quiz.next'));
       next.type = 'button';
       next.addEventListener('click', arcadeQuizNext);
       actions.appendChild(next);
@@ -1735,11 +1769,13 @@
   function renderArcadeMatch(stage, st) {
     var wrap = el('div', 'arcade-match');
     var status = el('div', 'arcade-status');
-    status.appendChild(el('span', null, st.found + ' / ' + st.pairs.length + ' paires'));
+    status.appendChild(el('span', null, T('arcade.match.pairs', { found: st.found, total: st.pairs.length })));
     var timeEl = el('span', 'arcade-time', '⏱ ' + arcadeFmtSec(st.elapsed));
     timeEl.id = 'arcade-time';
     status.appendChild(timeEl);
-    status.appendChild(el('span', 'arcade-score', st.errors ? st.errors + ' erreur' + (st.errors > 1 ? 's' : '') : 'Sans faute'));
+    status.appendChild(el('span', 'arcade-score', st.errors
+      ? T('arcade.match.errors', { n: st.errors, s: st.errors > 1 ? 's' : '' })
+      : T('arcade.match.noError')));
     wrap.appendChild(status);
     var board = el('div', 'match-board');
     function addColumn(title, side, list) {
@@ -1758,12 +1794,12 @@
       });
       return col;
     }
-    board.appendChild(addColumn('Mots & expressions', 'left', st.left));
-    board.appendChild(addColumn('Traductions', 'right', st.right));
+    board.appendChild(addColumn(T('arcade.match.leftHead'), 'left', st.left));
+    board.appendChild(addColumn(T('arcade.match.rightHead'), 'right', st.right));
     wrap.appendChild(board);
     if (st.bad) {
       var fb = el('div', 'arcade-fb ko');
-      fb.appendChild(document.createTextNode('Pas la bonne paire — réessaie !'));
+      fb.appendChild(document.createTextNode(T('arcade.match.wrong')));
       wrap.appendChild(fb);
     }
     stage.appendChild(wrap);
@@ -1771,14 +1807,14 @@
   function renderArcadeChrono(stage, st) {
     var wrap = el('div', 'arcade-chrono');
     var status = el('div', 'arcade-status');
-    status.appendChild(el('span', null, 'Course au chrono'));
+    status.appendChild(el('span', null, T('arcade.chrono.label')));
     var left = Math.max(0, st.endsAt - Date.now());
     if (st.phase === 'play') st.remaining = left;
     var shown = st.phase === 'play' ? left : st.remaining;
-    var timeEl = el('span', 'arcade-time', '⏱ ' + Math.ceil(shown / 1000) + ' s');
+    var timeEl = el('span', 'arcade-time', '⏱ ' + T('arcade.sec', { n: Math.ceil(shown / 1000) }));
     timeEl.id = 'arcade-time';
     status.appendChild(timeEl);
-    status.appendChild(el('span', 'arcade-score', st.score + ' pt' + (st.score > 1 ? 's' : '')));
+    status.appendChild(el('span', 'arcade-score', T('arcade.chrono.score', { n: st.score, s: st.score > 1 ? 's' : '' })));
     wrap.appendChild(status);
     var meter = el('div', 'arcade-meter' + (shown <= 10000 ? ' hot' : ''));
     meter.id = 'arcade-meter';
@@ -1791,10 +1827,10 @@
     wrap.appendChild(arcadeOptionsEl(st.q, st.answered, arcadeChronoAnswer));
     if (st.answered !== null) {
       var fb = el('div', 'arcade-fb ko');
-      fb.appendChild(document.createTextNode('Raté ! La bonne réponse est : « ' + st.q.answer + ' ».'));
+      fb.appendChild(document.createTextNode(T('arcade.chrono.wrong', { answer: st.q.answer })));
       wrap.appendChild(fb);
       var actions = el('div', 'arcade-actions');
-      var next = el('button', 'btn arcade-btn arcade-next', 'Continuer →');
+      var next = el('button', 'btn arcade-btn arcade-next', T('arcade.chrono.continue'));
       next.type = 'button';
       next.addEventListener('click', arcadeChronoContinue);
       actions.appendChild(next);
@@ -1805,10 +1841,10 @@
   function renderArcadePoolLabel(pool) {
     var src = pool.source;
     if (src === 'filter-saved' || src === 'filter-catalog') {
-      return 'Cartes de « ' + lessonTitle(lessonFilter) + ' » (' + pool.items.length + ')';
+      return T('arcade.poolFiltered', { title: lessonTitle(lessonFilter), n: pool.items.length });
     }
-    if (src === 'saved') return 'Tes cartes à réviser (' + pool.items.length + ' cartes)';
-    return 'Catalogue complet (' + pool.items.length + ' cartes)';
+    if (src === 'saved') return T('arcade.poolSaved', { n: pool.items.length });
+    return T('arcade.poolCatalog', { n: pool.items.length });
   }
   function renderArcade() {
     var stage = document.getElementById('arcade-stage');
@@ -1869,6 +1905,7 @@
     a.href = URL.createObjectURL(blob);
     a.download = 'progres-francais-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
+    document.getElementById('backup-msg').textContent = T('save.exported');
   });
   document.getElementById('import').addEventListener('change', function (e) {
     var f = e.target.files[0];
@@ -1877,11 +1914,11 @@
     r.onload = function () {
       try {
         doc = SRS.importJSON(r.result, doc);
-        document.getElementById('backup-msg').textContent = 'Progrès importés.';
+        document.getElementById('backup-msg').textContent = T('save.imported');
         buildQueue();
         renderAll();
       } catch (err) {
-        document.getElementById('backup-msg').textContent = ' Fichier illisible.';
+        document.getElementById('backup-msg').textContent = ' ' + T('save.badFile');
       }
     };
     r.readAsText(f);
@@ -1891,13 +1928,13 @@
       if (typeof google !== 'undefined' && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
     } catch (e) {}
     SRS.clearSession();
-    document.getElementById('sync-msg').textContent = 'Déconnecté.';
+    document.getElementById('sync-msg').textContent = T('sync.disconnected');
     renderAccount();
   });
   document.getElementById('reset').addEventListener('click', function () {
-    if (!confirm('Effacer tout votre historique de révision (et vos leçons privées) ?')) return;
+    if (!confirm(T('save.resetConfirm'))) return;
     doc = SRS.reset();
-    document.getElementById('backup-msg').textContent = 'Progrès réinitialisés.';
+    document.getElementById('backup-msg').textContent = T('save.resetDone');
     buildQueue();
     renderAll();
   });
@@ -1942,6 +1979,13 @@
     setActive();
   })();
 
+  var progressLangReady = false;
+  if (typeof I18N !== 'undefined' && I18N) {
+    I18N.init(UI_I18N, function () {
+      if (progressLangReady) { renderAll(); renderAccount(); }
+    });
+  }
+  progressLangReady = true;
   buildQueue();
   renderAll();
   initGoogle();

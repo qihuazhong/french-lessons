@@ -1,0 +1,717 @@
+{
+ "nom-genre-nombre": {
+  "intro": "在法语中，每个名词都是阳性或阴性的，即使是物品也是如此。所以学名词时，总是要连同它的冠词一起学：**un** livre、**une** table。",
+  "regles": [
+   "物品的阴阳性没有逻辑可循：必须连同名词一起记住（le soleil、la lune）。",
+   "对于人，阴性通常加 **-e**：un ami → une amie，un étudiant → une étudiante。",
+   "复数通常加 **-s**：un livre → des livres。这个 -s 不发音：在口语中，是冠词（le / les）来表示复数。",
+   "以 **-eau** 结尾的名词和许多以 **-eu** 结尾的名词变成 **-x**：un gâteau → des gâteaux，un jeu → des jeux。以 **-al** 结尾的名词通常变成 **-aux**：un journal → des journaux。",
+   "以 -s、-x、-z 结尾的名词不变：un bus → des bus，un prix → des prix。"
+  ],
+  "forme": [
+   "阳性 → 阴性：ami → amie · acteur → actrice · boulanger → boulangère",
+   "单数 → 复数：livre → livres · gâteau → gâteaux · journal → journaux · prix → prix"
+  ],
+  "exemples": [
+   {
+    "fr": "J'ai un frère et deux sœurs.",
+    "en": "I have one brother and two sisters.",
+    "zh": "我有一个兄弟和两个姐妹。"
+   },
+   {
+    "fr": "Mon amie est étudiante à Lyon.",
+    "en": "My friend is a student in Lyon.",
+    "zh": "我的女性朋友在里昂读大学。"
+   },
+   {
+    "fr": "On achète des gâteaux pour ce soir ?",
+    "en": "Shall we buy some cakes for tonight?",
+    "zh": "我们今晚买些蛋糕好吗？"
+   },
+   {
+    "fr": "Il lit trois journaux par jour.",
+    "en": "He reads three newspapers a day.",
+    "zh": "他每天读三份报纸。"
+   }
+  ],
+  "pieges": [
+   "~~des journals~~ → des **journaux**（-al → -aux）。",
+   "~~une problème~~ → **un** problème。许多以 -e 结尾的名词是阳性（un système、un musée）：请查词典确认冠词。"
+  ],
+  "astuce": "记每个新词时都带上冠词（un / une），绝不要单独记。"
+ },
+ "nom-articles": {
+  "intro": "冠词放在名词前面。它们表示阴阳性、单复数，以及所指的事物是已知还是未知。",
+  "regles": [
+   "**定冠词**（le、la、l'、les）指已知的、唯一的或泛指一类的事物：le soleil、la voiture de Paul、j'aime le café。",
+   "**不定冠词**（un、une、des）引出一个新的或不明确的事物：j'ai une voiture。",
+   "在以元音或哑音 h 开头的词前，le 和 la 变成 **l'**：l'école、l'hôtel。",
+   "在 aimer、adorer、détester、préférer 之后，用定冠词：j'aime **les** chats（不是 des chats）。",
+   "与 à 和 de 连用时，le 和 les 发生缩合：à + le = **au**，à + les = **aux**，de + le = **du**，de + les = **des**。"
+  ],
+  "forme": [
+   "定冠词：le（阳性）· la（阴性）· l'（+ 元音）· les（复数）",
+   "不定冠词：un（阳性）· une（阴性）· des（复数）",
+   "à + le = au · à + les = aux · de + le = du · de + les = des"
+  ],
+  "exemples": [
+   {
+    "fr": "J'ai un chat. Le chat s'appelle Tigre.",
+    "en": "I have a cat. The cat is called Tigre.",
+    "zh": "我有一只猫。这只猫叫 Tigre。"
+   },
+   {
+    "fr": "J'adore les films italiens.",
+    "en": "I love Italian films.",
+    "zh": "我非常喜欢意大利电影。"
+   },
+   {
+    "fr": "Il y a une boulangerie près de l'école.",
+    "en": "There is a bakery near the school.",
+    "zh": "学校附近有一家面包店。"
+   },
+   {
+    "fr": "Je vais au cinéma avec des amis.",
+    "en": "I'm going to the cinema with some friends.",
+    "zh": "我和几个朋友去电影院。"
+   }
+  ],
+  "pieges": [
+   "~~J'aime des chats~~ → J'aime **les** chats（泛指喜好用定冠词）。",
+   "~~à le marché~~ → **au** marché；~~de le professeur~~ → **du** professeur。"
+  ],
+  "astuce": "首次提到：un / une。之后，当双方都知道在说什么时：le / la。"
+ },
+ "nom-partitifs": {
+  "intro": "部分冠词用于不可计数的数量：某物的一部分（du pain、de l'eau）。它常用于食物和饮料。",
+  "regles": [
+   "不可计数的数量用 **du**（阳性）、**de la**（阴性）、**de l'**（元音前）：je bois du café，je mange de la soupe。",
+   "可计数的事物保留 un / une / des：je mange une pomme、des pommes。",
+   "在否定之后，du、de la、de l'、un、une、des 变成 **de**（或 **d'**）：je ne bois pas **de** café，il n'y a pas **d'**eau。",
+   "注意：在 aimer、adorer、détester 之后，保留 le、la、les：j'aime le café，但 je bois du café。",
+   "例外：与 être 连用时，冠词不变：ce n'est pas du sucre, c'est du sel。"
+  ],
+  "forme": [
+   "du pain · de la confiture · de l'eau · des pâtes",
+   "否定：pas de pain · pas de confiture · pas d'eau · pas de pâtes"
+  ],
+  "exemples": [
+   {
+    "fr": "Le matin, je prends du pain et de la confiture.",
+    "en": "In the morning, I have bread and jam.",
+    "zh": "早上，我吃面包和果酱。"
+   },
+   {
+    "fr": "Tu veux de l'eau ?",
+    "en": "Do you want some water?",
+    "zh": "你想喝水吗？"
+   },
+   {
+    "fr": "Désolé, il n'y a plus de lait.",
+    "en": "Sorry, there's no more milk.",
+    "zh": "抱歉，没有牛奶了。"
+   },
+   {
+    "fr": "Je ne mange pas de viande.",
+    "en": "I don't eat meat.",
+    "zh": "我不吃肉。"
+   }
+  ],
+  "pieges": [
+   "~~Je ne bois pas du café~~ → Je ne bois pas **de** café。",
+   "~~J'aime du chocolat~~ → J'aime **le** chocolat（喜好）；je mange **du** chocolat（数量）。"
+  ],
+  "astuce": "如果在英语里可以说 some，法语通常就用 du / de la。"
+ },
+ "nom-adj-accord": {
+  "intro": "形容词用来描述名词。它要与名词在阴阳性和单复数上保持一致，通常放在名词后面。",
+  "regles": [
+   "阴性加 **-e**：petit → petite。如果形容词本身已经以 -e 结尾，则不变：rouge、jeune。",
+   "复数加 **-s**：petits、petites。这个 -s 不发音。",
+   "一些特殊的阴性形式：-eux → **-euse**（heureux → heureuse），-if → **-ive**（sportif → sportive），-en → **-enne**（italien → italienne）。不规则：blanc → blanche，long → longue。",
+   "大多数形容词（颜色、国籍、形状）放在名词**后面**：une voiture rouge、un film français。",
+   "少数短小而常用的形容词放在**前面**：petit、grand、beau、bon、mauvais、jeune、vieux、nouveau、joli。"
+  ],
+  "forme": [
+   "un petit appartement · une petite maison · des petits appartements · des petites maisons",
+   "beau / nouveau / vieux 在元音前：un **bel** homme · un **nouvel** ami · un **vieil** hôtel"
+  ],
+  "exemples": [
+   {
+    "fr": "J'habite dans un petit appartement très lumineux.",
+    "en": "I live in a small, very bright apartment.",
+    "zh": "我住在一间非常明亮的小公寓里。"
+   },
+   {
+    "fr": "Ma sœur a une voiture blanche.",
+    "en": "My sister has a white car.",
+    "zh": "我姐姐有一辆白色的车。"
+   },
+   {
+    "fr": "Ce sont de bons amis.",
+    "en": "They are good friends.",
+    "zh": "他们是好朋友。"
+   },
+   {
+    "fr": "On a vu un beau film italien.",
+    "en": "We saw a beautiful Italian film.",
+    "zh": "我们看了一部好看的意大利电影。"
+   }
+  ],
+  "pieges": [
+   "~~une maison petite~~ → une **petite** maison（petit 放在前面）。",
+   "~~une robe blanc~~ → une robe **blanche**（阴性配合）。"
+  ],
+  "astuce": "短小而非常常用的形容词（**beau、joli、bon、mauvais、petit、grand、gros、jeune、vieux、nouveau**）放在名词前面；其他几乎所有形容词都放在后面。"
+ },
+ "nom-possessifs": {
+  "intro": "主有词说明某物属于谁（mon livre）。指示词则指明确切的事物（ce livre，这里这本）。",
+  "regles": [
+   "主有词与**被拥有的事物**配合，而不是与人配合：son frère、sa sœur（无论物主是男是女）。",
+   "在以元音开头的阴性名词前，用 **mon、ton、son**：mon amie、son école。",
+   "**leur**（一件东西）/ **leurs**（多件东西）对应 ils / elles：leur maison、leurs enfants。",
+   "指示词：**ce**（阳性）、**cet**（阳性 + 元音或哑音 h）、**cette**（阴性）、**ces**（复数）。",
+   "为了更明确，可加 -ci（近）或 -là（远）：ce livre-ci、ce livre-là。口语中主要用 -là。"
+  ],
+  "forme": [
+   "je：mon · ma · mes — tu：ton · ta · tes — il / elle：son · sa · ses",
+   "nous：notre · nos — vous：votre · vos — ils / elles：leur · leurs",
+   "ce garçon · cet homme · cette fille · ces enfants"
+  ],
+  "exemples": [
+   {
+    "fr": "Je te présente ma sœur et mon frère.",
+    "en": "Let me introduce my sister and my brother.",
+    "zh": "我给你介绍一下我的姐姐和兄弟。"
+   },
+   {
+    "fr": "Paul cherche sa clé.",
+    "en": "Paul is looking for his key.",
+    "zh": "保罗在找他的钥匙。"
+   },
+   {
+    "fr": "Tu connais cet hôtel ?",
+    "en": "Do you know this hotel?",
+    "zh": "你知道这家酒店吗？"
+   },
+   {
+    "fr": "Les voisins promènent leur chien tous les soirs.",
+    "en": "The neighbours walk their dog every evening.",
+    "zh": "邻居们每天晚上都遛狗。"
+   }
+  ],
+  "pieges": [
+   "~~ma amie~~ → **mon** amie（元音）。",
+   "~~Paul cherche son clé~~ → **sa** clé：要看 « clé » 的阴阳性，而不是看 Paul。",
+   "~~ce homme~~ → **cet** homme。"
+  ]
+ },
+ "pronoms-sujets": {
+  "intro": "主语代词在动词前代替名词（je、tu、il……）。重读代词（moi、toi、lui……）用于强调，或用在介词之后。",
+  "regles": [
+   "**tu** = 关系亲近的人（朋友、家人、孩子）。**vous** = 不认识的人或礼貌场合，同时也表示复数。",
+   "**on** 在口语中非常常用：它常常表示“我们”（on y va = nous y allons）。动词仍用第三人称单数。",
+   "**ils** 指一群男性或混合的人群；**elles** 只指一群女性。",
+   "重读代词用于强调（Moi, je……）、介词之后（avec toi、chez lui）以及单独使用（Et toi ? — Moi aussi.）。"
+  ],
+  "forme": [
+   "主语代词：je (j') · tu · il / elle / on · nous · vous · ils / elles",
+   "重读代词：moi · toi · lui / elle · nous · vous · eux / elles"
+  ],
+  "exemples": [
+   {
+    "fr": "Moi, je suis de Lyon. Et toi ?",
+    "en": "I'm from Lyon. What about you?",
+    "zh": "我是里昂人。你呢？"
+   },
+   {
+    "fr": "Vous êtes madame Martin ?",
+    "en": "Are you Mrs Martin?",
+    "zh": "您是马丁女士吗？"
+   },
+   {
+    "fr": "On mange ensemble ce soir ?",
+    "en": "Shall we eat together tonight?",
+    "zh": "我们今晚一起吃饭吗？"
+   },
+   {
+    "fr": "Je vais au cinéma avec eux.",
+    "en": "I'm going to the cinema with them.",
+    "zh": "我和他们一起去电影院。"
+   }
+  ],
+  "pieges": [
+   "~~Moi suis français~~ → **Moi, je** suis français：重读代词不能替代主语代词。",
+   "~~avec il~~ → avec **lui**；~~chez ils~~ → chez **eux**。"
+  ],
+  "astuce": "面对不认识的成年人拿不准时，就用 vous：这总是礼貌的。"
+ },
+ "temps-present-er": {
+  "intro": "以 -er 结尾的动词数量最多（约占动词的 90%）。它们在现在时的变位几乎都一样。",
+  "regles": [
+   "去掉 **-er**，再加上词尾：-e、-es、-e、-ons、-ez、-ent。",
+   "口语中，je parle、tu parles、il parle、ils parlent 发音**相同**：-es 和 -ent 不发音。",
+   "在以元音或哑音 h 开头的词前，je 变成 **j'**：j'aime、j'habite。",
+   "以 -ger 结尾的动词：nous mang**e**ons。以 -cer 结尾的动词：nous commen**ç**ons（为保持发音）。",
+   "现在时用于表示现在、习惯，也可表示最近的将来：Je travaille demain。"
+  ],
+  "forme": [
+   "parler：je parle · tu parles · il parle · nous parlons · vous parlez · ils parlent",
+   "aimer：j'aime · tu aimes · elle aime · nous aimons · vous aimez · elles aiment"
+  ],
+  "exemples": [
+   {
+    "fr": "J'habite à Marseille depuis deux ans.",
+    "en": "I've been living in Marseille for two years.",
+    "zh": "我在马赛住了两年了。"
+   },
+   {
+    "fr": "Vous parlez anglais ?",
+    "en": "Do you speak English?",
+    "zh": "您会说英语吗？"
+   },
+   {
+    "fr": "Le samedi, on regarde un film à la maison.",
+    "en": "On Saturdays, we watch a film at home.",
+    "zh": "每个星期六，我们都在家看电影。"
+   },
+   {
+    "fr": "Mes parents travaillent à l'hôpital.",
+    "en": "My parents work at the hospital.",
+    "zh": "我的父母在医院工作。"
+   }
+  ],
+  "pieges": [
+   "不要读出 ils parlent 的词尾：**-ent** 不发音，ils parlent 和 il parle 发音一样。",
+   "~~je aime~~ → **j'aime**。",
+   "Aller 是不规则动词：~~j'alle~~ → je **vais**。"
+  ]
+ },
+ "temps-present-irreguliers": {
+  "intro": "法语中最常用的动词都是不规则的。必须把它们背下来，因为几乎每句话都会用到它们。",
+  "regles": [
+   "**être** 和 **avoir** 是最重要的两个动词：它们也用于构成复合过去时（passé composé）。",
+   "**aller**（je vais）和 **faire**（je fais）非常不规则；注意 vous **faites** 和 ils **font**。",
+   "**pouvoir** 和 **vouloir** 结构相同：je peux / je veux，ils peuvent / ils veulent。后面接不定式：je veux partir。",
+   "**venir** 和 **prendre**：复数时词根发生变化（nous venons / ils viennent；nous prenons / ils prennent）。"
+  ],
+  "forme": [
+   "être：je suis · tu es · il est · nous sommes · vous êtes · ils sont",
+   "avoir：j'ai · tu as · il a · nous avons · vous avez · ils ont",
+   "aller：je vais · tu vas · il va · nous allons · vous allez · ils vont",
+   "faire：je fais · tu fais · il fait · nous faisons · vous faites · ils font",
+   "pouvoir：je peux · il peut · ils peuvent — vouloir：je veux · il veut · ils veulent — venir：je viens · ils viennent — prendre：je prends · ils prennent"
+  ],
+  "exemples": [
+   {
+    "fr": "Je suis fatigué, j'ai beaucoup de travail.",
+    "en": "I'm tired, I have a lot of work.",
+    "zh": "我很累，我有很多工作。"
+   },
+   {
+    "fr": "Qu'est-ce que vous faites ce week-end ?",
+    "en": "What are you doing this weekend?",
+    "zh": "这个周末你们做什么？"
+   },
+   {
+    "fr": "Tu peux venir à quelle heure ?",
+    "en": "What time can you come?",
+    "zh": "你几点能来？"
+   },
+   {
+    "fr": "Ils prennent le train tous les matins.",
+    "en": "They take the train every morning.",
+    "zh": "他们每天早上坐火车。"
+   }
+  ],
+  "pieges": [
+   "~~vous faisez~~ → vous **faites**；~~vous disez~~ → vous **dites**。",
+   "~~J'ai 20 ans~~ 是对的，但 ~~Je suis 20 ans~~ 是错的：表达年龄要用 **avoir**。"
+  ]
+ },
+ "verbe-avoir-expressions": {
+  "intro": "许多日常表达在英语中用“to be”的地方，法语用 avoir。« Il y a » 用来表示某处存在某物。",
+  "regles": [
+   "感觉和状态：avoir **faim**、**soif**、**chaud**、**froid**、**sommeil**、**peur**、**raison**、**tort**、**mal**（à la tête、au dos）。",
+   "年龄用 avoir 表达：j'ai 25 ans。",
+   "**avoir besoin de** 和 **avoir envie de** + 名词或不定式：j'ai besoin d'un stylo，j'ai envie de dormir。",
+   "**il y a** + 名词 = “there is / there are”，单复数都用它。否定：il n'y a **pas de**。",
+   "口语中，il y a 常读作 « y a »：Y a du monde !"
+  ],
+  "forme": [
+   "avoir + faim / soif / chaud / froid / peur / sommeil",
+   "avoir mal à + 身体部位：j'ai mal à la tête · au dos · aux pieds",
+   "avoir besoin de / envie de + 名词或不定式",
+   "il y a + 名词 · il n'y a pas de + 名词"
+  ],
+  "exemples": [
+   {
+    "fr": "J'ai faim, on mange quelque chose ?",
+    "en": "I'm hungry, shall we eat something?",
+    "zh": "我饿了，我们吃点什么好吗？"
+   },
+   {
+    "fr": "Ma fille a sept ans.",
+    "en": "My daughter is seven.",
+    "zh": "我女儿七岁了。"
+   },
+   {
+    "fr": "Tu as besoin d'aide ?",
+    "en": "Do you need help?",
+    "zh": "你需要帮忙吗？"
+   },
+   {
+    "fr": "Il y a une pharmacie dans la rue ?",
+    "en": "Is there a pharmacy in the street?",
+    "zh": "这条街上有一家药店吗？"
+   },
+   {
+    "fr": "J'ai pas envie de sortir ce soir.",
+    "en": "I don't feel like going out tonight.",
+    "zh": "我今晚不想出去。"
+   }
+  ],
+  "pieges": [
+   "~~Je suis faim~~ → **J'ai** faim；~~Je suis froid~~ → **J'ai** froid。",
+   "~~Il n'y a pas des bus~~ → Il n'y a **pas de** bus。"
+  ]
+ },
+ "temps-pronominaux": {
+  "intro": "代词式动词要与自反代词（me、te、se……）一起变位。它常用于日常起居动作：se lever、se laver、s'habiller。",
+  "regles": [
+   "自反代词与主语一致：je **me**、tu **te**、il **se**、nous **nous**、vous **vous**、ils **se**。",
+   "在元音或哑音 h 前：**m'**、**t'**、**s'**（je m'appelle，il s'habille）。",
+   "否定：ne 放在代词前，pas 放在动词后：je **ne me** lève **pas**。",
+   "在不定式前，代词随主语变化：je vais **me** coucher，tu vas **te** coucher。"
+  ],
+  "forme": [
+   "se lever：je me lève · tu te lèves · il se lève · nous nous levons · vous vous levez · ils se lèvent",
+   "s'appeler：je m'appelle · tu t'appelles · il s'appelle"
+  ],
+  "exemples": [
+   {
+    "fr": "Je me lève à sept heures en semaine.",
+    "en": "I get up at seven on weekdays.",
+    "zh": "工作日我七点起床。"
+   },
+   {
+    "fr": "Comment tu t'appelles ?",
+    "en": "What's your name?",
+    "zh": "你叫什么名字？"
+   },
+   {
+    "fr": "Dépêche-toi, on est en retard !",
+    "en": "Hurry up, we're late!",
+    "zh": "快点，我们迟到了！"
+   },
+   {
+    "fr": "Le dimanche, on ne se lève pas tôt.",
+    "en": "On Sundays, we don't get up early.",
+    "zh": "星期天我们不早起。"
+   }
+  ],
+  "pieges": [
+   "~~Je lève à sept heures~~ → Je **me** lève（没有代词时，lever = 举起某物）。",
+   "~~Je vais se coucher~~ → Je vais **me** coucher。"
+  ],
+  "astuce": "如果动作回到自己身上（je lave moi-même），动词就是代词式动词。"
+ },
+ "temps-futur-proche": {
+  "intro": "最近将来时用于谈论计划或即将发生的事。它是口语中最常用的将来时形式。",
+  "regles": [
+   "形式：**aller** 的现在时 + **不定式**：je vais partir。",
+   "用于已决定的计划或几乎确定的事：Il va pleuvoir（我们能看到云）。",
+   "否定：ne… pas 围绕 aller：je **ne** vais **pas** venir。",
+   "小代词放在不定式前面：je vais **le** faire，on va **se** voir。"
+  ],
+  "forme": [
+   "je vais · tu vas · il va · nous allons · vous allez · ils vont + 不定式",
+   "je vais manger · on va partir · ils vont arriver"
+  ],
+  "exemples": [
+   {
+    "fr": "Ce soir, je vais regarder un film.",
+    "en": "Tonight, I'm going to watch a film.",
+    "zh": "今晚，我要看一部电影。"
+   },
+   {
+    "fr": "Attention, tu vas tomber !",
+    "en": "Careful, you're going to fall!",
+    "zh": "小心，你要摔倒了！"
+   },
+   {
+    "fr": "On va se voir demain ?",
+    "en": "Are we going to see each other tomorrow?",
+    "zh": "我们明天见面吗？"
+   },
+   {
+    "fr": "Je vais pas rester longtemps.",
+    "en": "I'm not going to stay long.",
+    "zh": "我不会待很久。"
+   }
+  ],
+  "pieges": [
+   "~~Je vais à manger~~ → Je vais **manger**（不要加 « à »）。",
+   "~~Je vais le pas faire~~ → Je **ne** vais **pas** le faire。"
+  ]
+ },
+ "neg-ne-pas": {
+  "intro": "要对一个动作表示否定，就把 ne… pas 放在变位动词的两边。这是最基本的否定形式。",
+  "regles": [
+   "**ne** 放在动词前，**pas** 放在动词后：je **ne** parle **pas** espagnol。",
+   "在元音或哑音 h 前，ne 变成 **n'**：je **n'**aime **pas**。",
+   "动词 + 不定式时，ne… pas 围绕变位动词：je **ne** veux **pas** partir。",
+   "口语中常常省略 **ne**：« Je sais pas »、« C'est pas grave »。书写时必须保留。",
+   "在 pas 后，un / une / des / du / de la 变成 **de**：je n'ai pas **de** voiture。"
+  ],
+  "forme": [
+   "主语 + ne (n') + 动词 + pas：je ne mange pas · il n'est pas là",
+   "口语：je mange pas · c'est pas grave"
+  ],
+  "exemples": [
+   {
+    "fr": "Je ne comprends pas la question.",
+    "en": "I don't understand the question.",
+    "zh": "我不明白这个问题。"
+   },
+   {
+    "fr": "Elle n'habite pas ici.",
+    "en": "She doesn't live here.",
+    "zh": "她不住在这里。"
+   },
+   {
+    "fr": "Je sais pas, peut-être demain.",
+    "en": "I don't know, maybe tomorrow.",
+    "zh": "我不知道，也许明天吧。"
+   },
+   {
+    "fr": "Il n'a pas de frères.",
+    "en": "He doesn't have any brothers.",
+    "zh": "他没有兄弟。"
+   }
+  ],
+  "pieges": [
+   "~~Je ne pas mange~~ → Je **ne** mange **pas**（pas 放在动词后）。",
+   "~~Je n'ai pas une voiture~~ → Je n'ai pas **de** voiture。"
+  ],
+  "astuce": "注意听 « pas »：口语中，正是它承担否定。"
+ },
+ "questions-intonation": {
+  "intro": "最简单的提问方式：保持肯定句的语序，在句尾升调。这是口语中最常见的形式。",
+  "regles": [
+   "词序不变：Tu viens. → Tu viens **?**（语调升高）。",
+   "书写时，只有问号表示这是疑问句。",
+   "疑问词可以放在句尾：Tu habites **où** ? Tu pars **quand** ?（非正式语域，非常常用）。",
+   "想询问对某个话题的看法，可以直接说出话题：Et le fromage ?",
+   "这种形式偏口语或中性；在正式场合，更常用 « est-ce que » 或主谓倒装。"
+  ],
+  "forme": [
+   "陈述句 ↘：Tu aimes le jazz.",
+   "疑问句 ↗：Tu aimes le jazz ?"
+  ],
+  "exemples": [
+   {
+    "fr": "Tu viens avec nous ce soir ?",
+    "en": "Are you coming with us tonight?",
+    "zh": "你今晚和我们一起来吗？"
+   },
+   {
+    "fr": "Vous aimez la cuisine indienne ?",
+    "en": "Do you like Indian food?",
+    "zh": "您喜欢印度菜吗？"
+   },
+   {
+    "fr": "Il fait quoi dans la vie ?",
+    "en": "What does he do for a living?",
+    "zh": "他是做什么工作的？"
+   },
+   {
+    "fr": "C'est loin d'ici ?",
+    "en": "Is it far from here?",
+    "zh": "离这里远吗？"
+   }
+  ],
+  "pieges": [
+   "如果句尾语调下降，« Tu viens » 听起来就像陈述句：必须在最后一个音节上**升调**。",
+   "~~Quoi tu fais ?~~ → Tu fais **quoi** ?（quoi 放在句尾）或 **Qu'est-ce que** tu fais ?"
+  ]
+ },
+ "questions-est-ce-que": {
+  "intro": "在肯定句开头加上 « est-ce que »，就变成了疑问句。它中性、清晰，无论口语还是书面语都始终正确。",
+  "regles": [
+   "形式：**Est-ce que** + 主语 + 动词？句子语序不变。",
+   "在元音前，que 变成 **qu'**：Est-ce **qu'**il vient ?",
+   "用 oui 或 non 回答（要反驳否定问句时用 **si**）。",
+   "可以在前面加疑问词：**Où est-ce que** tu habites ? **Pourquoi est-ce que** tu pars ?"
+  ],
+  "forme": [
+   "Est-ce que + 肯定句？",
+   "Est-ce que vous parlez français ? · Est-ce qu'elle est là ?"
+  ],
+  "exemples": [
+   {
+    "fr": "Est-ce que vous avez une chambre pour ce soir ?",
+    "en": "Do you have a room for tonight?",
+    "zh": "您今晚有空房间吗？"
+   },
+   {
+    "fr": "Est-ce qu'il y a un bus pour l'aéroport ?",
+    "en": "Is there a bus to the airport?",
+    "zh": "有去机场的公交车吗？"
+   },
+   {
+    "fr": "Est-ce que tu veux un café ?",
+    "en": "Do you want a coffee?",
+    "zh": "你想喝杯咖啡吗？"
+   },
+   {
+    "fr": "Est-ce que ça vous aide pour le travail ?",
+    "en": "Does it help you with work?",
+    "zh": "这对您的工作有帮助吗？"
+   }
+  ],
+  "pieges": [
+   "~~Est-ce que vous êtes-vous français ?~~ → Est-ce que **vous êtes** français ?（est-ce que 后面不再倒装）。",
+   "~~Est-ce que il vient ?~~ → Est-ce **qu'il** vient ?"
+  ],
+  "astuce": "« Est-ce que » 本身不翻译：它只是一个提问信号，就像英语里的 « do »。"
+ },
+ "questions-mots": {
+  "intro": "疑问词用来询问具体信息：地点、时间、方式、原因、数量、事物或人。",
+  "regles": [
+   "**où**（地点）、**quand**（时间）、**comment**（方式）、**pourquoi**（原因）、**combien**（数量）、**qui**（人）。",
+   "询问事物时，在句首用 **qu'est-ce que**（Qu'est-ce que tu fais ?），或在口语中在句尾用 **quoi**（Tu fais quoi ?）。",
+   "有三种可能的位置：句首加 est-ce que（Où est-ce que tu habites ?），口语中放句尾（Tu habites où ?），或用倒装，较正式（Où habites-tu ?）。",
+   "**combien de** + 名词：Combien de frères tu as ?",
+   "回答 pourquoi 用 **parce que**：Parce que je suis fatigué。"
+  ],
+  "forme": [
+   "疑问词 + est-ce que + 主语 + 动词？",
+   "口语：主语 + 动词 + 疑问词？（Tu pars quand ?）"
+  ],
+  "exemples": [
+   {
+    "fr": "Où est-ce que tu travailles ?",
+    "en": "Where do you work?",
+    "zh": "你在哪里工作？"
+   },
+   {
+    "fr": "Tu rentres quand ?",
+    "en": "When are you coming back?",
+    "zh": "你什么时候回来？"
+   },
+   {
+    "fr": "Qu'est-ce que vous voulez boire ?",
+    "en": "What would you like to drink?",
+    "zh": "您想喝点什么？"
+   },
+   {
+    "fr": "Ça coûte combien ?",
+    "en": "How much does it cost?",
+    "zh": "这个多少钱？"
+   },
+   {
+    "fr": "Pourquoi est-ce qu'il est en retard ?",
+    "en": "Why is he late?",
+    "zh": "他为什么迟到？"
+   }
+  ],
+  "pieges": [
+   "~~Que tu fais ?~~ → **Qu'est-ce que** tu fais ? 或 Tu fais **quoi** ?",
+   "~~Pourquoi ? — Pour je suis malade.~~ → **Parce que** je suis malade。"
+  ]
+ },
+ "prep-lieux": {
+  "intro": "要表达在哪里或去哪里，介词取决于地点：城市、国家、房子还是物品。",
+  "regles": [
+   "城市：**à**（à Paris、à Tokyo）。表示去和表示在，用同一个介词。",
+   "阴性国家（通常以 -e 结尾）：**en**（en France、en Italie）。阳性国家：**au**（au Japon、au Canada）。复数国家：**aux**（aux États-Unis）。以元音开头的阳性国家：**en**（en Iran）。",
+   "来自某地：**de** + 城市（de Paris），**de / d'** + 阴性国家（de France），**du** + 阳性国家（du Japon），**des** + 复数国家（des États-Unis）。",
+   "**chez** + 人：chez moi、chez le médecin。**dans** = 在……里面：dans la boîte。**sur** = 在……上面：sur la table。**sous** = 在……下面。"
+  ],
+  "forme": [
+   "à + 城市 · en + 阴性国家 · au + 阳性国家 · aux + 复数国家",
+   "de Rome · de France · du Brésil · des Pays-Bas",
+   "chez + 人 · dans · sur · sous · devant · derrière"
+  ],
+  "exemples": [
+   {
+    "fr": "J'habite à Bruxelles, mais je travaille au Luxembourg.",
+    "en": "I live in Brussels, but I work in Luxembourg.",
+    "zh": "我住在布鲁塞尔，但我在卢森堡工作。"
+   },
+   {
+    "fr": "Cet été, on va en Espagne.",
+    "en": "This summer, we're going to Spain.",
+    "zh": "今年夏天，我们去西班牙。"
+   },
+   {
+    "fr": "Elle vient du Mexique.",
+    "en": "She comes from Mexico.",
+    "zh": "她来自墨西哥。"
+   },
+   {
+    "fr": "Tes clés sont sur la table, dans la cuisine.",
+    "en": "Your keys are on the table, in the kitchen.",
+    "zh": "你的钥匙在厨房的桌子上。"
+   },
+   {
+    "fr": "Ce soir, on dîne chez Marc.",
+    "en": "Tonight, we're having dinner at Marc's.",
+    "zh": "今晚，我们在马克家吃晚饭。"
+   }
+  ],
+  "pieges": [
+   "~~à France~~ → **en** France；~~en Japon~~ → **au** Japon。",
+   "~~Je vais à la maison de Paul~~ → Je vais **chez** Paul（更自然）。"
+  ],
+  "astuce": "要记住的例外：le Mexique、le Cambodge、le Mozambique 虽然以 -e 结尾，但是阳性（au Mexique）。"
+ },
+ "disc-gouts": {
+  "intro": "要表达喜欢或不喜欢什么，可以使用一组从最积极到最消极的动词。这是最初几次对话的核心话题。",
+  "regles": [
+   "程度阶梯：**adorer** (+++) > **aimer bien** (++) > **aimer** (+) > **ne pas trop aimer** (–) > **ne pas aimer du tout** / **détester** (– –)。",
+   "注意：对人来说，**j'aime bien** 比 **j'aime** 程度弱（j'aime = 爱）；对事物来说，两者很接近。",
+   "名词前用定冠词：j'adore **le** chocolat，je déteste **les** araignées。",
+   "动词前用**不定式**：j'aime lire，je déteste attendre。",
+   "**préférer** 用于比较：je préfère le thé au café；je préfère rester ici。"
+  ],
+  "forme": [
+   "j'adore · j'aime bien · j'aime · je n'aime pas trop · je déteste",
+   "动词 + le / la / les + 名词 · 动词 + 不定式",
+   "préférer A à B：je préfère le vélo à la voiture"
+  ],
+  "exemples": [
+   {
+    "fr": "J'adore prendre le métro.",
+    "en": "I love taking the metro.",
+    "zh": "我非常喜欢坐地铁。"
+   },
+   {
+    "fr": "J'aime bien rester chez moi le dimanche.",
+    "en": "I quite like staying at home on Sundays.",
+    "zh": "星期天我很喜欢待在家里。"
+   },
+   {
+    "fr": "J'aime pas trop le rap.",
+    "en": "I'm not really into rap.",
+    "zh": "我不太喜欢说唱音乐。"
+   },
+   {
+    "fr": "Je déteste les œufs.",
+    "en": "I hate eggs.",
+    "zh": "我讨厌鸡蛋。"
+   },
+   {
+    "fr": "Tu préfères la mer ou la montagne ?",
+    "en": "Do you prefer the sea or the mountains?",
+    "zh": "你更喜欢大海还是高山？"
+   }
+  ],
+  "pieges": [
+   "~~J'aime chocolat~~ → J'aime **le** chocolat（冠词不能省略）。",
+   "~~J'aime de lire~~ → J'aime **lire**（不定式前不加 « de »）。"
+  ],
+  "astuce": "快速回答：Moi aussi（同意肯定）、Moi non plus（同意否定）、Moi si / Pas moi（表示不同意）。"
+ }
+}

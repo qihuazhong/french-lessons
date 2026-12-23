@@ -1,0 +1,389 @@
+{
+  "temps-passe-compose": {
+    "intro": "The passé composé (past perfect) tells about a completed action in the past: an event, a stage in a story. It is the most commonly used past tense in spoken French.",
+    "regles": [
+      "Form: **avoir** or **être** in the present + **past participle**: j'ai mangé, je suis parti.",
+      "Most verbs use **avoir**. **être** is used with pronominal verbs (je me suis levé) and about fifteen verbs of movement or change of state: aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, devenir…",
+      "With **être**, the participle agrees with the subject: elle est partie, ils sont arrivés, elles sont venues.",
+      "Regular participles: -er → **-é** (parlé), -ir → often **-i** (fini). Common irregulars: fait, pris, mis, dit, vu, eu, été, voulu, pu, venu.",
+      "Negation goes around the auxiliary: je **n'**ai **pas** compris."
+    ],
+    "forme": [
+      "avoir: j'ai parlé · tu as parlé · il a parlé · nous avons parlé · vous avez parlé · ils ont parlé",
+      "être: je suis allé(e) · tu es allé(e) · il est allé · elle est allée · nous sommes allé(e)s · ils sont allés",
+      "monter, descendre, sortir + object → avoir: elle a descendu la poubelle"
+    ],
+    "exemples": [
+      {"fr": "Hier, j'ai regardé un film avec ma sœur.", "en": "Yesterday, I watched a film with my sister."},
+      {"fr": "Elle est descendue du bus devant la gare.", "en": "She got off the bus in front of the station."},
+      {"fr": "On s'est levés tôt pour prendre le train.", "en": "We got up early to catch the train."},
+      {"fr": "Tu as fini tes devoirs ?", "en": "Have you finished your homework?"},
+      {"fr": "Je n'ai pas compris la question.", "en": "I didn't understand the question."}
+    ],
+    "pieges": [
+      "~~J'ai allé au cinéma~~ → Je **suis** allé au cinéma.",
+      "~~Elle est parti~~ → Elle est parti**e** (agreement with être).",
+      "~~Je n'ai mangé pas~~ → Je **n'ai pas** mangé: the negation goes around the auxiliary."
+    ],
+    "astuce": "Picture a house: you go in, you go out, you go up, you go down, you arrive, you leave… These “house of être” verbs take être."
+  },
+  "temps-imparfait": {
+    "intro": "The imparfait (imperfect) is used to describe the past (the setting, the people, the situation) and to talk about past habits: Quand j'étais petit, je jouais au foot.",
+    "regles": [
+      "Formation: take the stem of **nous** in the present, drop -ons and add **-ais, -ais, -ait, -ions, -iez, -aient**: nous finissons → je finissais.",
+      "The only exception: **être** → j'**ét**ais.",
+      "It is used for a description (Il faisait beau), a state (J'étais fatigué) or a habit (Le dimanche, on allait chez ma grand-mère).",
+      "In speech, -ais, -ait and -aient are pronounced the same."
+    ],
+    "forme": [
+      "parler: je parlais · tu parlais · il parlait · nous parlions · vous parliez · ils parlaient",
+      "être: j'étais · tu étais · il était · nous étions · vous étiez · ils étaient",
+      "avoir → j'avais · faire → je faisais · aller → j'allais"
+    ],
+    "exemples": [
+      {"fr": "Quand j'étais petit, j'habitais à la campagne.", "en": "When I was little, I lived in the countryside."},
+      {"fr": "Il faisait très froid ce matin-là.", "en": "It was very cold that morning."},
+      {"fr": "Avant, on allait à la plage tous les étés.", "en": "We used to go to the beach every summer."},
+      {"fr": "Elle avait les cheveux longs à l'époque.", "en": "She had long hair back then."}
+    ],
+    "pieges": [
+      "~~je mangais~~ → je **mangeais**; ~~je commencais~~ → je **commençais** (keep the e and the ç from the stem of nous).",
+      "~~Quand j'ai été petit~~ → Quand **j'étais** petit (description = imparfait)."
+    ],
+    "astuce": "For storytelling: the imparfait sets the scene, the passé composé moves the story forward (Il pleuvait quand je suis sorti)."
+  },
+  "temps-futur-simple": {
+    "intro": "The futur simple (simple future) is used to talk about plans, predictions and promises. It is more common in writing; in speech, people often use the futur proche (near future).",
+    "regles": [
+      "Formation: **infinitive** + endings **-ai, -as, -a, -ons, -ez, -ont**: parler → je parlerai, finir → je finirai.",
+      "Verbs ending in -re: drop the final -e: prendre → je **prendr**ai.",
+      "Common irregular stems: être → **ser-**, avoir → **aur-**, aller → **ir-**, faire → **fer-**, venir → **viendr-**, pouvoir → **pourr-**, vouloir → **voudr-**, voir → **verr-**, devoir → **devr-**.",
+      "It is often used with **quand** + future: Quand je serai grand, je serai médecin."
+    ],
+    "forme": [
+      "parler: je parlerai · tu parleras · il parlera · nous parlerons · vous parlerez · ils parleront",
+      "être: je serai · avoir: j'aurai · aller: j'irai · faire: je ferai"
+    ],
+    "exemples": [
+      {"fr": "Demain, il fera beau dans le sud.", "en": "Tomorrow, the weather will be nice in the south."},
+      {"fr": "Je t'appellerai ce soir.", "en": "I'll call you tonight."},
+      {"fr": "L'année prochaine, on ira au Portugal.", "en": "Next year, we'll go to Portugal."},
+      {"fr": "Quand tu auras le temps, tu pourras m'aider ?", "en": "When you have time, will you be able to help me?"}
+    ],
+    "pieges": [
+      "~~Quand je suis grand, je serai…~~ → Quand je **serai** grand (future after quand).",
+      "~~je allerai~~ → **j'irai**."
+    ],
+    "astuce": "The endings look like the verb avoir in the present: (j')ai, (tu) as, (il) a, (ils) ont."
+  },
+  "temps-passe-recent": {
+    "intro": "To say that an action has just finished, use venir de + infinitive. To say that something is happening right now, use être en train de + infinitive.",
+    "regles": [
+      "**venir de** in the present + infinitive = very recent past: Je viens de manger (= a few minutes ago).",
+      "**être en train de** + infinitive = an action in progress, going on: Je suis en train de cuisiner.",
+      "Before a vowel: **d'**: il vient **d'**arriver, je suis en train **d'**écrire.",
+      "With a pronominal verb, the pronoun changes with the subject: je viens de **me** réveiller."
+    ],
+    "forme": [
+      "venir: je viens · tu viens · il vient · nous venons · vous venez · ils viennent + de + infinitive",
+      "être en train de + infinitive: je suis en train de lire"
+    ],
+    "exemples": [
+      {"fr": "Le train vient de partir.", "en": "The train has just left."},
+      {"fr": "Je viens d'arriver, je suis devant la gare.", "en": "I've just arrived, I'm in front of the station."},
+      {"fr": "Désolé, je peux pas parler, je suis en train de conduire.", "en": "Sorry, I can't talk, I'm driving."},
+      {"fr": "Les enfants sont en train de jouer dans le jardin.", "en": "The children are playing in the garden."}
+    ],
+    "pieges": [
+      "~~Je suis venu de manger~~ → Je **viens de** manger (venir stays in the present).",
+      "~~Je viens de France~~ ≠ recent past: venir de + **place** = origin; venir de + **infinitive** = recent past."
+    ],
+    "astuce": "English: venir de = “have just”, être en train de = “be …ing”."
+  },
+  "modes-imperatif": {
+    "intro": "The imperative is used to give an order, advice, an instruction or an invitation. There is no subject: Viens ! Écoutez !",
+    "regles": [
+      "Only three persons: **tu**, **nous**, **vous**, formed from the present: tu viens → **viens**, nous partons → **partons**, vous écoutez → **écoutez**.",
+      "-er verbs (and aller): no -s in the tu form: tu parles → **parle**, tu vas → **va**.",
+      "Irregular forms: être → **sois, soyons, soyez**; avoir → **aie, ayons, ayez**.",
+      "Pronominal verbs: the pronoun goes **after** the verb with a hyphen: **lève-toi**, **dépêchez-vous**. In the negative, it goes back in front: **ne t'inquiète pas**."
+    ],
+    "forme": [
+      "parler: parle · parlons · parlez — finir: finis · finissons · finissez",
+      "affirmative: assieds-toi · negative: ne t'assieds pas"
+    ],
+    "exemples": [
+      {"fr": "Ferme la porte, s'il te plaît.", "en": "Close the door, please."},
+      {"fr": "Allons au parc cet après-midi !", "en": "Let's go to the park this afternoon!"},
+      {"fr": "Tournez à gauche après la pharmacie.", "en": "Turn left after the pharmacy."},
+      {"fr": "Ne t'inquiète pas, tout va bien.", "en": "Don't worry, everything's fine."},
+      {"fr": "Soyez prudents sur la route.", "en": "Be careful on the road."}
+    ],
+    "pieges": [
+      "~~Manges ta soupe !~~ → **Mange** ta soupe ! (no -s for -er verbs).",
+      "~~Toi lève !~~ / ~~Te lève !~~ → **Lève-toi !**"
+    ],
+    "astuce": "To be more polite, add s'il te plaît / s'il vous plaît, or use the conditional (Tu pourrais… ?)."
+  },
+  "modes-cond-politesse": {
+    "intro": "The conditional makes a request politer and softer. It is used in shops, cafés and at work, with people you don't know.",
+    "regles": [
+      "Three essential forms: **je voudrais** (vouloir), **j'aimerais** (aimer), **pourriez-vous / tu pourrais** (pouvoir).",
+      "Formation: future stem + imperfect endings: je voudr**ais**, nous pourr**ions**.",
+      "**je voudrais** is politer than **je veux**: in a café, you say Je voudrais un café.",
+      "**Pourriez-vous** + infinitive? / **Vous pourriez** + infinitive? to ask for a favour; **est-ce que tu pourrais** with a friend.",
+      "It is also used for advice: Tu **devrais** te reposer."
+    ],
+    "forme": [
+      "vouloir: je voudrais · tu voudrais · il voudrait · nous voudrions · vous voudriez · ils voudraient",
+      "pouvoir: je pourrais · vous pourriez — aimer: j'aimerais — devoir: tu devrais"
+    ],
+    "exemples": [
+      {"fr": "Bonjour, je voudrais deux croissants, s'il vous plaît.", "en": "Hello, I'd like two croissants, please."},
+      {"fr": "Pourriez-vous parler plus lentement ?", "en": "Could you speak more slowly?"},
+      {"fr": "J'aimerais réserver une table pour quatre.", "en": "I'd like to book a table for four."},
+      {"fr": "Tu pourrais m'aider à porter ça ?", "en": "Could you help me carry this?"}
+    ],
+    "pieges": [
+      "~~Je veux un café~~ (in a café) → **Je voudrais** un café: je veux sounds impolite.",
+      "To ask politely, ~~je voudrai~~ (future) → je **voudrais** (with -s): in writing, watch the ending."
+    ]
+  },
+  "pronoms-cod-coi": {
+    "intro": "Object pronouns replace a noun that has already been mentioned to avoid repeating it. They go before the verb.",
+    "regles": [
+      "**COD** (direct object: verb + noun, no preposition): **le, la, l', les**: Je vois Marie → Je **la** vois.",
+      "**COI** (indirect object: verb + **à** + person): **lui** (singular), **leur** (plural): Je parle à Paul → Je **lui** parle.",
+      "**me, te, nous, vous** work for both COD and COI: Il **me** regarde, il **me** parle.",
+      "Position: before the conjugated verb (je **le** connais), before the infinitive (je vais **le** faire), before the auxiliary in the passé composé (je **l'**ai vu).",
+      "Common verbs + à + person: parler, téléphoner, donner, dire, demander, répondre, écrire à quelqu'un."
+    ],
+    "forme": [
+      "COD: me · te · le / la (l') · nous · vous · les",
+      "COI: me · te · lui · nous · vous · leur",
+      "je le vois · je ne le vois pas · je vais le voir · je l'ai vu"
+    ],
+    "exemples": [
+      {"fr": "Tu connais Sophie ? — Oui, je la connais bien.", "en": "Do you know Sophie? — Yes, I know her well."},
+      {"fr": "J'ai téléphoné à mes parents, je leur ai dit la nouvelle.", "en": "I phoned my parents, I told them the news."},
+      {"fr": "Ce film, je vais le regarder ce soir.", "en": "That film, I'm going to watch it tonight."},
+      {"fr": "Tu peux me passer le sel ?", "en": "Can you pass me the salt?"}
+    ],
+    "pieges": [
+      "~~Je parle lui~~ / ~~Je le parle~~ → Je **lui** parle (parler **à** quelqu'un = COI).",
+      "~~Je leurs donne~~ → je **leur** donne: the pronoun leur never takes an -s.",
+      "~~Je vois le~~ → Je **le** vois (the pronoun goes before the verb)."
+    ]
+  },
+  "pronoms-y-lieu": {
+    "intro": "y and en are two very common little pronouns. At this level, y mainly replaces a place, and en replaces a quantity.",
+    "regles": [
+      "**y** replaces a place already mentioned (à, en, dans, chez… + place): Tu vas à Paris ? — Oui, j'**y** vais.",
+      "**en** replaces a noun with du, de la, des, or with a number or quantity: Tu veux du café ? — Oui, j'**en** veux. Tu as des enfants ? — J'**en** ai deux.",
+      "With a number or quantity, the number is repeated at the end: j'en ai **deux**, j'en prends **beaucoup**.",
+      "Both go before the conjugated verb, or before the infinitive: je vais **y** aller.",
+      "Set expressions to remember: **il y a**, **on y va**, **il y en a**."
+    ],
+    "forme": [
+      "à / en / dans + place → y: je vais à la plage → j'y vais",
+      "du / de la / des / a number + noun → en: j'achète trois pommes → j'en achète trois",
+      "negation: je n'y vais pas · je n'en veux pas"
+    ],
+    "exemples": [
+      {"fr": "Tu vas à la salle de sport ? — Oui, j'y vais le lundi.", "en": "Do you go to the gym? — Yes, I go there on Mondays."},
+      {"fr": "Il ne veut pas y aller.", "en": "He doesn't want to go there."},
+      {"fr": "Des tomates ? J'en prends un kilo, s'il vous plaît.", "en": "Tomatoes? I'll take a kilo, please."},
+      {"fr": "Il y en a encore dans le frigo.", "en": "There's still some left in the fridge."}
+    ],
+    "pieges": [
+      "Tu as des enfants ? — ~~Oui, j'en ai.~~ (to say two) → Oui, j'en ai **deux**: keep the number at the end.",
+      "Tu vas au marché ? — ~~Oui, je vais.~~ → Oui, **j'y vais**: aller needs a place or y."
+    ],
+    "astuce": "On y va ! (= Let's go!) is probably the most frequently used phrase with y in France."
+  },
+  "pronoms-relatifs-simples": {
+    "intro": "Relative pronouns connect two sentences and avoid repeating a noun: le film que j'ai vu, la ville où j'habite.",
+    "regles": [
+      "**qui** replaces the **subject** of the following verb: J'ai un ami. Il habite à Nice. → J'ai un ami **qui** habite à Nice.",
+      "**que** (qu') replaces the **COD**: Le film est super. J'ai vu ce film. → Le film **que** j'ai vu est super.",
+      "**où** replaces a **place** or a **time**: la ville **où** j'habite, le jour **où** je suis arrivé.",
+      "After qui usually comes a verb; after que comes a subject + verb."
+    ],
+    "forme": [
+      "noun + qui + verb: la fille qui chante",
+      "noun + que + subject + verb: la chanson que j'écoute",
+      "place / time + où + subject + verb: le café où on se retrouve"
+    ],
+    "exemples": [
+      {"fr": "C'est le restaurant qui est près de la gare.", "en": "It's the restaurant that's near the station."},
+      {"fr": "Le livre que tu m'as prêté est génial.", "en": "The book you lent me is great."},
+      {"fr": "Lyon, c'est la ville où je suis né.", "en": "Lyon is the city where I was born."},
+      {"fr": "Je me souviens du jour où on s'est rencontrés.", "en": "I remember the day we met."}
+    ],
+    "pieges": [
+      "~~Le livre qui j'ai lu~~ → Le livre **que** j'ai lu (j' is already the subject).",
+      "~~La ville que j'habite~~ → La ville **où** j'habite.",
+      "~~l'homme qu'arrive~~ → l'homme **qui** arrive: que elides (qu'il), but qui never elides."
+    ],
+    "astuce": "In English, “that” can be omitted (the book you lent me); in French, que is required."
+  },
+  "neg-adverbes": {
+    "intro": "After ne… pas, other negative words let you be more precise: jamais (time), rien (things), personne (people), plus (change).",
+    "regles": [
+      "**ne… jamais** = never, at no time: Je **ne** bois **jamais** de café.",
+      "**ne… rien** = nothing; **ne… personne** = nobody: Je **ne** vois **rien**, je **ne** connais **personne**.",
+      "**ne… plus** = not any more (before yes, now no): Il **n'**habite **plus** ici.",
+      "To add nuance: **pas du tout** (= absolutely not), **pas vraiment** (not really), **pas trop** (not too much — softer).",
+      "As with ne… pas, in speech **ne** is very often dropped: J'ai rien compris. On a plus de pain."
+    ],
+    "forme": [
+      "ne + verb + jamais / rien / personne / plus",
+      "passé composé: je n'ai jamais vu · je n'ai rien vu · je n'ai vu personne (personne after the participle)",
+      "short answers: Jamais. · Rien. · Personne. · Pas du tout."
+    ],
+    "exemples": [
+      {"fr": "Je ne suis jamais allé au Canada.", "en": "I've never been to Canada."},
+      {"fr": "Il n'y a personne à la maison.", "en": "There's nobody at home."},
+      {"fr": "J'ai rien compris au film.", "en": "I didn't understand anything in the film."},
+      {"fr": "Désolé, on n'a plus de croissants.", "en": "Sorry, we don't have any croissants left."},
+      {"fr": "Tu es fâché ? — Non, pas du tout.", "en": "Are you angry? — No, not at all."}
+    ],
+    "pieges": [
+      "~~Je ne vois pas personne~~ → Je ne vois **personne** (no extra « pas »).",
+      "~~Je n'ai personne vu~~ → Je n'ai vu **personne** (but: je n'ai **rien** vu)."
+    ]
+  },
+  "questions-inversion": {
+    "intro": "In inversion, the subject pronoun goes after the verb: Voulez-vous… ? It is the question form of formal register, especially in writing and formal situations.",
+    "regles": [
+      "Form: verb + **hyphen** + subject pronoun: **Parlez-vous** français ?",
+      "If the verb ends in a vowel in the 3rd person, add **-t-** for pronunciation: Où **va-t-il** ? **Aime-t-elle** le jazz ?",
+      "With a noun subject, keep the noun and add the pronoun: **Paul vient-il** ce soir ?",
+      "In the passé composé, invert the auxiliary: **As-tu** fini ?",
+      "A few set forms are common even in speech: Comment allez-vous ? Quelle heure est-il ? Voulez-vous… ?"
+    ],
+    "forme": [
+      "verb-pronoun ?: Venez-vous ? · Pouvez-vous m'aider ?",
+      "question word + verb-pronoun ?: Où habitez-vous ?",
+      "3rd pers. + vowel: a-t-il · parle-t-elle · va-t-on"
+    ],
+    "exemples": [
+      {"fr": "Pouvez-vous m'indiquer la gare, s'il vous plaît ?", "en": "Could you show me the way to the station, please?"},
+      {"fr": "Où habite-t-il maintenant ?", "en": "Where does he live now?"},
+      {"fr": "Avez-vous des questions ?", "en": "Do you have any questions?"},
+      {"fr": "Comment s'appelle-t-elle ?", "en": "What is her name?"}
+    ],
+    "pieges": [
+      "~~Parle-il français ?~~ → **Parle-t-il** français ?",
+      "~~Est-ce que voulez-vous… ?~~ → **Voulez-vous… ?** or **Est-ce que vous voulez… ?**: don't combine the two."
+    ],
+    "astuce": "In informal speech among friends, inversion may sound too formal: prefer intonation (Tu viens ?)."
+  },
+  "nom-comparatif": {
+    "intro": "The comparative compares two things or two people; the superlative expresses the highest or lowest degree in a group.",
+    "regles": [
+      "Comparative: **plus** (+), **moins** (–), **aussi** (=) + adjective or adverb + **que**: Paris est plus grand que Lyon.",
+      "With a noun: **plus de / moins de / autant de** + noun + que: J'ai moins de temps que toi.",
+      "Superlative: **le / la / les plus** (or moins) + adjective: C'est la ville la plus belle. The article agrees.",
+      "Irregular forms: bon → **meilleur** (le meilleur); bien → **mieux** (le mieux). Meilleur agrees: meilleure, meilleurs.",
+      "**meilleur** describes a noun (un meilleur film); **mieux** describes a verb (il chante mieux)."
+    ],
+    "forme": [
+      "plus / moins / aussi + adjective + que",
+      "plus de / moins de / autant de + noun + que",
+      "le / la / les + plus / moins + adjective (+ de): le plus grand du monde",
+      "bon → meilleur → le meilleur · bien → mieux → le mieux"
+    ],
+    "exemples": [
+      {"fr": "Le train est plus rapide que le bus.", "en": "The train is faster than the bus."},
+      {"fr": "Ma sœur est aussi grande que moi.", "en": "My sister is as tall as me."},
+      {"fr": "C'est le meilleur restaurant du quartier.", "en": "It's the best restaurant in the neighbourhood."},
+      {"fr": "Tu parles mieux français que l'année dernière.", "en": "You speak French better than last year."},
+      {"fr": "Il y a moins de monde le matin.", "en": "There are fewer people in the morning."}
+    ],
+    "pieges": [
+      "~~plus bon~~ → **meilleur**; ~~plus bien~~ → **mieux**.",
+      "~~Il chante meilleur que moi~~ → Il chante **mieux** que moi (verb → mieux)."
+    ],
+    "astuce": "After a superlative, the group is introduced by de: le plus grand **du** monde (not « dans le monde »)."
+  },
+  "nom-quantite": {
+    "intro": "Quantity expressions say how much of something there is, without giving an exact number: beaucoup de, un peu de, trop de…",
+    "regles": [
+      "After a quantity expression, use **de** (or **d'**) + noun, **without an article**: beaucoup **de** gens, un peu **d'**eau.",
+      "The expressions: **beaucoup de** (+), **trop de** (more than necessary), **assez de** (enough), **un peu de** (a small quantity, uncountable), **peu de** (not much), **plein de** (informal = a lot of).",
+      "Precise quantities follow the same rule: un kilo **de** pommes, une bouteille **d'**eau, un verre **de** vin.",
+      "**un peu de** is positive (there is some); **peu de** is negative (there is almost none)."
+    ],
+    "forme": [
+      "beaucoup / trop / assez / peu / un peu / plein + de + noun",
+      "un kilo de · une bouteille de · un paquet de · une tranche de + noun"
+    ],
+    "exemples": [
+      {"fr": "Il y a beaucoup de monde dans le métro ce matin.", "en": "There are a lot of people in the metro this morning."},
+      {"fr": "Tu veux un peu de lait dans ton café ?", "en": "Do you want a little milk in your coffee?"},
+      {"fr": "J'ai pas assez d'argent pour ce voyage.", "en": "I don't have enough money for this trip."},
+      {"fr": "Elle a plein d'amis à Montréal.", "en": "She has loads of friends in Montreal."},
+      {"fr": "Je voudrais un kilo de tomates, s'il vous plaît.", "en": "I'd like a kilo of tomatoes, please."}
+    ],
+    "pieges": [
+      "~~beaucoup des amis~~ → beaucoup **d'**amis.",
+      "~~un peu de pommes~~ → un peu is mostly used with an uncountable noun; with a countable noun, say **quelques** pommes."
+    ],
+    "astuce": "A quantity “swallows” the article: du lait → un peu de lait, des amis → beaucoup d'amis."
+  },
+  "prep-temps": {
+    "intro": "These little words place an action in time: since when, how long ago, for how long, in how long, in how much time.",
+    "regles": [
+      "**depuis** + duration or date: an action that started in the past and **continues**. Use the present: J'habite ici **depuis** trois ans.",
+      "**il y a** + duration: a point in the past, a **completed** action (with the passé composé): Je suis arrivé **il y a** deux jours.",
+      "**pendant** + duration: the full duration of an action: J'ai dormi **pendant** dix heures.",
+      "**dans** + duration: a moment in the **future**: Le film commence **dans** dix minutes.",
+      "**en** + duration: the time needed to do something: J'ai fait le gâteau **en** une heure."
+    ],
+    "forme": [
+      "depuis + present → it continues",
+      "il y a + passé composé → it's finished",
+      "dans + future → from now"
+    ],
+    "exemples": [
+      {"fr": "J'apprends le français depuis six mois.", "en": "I've been learning French for six months."},
+      {"fr": "On s'est rencontrés il y a dix ans.", "en": "We met ten years ago."},
+      {"fr": "Pendant les vacances, j'ai beaucoup lu.", "en": "During the holidays, I read a lot."},
+      {"fr": "Le bus arrive dans cinq minutes.", "en": "The bus is arriving in five minutes."},
+      {"fr": "Il a fini le marathon en quatre heures.", "en": "He finished the marathon in four hours."}
+    ],
+    "pieges": [
+      "~~J'habite ici pour trois ans~~ / ~~J'ai habité ici depuis trois ans~~ → J'habite ici **depuis** trois ans (present).",
+      "~~Je pars en deux jours~~ (= the day after tomorrow) → Je pars **dans** deux jours."
+    ],
+    "astuce": "For English speakers: depuis = “for/since” + continues, il y a = “ago”, dans = “in” (future)."
+  },
+  "phrase-cause-simple": {
+    "intro": "To explain why (the cause) or state the result (the consequence), use simple linking words.",
+    "regles": [
+      "**parce que** answers “pourquoi ?” (why?); it comes after the consequence: Je reste chez moi **parce que** je suis malade.",
+      "**car** has the same meaning, but it is more formal or literary; it never starts a sentence.",
+      "**comme** goes **at the beginning of the sentence**, before the consequence: **Comme** il pleut, on reste à la maison.",
+      "Consequence: **donc** (neutral), **alors** (more spoken), **c'est pour ça que** (spoken, stresses the link): Il pleut, **donc** on reste à la maison.",
+      "Before a vowel: parce **qu'**il… ; c'est pour ça **qu'**on…"
+    ],
+    "forme": [
+      "consequence + parce que / car + cause",
+      "Comme + cause, consequence",
+      "cause + donc / alors / c'est pour ça que + consequence"
+    ],
+    "exemples": [
+      {"fr": "Je suis en retard parce que j'ai raté le bus.", "en": "I'm late because I missed the bus."},
+      {"fr": "Comme il fait beau, on mange dehors.", "en": "Since the weather's nice, we're eating outside."},
+      {"fr": "J'étais fatigué, alors je suis rentré tôt.", "en": "I was tired, so I went home early."},
+      {"fr": "Elle adore l'Italie, c'est pour ça qu'elle apprend l'italien.", "en": "She loves Italy, that's why she's learning Italian."},
+      {"fr": "Le magasin est fermé car c'est un jour férié.", "en": "The shop is closed because it's a public holiday."}
+    ],
+    "pieges": [
+      "~~Car il pleut, je reste ici~~ → **Comme** il pleut, je reste ici (car does not start a sentence).",
+      "~~parce que de la pluie~~ → **à cause de** la pluie (parce que + clause with a verb)."
+    ],
+    "astuce": "Pourquoi ? → Parce que… The question and the answer go together."
+  }
+}

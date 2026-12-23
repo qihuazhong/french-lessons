@@ -1,0 +1,435 @@
+{
+  "categories": {
+    "temps": "Verbs: tense and conjugation",
+    "modes": "Moods and modality",
+    "pronoms": "Pronouns",
+    "nom": "Nouns, determiners, adjectives",
+    "prep": "Prepositions and adverbs",
+    "negation": "Negation",
+    "questions": "Questions",
+    "phrase": "Connecting ideas",
+    "discours": "Discourse, register and style"
+  },
+  "levels": {
+    "A1": {
+      "name": "Discovery",
+      "can": "Introduce yourself, talk about what you like, and ask simple questions."
+    },
+    "A2": {
+      "name": "Survival",
+      "can": "Tell stories in the past, describe your daily life, and make plans."
+    },
+    "B1": {
+      "name": "Threshold",
+      "can": "Connect your ideas, give your opinion, and express regrets and hypotheses."
+    },
+    "B2": {
+      "name": "Advanced",
+      "can": "Argue with nuance, understand the press, and vary your register."
+    },
+    "C1": {
+      "name": "Autonomous",
+      "can": "Read between the lines of public discourse and write formal French."
+    },
+    "C2": {
+      "name": "Mastery",
+      "can": "Grasp implicitness, literary style and every kind of language variation."
+    }
+  },
+  "points": {
+    "nom-genre-nombre": {
+      "title": "Gender and number of nouns",
+      "summary": "Masculine/feminine and singular/plural forms of common nouns."
+    },
+    "nom-articles": {
+      "title": "Definite and indefinite articles",
+      "summary": "le, la, l', les / un, une, des — and when to use which."
+    },
+    "nom-partitifs": {
+      "title": "Partitive articles",
+      "summary": "du, de la, de l', des — and pas de after negation."
+    },
+    "nom-adj-accord": {
+      "title": "Adjective agreement and position",
+      "summary": "Making adjectives agree; adjectives placed before the noun (petit, grand, beau…)."
+    },
+    "nom-possessifs": {
+      "title": "Possessive and demonstrative adjectives",
+      "summary": "mon, ta, leurs… / ce, cet, cette, ces."
+    },
+    "pronoms-sujets": {
+      "title": "Subject and stressed pronouns",
+      "summary": "je, tu, il… / moi, toi, lui…; tu or vous?"
+    },
+    "temps-present-er": {
+      "title": "Present tense of -er verbs",
+      "summary": "parler, aimer, habiter: regular conjugation."
+    },
+    "temps-present-irreguliers": {
+      "title": "Present tense of common irregular verbs",
+      "summary": "être, avoir, aller, faire, venir, pouvoir, vouloir, prendre."
+    },
+    "verbe-avoir-expressions": {
+      "title": "Expressions with avoir and il y a",
+      "summary": "avoir faim, avoir besoin de, avoir envie de, il y a."
+    },
+    "temps-pronominaux": {
+      "title": "Everyday pronominal verbs",
+      "summary": "se lever, s'appeler, se dépêcher: the reflexive pronoun."
+    },
+    "temps-futur-proche": {
+      "title": "The near future (futur proche)",
+      "summary": "aller + infinitive: je vais partir."
+    },
+    "neg-ne-pas": {
+      "title": "Simple negation",
+      "summary": "ne… pas around the verb; ne is often dropped in speech."
+    },
+    "questions-intonation": {
+      "title": "Questions by intonation",
+      "summary": "Tu viens ? — the most common form in speech."
+    },
+    "questions-est-ce-que": {
+      "title": "Questions with est-ce que",
+      "summary": "Est-ce que + affirmative sentence: neutral and always correct."
+    },
+    "questions-mots": {
+      "title": "Question words",
+      "summary": "où, quand, comment, pourquoi, combien, qu'est-ce que, qui."
+    },
+    "prep-lieux": {
+      "title": "Prepositions of place, cities and countries",
+      "summary": "à Paris, en France, au Japon, aux États-Unis; chez, dans, sur."
+    },
+    "disc-gouts": {
+      "title": "Expressing likes and dislikes",
+      "summary": "aimer, adorer, détester, préférer + noun or infinitive; the scale of liking."
+    },
+    "temps-passe-compose": {
+      "title": "The passé composé (compound past)",
+      "summary": "avoir or être + past participle; agreement with être."
+    },
+    "temps-imparfait": {
+      "title": "The imparfait (imperfect)",
+      "summary": "Describing and talking about past habits: quand j'étais petit…"
+    },
+    "temps-futur-simple": {
+      "title": "The futur simple (simple future)",
+      "summary": "Plans and predictions: je partirai; irregular stems (ser-, aur-, ir-…)."
+    },
+    "temps-passe-recent": {
+      "title": "Recent past and ongoing actions",
+      "summary": "venir de + infinitive; être en train de + infinitive."
+    },
+    "modes-imperatif": {
+      "title": "The imperative",
+      "summary": "Giving an order or advice: viens, faisons, ne t'inquiète pas."
+    },
+    "modes-cond-politesse": {
+      "title": "The polite conditional",
+      "summary": "je voudrais, pourriez-vous, j'aimerais."
+    },
+    "pronoms-cod-coi": {
+      "title": "Direct and indirect object pronouns (COD and COI)",
+      "summary": "le, la, les / lui, leur: placed before the verb."
+    },
+    "pronoms-y-lieu": {
+      "title": "y (place) and en (quantity)",
+      "summary": "J'y vais; j'en veux deux: first uses of y and en."
+    },
+    "pronoms-relatifs-simples": {
+      "title": "Relative pronouns qui, que, où",
+      "summary": "Linking two sentences: le film que j'ai vu, la ville où j'habite."
+    },
+    "neg-adverbes": {
+      "title": "Negation: jamais, rien, personne, plus",
+      "summary": "ne… jamais / rien / personne / plus; pas du tout, pas vraiment."
+    },
+    "questions-inversion": {
+      "title": "Questions by inversion",
+      "summary": "Voulez-vous…? Où habite-t-il ?: the formal register."
+    },
+    "nom-comparatif": {
+      "title": "Comparative and superlative",
+      "summary": "plus / moins / aussi… que; le plus; meilleur, mieux."
+    },
+    "nom-quantite": {
+      "title": "Expressions of quantity",
+      "summary": "beaucoup de, un peu de, trop de, assez de, plein de."
+    },
+    "prep-temps": {
+      "title": "Placing events in time",
+      "summary": "depuis, il y a, pendant, dans, en + duration."
+    },
+    "phrase-cause-simple": {
+      "title": "Simple cause and consequence",
+      "summary": "parce que, car, comme / donc, alors, c'est pour ça que."
+    },
+    "temps-pc-imparfait": {
+      "title": "Passé composé or imparfait?",
+      "summary": "Action and background in a past narrative."
+    },
+    "temps-plus-que-parfait": {
+      "title": "The plus-que-parfait (pluperfect)",
+      "summary": "Anteriority in the past: il était déjà parti."
+    },
+    "temps-present-narration": {
+      "title": "The narrative present",
+      "summary": "Telling a past story in the present to make it more vivid."
+    },
+    "verbe-gerondif": {
+      "title": "The gérondif",
+      "summary": "en + present participle: simultaneity, manner, condition."
+    },
+    "verbe-passif": {
+      "title": "The passive voice",
+      "summary": "être + past participle (+ par): when the agent matters less."
+    },
+    "cond-present": {
+      "title": "The present conditional",
+      "summary": "Hypothesis, possibility, advice, unconfirmed information."
+    },
+    "cond-passe": {
+      "title": "The past conditional: regret and reproach",
+      "summary": "j'aurais dû, il aurait pu, on aurait aimé."
+    },
+    "hypothese-si": {
+      "title": "Hypothetical si clauses",
+      "summary": "si + present → future; si + imparfait → conditional."
+    },
+    "mode-subj-il-faut-que": {
+      "title": "The present subjunctive: il faut que",
+      "summary": "Formation; after il faut que, vouloir que, pour que."
+    },
+    "pron-y-en": {
+      "title": "The pronouns y and en",
+      "summary": "Replacing a complement introduced by à (y penser) or de (en parler)."
+    },
+    "pron-doubles": {
+      "title": "Double object pronouns",
+      "summary": "Je le lui donne, il m'en parle: the order of pronouns."
+    },
+    "pron-relatifs-dont": {
+      "title": "dont, ce qui, ce que",
+      "summary": "Le livre dont je parle; ce qui m'énerve, c'est…"
+    },
+    "pron-possessifs": {
+      "title": "Possessive and demonstrative pronouns",
+      "summary": "le mien, la tienne / celui-ci, celle qui…"
+    },
+    "neg-avancee": {
+      "title": "Advanced negation",
+      "summary": "ne… aucun, ne… que, ni… ni, plus… depuis."
+    },
+    "phrase-but": {
+      "title": "Expressing purpose",
+      "summary": "pour, afin de + infinitive; pour que, afin que + subjunctive."
+    },
+    "phrase-opposition": {
+      "title": "Contrast: alors que, même si",
+      "summary": "mais, par contre, alors que, tandis que, même si."
+    },
+    "phrase-temps": {
+      "title": "Linking events in time",
+      "summary": "quand, pendant que, dès que, avant de, après avoir + participle."
+    },
+    "prep-adverbes-ment": {
+      "title": "Adverbs in -ment",
+      "summary": "Formation (vraiment, évidemment) and position of the adverb."
+    },
+    "disc-discours-indirect": {
+      "title": "Reported speech in the present",
+      "summary": "Il dit que…, il demande si…, il veut savoir ce que…"
+    },
+    "disc-opinion": {
+      "title": "Verbs of opinion",
+      "summary": "penser, trouver, croire, estimer, considérer que; indicative or subjunctive after negation."
+    },
+    "disc-preference": {
+      "title": "Preference and advice",
+      "summary": "il vaut mieux, plutôt que, (mieux) vaut X que Y, préférer."
+    },
+    "temps-futur-anterieur": {
+      "title": "The future perfect (futur antérieur)",
+      "summary": "Quand j'aurai fini…; supposition about the past."
+    },
+    "temps-concordance": {
+      "title": "Reported speech in the past and sequence of tenses",
+      "summary": "Il a dit qu'il viendrait / qu'il était venu."
+    },
+    "hypothese-si-passe": {
+      "title": "Unreal hypotheses about the past",
+      "summary": "si + plus-que-parfait → past conditional."
+    },
+    "mode-subj-expressions": {
+      "title": "The subjunctive: necessity, doubt, possibility, feeling",
+      "summary": "il est possible que, je doute que, bien que, avant que…"
+    },
+    "mode-subj-passe": {
+      "title": "The past subjunctive",
+      "summary": "Je suis content qu'il soit venu."
+    },
+    "mod-devoir-probabilite": {
+      "title": "Probability and imminence",
+      "summary": "devoir of probability (il doit y avoir), être sur le point de, risquer de."
+    },
+    "verbe-faire-causatif": {
+      "title": "faire / se faire + infinitive",
+      "summary": "Faire faire, se faire avoir: the causative."
+    },
+    "verbe-participe-present": {
+      "title": "Present participle and verbal adjective",
+      "summary": "Les étudiants ayant…; convainquant / convaincant."
+    },
+    "pron-relatifs-composes": {
+      "title": "Compound relative pronouns",
+      "summary": "lequel, auquel, duquel, avec lequel, grâce auquel."
+    },
+    "phrase-cause": {
+      "title": "Cause: shades of meaning",
+      "summary": "puisque, comme, vu que, étant donné que, faute de, sous prétexte que."
+    },
+    "phrase-consequence": {
+      "title": "Consequence",
+      "summary": "si bien que, de sorte que, tellement… que, d'où."
+    },
+    "phrase-concession": {
+      "title": "Concession",
+      "summary": "bien que, malgré, alors que, même si, pourtant, quand même."
+    },
+    "phrase-condition": {
+      "title": "Condition without si",
+      "summary": "à condition que, pourvu que, au cas où, à moins que."
+    },
+    "phrase-mise-en-relief": {
+      "title": "Emphasis (mise en relief)",
+      "summary": "c'est… qui / que; ce qui…, c'est; ce que…, c'est."
+    },
+    "disc-nominalisation": {
+      "title": "Nominalisation",
+      "summary": "Turning a verb into a noun: the style of newspapers and headlines."
+    },
+    "disc-nuancer-opinion": {
+      "title": "Qualifying your opinion",
+      "summary": "Il me semble que, dans une certaine mesure, pas forcément, a priori."
+    },
+    "disc-metaphores": {
+      "title": "Metaphors and everyday figurative language",
+      "summary": "Understanding and using the images of everyday language."
+    },
+    "disc-nuances-sens": {
+      "title": "Near-synonyms and shades of meaning",
+      "summary": "remords / regrets, amener / emmener: telling similar words apart."
+    },
+    "disc-connecteurs": {
+      "title": "Structuring a text",
+      "summary": "d'abord, en outre, cependant, en revanche, en somme."
+    },
+    "disc-registres": {
+      "title": "Registers of language",
+      "summary": "Familier, courant, soutenu: recognising and choosing."
+    },
+    "temps-passe-simple": {
+      "title": "The passé simple (simple past)",
+      "summary": "Recognising and reading the tense of written narrative."
+    },
+    "temps-participe-compose": {
+      "title": "The compound participle",
+      "summary": "ayant fait, étant parti: anteriority in written French."
+    },
+    "nom-accord-participe": {
+      "title": "Past participle agreement: difficult cases",
+      "summary": "Direct object placed before the verb, pronominal verbs, participle + infinitive."
+    },
+    "mode-subj-relatives": {
+      "title": "The subjunctive in relative clauses",
+      "summary": "Je cherche quelqu'un qui puisse…; le seul qui sache."
+    },
+    "neg-expletif": {
+      "title": "The pleonastic ne (ne explétif)",
+      "summary": "avant qu'il ne parte, à moins qu'il ne pleuve, je crains qu'il ne soit tard."
+    },
+    "phrase-hypothese-avancee": {
+      "title": "Advanced hypothesis",
+      "summary": "quand bien même, pour peu que, à supposer que, si tant est que."
+    },
+    "disc-passif-effacement": {
+      "title": "Erasing the agent",
+      "summary": "Agentless passive, on, impersonal constructions: who is acting, and who is being hidden?"
+    },
+    "disc-modalisation": {
+      "title": "Modality and hedging",
+      "summary": "Journalistic conditional, adverbs, verbs of judgement: qualifying without lying."
+    },
+    "disc-inversion-stylistique": {
+      "title": "Stylistic inversion",
+      "summary": "Peut-être viendra-t-il; ainsi naquit…; reste à savoir."
+    },
+    "disc-argumenter": {
+      "title": "Building an argument",
+      "summary": "Thesis, rebuttal, concession, conclusion: il est vrai que… mais."
+    },
+    "disc-reformuler": {
+      "title": "Reformulating and summarising",
+      "summary": "autrement dit, en d'autres termes, bref, en somme."
+    },
+    "mode-subj-imparfait": {
+      "title": "Imperfect and pluperfect subjunctive",
+      "summary": "Qu'il fût, qu'il eût été: recognising these literary forms."
+    },
+    "temps-litteraires": {
+      "title": "Past anterior and literary tenses",
+      "summary": "Dès qu'il eut fini…; second-form past conditional (eût été)."
+    },
+    "neg-litteraire": {
+      "title": "Literary negation",
+      "summary": "ne on its own: je ne saurais, je n'ose, il ne cesse de."
+    },
+    "phrase-ellipse": {
+      "title": "Ellipsis and complex subordination",
+      "summary": "Verbless sentences, parentheticals, masterful nesting of clauses."
+    },
+    "disc-implicite": {
+      "title": "Implicitness, irony and innuendo",
+      "summary": "Reading between the lines: antiphrasis, litotes, euphemism."
+    },
+    "disc-figures": {
+      "title": "Figures of speech",
+      "summary": "Hyperbole, oxymoron, chiasmus, anaphora: recognising and using them."
+    },
+    "disc-variations": {
+      "title": "Varieties of French",
+      "summary": "Regional, social and Francophone variation; verlan and slang."
+    },
+    "disc-precision-lexicale": {
+      "title": "Lexical and idiomatic precision",
+      "summary": "Le mot juste, rare idiomatic expressions, and wordplay."
+    }
+  },
+  "bosses": {
+    "A1": {
+      "name": "The Dragon of Basics",
+      "desc": "A breath of questions to test your foundations."
+    },
+    "A2": {
+      "name": "The Sphinx of the Past",
+      "desc": "Its riddles test the past, plans and everyday life."
+    },
+    "B1": {
+      "name": "The Hydra of the Subjunctive",
+      "desc": "Hypotheses, regrets and nuances to cut through."
+    },
+    "B2": {
+      "name": "The Golem of Argumentation",
+      "desc": "A colossus of nuance: argue without a single mistake."
+    },
+    "C1": {
+      "name": "The Phoenix of Style",
+      "desc": "A stylistic challenge for discerning readers."
+    },
+    "C2": {
+      "name": "The Guardian of the Threshold",
+      "desc": "The final boss arrives with the next lessons."
+    }
+  }
+}

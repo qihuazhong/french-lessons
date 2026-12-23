@@ -1,0 +1,828 @@
+{
+  "temps-pc-imparfait": {
+    "intro": "To tell a story in the past, we almost always combine two tenses: the imperfect sets the scene, and the passé composé moves the story forward.",
+    "regles": [
+      "Imparfait: description (place, weather, people, feelings), past habit, ongoing action with no precise end point.",
+      "Passé composé: a one-off, completed action, or a sequence of actions (« je suis entré, j'ai vu, je suis reparti »).",
+      "An ongoing action (imparfait) is often interrupted by an event (passé composé): « je dormais quand le téléphone **a sonné** ».",
+      "A limited, precise duration (pendant deux ans, de 2010 à 2015, trois fois) calls for the passé composé, even if it is long.",
+      "The same verb changes meaning: « j'étais malade » (the state, the setting) / « j'ai été malade toute la semaine » (a finished episode)."
+    ],
+    "forme": [
+      "setting / habit / ongoing action → **imparfait**: il faisait beau, je travaillais",
+      "event / sequence / closed duration → **passé composé**: il a commencé à pleuvoir",
+      "ongoing action + interruption: imparfait + **quand** + passé composé"
+    ],
+    "exemples": [
+      {
+        "fr": "Il pleuvait, les rues étaient vides, et soudain une voiture s'est arrêtée devant moi.",
+        "en": "It was raining, the streets were empty, and suddenly a car stopped in front of me."
+      },
+      {
+        "fr": "Quand j'étais petit, je passais tous mes étés chez ma grand-mère.",
+        "en": "When I was little, I spent all my summers at my grandmother's."
+      },
+      {
+        "fr": "Je regardais un film quand mon frère a appelé.",
+        "en": "I was watching a film when my brother called."
+      },
+      {
+        "fr": "J'ai habité trois ans à Lyon, et ça m'a beaucoup plu.",
+        "en": "I lived in Lyon for three years, and I really liked it."
+      }
+    ],
+    "pieges": [
+      "~~Pendant deux ans, je travaillais à Berlin~~ (for a finished episode) → **j'ai travaillé** deux ans à Berlin.",
+      "~~Hier, il a fait beau, alors je me suis promené~~ (to set the scene) → the setting of a scene takes the imparfait: il **faisait** beau, alors je me suis promené."
+    ],
+    "astuce": "Imagine a film: the imparfait is the set and the background music; the passé composé is the actions that move the scene forward."
+  },
+  "temps-plus-que-parfait": {
+    "intro": "The pluperfect (plus-que-parfait) expresses a past action that happened before another past action. It is the 'past of the past'.",
+    "regles": [
+      "Formation: avoir or être in the imperfect + past participle; choose the auxiliary as for the passé composé.",
+      "With être, the participle agrees with the subject: « elle était déjà **partie** ».",
+      "It is used when telling a story in the past and going back in time: often with déjà, avant, la veille, parce que.",
+      "It is very common in reported speech in the past: « il m'a dit qu'il **avait fini** »."
+    ],
+    "forme": [
+      "j'avais fini, tu avais fini, il avait fini, nous avions fini, vous aviez fini, ils avaient fini",
+      "j'étais parti(e), tu étais parti(e), il était parti, elle était partie, nous étions parti(e)s, ils étaient partis",
+      "action 1 (pluperfect) → action 2 (passé composé / imparfait)"
+    ],
+    "exemples": [
+      {
+        "fr": "Quand je suis arrivé à la gare, le train était déjà parti.",
+        "en": "When I got to the station, the train had already left."
+      },
+      {
+        "fr": "Elle était fatiguée parce qu'elle n'avait pas dormi de la nuit.",
+        "en": "She was tired because she hadn't slept all night."
+      },
+      {
+        "fr": "Il m'a rendu le livre que je lui avais prêté.",
+        "en": "He gave me back the book I had lent him."
+      },
+      {
+        "fr": "On ne s'était jamais vus avant cette soirée.",
+        "en": "We had never met before that party."
+      }
+    ],
+    "pieges": [
+      "~~Quand je suis arrivé, il est déjà parti~~ → il **était** déjà **parti** (his departure happened before my arrival).",
+      "~~Il m'a dit qu'il a fini~~ → il m'a dit qu'il **avait fini**: in reported speech in the past, the passé composé becomes the pluperfect."
+    ]
+  },
+  "temps-present-narration": {
+    "intro": "You can tell past events in the present tense to make them more vivid, as if you were there. It is common in spoken anecdotes, and in writing in historical accounts, biographies and songs.",
+    "regles": [
+      "The present replaces both the passé composé and the imparfait: the context (hier, en 1789, l'autre jour) shows that it is about the past.",
+      "In speech, we often switch to the present at the high point of the story, after an introduction in the past: « L'autre jour, j'étais dans le métro, et là, un type **me demande**… »",
+      "Once you have chosen the present, stay consistent; a prior event or a one-off fact that stands out can go in the passé composé (« une fois, elle lui **a souri** »), and what comes next goes in the future.",
+      "In writing, it is also used for historical dates and biographies: « Victor Hugo **naît** en 1802 »."
+    ],
+    "forme": [
+      "past context (hier, en 1940…) + verbs in the **present**",
+      "before the narrated moment → passé composé; after → future"
+    ],
+    "exemples": [
+      {
+        "fr": "Hier soir, je rentre chez moi, j'ouvre la porte… et là, je vois de l'eau partout !",
+        "en": "Last night I get home, I open the door… and there's water everywhere!"
+      },
+      {
+        "fr": "En 1789, le peuple de Paris prend la Bastille.",
+        "en": "In 1789, the people of Paris storm the Bastille."
+      },
+      {
+        "fr": "Marie Curie naît à Varsovie en 1867 ; elle obtiendra deux prix Nobel.",
+        "en": "Marie Curie is born in Warsaw in 1867; she will go on to win two Nobel Prizes."
+      },
+      {
+        "fr": "Il attend son bus, comme tous les matins, mais ce jour-là, le bus ne vient pas.",
+        "en": "He waits for his bus, like every morning, but that day the bus doesn't come."
+      }
+    ],
+    "pieges": [
+      "~~Hier, je rentre chez moi, j'ouvrais la porte et je vois…~~ → don't mix tenses at random: je rentre, j'**ouvre**, je vois."
+    ],
+    "astuce": "The little « et là… » is the typical signal, in speech, that we are switching to the narrative present."
+  },
+  "verbe-gerondif": {
+    "intro": "The gerund (en + present participle) links two actions done by the same person. It says how, at the same time as what, or under what condition something happens.",
+    "regles": [
+      "Formation: en + stem of « nous » in the present + -ant: nous parlons → **en parlant**, nous finissons → **en finissant**.",
+      "Three irregulars: être → **en étant**, avoir → **en ayant**, savoir → **en sachant**.",
+      "The subject of the gerund is always the same as the subject of the main verb.",
+      "Meaning: simultaneity (en marchant), manner or means (en travaillant dur), condition (en partant tôt, tu éviteras les bouchons).",
+      "**Tout en** + present participle emphasizes simultaneity or marks a contrast: « tout en sachant que c'était risqué »."
+    ],
+    "forme": [
+      "en + stem of nous + **-ant**",
+      "manger → en mangeant ; commencer → en commençant",
+      "être → en étant ; avoir → en ayant ; savoir → en sachant"
+    ],
+    "exemples": [
+      {
+        "fr": "J'écoute des podcasts en faisant la cuisine.",
+        "en": "I listen to podcasts while cooking."
+      },
+      {
+        "fr": "On apprend une langue en la pratiquant tous les jours.",
+        "en": "You learn a language by practising it every day."
+      },
+      {
+        "fr": "En prenant le train de 8 heures, tu arriveras à temps.",
+        "en": "If you take the 8 o'clock train, you'll get there on time."
+      },
+      {
+        "fr": "Il s'est cassé le bras en tombant de vélo.",
+        "en": "He broke his arm falling off his bike."
+      }
+    ],
+    "pieges": [
+      "~~En entrant dans la salle, le professeur m'a salué~~ (if it was I who entered) → the subjects must be the same: **en entrant** dans la salle, **j'ai** salué le professeur.",
+      "~~en étudier~~ → after « en », never an infinitive: **en étudiant**."
+    ]
+  },
+  "verbe-passif": {
+    "intro": "The passive voice puts the person or thing that undergoes the action first, when the doer of the action is unknown, obvious or less important. It is very common in the press and official texts.",
+    "regles": [
+      "Formation: être + past participle; the verb être takes the tense of the active verb (a construit → **a été construit**).",
+      "The participle agrees with the subject: « Les maisons **ont été détruites** ».",
+      "The agent is introduced by **par**; with verbs of feeling or state, often by **de**: « aimé **de** tous », « couvert **de** neige ».",
+      "Only verbs with a direct object can go into the passive (we don't say ~~il a été parlé~~).",
+      "In speech, an active sentence with « on » is often preferred: « On a volé mon vélo » rather than « Mon vélo a été volé »."
+    ],
+    "forme": [
+      "present: la loi **est votée** ; passé composé: la loi **a été votée**",
+      "imperfect: la loi **était votée** ; future: la loi **sera votée**",
+      "subject + être (in the right tense) + past participle with agreement (+ par + agent)"
+    ],
+    "exemples": [
+      {
+        "fr": "Le musée a été construit au XIXe siècle.",
+        "en": "The museum was built in the 19th century."
+      },
+      {
+        "fr": "Trois personnes ont été blessées dans l'accident.",
+        "en": "Three people were injured in the accident."
+      },
+      {
+        "fr": "Ce roman est lu par des millions de lecteurs.",
+        "en": "This novel is read by millions of readers."
+      },
+      {
+        "fr": "Les résultats seront publiés la semaine prochaine.",
+        "en": "The results will be published next week."
+      }
+    ],
+    "pieges": [
+      "~~La décision a été prise par on~~ → if the agent is vague, leave it out: la décision **a été prise**, or keep the active form: **on a pris** la décision.",
+      "~~Les voitures ont été réparé~~ → agreement with the subject: ont été **réparées**."
+    ]
+  },
+  "cond-present": {
+    "intro": "The present conditional presents an action as possible, imagined or not certain. It is used to be polite, express a wish, give advice, make a hypothesis or report unconfirmed information.",
+    "regles": [
+      "Formation: future stem + imperfect endings (-ais, -ais, -ait, -ions, -iez, -aient).",
+      "The irregular stems are those of the future: être → **ser-**, avoir → **aur-**, aller → **ir-**, faire → **fer-**, pouvoir → **pourr-**, vouloir → **voudr-**, devoir → **devr-**.",
+      "Advice: « tu **devrais** », « à ta place, je **ferais**… » ; wish: « j'**aimerais** partir ».",
+      "Hypothesis: « ça **pourrait** marcher », « si j'avais le temps, je **viendrais** ».",
+      "Unconfirmed information, especially in the media: « Le ministre **serait** sur le départ » (= according to certain sources)."
+    ],
+    "forme": [
+      "parler: je parlerais, tu parlerais, il parlerait, nous parlerions, vous parleriez, ils parleraient",
+      "être: je serais ; avoir: j'aurais ; pouvoir: je pourrais ; faire: je ferais",
+      "future stem + **-ais, -ais, -ait, -ions, -iez, -aient**"
+    ],
+    "exemples": [
+      {
+        "fr": "Tu devrais te reposer un peu, tu as l'air épuisé.",
+        "en": "You should rest a bit, you look exhausted."
+      },
+      {
+        "fr": "J'aimerais bien vivre au bord de la mer.",
+        "en": "I'd love to live by the sea."
+      },
+      {
+        "fr": "Cette application pourrait vraiment t'aider.",
+        "en": "This app could really help you."
+      },
+      {
+        "fr": "Selon la presse, l'incendie serait d'origine criminelle.",
+        "en": "According to the press, the fire was apparently started deliberately."
+      }
+    ],
+    "pieges": [
+      "~~Je voudrai un café~~ (future) → **je voudrais** un café: the final -s distinguishes the conditional from the future in writing.",
+      "~~Si j'aurais le temps~~ → never a conditional after « si »: si j'**avais** le temps, je **viendrais**."
+    ],
+    "astuce": "Conditional = the 'head' of the future (the stem) + the 'tail' of the imperfect (the endings)."
+  },
+  "cond-passe": {
+    "intro": "The past conditional talks about what could have happened but didn't. It is used mainly to express regret or make a reproach.",
+    "regles": [
+      "Formation: avoir or être in the present conditional + past participle: j'**aurais** aimé, elle **serait** venue.",
+      "Regret (about yourself): « j'**aurais dû** l'appeler », « j'**aurais aimé** être là ».",
+      "Reproach (about someone else): « tu **aurais pu** me prévenir ! », « vous **auriez dû** demander ».",
+      "After dû and pu, use an infinitive; short pronouns go before that infinitive: « il aurait dû **y** aller ».",
+      "It is also used for unconfirmed past information: « l'accident **aurait fait** trois victimes »."
+    ],
+    "forme": [
+      "devoir: j'aurais dû, tu aurais dû, il aurait dû, nous aurions dû, vous auriez dû, ils auraient dû",
+      "pouvoir: j'aurais pu, tu aurais pu, il aurait pu…",
+      "with être: je serais venu(e), elle serait partie, ils seraient restés",
+      "**aurais dû / aurais pu** + infinitive"
+    ],
+    "exemples": [
+      {
+        "fr": "J'aurais dû partir plus tôt, j'ai raté mon train.",
+        "en": "I should have left earlier, I missed my train."
+      },
+      {
+        "fr": "Tu aurais pu me dire que tu ne venais pas !",
+        "en": "You could have told me you weren't coming!"
+      },
+      {
+        "fr": "On aurait aimé vous voir à la fête.",
+        "en": "We would have liked to see you at the party."
+      },
+      {
+        "fr": "Elle ne serait jamais partie sans dire au revoir.",
+        "en": "She would never have left without saying goodbye."
+      }
+    ],
+    "pieges": [
+      "~~J'aurais dû fait mes devoirs~~ → after dû, an infinitive: j'aurais dû **faire** mes devoirs.",
+      "~~Il aurait dû aller y~~ → the pronoun goes before the infinitive: il aurait dû **y aller**."
+    ],
+    "astuce": "« J'aurais dû » = I should have; « j'aurais pu » = I could have: these two phrases cover most everyday regrets."
+  },
+  "hypothese-si": {
+    "intro": "With « si », we set a condition and say what follows from it. The choice of tenses depends on how likely it is: a real, possible situation, or an imaginary one.",
+    "regles": [
+      "Likely or real hypothesis: **si + present**, then present, future or imperative: « s'il pleut, on **restera** à la maison ».",
+      "Imaginary or unlikely hypothesis (in the present or future): **si + imperfect**, then **present conditional**: « si j'étais riche, j'**achèterais** une maison ».",
+      "Never a future or conditional right after this « si » of condition.",
+      "« Si » elides only before « il » and « ils »: **s'il**, **s'ils**, but si elle, si on.",
+      "The clause with « si » can come before or after: « je viendrais si j'avais le temps »."
+    ],
+    "forme": [
+      "si + **present** → present / future / imperative",
+      "si + **imperfect** → **present conditional**",
+      "s'il / s'ils, but si elle, si on"
+    ],
+    "exemples": [
+      {
+        "fr": "Si tu finis tôt, appelle-moi.",
+        "en": "If you finish early, call me."
+      },
+      {
+        "fr": "S'il fait beau demain, on ira à la plage.",
+        "en": "If the weather's nice tomorrow, we'll go to the beach."
+      },
+      {
+        "fr": "Si j'avais plus de temps, j'apprendrais le piano.",
+        "en": "If I had more time, I would learn the piano."
+      },
+      {
+        "fr": "Qu'est-ce que tu ferais si tu gagnais au loto ?",
+        "en": "What would you do if you won the lottery?"
+      }
+    ],
+    "pieges": [
+      "~~Si j'aurais de l'argent, je voyagerais~~ → si j'**avais** de l'argent, je voyagerais.",
+      "~~Si il vient~~ → **s'il** vient."
+    ],
+    "astuce": "The « -rais » endings don't like « si »: the conditional always goes in the other half of the sentence."
+  },
+  "mode-subj-il-faut-que": {
+    "intro": "The present subjunctive is used after certain expressions of necessity, will or purpose. It presents the action as wished for or necessary, not as a fact.",
+    "regles": [
+      "Regular formation: stem of « ils » in the present + -e, -es, -e, -ions, -iez, -ent (ils finissent → que je **finisse**).",
+      "For nous and vous, the form looks like the imperfect: que nous **prenions**, que vous **veniez**.",
+      "Common irregulars: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille).",
+      "Triggers to know: **il faut que**, **vouloir que**, **aimer que**, **pour que**, **avant que**; the subjunctive is always introduced by « que ».",
+      "If the subject is the same, use the infinitive: « je veux **partir** », « il faut **partir** » (general rule); in speech, « il » is often dropped: « faut partir »."
+    ],
+    "forme": [
+      "parler: que je parle, que tu parles, qu'il parle, que nous parlions, que vous parliez, qu'ils parlent",
+      "être: que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient",
+      "avoir: que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient",
+      "aller: que j'aille, que nous allions ; faire: que je fasse"
+    ],
+    "exemples": [
+      {
+        "fr": "Il faut que tu viennes avec nous ce soir.",
+        "en": "You have to come with us tonight."
+      },
+      {
+        "fr": "Mes parents veulent que je fasse des études de médecine.",
+        "en": "My parents want me to study medicine."
+      },
+      {
+        "fr": "Je t'explique encore une fois pour que tu comprennes bien.",
+        "en": "I'll explain again so that you really understand."
+      },
+      {
+        "fr": "Il faudrait qu'on parte avant qu'il pleuve.",
+        "en": "We should leave before it rains."
+      }
+    ],
+    "pieges": [
+      "~~Je veux que je parte~~ → same subject = infinitive: je veux **partir**.",
+      "~~J'espère que tu sois là~~ → « espérer que » is followed by the indicative: j'espère que tu **seras** là.",
+      "~~Il faut que tu vas~~ → il faut que tu **ailles**."
+    ]
+  },
+  "pron-y-en": {
+    "intro": "Y and en replace a complement that has already been mentioned, to avoid repeating it. Y mainly replaces « à + thing » or a place; en replaces « de + thing » or a quantity.",
+    "regles": [
+      "**Y** replaces à + thing (penser à, s'intéresser à, répondre à…) or a place (à, en, chez, dans…): « j'**y** pense », « j'**y** vais ».",
+      "**En** replaces de + thing (parler de, avoir besoin de, se servir de…), a partitive article (du, de la, des) or a quantity: « j'**en** parle », « j'**en** veux ».",
+      "With a quantity or a number, the number stays at the end: « j'**en** ai **deux** », « il y **en** a beaucoup ».",
+      "Both go before the conjugated verb, or before the infinitive if there is one: « je vais **y** réfléchir ». In the affirmative imperative, they follow the verb: **vas-y**, **prends-en**.",
+      "For a person, y/en are generally not used: à + person → lui/leur or à lui/à elle; de + person → de lui/d'elle."
+    ],
+    "forme": [
+      "à + thing / place → **y**: je pense à mon examen → j'y pense",
+      "de + thing → **en**: je parle de mon voyage → j'en parle",
+      "quantity → **en** + number: j'ai trois sœurs → j'en ai trois",
+      "negation: je n'**y** vais pas, je n'**en** ai pas"
+    ],
+    "exemples": [
+      {
+        "fr": "Tu penses à ton entretien ? — Oui, j'y pense tout le temps.",
+        "en": "Are you thinking about your interview? — Yes, I think about it all the time."
+      },
+      {
+        "fr": "Tu as besoin de ton ordinateur ? — Non, je n'en ai pas besoin.",
+        "en": "Do you need your computer? — No, I don't need it."
+      },
+      {
+        "fr": "Des lignes de métro, il y en a seize à Paris.",
+        "en": "Metro lines — there are sixteen of them in Paris."
+      },
+      {
+        "fr": "Le cinéma ? On y va ce soir, tu viens ?",
+        "en": "The cinema? We're going tonight, are you coming?"
+      }
+    ],
+    "pieges": [
+      "~~J'y pense~~ (à Marie) → with a person, keep « à + stressed pronoun »: je pense **à elle**.",
+      "~~J'ai deux~~ (frères) → don't drop the complement without replacing it: j'**en** ai deux."
+    ],
+    "astuce": "If you hear « de » in the question, answer with « en »; if you hear « à », answer with « y »."
+  },
+  "pron-doubles": {
+    "intro": "When two object pronouns are in the same sentence, they follow a fixed order before the verb. This is very common in short answers: « je te le donne », « il m'en parle ».",
+    "regles": [
+      "Order before the verb: me / te / se / nous / vous → le / la / les → lui / leur → y → en.",
+      "Me, te, nous, vous come before le, la, les; but le, la, les come before lui, leur: « je **te le** dis », but « je **le lui** dis ».",
+      "Y and en are always at the end of the group, and en is last: « je **lui en** parle », « il **y en** a ».",
+      "In the affirmative imperative, the pronouns follow the verb with hyphens, and the direct object comes first: « donne-**le-moi** », « donne-**le-lui** ». Before en, moi becomes **m'**: « donne-**m'en** ».",
+      "In the negative imperative, we go back to the normal order: « ne **me le** donne pas »."
+    ],
+    "forme": [
+      "me/te/se/nous/vous + **le/la/les** + **lui/leur** + **y** + **en** + verb",
+      "je te le prête ; je le lui prête ; je les leur prête",
+      "il m'en parle ; je vous y emmène ; il y en a",
+      "imperative: prête-le-moi, prête-la-lui, donnez-nous-en"
+    ],
+    "exemples": [
+      {
+        "fr": "Tu me prêtes ton vélo ? — D'accord, je te le prête.",
+        "en": "Will you lend me your bike? — OK, I'll lend it to you."
+      },
+      {
+        "fr": "Tu as rendu les clés à Paul ? — Oui, je les lui ai rendues hier.",
+        "en": "Did you give the keys back to Paul? — Yes, I gave them back to him yesterday."
+      },
+      {
+        "fr": "Il m'en a parlé ce matin.",
+        "en": "He talked to me about it this morning."
+      },
+      {
+        "fr": "Tu as encore des fraises ? Donne-m'en, s'il te plaît.",
+        "en": "Do you still have strawberries? Give me some, please."
+      }
+    ],
+    "pieges": [
+      "~~Je lui le donne~~ → **je le lui** donne (le/la/les before lui/leur).",
+      "~~Donne-moi-le~~ → **donne-le-moi** ; ~~donne-moi-z-en~~ (very colloquial, to avoid) → **donne-m'en**."
+    ],
+    "astuce": "Remember one model sentence for each case: « je te le dis », « je le lui dis », « il y en a »."
+  },
+  "pron-relatifs-dont": {
+    "intro": "Dont, ce qui and ce que connect ideas without repeating them. Dont replaces a complement introduced by « de »; ce qui and ce que mean « the thing that / the thing that ».",
+    "regles": [
+      "**Dont** replaces de + noun after a verb (parler de, avoir besoin de, rêver de), an adjective (fier de, content de) or a noun (le fils de): « le livre **dont** je parle ».",
+      "**Ce qui** = the thing that; it is the subject of the following verb: « **ce qui** m'énerve, c'est le bruit ».",
+      "**Ce que** = the thing that; it is the object of the following verb, which already has a subject: « **ce que** j'aime, c'est voyager ».",
+      "**Ce dont** = the thing of which, with verbs taking « de »: « **ce dont** j'ai besoin, c'est de calme ».",
+      "The structure « ce qui / ce que…, c'est… » is used to highlight an idea; it is very common in speech."
+    ],
+    "forme": [
+      "verb + de → **dont**: j'ai besoin de ce livre → le livre **dont** j'ai besoin",
+      "subject → **ce qui** + verb; object → **ce que** + subject + verb",
+      "**ce qui / ce que / ce dont**…, c'est…"
+    ],
+    "exemples": [
+      {
+        "fr": "C'est le film dont tout le monde parle en ce moment.",
+        "en": "It's the film everyone is talking about right now."
+      },
+      {
+        "fr": "J'ai un ami dont la sœur habite au Canada.",
+        "en": "I have a friend whose sister lives in Canada."
+      },
+      {
+        "fr": "Ce qui me plaît dans cette ville, c'est l'ambiance.",
+        "en": "What I like about this city is the atmosphere."
+      },
+      {
+        "fr": "Dis-moi ce que tu veux pour ton anniversaire.",
+        "en": "Tell me what you want for your birthday."
+      },
+      {
+        "fr": "Ce dont il a peur, c'est d'être seul.",
+        "en": "What he's afraid of is being alone."
+      }
+    ],
+    "pieges": [
+      "~~Le livre que je parle~~ → parler **de** → le livre **dont** je parle.",
+      "~~Le film dont je t'ai parlé de~~ → dont already contains « de »: le film **dont** je t'ai parlé.",
+      "~~Je ne sais pas qu'est-ce qu'il veut~~ → in reported speech: je ne sais pas **ce qu'**il veut."
+    ]
+  },
+  "pron-possessifs": {
+    "intro": "Possessive pronouns (le mien, la tienne…) and demonstrative pronouns (celui, celle…) replace a noun that has already been mentioned. They avoid repetition in comparisons and choices.",
+    "regles": [
+      "The possessive agrees with the thing possessed, not with the possessor: ma voiture → **la mienne** (even if I am a man).",
+      "Le nôtre, le vôtre have a circumflex accent and are pronounced with a closed « o », unlike notre, votre (adjectives).",
+      "The demonstrative is never used alone: it is followed by **-ci / -là**, a relative pronoun (**qui, que, dont**) or **de** + noun.",
+      "Celui-ci / celui-là distinguish two items; in speech, **-là** is mostly used for both.",
+      "In speech, for possession, we also often say « c'est **à moi** », « c'est **à lui** »."
+    ],
+    "forme": [
+      "le mien, la mienne, les miens, les miennes ; le tien… ; le sien…",
+      "le nôtre, la nôtre, les nôtres ; le vôtre… ; le leur, la leur, les leurs",
+      "celui, celle, ceux, celles + -ci / -là / qui / que / dont / de"
+    ],
+    "exemples": [
+      {
+        "fr": "Mon téléphone est déchargé, je peux prendre le tien ?",
+        "en": "My phone is dead, can I use yours?"
+      },
+      {
+        "fr": "Leurs enfants sont plus âgés que les nôtres.",
+        "en": "Their children are older than ours."
+      },
+      {
+        "fr": "Quelle robe tu préfères ? — Celle-là, la rouge.",
+        "en": "Which dress do you prefer? — That one, the red one."
+      },
+      {
+        "fr": "Ceux qui veulent venir peuvent s'inscrire ici.",
+        "en": "Those who want to come can sign up here."
+      },
+      {
+        "fr": "Ce n'est pas mon manteau, c'est celui de Julie.",
+        "en": "It's not my coat, it's Julie's."
+      }
+    ],
+    "pieges": [
+      "~~C'est le mien voiture~~ → **c'est ma voiture** or **c'est la mienne** (no noun after the pronoun).",
+      "~~Je préfère celui~~ (alone) → je préfère **celui-ci** / **celui que** tu m'as montré.",
+      "~~Ma sœur et le sien~~ (for « sa sœur ») → agreement depends on the thing possessed: sa sœur → **la sienne**, son frère → **le sien**."
+    ]
+  },
+  "neg-avancee": {
+    "intro": "Beyond ne… pas, French has more precise negatives to say « none », « only », « neither… nor » or a situation that lasts.",
+    "regles": [
+      "**Ne… aucun(e)** = not a single one; aucun agrees with the noun and is almost always singular: « je n'ai **aucune** idée ».",
+      "**Ne… que** is not a real negative: it means « only »: « je n'ai **que** dix euros » (= j'ai seulement dix euros).",
+      "**Ne… ni… ni** negates two items; partitive and indefinite articles are dropped: « je ne bois **ni** café **ni** thé ».",
+      "**Ne… plus depuis** / **ne… pas depuis** + duration: the negative situation continues: « il ne fume **plus depuis** deux ans ».",
+      "In speech, the « ne » is often dropped: « j'ai aucune idée », « y a que lui »; in writing, it is kept."
+    ],
+    "forme": [
+      "ne + verb + **aucun(e)** + noun",
+      "ne + verb + **que** + item = only",
+      "ne + verb + **ni** X **ni** Y ; **ni** X **ni** Y + ne + verb (subjects)",
+      "ne + verb + **plus / pas** + **depuis** + duration"
+    ],
+    "exemples": [
+      {
+        "fr": "Il n'y a aucun problème, on peut commencer.",
+        "en": "There's no problem at all, we can start."
+      },
+      {
+        "fr": "Je n'ai que cinq minutes, fais vite.",
+        "en": "I only have five minutes, be quick."
+      },
+      {
+        "fr": "Elle n'aime ni le fromage ni le vin : en France, c'est rare !",
+        "en": "She likes neither cheese nor wine: in France, that's rare!"
+      },
+      {
+        "fr": "Je ne l'ai pas vu depuis des années.",
+        "en": "I haven't seen him for years."
+      },
+      {
+        "fr": "Ni mon frère ni ma sœur ne sont venus.",
+        "en": "Neither my brother nor my sister came."
+      }
+    ],
+    "pieges": [
+      "~~Je n'ai pas aucune idée~~ → aucun replaces « pas »: je n'ai **aucune** idée.",
+      "~~Je ne bois ni du café ni du thé~~ → je ne bois **ni café ni thé**.",
+      "~~Je n'ai pas que dix euros~~ (to mean « only ») → **je n'ai que** dix euros: ne… que replaces « seulement » and has no « pas »."
+    ]
+  },
+  "phrase-but": {
+    "intro": "To say why someone does something, use pour or afin de + infinitive, or pour que / afin que + subjunctive. It all depends on the subject of the two verbs.",
+    "regles": [
+      "Same subject for both verbs → **pour / afin de + infinitive**: « je travaille **pour gagner** ma vie ».",
+      "Different subjects → **pour que / afin que + subjunctive**: « je parle lentement **pour que** tu **comprennes** ».",
+      "**Afin de / afin que** mean the same as pour / pour que, but are more formal, especially in writing.",
+      "In the negative, « ne pas » goes as a block before the infinitive: « **pour ne pas** être en retard ».",
+      "For a purpose you want to avoid: **de peur de** + infinitive, **de peur que** + subjunctive (more formal register)."
+    ],
+    "forme": [
+      "**pour / afin de** + infinitive (same subject)",
+      "**pour que / afin que** + subjunctive (different subjects)",
+      "pour **ne pas** + infinitive"
+    ],
+    "exemples": [
+      {
+        "fr": "Je me lève tôt pour éviter les embouteillages.",
+        "en": "I get up early to avoid the traffic jams."
+      },
+      {
+        "fr": "Le prof répète les consignes pour que tout le monde comprenne.",
+        "en": "The teacher repeats the instructions so that everyone understands."
+      },
+      {
+        "fr": "Afin de réduire les déchets, la ville a installé de nouvelles poubelles.",
+        "en": "In order to reduce waste, the city has installed new bins."
+      },
+      {
+        "fr": "Parle moins fort pour ne pas réveiller le bébé.",
+        "en": "Speak more quietly so as not to wake the baby."
+      }
+    ],
+    "pieges": [
+      "~~Je t'appelle pour que tu sais~~ → pour que + subjunctive: pour que tu **saches**.",
+      "~~Je travaille pour que je gagne ma vie~~ → same subject: je travaille **pour gagner** ma vie.",
+      "~~pour pas être en retard~~ (colloquial in speech) → in writing: **pour ne pas** être en retard."
+    ]
+  },
+  "phrase-opposition": {
+    "intro": "To contrast two ideas, there are several connectors. The choice depends on the meaning (simple contrast or concession) and the register (spoken or written).",
+    "regles": [
+      "**Mais** is the basic connector; **par contre** is very common in speech, **en revanche** is its more formal equivalent, especially in writing.",
+      "**Alors que** and **tandis que** + indicative compare two contrasting facts (= « whereas »); tandis que is more formal.",
+      "**Même si** + indicative expresses a concession: the fact is true but it does not change the conclusion: « **même si** c'est cher, j'y vais ».",
+      "After même si, no future or conditional: use the present, the imperfect or a past tense.",
+      "Like « si », même si elides only before il(s): **même s'il**."
+    ],
+    "forme": [
+      "fact A, **alors que / tandis que** fact B (contrast)",
+      "**même si** + indicative, unexpected consequence (concession)",
+      "**par contre** (spoken) / **en revanche** (written)"
+    ],
+    "exemples": [
+      {
+        "fr": "Mon frère adore le sport, alors que moi, je préfère lire.",
+        "en": "My brother loves sport, whereas I prefer reading."
+      },
+      {
+        "fr": "Même si on ne se voit pas souvent, on reste très proches.",
+        "en": "Even if we don't see each other often, we're still very close."
+      },
+      {
+        "fr": "Le quartier est bruyant ; par contre, les loyers sont bas.",
+        "en": "The neighbourhood is noisy; on the other hand, rents are low."
+      },
+      {
+        "fr": "Les ventes ont progressé en Europe, tandis qu'elles ont reculé en Asie.",
+        "en": "Sales rose in Europe, while they fell in Asia."
+      }
+    ],
+    "pieges": [
+      "~~Même si il fait froid~~ → **même s'il** fait froid.",
+      "~~Même si tu viendras~~ → même si tu **viens**.",
+      "Don't confuse them: « **alors que** » contrasts two facts; « **même si** » accepts an obstacle that changes nothing."
+    ]
+  },
+  "phrase-temps": {
+    "intro": "To place two actions in relation to each other, we use time connectors: at the same time, before or after. Some are followed by a conjugated verb, others by an infinitive.",
+    "regles": [
+      "Simultaneity: **quand**, **lorsque** (more formal), **pendant que** + indicative: « **pendant que** tu cuisines, je mets la table ».",
+      "Right after: **dès que** + indicative; for a future action, use the future after quand and dès que: « **dès que** j'**arriverai**, je t'appellerai ».",
+      "Anteriority, same subject: **avant de** + infinitive; different subjects: **avant que** + subjunctive.",
+      "Posteriority, same subject: **après** + past infinitive (**avoir** or **être** + past participle): « **après avoir mangé**, il est sorti ».",
+      "With être, the participle agrees with the subject: « **après être rentrée**, elle s'est couchée »."
+    ],
+    "forme": [
+      "quand / pendant que / dès que + indicative",
+      "**avant de** + infinitive ; **avant que** + subjunctive",
+      "**après avoir / après être** + past participle",
+      "future: quand / dès que + **future**"
+    ],
+    "exemples": [
+      {
+        "fr": "Je t'envoie un message dès que j'arrive.",
+        "en": "I'll text you as soon as I arrive."
+      },
+      {
+        "fr": "Pendant que les enfants dormaient, on a regardé un film.",
+        "en": "While the children were asleep, we watched a film."
+      },
+      {
+        "fr": "Lave-toi les mains avant de passer à table.",
+        "en": "Wash your hands before coming to the table."
+      },
+      {
+        "fr": "Après avoir fini ses études, elle est partie au Japon.",
+        "en": "After finishing her studies, she went to Japan."
+      },
+      {
+        "fr": "Quand tu auras le temps, tu passeras me voir ?",
+        "en": "When you have time, will you come and see me?"
+      }
+    ],
+    "pieges": [
+      "~~Avant de je pars~~ → **avant de partir** (same subject) or **avant que tu partes** (different subjects).",
+      "~~Après manger~~ (colloquial speech) / ~~après j'ai mangé~~ → **après avoir mangé**.",
+      "~~Quand je suis grand, je serai pilote~~ → for the future, future on both sides: quand je **serai** grand, je serai pilote."
+    ]
+  },
+  "prep-adverbes-ment": {
+    "intro": "Many adverbs of manner are formed from an adjective + -ment. They specify how an action is done or nuance what we say (vraiment, heureusement).",
+    "regles": [
+      "General rule: feminine adjective + **-ment**: lent → lente → **lentement**, heureux → heureuse → **heureusement**.",
+      "Masculine adjective ending in a vowel: masculine + -ment: vrai → **vraiment**, poli → **poliment**, absolu → **absolument**.",
+      "Adjective in -ant → **-amment**, in -ent → **-emment**; both are pronounced [amɑ̃]: courant → couramment, évident → **évidemment**.",
+      "A few forms to learn: gentil → **gentiment**, précis → **précisément**, énorme → **énormément**, profond → **profondément**.",
+      "Position: after the conjugated verb (« il parle **lentement** »); in compound tenses, short or common adverbs go between the auxiliary and the participle (« j'ai **vraiment** aimé »), others rather after (« il a répondu **calmement** »)."
+    ],
+    "forme": [
+      "feminine + **-ment**: doux → douce → doucement",
+      "vowel + **-ment**: vrai → vraiment",
+      "-ant → **-amment** ; -ent → **-emment**"
+    ],
+    "exemples": [
+      {
+        "fr": "Parle plus lentement, s'il te plaît, je ne comprends rien.",
+        "en": "Please speak more slowly, I can't understand a thing."
+      },
+      {
+        "fr": "J'ai vraiment adoré ce concert.",
+        "en": "I really loved that concert."
+      },
+      {
+        "fr": "Heureusement, personne n'a été blessé.",
+        "en": "Fortunately, nobody was hurt."
+      },
+      {
+        "fr": "Elle parle couramment trois langues.",
+        "en": "She speaks three languages fluently."
+      }
+    ],
+    "pieges": [
+      "~~évidamment~~ → **évidemment** (adjective in -ent → -emment, even though we pronounce « a »).",
+      "~~gentillement~~ → **gentiment** ; ~~vraiement~~ → **vraiment**.",
+      "~~Il conduit rapide~~ → with a verb, use the adverb: il conduit **rapidement** (« vite » is also possible)."
+    ]
+  },
+  "disc-discours-indirect": {
+    "intro": "Reported speech is used to report someone's words without quoting them word for word. When the reporting verb is in the present (il dit, elle demande), the tenses do not change.",
+    "regles": [
+      "Statement: **dire que** + clause: « Il dit : “Je suis fatigué.” » → « Il dit **qu'**il est fatigué ».",
+      "Yes/no question: **demander si**: « Elle demande **si** tu viens ».",
+      "Question with a question word: keep the word (où, quand, comment, pourquoi, combien), without inversion: « Il demande **où** tu habites ».",
+      "Qu'est-ce que → **ce que**; qu'est-ce qui → **ce qui**: « Je me demande **ce qu'**il veut ».",
+      "Order or advice in the imperative: **dire de** + infinitive: « Elle me dit **de** me dépêcher ». Also remember to change pronouns and possessives (je → il, mon → son)."
+    ],
+    "forme": [
+      "« Je pars. » → il dit **qu'**il part",
+      "« Tu viens ? » → il demande **si** je viens",
+      "« Où vas-tu ? » → il demande **où** je vais",
+      "« Qu'est-ce que tu fais ? » → il veut savoir **ce que** je fais",
+      "« Ferme la porte ! » → il me dit **de** fermer la porte"
+    ],
+    "exemples": [
+      {
+        "fr": "Ma mère dit qu'elle arrive dans dix minutes.",
+        "en": "My mum says she'll be here in ten minutes."
+      },
+      {
+        "fr": "Le serveur demande si on veut un dessert.",
+        "en": "The waiter is asking if we want dessert."
+      },
+      {
+        "fr": "Je ne sais pas pourquoi il est parti si vite.",
+        "en": "I don't know why he left so quickly."
+      },
+      {
+        "fr": "Il veut savoir ce qui s'est passé hier soir.",
+        "en": "He wants to know what happened last night."
+      },
+      {
+        "fr": "Le médecin me dit de rester au lit.",
+        "en": "The doctor tells me to stay in bed."
+      }
+    ],
+    "pieges": [
+      "~~Il demande qu'est-ce que tu veux~~ → il demande **ce que** tu veux.",
+      "~~Elle demande si est-ce que tu viens~~ / ~~où habites-tu~~ → no « est-ce que » and no inversion: elle demande **si** tu viens, **où tu habites**.",
+      "~~Il dit que je ferme la porte~~ (for an order) → il me dit **de fermer** la porte."
+    ]
+  },
+  "disc-opinion": {
+    "intro": "To give your opinion, vary your opinion verbs: penser, trouver, croire, estimer, considérer. Watch the mood: indicative in the affirmative, often subjunctive in the negative.",
+    "regles": [
+      "**Penser / croire / trouver / estimer / considérer que** + indicative in the affirmative: « je pense que c'**est** une bonne idée ».",
+      "In the negative or in questions with inversion, the subjunctive is generally used: « je ne pense pas que ce **soit** une bonne idée », « croyez-vous qu'il **puisse** venir ? ». In colloquial speech, the indicative is also heard.",
+      "**Trouver** expresses a personal opinion based on experience: « je **trouve** ce film ennuyeux », « je trouve **ça** + adjective ».",
+      "**Croire** marks less certainty than penser; **estimer** and **considérer** are more formal, common in writing and in debates.",
+      "Other useful phrases: à mon avis, selon moi, d'après moi (without « que »), j'ai l'impression que + indicative."
+    ],
+    "forme": [
+      "je pense / crois / trouve que + **indicative**",
+      "je ne pense pas / ne crois pas que + **subjunctive**",
+      "je trouve + noun + adjective ; je trouve **ça** + adjective",
+      "**à mon avis**, … / **selon moi**, …"
+    ],
+    "exemples": [
+      {
+        "fr": "Je trouve que les transports sont trop chers à Paris.",
+        "en": "I think public transport in Paris is too expensive."
+      },
+      {
+        "fr": "Je ne crois pas qu'il soit capable de finir à temps.",
+        "en": "I don't think he's able to finish on time."
+      },
+      {
+        "fr": "Le gouvernement estime que la mesure est nécessaire.",
+        "en": "The government considers the measure necessary."
+      },
+      {
+        "fr": "À mon avis, on devrait attendre un peu.",
+        "en": "In my opinion, we should wait a bit."
+      }
+    ],
+    "pieges": [
+      "~~Je pense que ce soit vrai~~ → in the affirmative, indicative: je pense que c'**est** vrai; but: je ne pense pas que ce **soit** vrai.",
+      "~~À mon avis, je pense que…~~ → redundant: choose **à mon avis, c'est…** or **je pense que c'est…**.",
+      "~~Selon moi que c'est faux~~ → no « que » after selon moi: **selon moi, c'est faux**."
+    ]
+  },
+  "disc-preference": {
+    "intro": "To express a preference or give advice, we compare two options: préférer, aimer mieux, il vaut mieux, plutôt que. These are very common structures in speech.",
+    "regles": [
+      "**Préférer** + noun / infinitive; to compare two nouns: **préférer X à Y** (« je préfère le thé **au** café »).",
+      "To compare two actions: **préférer** + infinitive + **plutôt que (de)** + infinitive: « je préfère marcher **plutôt que de** prendre le bus ».",
+      "**Il vaut mieux** + infinitive (general advice) or **il vaut mieux que** + subjunctive (advice to someone): « il vaut mieux **que tu partes** ».",
+      "**(Il) vaut mieux X que Y** compares two infinitives; in speech, « il » often disappears: « **vaut mieux** prévenir **que** guérir ». **Mieux vaut** is the set form, more written or proverbial.",
+      "To soften advice, use the conditional: « **il vaudrait mieux** », « **tu devrais** », « à ta place, je **préférerais**… »."
+    ],
+    "forme": [
+      "préférer X **à** Y (nouns)",
+      "préférer + inf. + **plutôt que (de)** + inf.",
+      "**il vaut mieux** + infinitive ; **il vaut mieux que** + subjunctive",
+      "**(il) vaut mieux** X **que** Y ; **mieux vaut** tard que jamais"
+    ],
+    "exemples": [
+      {
+        "fr": "Je préfère la montagne à la mer.",
+        "en": "I prefer the mountains to the seaside."
+      },
+      {
+        "fr": "Il vaut mieux réserver à l'avance, le restaurant est souvent complet.",
+        "en": "It's better to book in advance, the restaurant is often full."
+      },
+      {
+        "fr": "Vaut mieux essayer et se tromper que ne rien faire.",
+        "en": "Better to try and get it wrong than do nothing."
+      },
+      {
+        "fr": "On a préféré rester à la maison plutôt que de sortir sous la pluie.",
+        "en": "We chose to stay home rather than go out in the rain."
+      },
+      {
+        "fr": "Il vaudrait mieux que tu en parles à ton chef.",
+        "en": "It would be better if you talked to your boss about it."
+      }
+    ],
+    "pieges": [
+      "~~Je préfère le thé que le café~~ → je préfère le thé **au** café (with two nouns: préférer X **à** Y).",
+      "~~Il vaut mieux que tu pars~~ → il vaut mieux que tu **partes** (subjunctive).",
+      "~~Il est mieux de partir~~ → **il vaut mieux** partir."
+    ],
+    "astuce": "Remember the proverb « Mieux vaut prévenir que guérir »: it contains the whole X que Y structure."
+  }
+}

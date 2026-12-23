@@ -1,0 +1,645 @@
+{
+ "nom-genre-nombre": {
+  "intro": "In French, every noun is masculine or feminine, even for things. So you always learn a noun together with its article: **un** livre, **une** table.",
+  "regles": [
+   "The gender of things isn't logical: you have to learn it with the noun (le soleil, la lune).",
+   "For people, you often add **-e** in the feminine: un ami → une amie, un étudiant → une étudiante.",
+   "In the plural, you generally add **-s**: un livre → des livres. This -s is not pronounced: in speech, it's the article (le / les) that shows the plural.",
+   "Nouns ending in **-eau** and many nouns ending in **-eu** take **-x**: un gâteau → des gâteaux, un jeu → des jeux. Nouns ending in **-al** often become **-aux**: un journal → des journaux.",
+   "Nouns ending in -s, -x, -z don't change: un bus → des bus, un prix → des prix."
+  ],
+  "forme": [
+   "masculine → feminine: ami → amie · acteur → actrice · boulanger → boulangère",
+   "singular → plural: livre → livres · gâteau → gâteaux · journal → journaux · prix → prix"
+  ],
+  "exemples": [
+   {
+    "fr": "J'ai un frère et deux sœurs.",
+    "en": "I have one brother and two sisters."
+   },
+   {
+    "fr": "Mon amie est étudiante à Lyon.",
+    "en": "My friend is a student in Lyon."
+   },
+   {
+    "fr": "On achète des gâteaux pour ce soir ?",
+    "en": "Shall we buy some cakes for tonight?"
+   },
+   {
+    "fr": "Il lit trois journaux par jour.",
+    "en": "He reads three newspapers a day."
+   }
+  ],
+  "pieges": [
+   "~~des journals~~ → des **journaux** (-al → -aux).",
+   "~~une problème~~ → **un** problème. Many nouns ending in -e are masculine (un système, un musée): check the article in the dictionary."
+  ],
+  "astuce": "Write down every new word with an article (un / une), never on its own."
+ },
+ "nom-articles": {
+  "intro": "Articles go before the noun. They show the gender, the number, and whether the thing is known or not.",
+  "regles": [
+   "The **definite** article (le, la, l', les) refers to a known or unique thing, or a category in general: le soleil, la voiture de Paul, j'aime le café.",
+   "The **indefinite** article (un, une, des) introduces something new or non-specific: j'ai une voiture.",
+   "Before a vowel or a mute h, le and la become **l'**: l'école, l'hôtel.",
+   "After aimer, adorer, détester, préférer, you use the definite article: j'aime **les** chats (not des chats).",
+   "With à and de, le and les contract: à + le = **au**, à + les = **aux**, de + le = **du**, de + les = **des**."
+  ],
+  "forme": [
+   "definite: le (masc.) · la (fem.) · l' (+ vowel) · les (plural)",
+   "indefinite: un (masc.) · une (fem.) · des (plural)",
+   "à + le = au · à + les = aux · de + le = du · de + les = des"
+  ],
+  "exemples": [
+   {
+    "fr": "J'ai un chat. Le chat s'appelle Tigre.",
+    "en": "I have a cat. The cat is called Tigre."
+   },
+   {
+    "fr": "J'adore les films italiens.",
+    "en": "I love Italian films."
+   },
+   {
+    "fr": "Il y a une boulangerie près de l'école.",
+    "en": "There is a bakery near the school."
+   },
+   {
+    "fr": "Je vais au cinéma avec des amis.",
+    "en": "I'm going to the cinema with some friends."
+   }
+  ],
+  "pieges": [
+   "~~J'aime des chats~~ → J'aime **les** chats (general taste = definite article).",
+   "~~à le marché~~ → **au** marché ; ~~de le professeur~~ → **du** professeur."
+  ],
+  "astuce": "First mention: un / une. Then, once we know what we're talking about: le / la."
+ },
+ "nom-partitifs": {
+  "intro": "The partitive article is used for an uncountable quantity: part of a thing (du pain, de l'eau). It is very common for food and drinks.",
+  "regles": [
+   "You use **du** (masculine), **de la** (feminine), **de l'** (before a vowel) for an uncountable quantity: je bois du café, je mange de la soupe.",
+   "For something you count, keep un / une / des: je mange une pomme, des pommes.",
+   "After a negation, du, de la, de l', un, une, des become **de** (or **d'**): je ne bois pas **de** café, il n'y a pas **d'**eau.",
+   "Careful: after aimer, adorer, détester, you keep le, la, les: j'aime le café, but je bois du café.",
+   "Exception: with être, the article doesn't change: ce n'est pas du sucre, c'est du sel."
+  ],
+  "forme": [
+   "du pain · de la confiture · de l'eau · des pâtes",
+   "negation: pas de pain · pas de confiture · pas d'eau · pas de pâtes"
+  ],
+  "exemples": [
+   {
+    "fr": "Le matin, je prends du pain et de la confiture.",
+    "en": "In the morning, I have bread and jam."
+   },
+   {
+    "fr": "Tu veux de l'eau ?",
+    "en": "Do you want some water?"
+   },
+   {
+    "fr": "Désolé, il n'y a plus de lait.",
+    "en": "Sorry, there's no more milk."
+   },
+   {
+    "fr": "Je ne mange pas de viande.",
+    "en": "I don't eat meat."
+   }
+  ],
+  "pieges": [
+   "~~Je ne bois pas du café~~ → Je ne bois pas **de** café.",
+   "~~J'aime du chocolat~~ → J'aime **le** chocolat (taste); je mange **du** chocolat (quantity)."
+  ],
+  "astuce": "If you can say 'some' in English, it's often du / de la."
+ },
+ "nom-adj-accord": {
+  "intro": "The adjective describes the noun. It agrees with it in gender and number, and it usually comes after the noun.",
+  "regles": [
+   "In the feminine, you add **-e**: petit → petite. If the adjective already ends in -e, it doesn't change: rouge, jeune.",
+   "In the plural, you add **-s**: petits, petites. The -s is not pronounced.",
+   "A few special feminines: -eux → **-euse** (heureux → heureuse), -if → **-ive** (sportif → sportive), -en → **-enne** (italien → italienne). Irregular: blanc → blanche, long → longue.",
+   "Most adjectives (colours, nationalities, shapes) go **after** the noun: une voiture rouge, un film français.",
+   "A few short, frequent adjectives go **before**: petit, grand, beau, bon, mauvais, jeune, vieux, nouveau, joli."
+  ],
+  "forme": [
+   "un petit appartement · une petite maison · des petits appartements · des petites maisons",
+   "beau / nouveau / vieux before a vowel: un **bel** homme · un **nouvel** ami · un **vieil** hôtel"
+  ],
+  "exemples": [
+   {
+    "fr": "J'habite dans un petit appartement très lumineux.",
+    "en": "I live in a small, very bright apartment."
+   },
+   {
+    "fr": "Ma sœur a une voiture blanche.",
+    "en": "My sister has a white car."
+   },
+   {
+    "fr": "Ce sont de bons amis.",
+    "en": "They are good friends."
+   },
+   {
+    "fr": "On a vu un beau film italien.",
+    "en": "We saw a beautiful Italian film."
+   }
+  ],
+  "pieges": [
+   "~~une maison petite~~ → une **petite** maison (petit goes before).",
+   "~~une robe blanc~~ → une robe **blanche** (feminine agreement)."
+  ],
+  "astuce": "Short, very frequent adjectives (**beau, joli, bon, mauvais, petit, grand, gros, jeune, vieux, nouveau**) go before the noun; almost all the others go after it."
+ },
+ "nom-possessifs": {
+  "intro": "Possessives say who owns something (mon livre). Demonstratives point to a specific thing (ce livre, here).",
+  "regles": [
+   "The possessive agrees with the **possessed thing**, not with the person: son frère, sa sœur (for a man or a woman).",
+   "Before a feminine noun that starts with a vowel, you use **mon, ton, son**: mon amie, son école.",
+   "**leur** (one thing) / **leurs** (several things) for ils / elles: leur maison, leurs enfants.",
+   "Demonstratives: **ce** (masc.), **cet** (masc. + vowel or mute h), **cette** (fem.), **ces** (plural).",
+   "To be more specific, add -ci (near) or -là (far): ce livre-ci, ce livre-là. In speech, you mostly say -là."
+  ],
+  "forme": [
+   "je: mon · ma · mes — tu: ton · ta · tes — il / elle: son · sa · ses",
+   "nous: notre · nos — vous: votre · vos — ils / elles: leur · leurs",
+   "ce garçon · cet homme · cette fille · ces enfants"
+  ],
+  "exemples": [
+   {
+    "fr": "Je te présente ma sœur et mon frère.",
+    "en": "Let me introduce my sister and my brother."
+   },
+   {
+    "fr": "Paul cherche sa clé.",
+    "en": "Paul is looking for his key."
+   },
+   {
+    "fr": "Tu connais cet hôtel ?",
+    "en": "Do you know this hotel?"
+   },
+   {
+    "fr": "Les voisins promènent leur chien tous les soirs.",
+    "en": "The neighbours walk their dog every evening."
+   }
+  ],
+  "pieges": [
+   "~~ma amie~~ → **mon** amie (vowel).",
+   "~~Paul cherche son clé~~ → **sa** clé: look at the gender of « clé », not Paul.",
+   "~~ce homme~~ → **cet** homme."
+  ]
+ },
+ "pronoms-sujets": {
+  "intro": "The subject pronoun replaces the noun before the verb (je, tu, il…). The stressed pronoun (moi, toi, lui…) is used to emphasise or after a preposition.",
+  "regles": [
+   "**tu** = one person you're close to (friend, family, child). **vous** = one person you don't know or in a polite context, and also the plural.",
+   "**on** is very common in speech: it often means 'we' (on y va = nous y allons). The verb stays in the third person singular.",
+   "**ils** refers to a group of men or a mixed group; **elles**, only a group of women.",
+   "Stressed pronouns are used for emphasis (Moi, je…), after a preposition (avec toi, chez lui) and on their own (Et toi ? — Moi aussi.)."
+  ],
+  "forme": [
+   "subjects: je (j') · tu · il / elle / on · nous · vous · ils / elles",
+   "stressed: moi · toi · lui / elle · nous · vous · eux / elles"
+  ],
+  "exemples": [
+   {
+    "fr": "Moi, je suis de Lyon. Et toi ?",
+    "en": "I'm from Lyon. What about you?"
+   },
+   {
+    "fr": "Vous êtes madame Martin ?",
+    "en": "Are you Mrs Martin?"
+   },
+   {
+    "fr": "On mange ensemble ce soir ?",
+    "en": "Shall we eat together tonight?"
+   },
+   {
+    "fr": "Je vais au cinéma avec eux.",
+    "en": "I'm going to the cinema with them."
+   }
+  ],
+  "pieges": [
+   "~~Moi suis français~~ → **Moi, je** suis français: the stressed pronoun doesn't replace the subject pronoun.",
+   "~~avec il~~ → avec **lui** ; ~~chez ils~~ → chez **eux**."
+  ],
+  "astuce": "If in doubt with an unknown adult, say vous: it's always polite."
+ },
+ "temps-present-er": {
+  "intro": "Verbs ending in -er are the most numerous (about 90% of verbs). They almost all have the same present-tense conjugation.",
+  "regles": [
+   "You remove **-er** and add the endings: -e, -es, -e, -ons, -ez, -ent.",
+   "In speech, je parle, tu parles, il parle, ils parlent are pronounced **the same**: the -es and the -ent are silent.",
+   "Before a vowel or a mute h, je becomes **j'**: j'aime, j'habite.",
+   "Verbs in -ger: nous mang**e**ons. Verbs in -cer: nous commen**ç**ons (to keep the sound).",
+   "The present is used for now, for habits and also for a near future: Je travaille demain."
+  ],
+  "forme": [
+   "parler: je parle · tu parles · il parle · nous parlons · vous parlez · ils parlent",
+   "aimer: j'aime · tu aimes · elle aime · nous aimons · vous aimez · elles aiment"
+  ],
+  "exemples": [
+   {
+    "fr": "J'habite à Marseille depuis deux ans.",
+    "en": "I've been living in Marseille for two years."
+   },
+   {
+    "fr": "Vous parlez anglais ?",
+    "en": "Do you speak English?"
+   },
+   {
+    "fr": "Le samedi, on regarde un film à la maison.",
+    "en": "On Saturdays, we watch a film at home."
+   },
+   {
+    "fr": "Mes parents travaillent à l'hôpital.",
+    "en": "My parents work at the hospital."
+   }
+  ],
+  "pieges": [
+   "Don't pronounce the ending of ils parlent: the **-ent** is silent, ils parlent sounds like il parle.",
+   "~~je aime~~ → **j'aime**.",
+   "Aller is not regular: ~~j'alle~~ → je **vais**."
+  ]
+ },
+ "temps-present-irreguliers": {
+  "intro": "The most frequent French verbs are irregular. You have to learn them by heart, because you use them in almost every sentence.",
+  "regles": [
+   "**être** and **avoir** are the two most important verbs: they are also used to form the past perfect (passé composé).",
+   "**aller** (je vais) and **faire** (je fais) are very irregular; watch out for vous **faites** and ils **font**.",
+   "**pouvoir** and **vouloir** have the same structure: je peux / je veux, ils peuvent / ils veulent. They are followed by an infinitive: je veux partir.",
+   "**venir** and **prendre**: the stem changes in the plural (nous venons / ils viennent; nous prenons / ils prennent)."
+  ],
+  "forme": [
+   "être: je suis · tu es · il est · nous sommes · vous êtes · ils sont",
+   "avoir: j'ai · tu as · il a · nous avons · vous avez · ils ont",
+   "aller: je vais · tu vas · il va · nous allons · vous allez · ils vont",
+   "faire: je fais · tu fais · il fait · nous faisons · vous faites · ils font",
+   "pouvoir: je peux · il peut · ils peuvent — vouloir: je veux · il veut · ils veulent — venir: je viens · ils viennent — prendre: je prends · ils prennent"
+  ],
+  "exemples": [
+   {
+    "fr": "Je suis fatigué, j'ai beaucoup de travail.",
+    "en": "I'm tired, I have a lot of work."
+   },
+   {
+    "fr": "Qu'est-ce que vous faites ce week-end ?",
+    "en": "What are you doing this weekend?"
+   },
+   {
+    "fr": "Tu peux venir à quelle heure ?",
+    "en": "What time can you come?"
+   },
+   {
+    "fr": "Ils prennent le train tous les matins.",
+    "en": "They take the train every morning."
+   }
+  ],
+  "pieges": [
+   "~~vous faisez~~ → vous **faites** ; ~~vous disez~~ → vous **dites**.",
+   "~~J'ai 20 ans~~ is correct, but ~~Je suis 20 ans~~ is wrong: age is expressed with **avoir**."
+  ]
+ },
+ "verbe-avoir-expressions": {
+  "intro": "Many everyday expressions use avoir where English uses 'to be'. 'Il y a' is used to say that something exists in a place.",
+  "regles": [
+   "Sensations and states: avoir **faim**, **soif**, **chaud**, **froid**, **sommeil**, **peur**, **raison**, **tort**, **mal** (à la tête, au dos).",
+   "Age is expressed with avoir: j'ai 25 ans.",
+   "**avoir besoin de** and **avoir envie de** + noun or infinitive: j'ai besoin d'un stylo, j'ai envie de dormir.",
+   "**il y a** + noun = 'there is / there are', singular or plural. Negation: il n'y a **pas de**.",
+   "In speech, il y a is often pronounced 'y a': Y a du monde !"
+  ],
+  "forme": [
+   "avoir + faim / soif / chaud / froid / peur / sommeil",
+   "avoir mal à + body part: j'ai mal à la tête · au dos · aux pieds",
+   "avoir besoin de / envie de + noun or infinitive",
+   "il y a + noun · il n'y a pas de + noun"
+  ],
+  "exemples": [
+   {
+    "fr": "J'ai faim, on mange quelque chose ?",
+    "en": "I'm hungry, shall we eat something?"
+   },
+   {
+    "fr": "Ma fille a sept ans.",
+    "en": "My daughter is seven."
+   },
+   {
+    "fr": "Tu as besoin d'aide ?",
+    "en": "Do you need help?"
+   },
+   {
+    "fr": "Il y a une pharmacie dans la rue ?",
+    "en": "Is there a pharmacy in the street?"
+   },
+   {
+    "fr": "J'ai pas envie de sortir ce soir.",
+    "en": "I don't feel like going out tonight."
+   }
+  ],
+  "pieges": [
+   "~~Je suis faim~~ → **J'ai** faim ; ~~Je suis froid~~ → **J'ai** froid.",
+   "~~Il n'y a pas des bus~~ → Il n'y a **pas de** bus."
+  ]
+ },
+ "temps-pronominaux": {
+  "intro": "A pronominal verb is conjugated with a reflexive pronoun (me, te, se…). It is often used for routine actions: se lever, se laver, s'habiller.",
+  "regles": [
+   "The reflexive pronoun matches the subject: je **me**, tu **te**, il **se**, nous **nous**, vous **vous**, ils **se**.",
+   "Before a vowel or a mute h: **m'**, **t'**, **s'** (je m'appelle, il s'habille).",
+   "Negation: ne goes before the pronoun, pas after the verb: je **ne me** lève **pas**.",
+   "Before an infinitive, the pronoun changes with the subject: je vais **me** coucher, tu vas **te** coucher."
+  ],
+  "forme": [
+   "se lever: je me lève · tu te lèves · il se lève · nous nous levons · vous vous levez · ils se lèvent",
+   "s'appeler: je m'appelle · tu t'appelles · il s'appelle"
+  ],
+  "exemples": [
+   {
+    "fr": "Je me lève à sept heures en semaine.",
+    "en": "I get up at seven on weekdays."
+   },
+   {
+    "fr": "Comment tu t'appelles ?",
+    "en": "What's your name?"
+   },
+   {
+    "fr": "Dépêche-toi, on est en retard !",
+    "en": "Hurry up, we're late!"
+   },
+   {
+    "fr": "Le dimanche, on ne se lève pas tôt.",
+    "en": "On Sundays, we don't get up early."
+   }
+  ],
+  "pieges": [
+   "~~Je lève à sept heures~~ → Je **me** lève (without the pronoun, lever = to lift an object).",
+   "~~Je vais se coucher~~ → Je vais **me** coucher."
+  ],
+  "astuce": "If the action comes back to yourself (je lave moi-même), the verb is pronominal."
+ },
+ "temps-futur-proche": {
+  "intro": "The near future is used to talk about a plan or an action that is going to happen soon. It is the most common future form in speech.",
+  "regles": [
+   "Form: **aller** in the present + **infinitive**: je vais partir.",
+   "It is used for a decided plan or something almost certain: Il va pleuvoir (we can see the clouds).",
+   "Negation: ne… pas around aller: je **ne** vais **pas** venir.",
+   "Small pronouns go before the infinitive: je vais **le** faire, on va **se** voir."
+  ],
+  "forme": [
+   "je vais · tu vas · il va · nous allons · vous allez · ils vont + infinitive",
+   "je vais manger · on va partir · ils vont arriver"
+  ],
+  "exemples": [
+   {
+    "fr": "Ce soir, je vais regarder un film.",
+    "en": "Tonight, I'm going to watch a film."
+   },
+   {
+    "fr": "Attention, tu vas tomber !",
+    "en": "Careful, you're going to fall!"
+   },
+   {
+    "fr": "On va se voir demain ?",
+    "en": "Are we going to see each other tomorrow?"
+   },
+   {
+    "fr": "Je vais pas rester longtemps.",
+    "en": "I'm not going to stay long."
+   }
+  ],
+  "pieges": [
+   "~~Je vais à manger~~ → Je vais **manger** (no 'à').",
+   "~~Je vais le pas faire~~ → Je **ne** vais **pas** le faire."
+  ]
+ },
+ "neg-ne-pas": {
+  "intro": "To say no to an action, put ne… pas around the conjugated verb. This is the basic negation.",
+  "regles": [
+   "**ne** goes before the verb, **pas** after: je **ne** parle **pas** espagnol.",
+   "Before a vowel or a mute h, ne becomes **n'**: je **n'**aime **pas**.",
+   "With a verb + infinitive, ne… pas surrounds the conjugated verb: je **ne** veux **pas** partir.",
+   "In speech, **ne** is very often dropped: 'Je sais pas', 'C'est pas grave'. In writing, you must keep it.",
+   "After pas, un / une / des / du / de la become **de**: je n'ai pas **de** voiture."
+  ],
+  "forme": [
+   "subject + ne (n') + verb + pas: je ne mange pas · il n'est pas là",
+   "spoken: je mange pas · c'est pas grave"
+  ],
+  "exemples": [
+   {
+    "fr": "Je ne comprends pas la question.",
+    "en": "I don't understand the question."
+   },
+   {
+    "fr": "Elle n'habite pas ici.",
+    "en": "She doesn't live here."
+   },
+   {
+    "fr": "Je sais pas, peut-être demain.",
+    "en": "I don't know, maybe tomorrow."
+   },
+   {
+    "fr": "Il n'a pas de frères.",
+    "en": "He doesn't have any brothers."
+   }
+  ],
+  "pieges": [
+   "~~Je ne pas mange~~ → Je **ne** mange **pas** (pas comes after the verb).",
+   "~~Je n'ai pas une voiture~~ → Je n'ai pas **de** voiture."
+  ],
+  "astuce": "Listen for the 'pas': in speech, it is what carries the negation."
+ },
+ "questions-intonation": {
+  "intro": "The simplest way to ask a question: keep the affirmative sentence and raise your voice at the end. It is the most common form in speech.",
+  "regles": [
+   "The word order doesn't change: Tu viens. → Tu viens **?** (your voice rises).",
+   "In writing, only the question mark shows that it's a question.",
+   "The question word can go at the end: Tu habites **où** ? Tu pars **quand** ? (informal register, very common).",
+   "To ask for an opinion on a topic, you can simply name it: Et le fromage ?",
+   "This form is informal or neutral; in a formal context, 'est-ce que' or inversion is preferred."
+  ],
+  "forme": [
+   "statement ↘: Tu aimes le jazz.",
+   "question ↗: Tu aimes le jazz ?"
+  ],
+  "exemples": [
+   {
+    "fr": "Tu viens avec nous ce soir ?",
+    "en": "Are you coming with us tonight?"
+   },
+   {
+    "fr": "Vous aimez la cuisine indienne ?",
+    "en": "Do you like Indian food?"
+   },
+   {
+    "fr": "Il fait quoi dans la vie ?",
+    "en": "What does he do for a living?"
+   },
+   {
+    "fr": "C'est loin d'ici ?",
+    "en": "Is it far from here?"
+   }
+  ],
+  "pieges": [
+   "If your voice falls at the end, 'Tu viens' sounds like a statement: you must **raise** your voice on the last syllable.",
+   "~~Quoi tu fais ?~~ → Tu fais **quoi** ? (quoi goes at the end) or **Qu'est-ce que** tu fais ?"
+  ]
+ },
+ "questions-est-ce-que": {
+  "intro": "You put 'est-ce que' at the beginning of an affirmative sentence to turn it into a question. It is neutral, clear and always correct, both in speech and in writing.",
+  "regles": [
+   "Form: **Est-ce que** + subject + verb ? The word order doesn't change.",
+   "Before a vowel, que becomes **qu'**: Est-ce **qu'**il vient ?",
+   "You answer yes or no (or **si** to contradict a negative question).",
+   "You can add a question word in front: **Où est-ce que** tu habites ? **Pourquoi est-ce que** tu pars ?"
+  ],
+  "forme": [
+   "Est-ce que + affirmative sentence ?",
+   "Est-ce que vous parlez français ? · Est-ce qu'elle est là ?"
+  ],
+  "exemples": [
+   {
+    "fr": "Est-ce que vous avez une chambre pour ce soir ?",
+    "en": "Do you have a room for tonight?"
+   },
+   {
+    "fr": "Est-ce qu'il y a un bus pour l'aéroport ?",
+    "en": "Is there a bus to the airport?"
+   },
+   {
+    "fr": "Est-ce que tu veux un café ?",
+    "en": "Do you want a coffee?"
+   },
+   {
+    "fr": "Est-ce que ça vous aide pour le travail ?",
+    "en": "Does it help you with work?"
+   }
+  ],
+  "pieges": [
+   "~~Est-ce que vous êtes-vous français ?~~ → Est-ce que **vous êtes** français ? (no inversion after est-ce que).",
+   "~~Est-ce que il vient ?~~ → Est-ce **qu'il** vient ?"
+  ],
+  "astuce": "'Est-ce que' isn't translated: it's just a question signal, like 'do' in English."
+ },
+ "questions-mots": {
+  "intro": "Question words are used to ask for specific information: a place, a time, a manner, a reason, a quantity, a thing or a person.",
+  "regles": [
+   "**où** (place), **quand** (time), **comment** (manner), **pourquoi** (reason), **combien** (quantity), **qui** (person).",
+   "For a thing, you say **qu'est-ce que** at the beginning (Qu'est-ce que tu fais ?) or **quoi** at the end in speech (Tu fais quoi ?).",
+   "Three possible positions: at the beginning with est-ce que (Où est-ce que tu habites ?), at the end in speech (Tu habites où ?), or with inversion, more formal (Où habites-tu ?).",
+   "**combien de** + noun: Combien de frères tu as ?",
+   "You answer pourquoi with **parce que**: Parce que je suis fatigué."
+  ],
+  "forme": [
+   "question word + est-ce que + subject + verb ?",
+   "spoken: subject + verb + question word ? (Tu pars quand ?)"
+  ],
+  "exemples": [
+   {
+    "fr": "Où est-ce que tu travailles ?",
+    "en": "Where do you work?"
+   },
+   {
+    "fr": "Tu rentres quand ?",
+    "en": "When are you coming back?"
+   },
+   {
+    "fr": "Qu'est-ce que vous voulez boire ?",
+    "en": "What would you like to drink?"
+   },
+   {
+    "fr": "Ça coûte combien ?",
+    "en": "How much does it cost?"
+   },
+   {
+    "fr": "Pourquoi est-ce qu'il est en retard ?",
+    "en": "Why is he late?"
+   }
+  ],
+  "pieges": [
+   "~~Que tu fais ?~~ → **Qu'est-ce que** tu fais ? or Tu fais **quoi** ?",
+   "~~Pourquoi ? — Pour je suis malade.~~ → **Parce que** je suis malade."
+  ]
+ },
+ "prep-lieux": {
+  "intro": "To say where you are or where you are going, the preposition depends on the place: a city, a country, a house or an object.",
+  "regles": [
+   "City: **à** (à Paris, à Tokyo). For going and for being, it's the same preposition.",
+   "Feminine country (often ending in -e): **en** (en France, en Italie). Masculine country: **au** (au Japon, au Canada). Plural country: **aux** (aux États-Unis). Masculine country starting with a vowel: **en** (en Iran).",
+   "Coming from a place: **de** + city (de Paris), **de / d'** + feminine country (de France), **du** + masculine country (du Japon), **des** + plural (des États-Unis).",
+   "**chez** + person: chez moi, chez le médecin. **dans** = inside: dans la boîte. **sur** = on top: sur la table. **sous** = underneath."
+  ],
+  "forme": [
+   "à + city · en + fem. country · au + masc. country · aux + plural country",
+   "de Rome · de France · du Brésil · des Pays-Bas",
+   "chez + person · dans · sur · sous · devant · derrière"
+  ],
+  "exemples": [
+   {
+    "fr": "J'habite à Bruxelles, mais je travaille au Luxembourg.",
+    "en": "I live in Brussels, but I work in Luxembourg."
+   },
+   {
+    "fr": "Cet été, on va en Espagne.",
+    "en": "This summer, we're going to Spain."
+   },
+   {
+    "fr": "Elle vient du Mexique.",
+    "en": "She comes from Mexico."
+   },
+   {
+    "fr": "Tes clés sont sur la table, dans la cuisine.",
+    "en": "Your keys are on the table, in the kitchen."
+   },
+   {
+    "fr": "Ce soir, on dîne chez Marc.",
+    "en": "Tonight, we're having dinner at Marc's."
+   }
+  ],
+  "pieges": [
+   "~~à France~~ → **en** France ; ~~en Japon~~ → **au** Japon.",
+   "~~Je vais à la maison de Paul~~ → Je vais **chez** Paul (more natural)."
+  ],
+  "astuce": "Exceptions to remember: le Mexique, le Cambodge, le Mozambique are masculine despite the -e (au Mexique)."
+ },
+ "disc-gouts": {
+  "intro": "To talk about what you like or don't like, you use a scale of verbs, from most positive to most negative. It is a central topic in first conversations.",
+  "regles": [
+   "The scale: **adorer** (+++) > **aimer bien** (++) > **aimer** (+) > **ne pas trop aimer** (–) > **ne pas aimer du tout** / **détester** (– –).",
+   "Careful: with a person, **j'aime bien** is weaker than **j'aime** (j'aime = love); for a thing, the two are close.",
+   "Before a noun, you use the definite article: j'adore **le** chocolat, je déteste **les** araignées.",
+   "Before a verb, you use the **infinitive**: j'aime lire, je déteste attendre.",
+   "**préférer** is used to compare: je préfère le thé au café ; je préfère rester ici."
+  ],
+  "forme": [
+   "j'adore · j'aime bien · j'aime · je n'aime pas trop · je déteste",
+   "verb + le / la / les + noun · verb + infinitive",
+   "préférer A à B: je préfère le vélo à la voiture"
+  ],
+  "exemples": [
+   {
+    "fr": "J'adore prendre le métro.",
+    "en": "I love taking the metro."
+   },
+   {
+    "fr": "J'aime bien rester chez moi le dimanche.",
+    "en": "I quite like staying at home on Sundays."
+   },
+   {
+    "fr": "J'aime pas trop le rap.",
+    "en": "I'm not really into rap."
+   },
+   {
+    "fr": "Je déteste les œufs.",
+    "en": "I hate eggs."
+   },
+   {
+    "fr": "Tu préfères la mer ou la montagne ?",
+    "en": "Do you prefer the sea or the mountains?"
+   }
+  ],
+  "pieges": [
+   "~~J'aime chocolat~~ → J'aime **le** chocolat (the article is required).",
+   "~~J'aime de lire~~ → J'aime **lire** (no 'de' before the infinitive)."
+  ],
+  "astuce": "To answer quickly: Moi aussi (agreeing with a yes), Moi non plus (agreeing with a no), Moi si / Pas moi (disagreeing)."
+ }
+}

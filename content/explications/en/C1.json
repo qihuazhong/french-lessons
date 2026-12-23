@@ -1,0 +1,419 @@
+{
+  "temps-passe-simple": {
+    "intro": "The passé simple (simple past) is the tense of written narrative: novels, tales, biographies, historical accounts and certain press articles. In speech, it is replaced by the passé composé (perfect).",
+    "regles": [
+      "It presents an action that is **completed and cut off from the present**; in a narrative, it moves the action forward, while the imparfait describes the setting.",
+      "**Literary and formal written** register. At C1 level, you must be able to **recognise** it without hesitation in all persons and know how to **produce** it in the 3rd person (il, ils) in a written narrative.",
+      "The 1st and 2nd persons plural (nous parlâmes, vous fîtes) are rare, even in writing: you can avoid them.",
+      "Do not mix the passé simple and the passé composé to tell the same sequence of events: choose one system and stick to it."
+    ],
+    "forme": [
+      "-er verbs: -ai, -as, -a, -âmes, -âtes, -èrent (il parla, ils parlèrent)",
+      "-i type: -is, -is, -it, -îmes, -îtes, -irent (il finit, il prit, il fit, il mit)",
+      "-u type: -us, -us, -ut, -ûmes, -ûtes, -urent (il eut, il fut, il put, il vécut)",
+      "-in type: venir → il vint, ils vinrent; tenir → il tint",
+      "to remember: naître → il naquit; mourir → il mourut; voir → il vit"
+    ],
+    "exemples": [
+      {
+        "fr": "Elle ouvrit la porte, hésita un instant, puis entra sans un mot.",
+        "en": "She opened the door, hesitated for a moment, then went in without a word."
+      },
+      {
+        "fr": "Il pleuvait depuis le matin lorsque le train s'arrêta en rase campagne.",
+        "en": "It had been raining since the morning when the train stopped in the middle of nowhere."
+      },
+      {
+        "fr": "Le compositeur naquit à Lyon en 1803 et mourut à Paris soixante ans plus tard.",
+        "en": "The composer was born in Lyon in 1803 and died in Paris sixty years later."
+      },
+      {
+        "fr": "Ils vinrent nous voir le lendemain et ne firent aucune allusion à la dispute.",
+        "en": "They came to see us the next day and made no mention of the argument."
+      }
+    ],
+    "pieges": [
+      "Do not confuse **il fut** (être), **il fit** (faire) and **il eut** (avoir): ~~il fut une promenade~~ → il **fit** une promenade.",
+      "In the 1st person, **je parlai** (passé simple) ≠ **je parlais** (imparfait): a one-letter difference changes the aspect.",
+      "**Il vit** can be the present tense of vivre or the passé simple of voir: the context (narrative tense) decides."
+    ],
+    "astuce": "When reading, look for the 3rd person singular: -a, -it or -ut at the end of the verb almost always signals a passé simple."
+  },
+  "temps-participe-compose": {
+    "intro": "The perfect participle (ayant fait, étant parti) expresses an action completed before that of the main verb. It allows you to condense a clause of time or cause in a written sentence.",
+    "regles": [
+      "It often replaces **après que / comme / puisque + verb**: “Ayant terminé son rapport, elle est partie” = Après avoir terminé / Comme elle avait terminé…",
+      "With **étant**, the participle agrees with the subject; with **ayant**, it follows the avoir rule (agreement with a direct object placed before).",
+      "The implied subject of the participle must be **the same as that of the main verb**.",
+      "**Written, formal or administrative** register (press, reports, essays): to be **produced actively** in writing, rarer in spontaneous speech.",
+      "Negation: **n'ayant pas** compris, **n'étant jamais** venu. In the passive: **ayant été** + past participle."
+    ],
+    "forme": [
+      "ayant + past participle (ayant fini, ayant pris)",
+      "étant + past participle, with agreement (étant arrivé·e·s)",
+      "ayant été + past participle (passive: ayant été élu)"
+    ],
+    "exemples": [
+      {
+        "fr": "Ayant perdu son passeport, il a dû renoncer au voyage.",
+        "en": "Having lost his passport, he had to give up the trip."
+      },
+      {
+        "fr": "Étant arrivées en avance, les deux candidates ont pu relire leurs notes.",
+        "en": "Having arrived early, the two candidates were able to go over their notes."
+      },
+      {
+        "fr": "N'ayant reçu aucune réponse, l'association a saisi la justice.",
+        "en": "Having received no reply, the association took the matter to court."
+      },
+      {
+        "fr": "Ayant été réélu de justesse, le maire a promis de changer de méthode.",
+        "en": "Having been narrowly re-elected, the mayor promised to change his approach."
+      }
+    ],
+    "pieges": [
+      "Dangling participle: ~~Ayant raté le train, mon patron m'a appelé~~ (that would mean the boss missed the train!) → Ayant raté le train, **j'ai appelé** mon patron.",
+      "Do not choose the auxiliary at random: ~~ayant parti~~ → **étant parti**; ~~étant fini son travail~~ → **ayant fini** son travail."
+    ],
+    "astuce": "If you can replace the participle with “après avoir / après être + participle” with the same subject, the sentence is correct."
+  },
+  "nom-accord-participe": {
+    "intro": "Beyond the basic rules, past participle agreement raises specific problems in formal writing: a direct object placed before the verb, pronominal verbs, and a participle followed by an infinitive. These rules must be **actively mastered** in any written text.",
+    "regles": [
+      "With **avoir**, the participle agrees with the **direct object placed before** the verb (que, la, les, lesquelles…): “les lettres que j'ai **écrites**”. With **en**, no agreement: “des lettres, j'en ai écrit”.",
+      "Reflexive or reciprocal pronominal verbs: the participle agrees with the direct object if it comes before the verb. “Elle s'est **lavée**” (se = direct object), but “Elle s'est **lavé** les mains” (direct object = les mains, after the verb); “Ils se sont **parlé**” (se = indirect object).",
+      "Essentially pronominal verbs (s'évanouir, se souvenir, s'enfuir): agreement with the subject. “Elles se sont **souvenues** de tout.”",
+      "Participle + infinitive: agreement occurs if the preceding direct object **performs the action** of the infinitive: “la chanteuse que j'ai **entendue** chanter” but “la chanson que j'ai **entendu** chanter”.",
+      "**Fait** + infinitive remains invariable: “elle s'est **fait** couper les cheveux”. So do impersonal verbs: “les chaleurs qu'il a **fait**”."
+    ],
+    "forme": [
+      "avoir + direct object placed before → agreement with the direct object",
+      "se = direct object → agreement; se = indirect object (parler à, téléphoner à, plaire à) → invariable",
+      "fait + infinitive → invariable; laissé + infinitive → invariable (1990 spelling rectifications)"
+    ],
+    "exemples": [
+      {
+        "fr": "Les décisions qu'a prises le conseil ont surpris tout le monde.",
+        "en": "The decisions the council made surprised everyone."
+      },
+      {
+        "fr": "Elles se sont écrit pendant dix ans sans jamais se rencontrer.",
+        "en": "They wrote to each other for ten years without ever meeting."
+      },
+      {
+        "fr": "Les deux ministres se sont succédé à la tribune.",
+        "en": "The two ministers took the floor one after the other."
+      },
+      {
+        "fr": "Elle s'est fait opérer la semaine dernière.",
+        "en": "She had an operation last week."
+      }
+    ],
+    "pieges": [
+      "~~Ils se sont téléphonés~~ → ils se sont **téléphoné** (you telephone **à** someone: se is an indirect object).",
+      "~~La robe qu'elle s'est faite faire~~ → la robe qu'elle s'est **fait** faire (fait + infinitive is always invariable).",
+      "~~Les efforts qu'il a fallus~~ → les efforts qu'il a **fallu** (impersonal verb: invariable)."
+    ]
+  },
+  "mode-subj-relatives": {
+    "intro": "In a relative clause, the subjunctive signals that the existence or reality of the antecedent is uncertain, sought after or presented as exceptional. The indicative, by contrast, asserts a fact.",
+    "regles": [
+      "After an antecedent that is **sought after, wished for or hypothetical**: “Je cherche un appartement qui **soit** calme” (I don't know whether one exists) ≠ “J'ai trouvé un appartement qui **est** calme”.",
+      "After a **negation** or a **question** about existence: “Il n'y a personne qui **puisse** l'aider”; “Connais-tu quelqu'un qui **sache** le russe ?”",
+      "After a **superlative** or **le seul, l'unique, le premier, le dernier**: “C'est le meilleur roman que j'**aie** lu.” The indicative is still possible to emphasise an objective fact.",
+      "Register: **standard to formal**. To be **used actively**, especially in writing; in informal speech, the indicative is common after a superlative."
+    ],
+    "forme": [
+      "chercher / vouloir / avoir besoin de + un(e) … qui + subjunctive",
+      "il n'y a rien / personne / aucun… qui + subjunctive",
+      "le seul / le premier / le meilleur… que + subjunctive"
+    ],
+    "exemples": [
+      {
+        "fr": "L'entreprise recrute un ingénieur qui ait au moins cinq ans d'expérience.",
+        "en": "The company is hiring an engineer with at least five years' experience."
+      },
+      {
+        "fr": "Il n'existe aucune étude qui prouve un tel lien.",
+        "en": "There is no study that proves such a link."
+      },
+      {
+        "fr": "C'est la seule personne qui me comprenne vraiment.",
+        "en": "She is the only person who truly understands me."
+      },
+      {
+        "fr": "Y a-t-il un médecin qui puisse se déplacer ce soir ?",
+        "en": "Is there a doctor who can come out tonight?"
+      }
+    ],
+    "pieges": [
+      "~~C'est le plus beau film que j'ai jamais vu~~ (in formal writing) → que j'**aie** jamais vu.",
+      "Do not use the subjunctive if the antecedent is known and real: ~~J'ai un voisin qui sache réparer les vélos~~ → qui **sait**."
+    ],
+    "astuce": "Ask yourself: “Does this thing definitely exist?” If the answer is no, or not yet, think subjunctive."
+  },
+  "neg-expletif": {
+    "intro": "The ne explétif is a “ne” with no negative meaning that appears after certain conjunctions and verbs. It belongs to the **formal register** and is never obligatory.",
+    "regles": [
+      "It is found after **avant que, à moins que, de peur que, de crainte que**: “Partons avant qu'il **ne** pleuve.”",
+      "After verbs of **fear** in the affirmative (**craindre que, avoir peur que, redouter que**) and after **empêcher que, éviter que**.",
+      "In **comparisons of inequality** (with the indicative): “C'est plus difficile qu'on **ne** le croit.”",
+      "It does not change the meaning: the sentence says the same thing with or without the ne explétif. In everyday speech, it is often omitted.",
+      "Usage: you must definitely **recognise** it, and you may **produce** it in formal writing (essays, formal letters) if you wish."
+    ],
+    "forme": [
+      "avant que / à moins que / de peur que + (**ne**) + subjunctive",
+      "craindre que / avoir peur que + (**ne**) + subjunctive",
+      "plus / moins / autre… que + (**ne**) + indicative"
+    ],
+    "exemples": [
+      {
+        "fr": "Je crains qu'il ne soit déjà trop tard.",
+        "en": "I fear it may already be too late."
+      },
+      {
+        "fr": "Nous signerons demain, à moins que la direction ne change d'avis.",
+        "en": "We will sign tomorrow, unless management changes its mind."
+      },
+      {
+        "fr": "Il a fermé la fenêtre de peur que les papiers ne s'envolent.",
+        "en": "He closed the window for fear the papers would blow away."
+      },
+      {
+        "fr": "La réforme coûtera plus cher que le gouvernement ne l'avait annoncé.",
+        "en": "The reform will cost more than the government had announced."
+      }
+    ],
+    "pieges": [
+      "The ne explétif is not a negation: “Je crains qu'il **ne** vienne” = I am afraid he will come; for negation, you need **ne… pas**: “Je crains qu'il ne vienne **pas**”.",
+      "By the standard rule, do not use it after **sans que** or **après que**: ~~sans qu'il ne le sache~~ → sans qu'il le **sache**."
+    ],
+    "astuce": "To check, remove the ne: if the meaning stays the same, it is a ne explétif."
+  },
+  "phrase-hypothese-avancee": {
+    "intro": "Beyond “si” and “à condition que”, formal French has a range of expressions that nuance a hypothesis: concession, minimum condition, doubtful supposition. They are valuable in written argumentation.",
+    "regles": [
+      "**Quand bien même** + conditional: concessive hypothesis, “even if”. “Quand bien même il s'excuserait, je ne lui ferais plus confiance.”",
+      "**Pour peu que** + subjunctive: a minimal condition is enough. “Pour peu qu'il fasse beau, la terrasse sera pleine.”",
+      "**À supposer que / en supposant que / en admettant que** + subjunctive: one imagines a situation in order to examine its consequences.",
+      "**Si tant est que** + subjunctive: a condition that one strongly doubts. “Il réussira, si tant est qu'il travaille.”",
+      "**Formal** register (essays, opinion journalism, speeches): to be **used actively** in writing; in speech, prefer “même si” or “si jamais”."
+    ],
+    "forme": [
+      "quand bien même + conditional",
+      "pour peu que / à supposer que / si tant est que + subjunctive",
+      "au cas où + conditional"
+    ],
+    "exemples": [
+      {
+        "fr": "Quand bien même la loi serait votée, elle resterait inapplicable.",
+        "en": "Even if the law were passed, it would remain unenforceable."
+      },
+      {
+        "fr": "Pour peu qu'on l'encourage, cet élève peut faire des merveilles.",
+        "en": "With just a little encouragement, this pupil can work wonders."
+      },
+      {
+        "fr": "À supposer que les chiffres soient exacts, le déficit aurait doublé.",
+        "en": "Assuming the figures are accurate, the deficit has apparently doubled."
+      },
+      {
+        "fr": "Le projet sera prêt en juin, si tant est que les crédits arrivent à temps.",
+        "en": "The project will be ready in June, provided the funding actually arrives in time."
+      }
+    ],
+    "pieges": [
+      "~~Quand bien même il vienne~~ → quand bien même il **viendrait** (conditional, not subjunctive).",
+      "~~Si tant est qu'il est d'accord~~ → si tant est qu'il **soit** d'accord; likewise ~~au cas où il pleuve~~ → au cas où il **pleuvrait**."
+    ],
+    "astuce": "Si tant est que expresses an ironic doubt: it is a polite way of saying “which is not certain at all”."
+  },
+  "disc-passif-effacement": {
+    "intro": "Erasing the agent means describing a fact without saying who is responsible for it. It is a stylistic choice common in the press, public administration and political discourse, which you need to be able to **spot** and **use** consciously.",
+    "regles": [
+      "**Agentless passive**: “Des erreurs ont été commises.” The “par…” complement disappears; we do not know who acted.",
+      "Indefinite **on**: “On a fermé l'usine.” The agent exists but remains vague.",
+      "**Impersonal constructions**: “Il a été décidé que…”, “Il est prévu de…”: the decision seems to come from nowhere.",
+      "**Passive-meaning pronominal verbs** and **nominalisation**: “Le projet s'est arrêté”, “La fermeture du site a été annoncée”: the action becomes an event without an author.",
+      "In critical reading, always ask yourself **who** is being erased and **why**; in writing, reserve these constructions for cases where the agent is unknown, obvious or deliberately secondary."
+    ],
+    "forme": [
+      "être + past participle (without “par”)",
+      "il a été + past participle + que / de",
+      "se + verb with passive meaning (se vendre, se décider)"
+    ],
+    "exemples": [
+      {
+        "fr": "Des tirs ont été entendus près de la frontière dans la nuit.",
+        "en": "Shots were heard near the border during the night."
+      },
+      {
+        "fr": "Il a été décidé de reporter la réunion à une date ultérieure.",
+        "en": "It has been decided to postpone the meeting to a later date."
+      },
+      {
+        "fr": "Des erreurs ont pu être commises dans la gestion du dossier.",
+        "en": "Mistakes may have been made in handling the case."
+      },
+      {
+        "fr": "La suppression de deux cents postes a été annoncée hier.",
+        "en": "The cutting of two hundred jobs was announced yesterday."
+      }
+    ],
+    "pieges": [
+      "In the impersonal construction, everything stays masculine singular: ~~il ont été décidées des mesures~~ → il **a été décidé** des mesures / des mesures **ont été décidées**.",
+      "The “on” of the agentless passive is not the “on” meaning “we”: “On a licencié vingt salariés” does not mean that the speaker did the firing."
+    ]
+  },
+  "disc-modalisation": {
+    "intro": "To modalise is to indicate your degree of certainty or your distance from what you are asserting. It is indispensable in the press, in essays and in any nuanced speech.",
+    "regles": [
+      "**Journalistic conditional**: unconfirmed information. “Le suspect **aurait** quitté le pays” = according to certain sources, with no guarantee.",
+      "**Adverbs** of probability: sans doute, probablement, vraisemblablement, apparemment, certainement. Their strength varies: vraisemblablement is more cautious than certainement.",
+      "**Verbs and expressions**: sembler, paraître, il semblerait que, il y a de fortes chances pour que + subjunctive; **il paraît que** reports a rumour.",
+      "**Explicit source**: selon, d'après, aux dires de, de l'aveu même de… allow you not to endorse the information.",
+      "**Journalistic and formal** register: to be **recognised** in reading and **actively used** to add nuance, without piling up markers to the point of asserting nothing."
+    ],
+    "forme": [
+      "present / past conditional = unverified information",
+      "il semble que + indicative or subjunctive; il me semble que + indicative",
+      "il y a de fortes chances pour que + subjunctive"
+    ],
+    "exemples": [
+      {
+        "fr": "L'incendie aurait été provoqué par un court-circuit, selon les premiers éléments de l'enquête.",
+        "en": "According to the initial findings of the investigation, the fire was reportedly caused by a short circuit."
+      },
+      {
+        "fr": "Les négociations reprendront vraisemblablement la semaine prochaine.",
+        "en": "Negotiations will in all likelihood resume next week."
+      },
+      {
+        "fr": "Il paraît que le directeur va démissionner.",
+        "en": "Apparently the director is going to resign."
+      },
+      {
+        "fr": "Cette mesure peut sembler injuste, mais elle répond à une urgence réelle.",
+        "en": "This measure may seem unfair, but it responds to a genuine emergency."
+      }
+    ],
+    "pieges": [
+      "**Sans doute** = probably, not “without any doubt”: for certainty, say **sans aucun doute** or **assurément**.",
+      "The journalistic conditional is not a hypothesis: “Le ministre aurait menti” does not mean ~~il mentirait si…~~ but **on dit qu'il a menti**."
+    ]
+  },
+  "disc-inversion-stylistique": {
+    "intro": "In a declarative sentence, the subject can be placed after the verb for stylistic reasons or after certain adverbs at the beginning of the sentence. This inversion is typical of **formal writing**: the press, essays, literature.",
+    "regles": [
+      "After **peut-être, sans doute, aussi** (= therefore), **à peine, ainsi, encore** (= yet), **du moins, tout au plus** at the start of a sentence: “Peut-être **viendra-t-il**.” If the subject is a noun, it is taken up again by a pronoun: “Peut-être Paul viendra-t-il.”",
+      "Simple inversion in **relative** and **comparative** clauses, to balance the sentence: “la maison qu'**habitait** mon grand-père”.",
+      "Verb of existence or succession at the start: “**Reste** à savoir…”, “**Viennent** ensuite les questions financières”, “Ainsi **naquit** le projet”.",
+      "In **reporting clauses** in reported speech, inversion is obligatory: “Je refuse, **déclare-t-elle**.”",
+      "To be **recognised** and **produced** in formal writing; in speech, prefer **peut-être que / sans doute que** + normal word order."
+    ],
+    "forme": [
+      "peut-être / sans doute / aussi / à peine + verb + -t- + pronoun",
+      "adverb + noun subject + verb + resumptive pronoun (complex inversion)",
+      "reste / restent / viennent + subject"
+    ],
+    "exemples": [
+      {
+        "fr": "Sans doute faudra-t-il revoir l'ensemble du projet.",
+        "en": "No doubt the whole project will have to be reviewed."
+      },
+      {
+        "fr": "À peine le ministre avait-il pris la parole que la salle se mit à siffler.",
+        "en": "The minister had barely begun to speak when the audience started booing."
+      },
+      {
+        "fr": "Les sondages étaient mauvais ; aussi le candidat a-t-il changé de stratégie.",
+        "en": "The polls were bad, so the candidate changed his strategy."
+      },
+      {
+        "fr": "Restent deux questions que le rapport laisse sans réponse.",
+        "en": "There remain two questions that the report leaves unanswered."
+      }
+    ],
+    "pieges": [
+      "~~Peut-être il viendra~~ → Peut-être **viendra-t-il** or Peut-être **qu'il** viendra.",
+      "**Aussi** at the start of a sentence means **donc** and triggers inversion: ~~Aussi il est parti~~ (= he too?) → Aussi **est-il** parti."
+    ],
+    "astuce": "Put peut-être or sans doute after the verb (“Il viendra peut-être”) to avoid inversion without becoming incorrect."
+  },
+  "disc-argumenter": {
+    "intro": "Building an argument means organising your thinking from thesis to conclusion, guiding the reader with precise connectors. It is the central skill of the essay, the synthesis and the debate at C1 level.",
+    "regles": [
+      "Standard structure: **thesis** (what I defend), **arguments** illustrated by examples, **concession** (I acknowledge some truth in the opposing view), **refutation**, then a **conclusion** that clearly answers the question.",
+      "Concession prepares the refutation: **certes / il est vrai que / sans doute… mais / toutefois / il n'en reste pas moins que**.",
+      "To refute or move the argument forward: **or** introduces a fact that contradicts or completes the reasoning; **en réalité, loin de, contrairement à ce que l'on pourrait croire**.",
+      "To conclude: **en définitive, somme toute, dès lors, c'est pourquoi**. Avoid mechanically repeating “en conclusion”.",
+      "**Formal** register: to be **produced actively** in writing and formal speech alike; vary your connectors and check that each expresses the true logical link."
+    ],
+    "forme": [
+      "certes X, mais Y / il est vrai que X ; toutefois Y",
+      "X ; or Y ; donc Z (three-step reasoning)",
+      "d'une part… d'autre part ; non seulement… mais encore"
+    ],
+    "exemples": [
+      {
+        "fr": "Certes, le télétravail réduit les déplacements ; il n'en reste pas moins qu'il isole les salariés.",
+        "en": "Admittedly, remote work reduces commuting; the fact remains that it isolates employees."
+      },
+      {
+        "fr": "Tout citoyen doit payer l'impôt ; or ces entreprises y échappent légalement : la loi est donc en cause.",
+        "en": "Every citizen must pay taxes; yet these companies avoid them legally, so the law itself is at fault."
+      },
+      {
+        "fr": "Loin de freiner la croissance, cette mesure pourrait la stimuler.",
+        "en": "Far from slowing growth, this measure could stimulate it."
+      },
+      {
+        "fr": "En définitive, la question n'est pas de savoir si l'on doit agir, mais comment.",
+        "en": "Ultimately, the question is not whether we should act, but how."
+      }
+    ],
+    "pieges": [
+      "**En effet** justifies what precedes; it means neither “en fait” nor “really”: ~~En effet, je ne suis pas d'accord~~ → **En fait**, je ne suis pas d'accord.",
+      "**Or** ≠ “ou” or “donc”: it introduces a new element that moves the reasoning forward or turns it around.",
+      "In formal writing, prefer **en revanche** to **par contre**, which is considered more informal."
+    ]
+  },
+  "disc-reformuler": {
+    "intro": "Reformulating lets you clarify, correct or condense a statement; summarising means keeping the essentials in fewer words. These skills are essential both in speech and in synthesis exams.",
+    "regles": [
+      "To **make explicit**: c'est-à-dire, autrement dit, en d'autres termes, **à savoir** (introduces a list or an exact specification), **soit** (definition, calculation).",
+      "To **correct or go further**: ou plutôt, du moins, plus exactement, **voire** (and even).",
+      "To **condense**: bref, en somme, en un mot, pour résumer, en résumé. **Bref** is more informal; in formal writing, prefer **en somme** or **en définitive**.",
+      "Summarising a text: follow the order of ideas, **do not quote**, add nothing and make no comments, replace examples with the general idea, use **nominalisation** to save words.",
+      "**Standard to formal** register: to be **used actively**, both in speech (to make yourself understood) and in writing."
+    ],
+    "forme": [
+      "X, autrement dit / en d'autres termes Y",
+      "X, voire Y (Y is stronger than X)",
+      "X, à savoir A, B et C"
+    ],
+    "exemples": [
+      {
+        "fr": "Le projet est suspendu, autrement dit il ne verra probablement jamais le jour.",
+        "en": "The project has been suspended; in other words, it will probably never see the light of day."
+      },
+      {
+        "fr": "Cette réforme est inutile, voire dangereuse.",
+        "en": "This reform is pointless, even dangerous."
+      },
+      {
+        "fr": "Trois pays ont refusé de signer, à savoir la Hongrie, la Pologne et l'Autriche.",
+        "en": "Three countries refused to sign, namely Hungary, Poland and Austria."
+      },
+      {
+        "fr": "Les prix montent, les salaires stagnent, les loyers explosent : en somme, le pouvoir d'achat recule.",
+        "en": "Prices are rising, wages are stagnating and rents are soaring: in short, purchasing power is falling."
+      }
+    ],
+    "pieges": [
+      "~~Voir même~~ → **voire** (without the e of “voir”, and “voire même” is considered redundant).",
+      "In an essay or a synthesis, **bref** sounds informal: ~~Bref, la réforme a échoué~~ → **En somme**, la réforme a échoué."
+    ],
+    "astuce": "In a summary, each paragraph of the source text should fit into one or two sentences: first identify its main idea, then reformulate it without looking at the text."
+  }
+}
