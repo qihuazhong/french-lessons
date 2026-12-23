@@ -34,7 +34,13 @@ toggles (`.dlg-hide[data-hide="…"]`, `#dlgShowAll`) and an ordered list of
 `data-didascalie` and stay visible when a role is hidden). The full audio is an
 `<audio id="dlgAudio">` element pointing at the official source MP3 (no local
 full audio copy); `#dlg[data-start][data-end]` is the dialogue range inside it.
-Load the shared `dialogue.js` before `exos.js` in part5.
+Load the shared `dialogue.js` before `exos.js` in part5. `dialogue.js` injects
+the « Jeu de rôle & shadowing » panel (`#dlgRp`, styled by an injected
+`#dlgRpStyle`): role selection from the non-didascalie speakers, masked
+`rp-masked` lines for the chosen role, timed speaking pauses (`rp-current`),
+and shadowing (listen each line then repeat). Completions + last mode/role
+preference are stored locally in `fr-dialogue-roleplay-v1` (not synced) and a
+`dialogue-roleplay-complete` event is dispatched on `document`.
 
 **Level gating:** every level-specific block carries `data-lv="a2"` (etc.).
 The inline script shows only blocks matching the checked radio and sets

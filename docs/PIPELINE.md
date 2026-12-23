@@ -137,8 +137,9 @@ python3 - <<'EOF'   # HTML well-formedness + spec JSON validity (adapted from ea
 # quick: python html.parser stack check + json.loads each <script type="application/json">
 EOF
 node --check <(python3 -c "import re;print(re.search(r'<script>(.*?)</script>', open('lecon-<slug>.html').read(), re.S).group(1))")
-cd tools && npm i jsdom && node test_exos.js   # exercise engine smoke test (24 assertions)
-cd tools && node test_srs.js                   # révisions Anki + grammaire + retrait/merge + historique + Google (94 assertions)
+cd tools && npm i jsdom && node test_exos.js   # exercise engine smoke test (31 assertions)
+cd tools && node test_srs.js                   # scheduler + leçons/quêtes + révisions + Google (260 assertions)
+node tools/test_dialogue.js                    # jeu de rôle / shadowing des dialogues (50 assertions, jsdom)
 node tools/test_curriculum.js                  # curriculum A1–C2 + data-gp tags on every grammar point
 ```
 
@@ -185,7 +186,8 @@ grammar, français parlé, exercises, à vous), `build_page.py`, `tag_grammar.py
    official page + PDF.
 2. **Dialogue player.** Add `<section id="dialogue">` with `.dlg` markup (see
    CONVENTIONS §1), the official MP3 as `<audio id="dlgAudio">`, and load the
-   shared root `dialogue.js` in part5 before `exos.js`. The line spans
+   shared root `dialogue.js` in part5 before `exos.js` (it injects the role-play
+   & shadowing panel automatically; no extra markup needed). The line spans
    (`data-start`/`data-end`) come from a word-level transcript of the official MP3
    (e.g. faster-whisper `small`/`medium`, cross-checked with an RMS/silence map
    for pauses, knocks and didascalies). The audio is played from the source URL
