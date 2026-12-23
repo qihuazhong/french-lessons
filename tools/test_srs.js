@@ -853,8 +853,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
         'jeu sans progrès : rang de départ « Niveau 1 · Curieux », 0 XP');
       ok(d.querySelectorAll('#gWorlds .world').length === 6 && /Bientôt/.test(d.querySelectorAll('#gWorlds .world')[5].textContent),
         'carte des mondes : 6 mondes, C2 « Bientôt »');
-      ok(d.querySelectorAll('#gBadgesList .bdg').length === 13 && d.querySelectorAll('#gBadgesList .bdg.on').length === 0,
-        '13 badges, aucun obtenu au départ');
+      ok(d.querySelectorAll('#gBadgesList .bdg').length === 15 && d.querySelectorAll('#gBadgesList .bdg.on').length === 0,
+        '15 badges, aucun obtenu au départ');
       ok(/Commencer le défi/.test(d.getElementById('gQuiz').textContent), 'Défi éclair proposé sans progrès');
       const bank = JSON.parse(d.getElementById('gp-data').textContent).quiz;
       d.querySelector('#gQuiz .g-btn').dispatchEvent(new bankPage.window.MouseEvent('click', { bubbles: true }));
@@ -891,8 +891,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       d = gp.window.document;
       ok(/Niveau 2 · Apprenti/.test(d.getElementById('gRank').textContent) && /50 XP/.test(d.getElementById('gXp').textContent),
         'progression : 50 XP (2+3 points) → Niveau 2 · Apprenti');
-      ok(d.getElementById('gPoints').textContent === '1/40' && d.getElementById('gBadges').textContent === '2/13',
-        'HUD : 1/40 points acquis, 2/13 badges');
+      ok(d.getElementById('gPoints').textContent === '1/40' && d.getElementById('gBadges').textContent === '2/15',
+        'HUD : 1/40 points acquis, 2/15 badges');
       ok([...d.querySelectorAll('#gBadgesList .bdg.on b')].map(b => b.textContent).join('|') === 'Premier pas|Premier acquis',
         'badges débloqués : Premier pas + Premier acquis');
       ok(!d.getElementById('gToast').hidden && /Nouveau rang : 2 · Apprenti/.test(d.getElementById('gToast').textContent) &&
@@ -911,6 +911,109 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       ok(!d.getElementById('game').hidden && /Le gérondif/.test(d.querySelector('#gMission .mission-title').textContent),
         '« Afficher ma progression » rétablit le jeu');
       gp.window.close();
+    }
+
+    // ---- world boss challenges ----
+    {
+      const bpDoc = SRS.emptyDoc();
+      const twoPerfect = () => [
+        { t: NOW - 2 * H, last: NOW - 2 * H, score: 4, total: 4, almost: 0 },
+        { t: NOW - H, last: NOW - H, score: 4, total: 4, almost: 0 }];
+      bpDoc.exo['lecon-ai.html|ai-a2-2'] = twoPerfect();
+      bpDoc.exo['lecon-france.html|fr-a2-2'] = twoPerfect();
+      bpDoc.exo['lecon-france.html|fr-a2-3'] = twoPerfect();
+      const bpPage = await loadPage('parcours.html', w => {
+        w.localStorage.setItem(SRS.KEY, JSON.stringify(bpDoc));
+      });
+      const w = bpPage.window, d = w.document;
+      const P3 = w.Parcours;
+      const data = JSON.parse(d.getElementById('gp-data').textContent);
+      const metaA1 = data.levels.find(x => x.id === 'A1');
+      const bp2 = P3.bossProgress({ byLevel: { A1: { taught: 6, acquiredTaught: 2 } } }, metaA1);
+      ok(bp2.need === 3 && bp2.ready === false, 'boss : seuil = moitié des points avec leçon (A1 : 3)');
+      ok(P3.bossProgress({ byLevel: { A1: { taught: 6, acquiredTaught: 3 } } }, metaA1).ready === true,
+        'boss : prêt à 3/6 points A1 acquis');
+      const poolA1 = P3.bossPool(data, 'A1', 42);
+      ok(poolA1.length === 5 && poolA1.every(q => q.q.lv === 'A1' && q.options.length === 3 && q.options[q.correct] === q.q.fr),
+        'bossPool : 5 questions A1, 3 options, bonne réponse présente');
+      ok(JSON.stringify(poolA1) === JSON.stringify(P3.bossPool(data, 'A1', 42)) && P3.bossPool(data, 'C2', 1).length === 0,
+        'bossPool : déterministe par graine, aucun boss C2 sans questions');
+
+      ok(d.querySelectorAll('#gBosses .boss').length === 6 && d.getElementById('gBossCount').textContent === '0 / 5 vaincus',
+        'boss : 6 tuiles (un boss par monde) et compteur 0 / 5 vaincus');
+      const a1Tile = () => d.querySelector('#gBosses .boss[data-boss="A1"]');
+      ok(!a1Tile().disabled && a1Tile().classList.contains('ready') && /Le Dragon des bases/.test(a1Tile().textContent) &&
+        /Affronter/.test(a1Tile().textContent), 'boss A1 : débloqué (3/6 points acquis), bouton « Affronter »');
+      const a2Tile = d.querySelector('#gBosses .boss[data-boss="A2"]');
+      ok(a2Tile.disabled && /Verrouillé/.test(a2Tile.textContent) && /0\/4 points acquis/.test(a2Tile.textContent),
+        'boss A2 : verrouillé (0/4 points acquis)');
+      const c2Tile = d.querySelector('#gBosses .boss[data-boss="C2"]');
+      ok(c2Tile.disabled && /Bientôt/.test(c2Tile.textContent) && /Gardien du seuil/.test(c2Tile.textContent),
+        'boss C2 : « Bientôt », pas encore de leçons');
+
+      const click = el => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+      const answer = good => {
+        const en = d.querySelector('#gBosses .g-quiz-en').textContent;
+        const qb = data.quiz.find(x => x.lv === 'A1' && '« ' + x.en + ' »' === en);
+        const btns = [...d.querySelectorAll('#gBosses .g-quiz-opt')];
+        const b = good ? btns.find(x => x.textContent === qb.fr) : btns.find(x => x.textContent !== qb.fr);
+        click(b);
+      };
+      click(a1Tile());
+      ok(!!d.querySelector('#gBosses .boss-battle') && /Le Dragon des bases/.test(d.querySelector('.boss-title').textContent) &&
+        /Question 1 \/ 5/.test(d.querySelector('.boss-sub').textContent) && /100 \/ 100 PV/.test(d.querySelector('.boss-hp').textContent),
+        'boss A1 : arène lancée (question 1 / 5, 100 PV)');
+      ok(d.querySelector('.boss-hearts').textContent === '❤️❤️❤️' && d.querySelectorAll('#gBosses .g-quiz-opt').length === 3,
+        'boss : 3 cœurs et 3 options');
+
+      answer(true);
+      ok(!!d.querySelector('#gBosses .g-quiz-fb.ok') && /Touché ! −20 PV/.test(d.querySelector('.g-quiz-fb').textContent) &&
+        /80 \/ 100 PV/.test(d.querySelector('.boss-hp').textContent) && /Attaque suivante/.test(d.querySelector('.g-boss-next').textContent),
+        'boss : bonne réponse → −20 PV');
+      click(d.querySelector('.g-boss-next'));
+      answer(false);
+      ok(!!d.querySelector('#gBosses .g-quiz-fb.ko') && /Raté !/.test(d.querySelector('.g-quiz-fb').textContent) &&
+        d.querySelector('.boss-hearts').textContent === '❤️❤️🤍' && /80 \/ 100 PV/.test(d.querySelector('.boss-hp').textContent),
+        'boss : mauvaise réponse → −1 cœur, PV inchangés');
+      click(d.querySelector('.g-boss-next'));
+      for (let k = 0; k < 3; k++) {
+        answer(true);
+        if (k < 2) click(d.querySelector('.g-boss-next'));
+      }
+      ok(/20 \/ 100 PV/.test(d.querySelector('.boss-hp').textContent) && /Voir le résultat/.test(d.querySelector('.g-boss-next').textContent),
+        'boss : 4 bonnes réponses sur 5 → 20 PV restants');
+      click(d.querySelector('.g-boss-next'));
+      ok(!!d.querySelector('.boss-result.lose') && /Le boss résiste/.test(d.querySelector('.boss-result').textContent) &&
+        /4\/5/.test(d.querySelector('.boss-result').textContent) && /1 tentative/.test(d.querySelector('.boss-result').textContent),
+        'boss : 4/5 → le boss résiste (écran de défaite)');
+      const st1 = JSON.parse(w.localStorage.getItem('fr-parcours-game-v1')).bosses.A1;
+      ok(st1.attempts === 1 && st1.best === 4 && !st1.wins, 'boss : tentative et meilleur score enregistrés');
+      click([...d.querySelectorAll('.boss-result button')].find(b => /Retour/.test(b.textContent)));
+      ok(d.querySelectorAll('#gBosses .boss').length === 6 && /Meilleur 4\/5/.test(a1Tile().textContent),
+        'boss : retour à la liste, meilleur score 4/5 affiché');
+
+      click(a1Tile());
+      for (let k = 0; k < 5; k++) {
+        answer(true);
+        click(d.querySelector('.g-boss-next'));
+      }
+      const resWin = d.querySelector('.boss-result.win');
+      ok(!!resWin && /Boss vaincu/.test(resWin.textContent) && /5\/5/.test(resWin.textContent) &&
+        /1 victoire/.test(resWin.textContent), 'boss A1 : 5/5 → boss vaincu');
+      const st2 = JSON.parse(w.localStorage.getItem('fr-parcours-game-v1')).bosses.A1;
+      ok(st2.wins === 1 && st2.attempts === 2 && st2.best === 5, 'boss : victoire, tentatives et meilleur score persistés');
+      ok([...d.querySelectorAll('#gBadgesList .bdg.on b')].some(b => b.textContent === 'Tombeur de boss') &&
+        d.querySelectorAll('#gBadgesList .bdg').length === 15, 'boss : badge « Tombeur de boss » débloqué (15 badges au total)');
+      ok(!d.getElementById('gToast').hidden && /Boss vaincu/.test(d.getElementById('gToast').textContent),
+        'boss : toast « Boss vaincu » après la victoire');
+      click(d.querySelector('.boss-result .g-btn.ghost'));
+      ok(/Vaincu ✓/.test(a1Tile().textContent) && d.getElementById('gBossCount').textContent === '1 / 5 vaincus',
+        'boss : tuile A1 « Vaincu ✓ » et compteur 1 / 5');
+      click(a1Tile());
+      click(d.querySelector('.g-boss-flee'));
+      ok(!d.querySelector('.boss-battle') && JSON.parse(w.localStorage.getItem('fr-parcours-game-v1')).bosses.A1.attempts === 2,
+        'boss : « Fuir le combat » revient à la liste sans enregistrer de tentative');
+      bpPage.window.close();
     }
   }
 

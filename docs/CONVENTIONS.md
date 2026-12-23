@@ -274,10 +274,19 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   `tools/build_review.py`; regenerate after any content edit (also run
   automatically at the end of `tools/add_lessons_nav.py`).
 - `parcours.html` game layer: pure helpers exported on `window.Parcours`
-  (`rankOf`, `gameStats`, `badgesOf`, `RANKS`, `XP_BY_STATE`); ranking/XP/badges
-  are derived from `SRS.mastery` + `doc.exo/items/activity` (streak), so they
-  sync with the progress doc. `fr-parcours-game-v1` only stores `seenRank`,
-  `seenBadges` (toast dedupe) and today's quiz result (`quiz: {date, score,
-  total}`, `quizAce`). `gp-data` embeds `levels` (world metadata) and `quiz`
-  (one example pair per taught point). « Masquer ma progression » hides `#game`
-  and `#me`; old cached `srs.js` without `mastery` leaves both hidden.
+  (`rankOf`, `gameStats`, `badgesOf`, `bossProgress`, `bossPool`, `RANKS`,
+  `XP_BY_STATE`); ranking/XP/badges/world progress are derived from
+  `SRS.mastery` + `doc.exo/items/activity` (streak) (+ boss wins for the two
+  boss badges), so they sync with the progress doc. `fr-parcours-game-v1`
+  stores `seenRank`, `seenBadges` (toast dedupe), today's quiz result
+  (`quiz: {date, score, total}`, `quizAce`), quest streak fields and
+  `bosses: {A1: {wins, attempts, best, last}, …}`. `gp-data` embeds `levels`
+  (world metadata + `boss: {name, emoji, desc, questions, soon}`) and `quiz`
+  (one example pair per taught point). World bosses unlock when
+  `bossProgress(stats, meta).ready` (≥ half of the world's taught points
+  acquired); each fight (`#gBosses`) draws up to 5 same-level questions from
+  `bossPool`, gives the boss 20 PV per question and 3 hearts, records
+  attempts/best/wins, unlocks « Tombeur de boss » (1 win) and « Grand
+  vainqueur » (all 5 available bosses), and dispatches confetti + toast on a
+  first victory. « Masquer ma progression » hides `#game` and `#me`; old cached
+  `srs.js` without `mastery` leaves both hidden.

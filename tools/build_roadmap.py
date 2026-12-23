@@ -33,6 +33,23 @@ LEVEL_INFO = {
     'C2': ('Maîtrise', '#8a1c2b', 'Saisir l\'implicite, le style littéraire et toutes les variations.'),
 }
 
+# World bosses (one per world). `soon` is filled in build() when the level has
+# no quiz question yet (C2 for now); C1 gets a short 2-question boss.
+BOSSES = {
+    'A1': {'name': 'Le Dragon des bases', 'emoji': '🐉',
+           'desc': 'Un souffle de questions pour vérifier les fondations.'},
+    'A2': {'name': 'Le Sphinx du passé', 'emoji': '🦁',
+           'desc': 'Ses énigmes testent le passé, les projets et le quotidien.'},
+    'B1': {'name': 'L’Hydre du subjonctif', 'emoji': '🐍',
+           'desc': 'Des hypothèses, des regrets et des nuances à trancher.'},
+    'B2': {'name': 'Le Golem de l’argumentation', 'emoji': '🗿',
+           'desc': 'Un colosse de nuances : argumentez sans faute.'},
+    'C1': {'name': 'Le Phénix du style', 'emoji': '🦅',
+           'desc': 'Un défi stylistique pour lecteurs avertis.'},
+    'C2': {'name': 'Le Gardien du seuil', 'emoji': '🏰',
+           'desc': 'Le boss final arrive avec les prochaines leçons.'},
+}
+
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -153,6 +170,10 @@ def build(cur, lessons):
     cov = lesson_coverage(lessons)
     expl = load_explanations()
     cats = list(cur['categories'].keys())
+    qbank = quiz_bank(cur, cov, expl)
+    qcounts = {}
+    for q in qbank:
+        qcounts[q['lv']] = qcounts.get(q['lv'], 0) + 1
 
     nav, sections, levels_meta = [], [], []
     total_cov = 0
@@ -161,8 +182,11 @@ def build(cur, lessons):
         pts = [p for p in cur['points'] if p['level'] == lv]
         n_cov = sum(1 for p in pts if p['id'] in cov)
         total_cov += n_cov
+        boss = dict(BOSSES.get(lv, {'name': 'Boss mystère', 'emoji': '👾', 'desc': ''}))
+        boss['questions'] = min(5, qcounts.get(lv, 0))
+        boss['soon'] = qcounts.get(lv, 0) == 0
         levels_meta.append({'id': lv, 'num': wi + 1, 'name': name, 'color': color,
-                            'can': can, 'taught': n_cov, 'total': len(pts)})
+                            'can': can, 'taught': n_cov, 'total': len(pts), 'boss': boss})
         nav.append('<a href="#niveau-%s" style="--lv:%s"><b>%s</b><small>%s</small></a>'
                    % (lv.lower(), color, lv, name))
         groups = []
@@ -185,7 +209,7 @@ def build(cur, lessons):
     data = {
         'map': mastery_map(lessons),
         'levels': levels_meta,
-        'quiz': quiz_bank(cur, cov, expl),
+        'quiz': qbank,
         'points': [{'id': p['id'], 'lv': p['level'], 'title': p['title'], 'pre': p.get('prereq', []),
                     'href': ('%s?niveau=%s#%s' % (cov[p['id']][0][0]['file'], cov[p['id']][0][1], cov[p['id']][0][3])
                              if p['id'] in cov else None)}
@@ -363,6 +387,53 @@ TEMPLATE = '''<!DOCTYPE html>
   .world-meta { font-size: .63rem; font-weight: 700; color: var(--gris); line-height: 1.25; }
   .world.done .world-meta { padding-right: 1.4rem; }
 
+  /* ---- World bosses ---- */
+  .g-bosses-card { background: #fff8f5; margin: 0 0 .9rem; }
+  .g-bosses-card h3::before { background: #ff8e6e; }
+  .g-bosses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+  .boss { --lv: var(--bleu); position: relative; display: flex; flex-direction: column; align-items: flex-start;
+          gap: .12rem; width: 100%; min-width: 0; text-align: left; font: inherit; color: var(--encre);
+          background: #fff; border: 2px solid var(--encre); border-top: 5px solid var(--lv); border-radius: 14px;
+          padding: .42rem .55rem .5rem; cursor: pointer;
+          box-shadow: 0 3px 0 color-mix(in srgb, var(--lv) 30%, #d6dff0);
+          transition: transform .1s ease, box-shadow .1s ease; }
+  .boss:hover:not(:disabled) { transform: translateY(-2px);
+                               box-shadow: 0 5px 0 color-mix(in srgb, var(--lv) 36%, #d6dff0); }
+  .boss:disabled { cursor: default; }
+  .boss.locked { background: #f7f9fd; opacity: .8; border-top-color: #b9c5d8; box-shadow: 0 3px 0 #dbe3ef; }
+  .boss.ready { background: #fffdf5; }
+  .boss.done { background: linear-gradient(180deg, #f4fcf7, #fff); }
+  .boss-top { display: flex; align-items: center; justify-content: space-between; gap: .3rem; width: 100%; }
+  .boss-avatar { font-size: 1.35rem; line-height: 1; }
+  .boss.locked .boss-avatar { filter: grayscale(1); opacity: .65; }
+  .boss-name { font-family: var(--rond); font-size: .8rem; font-weight: 800; line-height: 1.2; color: var(--encre); }
+  .boss-desc { font-size: .67rem; font-weight: 700; line-height: 1.3; color: var(--gris); }
+  .boss-bar { display: block; width: 100%; height: 6px; border-radius: 999px; background: #edf1f8;
+              border: 1.5px solid #d7e1f2; overflow: hidden; margin-top: .16rem; }
+  .boss-bar i { display: block; height: 100%; background: var(--lv); border-radius: 999px; transition: width .4s ease; }
+  .boss-state { margin-top: .1rem; font-family: var(--rond); font-size: .65rem; font-weight: 800;
+                color: var(--gris); line-height: 1.3; }
+  .boss.ready .boss-state { color: var(--bleu); }
+  .boss.done .boss-state { color: #0e6a43; }
+  .boss-battle { display: grid; gap: .35rem; }
+  .boss-topline { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+  .boss-id { flex: 1 1 140px; min-width: 0; }
+  .boss-title { font-family: var(--rond); font-size: .98rem; font-weight: 800; line-height: 1.2; color: var(--encre); }
+  .boss-sub { font-size: .72rem; font-weight: 700; color: var(--gris); }
+  .boss-hearts { font-size: .95rem; letter-spacing: .05em; white-space: nowrap; }
+  .boss-hp { position: relative; height: 17px; border-radius: 999px; background: #f0e3e6;
+             border: 2px solid var(--encre); overflow: hidden; }
+  .boss-hp i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ff8e6e 0 10px, #ff6b57 10px 20px);
+               transition: width .35s ease; }
+  .boss-hp span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--rond);
+                  font-size: .62rem; font-weight: 800; color: var(--encre); }
+  .g-boss-flee { display: inline-block; margin-top: .45rem; justify-self: start; }
+  .boss-result { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; }
+  .boss-result .boss-avatar { font-size: 1.9rem; }
+  .boss-result-title { font-family: var(--rond); font-size: 1.15rem; font-weight: 800; color: var(--encre); }
+  .boss-result p { margin: .1rem 0 0; font-size: .86rem; color: #4e5c75; }
+  .boss-result .boss-result-sub { font-size: .74rem; font-weight: 700; color: var(--gris); margin-bottom: .5rem; }
+
   /* ---- Mission + quiz cards ---- */
   .g-mid { display: grid; grid-template-columns: 1.15fr 1fr; gap: .8rem; align-items: stretch; }
   .g-card { position: relative; min-width: 0; background: #fff; border: 2px solid var(--encre);
@@ -398,7 +469,7 @@ TEMPLATE = '''<!DOCTYPE html>
   .g-btn.ghost:hover { background: #f1f6ff; box-shadow: 0 5px 0 #bfd0ea; }
   .g-btn.ghost:active { box-shadow: 0 1px 0 #bfd0ea; }
   .g-btn:focus-visible, .g-quiz-opt:focus-visible, .g-link:focus-visible, .world:focus-visible,
-  .lvnav a:focus-visible, .me-btn:focus-visible, .gp-more summary:focus-visible, .where:focus-visible {
+  .boss:focus-visible, .lvnav a:focus-visible, .me-btn:focus-visible, .gp-more summary:focus-visible, .where:focus-visible {
     outline: 3px solid #5b8def; outline-offset: 3px; }
   .g-also { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .7rem 0 0; padding-top: .55rem;
             border-top: 1.5px dashed var(--bordure); font-size: .78rem; color: var(--gris); font-weight: 700; }
@@ -435,7 +506,7 @@ TEMPLATE = '''<!DOCTYPE html>
   .g-quiz-fb { margin: .55rem 0 .45rem; padding: .45rem .6rem; border-radius: 10px; font-size: .83rem; font-weight: 700; }
   .g-quiz-fb.ok { background: #e7f8ee; color: #0e5a37; border: 1.5px solid #9fd7b9; }
   .g-quiz-fb.ko { background: #fff0f0; color: #8a1c2a; border: 1.5px solid #f2b8bf; }
-  .g-quiz-topic { display: inline-block; margin-top: .25rem; font-size: .76rem; font-weight: 700;
+  .g-quiz-topic { display: inline-block; margin: .25rem 0 0 .35rem; font-size: .76rem; font-weight: 700;
                   text-decoration: underline; color: inherit; background: none; border: none; padding: 0;
                   cursor: pointer; text-align: left; }
   .g-quiz-score { font-family: var(--rond); font-size: 2.1rem; font-weight: 800; color: var(--bleu);
@@ -666,6 +737,7 @@ TEMPLATE = '''<!DOCTYPE html>
     .piaf { width: 96px; height: 96px; }
     .g-worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .g-worlds::before { display: none; }
+    .g-bosses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .g-mid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
@@ -674,6 +746,11 @@ TEMPLATE = '''<!DOCTYPE html>
   @media (max-width: 560px) {
     header { padding: 1.8rem 1rem 1.7rem; }
     .g-worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-bosses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .boss { padding: .4rem .45rem .45rem; }
+    .boss-desc { display: none; }
+    .boss-name { font-size: .75rem; }
+    .boss-state { font-size: .62rem; }
     .g-pills { grid-template-columns: repeat(2, 1fr); max-width: none; }
     .g-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bdg { padding: .3rem .35rem; gap: .32rem; }
@@ -713,7 +790,7 @@ TEMPLATE = '''<!DOCTYPE html>
       <h1>La grammaire à maîtriser, du A1 au C2</h1>
       <p>{N} points de grammaire et de discours, niveau par niveau, selon le Cadre européen (CECRL).
       Pour chacun : ce qu'il faut savoir, ce qu'il faut voir avant, et la leçon où l'étudier.
-      Gagnez de l’XP, débloquez des badges et suivez votre mission suivante.
+      Gagnez de l’XP, débloquez des badges, affrontez les boss des mondes et suivez votre mission suivante.
       <a href="index.html">← Toutes les leçons</a> · <a href="progres.html">Mes progrès</a></p>
     </div>
     <div class="head-bird" aria-hidden="true">
@@ -758,6 +835,7 @@ TEMPLATE = '''<!DOCTYPE html>
       </div>
     </div>
     <div class="g-worlds" id="gWorlds" aria-label="Carte des mondes"></div>
+    <div class="g-card g-bosses-card" id="gBosses" aria-label="Boss des mondes"></div>
     <div class="g-mid">
       <div class="g-card g-mission" id="gMission"></div>
       <div class="g-card g-quiz" id="gQuiz"></div>

@@ -175,6 +175,15 @@
     add('three-mastered', 'Trio gagnant', 'Maîtriser 3 points de grammaire', stats.mastered, 3, '#6b3fa0');
     add('streak-3', 'Régulier', 'S’entraîner 3 jours de suite', stats.streak, 3, '#c8102e');
     add('quiz-ace', 'As du défi', 'Réussir un Défi éclair 3/3', (game && game.quizAce) ? 1 : 0, 1, '#16357a');
+    var bossRecs = (game && game.bosses) || {};
+    var bossesWon = Object.keys(bossRecs).filter(function (lv) {
+      return bossRecs[lv] && bossRecs[lv].wins > 0;
+    }).length;
+    var bossTotal = (levels || []).filter(function (m) { return m.boss && !m.boss.soon && m.boss.questions > 0; }).length;
+    add('boss-first', 'Tombeur de boss', 'Vaincre un boss de monde', bossesWon, 1, '#8a1c2b');
+    if (bossTotal > 0) {
+      add('boss-all', 'Grand vainqueur', 'Vaincre tous les boss des mondes', bossesWon, bossTotal, '#b5530f');
+    }
     (levels || []).forEach(function (meta) {
       var b = stats.byLevel[meta.id];
       if (!b || !b.taught) return;
@@ -231,6 +240,23 @@
     return arr;
   }
 
+  function makeQuestion(q, bank, rnd) {
+    var opts = [q.fr], used = {};
+    used[q.fr] = 1;
+    var lvIdx = function (lv) { return LEVELS.indexOf(lv); };
+    var dist = bank.filter(function (x) { return x.p !== q.p && !used[x.fr]; });
+    shuffle(dist, rnd);
+    dist.sort(function (a, b) {
+      return Math.abs(lvIdx(a.lv) - lvIdx(q.lv)) - Math.abs(lvIdx(b.lv) - lvIdx(q.lv));
+    });
+    for (var k = 0; k < dist.length && opts.length < 3; k++) {
+      if (!used[dist[k].fr]) { used[dist[k].fr] = 1; opts.push(dist[k].fr); }
+    }
+    var correctText = q.fr;
+    shuffle(opts, rnd);
+    return { q: q, options: opts, correct: opts.indexOf(correctText) };
+  }
+
   function quizPool(data, ms, has, seed) {
     var bank = (data.quiz || []).slice();
     if (!bank.length) return [];
@@ -254,22 +280,30 @@
     for (var j = 0; j < bank.length && picked.length < 3; j++) {
       if (!seen[bank[j].p]) { seen[bank[j].p] = 1; picked.push(bank[j]); }
     }
-    return picked.map(function (q) {
-      var opts = [q.fr], used = {};
-      used[q.fr] = 1;
-      var lvIdx = function (lv) { return LEVELS.indexOf(lv); };
-      var dist = bank.filter(function (x) { return x.p !== q.p && !used[x.fr]; });
-      shuffle(dist, rnd);
-      dist.sort(function (a, b) {
-        return Math.abs(lvIdx(a.lv) - lvIdx(q.lv)) - Math.abs(lvIdx(b.lv) - lvIdx(q.lv));
-      });
-      for (var k = 0; k < dist.length && opts.length < 3; k++) {
-        if (!used[dist[k].fr]) { used[dist[k].fr] = 1; opts.push(dist[k].fr); }
-      }
-      var correctText = q.fr;
-      shuffle(opts, rnd);
-      return { q: q, options: opts, correct: opts.indexOf(correctText) };
-    });
+    return picked.map(function (q) { return makeQuestion(q, bank, rnd); });
+  }
+
+  // World boss helpers (pure, exported for tests).
+  function bossProgress(stats, meta) {
+    var b = (stats && stats.byLevel && stats.byLevel[meta.id]) || { taught: 0, acquiredTaught: 0 };
+    var taught = b.taught || 0;
+    var acquired = b.acquiredTaught || 0;
+    var need = taught > 0 ? Math.ceil(taught / 2) : 0;
+    var soon = !meta.boss || !!meta.boss.soon || !(meta.boss.questions > 0);
+    return {
+      taught: taught, acquired: acquired, need: need, soon: soon,
+      ready: !soon && taught > 0 && acquired >= need
+    };
+  }
+
+  function bossPool(data, lv, seed) {
+    var bank = (data && data.quiz) || [];
+    var pool = bank.filter(function (q) { return q.lv === lv; });
+    if (!pool.length) return [];
+    var rnd = prng(seed == null ? 1 : seed);
+    var order = shuffle(pool.slice(), rnd);
+    var n = Math.min(5, order.length);
+    return order.slice(0, n).map(function (q) { return makeQuestion(q, bank, rnd); });
   }
 
   function hidden() {
@@ -469,6 +503,11 @@
     var ctx = null;
     var toastTimer = null;
     var quizState = { qs: null, idx: 0, answered: null, score: 0, results: [] };
+    function emptyBossState() {
+      return { lv: null, qs: null, idx: 0, answered: null, score: 0, hearts: 3, results: [],
+               maxHp: 0, hp: 0, result: null };
+    }
+    var bossState = emptyBossState();
 
     function setText(id, txt) {
       var e = document.getElementById(id);
@@ -787,6 +826,265 @@
       }
     }
 
+    function bossTile(meta, stats, recs) {
+      var boss = meta.boss || {};
+      var bp = bossProgress(stats, meta);
+      var rec = recs[meta.id] || {};
+      var done = (rec.wins || 0) > 0;
+      var soon = bp.soon;
+      var unlocked = bp.ready;
+      var cls = 'boss' + (done ? ' done' : '') + (soon ? ' upcoming locked' : (unlocked ? ' ready' : ' locked'));
+      var btn = el('button', cls);
+      btn.type = 'button';
+      btn.setAttribute('data-boss', meta.id);
+      if (meta.color) btn.style.setProperty('--lv', meta.color);
+      btn.disabled = soon || !unlocked;
+      var top = el('span', 'boss-top');
+      var chip = el('span', 'g-lvchip', meta.id);
+      if (meta.color) chip.style.setProperty('--lv', meta.color);
+      top.appendChild(chip);
+      top.appendChild(el('span', 'boss-avatar', boss.emoji || '👾'));
+      btn.appendChild(top);
+      btn.appendChild(el('span', 'boss-name', boss.name || ('Boss ' + meta.id)));
+      btn.appendChild(el('span', 'boss-desc', boss.desc || ''));
+      var bar = el('span', 'boss-bar');
+      var fill = el('i');
+      var pct = done ? 100 : (bp.need > 0 ? Math.round(100 * Math.min(bp.acquired, bp.need) / bp.need) : 0);
+      fill.style.width = pct + '%';
+      bar.appendChild(fill);
+      btn.appendChild(bar);
+      var stateTxt;
+      if (soon) stateTxt = 'Bientôt — pas encore de leçons';
+      else if (done) stateTxt = 'Vaincu ✓ · ' + (rec.best || boss.questions) + '/' + boss.questions + ' · rejouer';
+      else if (unlocked) stateTxt = rec.attempts
+        ? 'Meilleur ' + (rec.best || 0) + '/' + boss.questions + ' · réessayer →'
+        : 'Prêt · Affronter →';
+      else stateTxt = 'Verrouillé · ' + bp.acquired + '/' + bp.need + ' points acquis';
+      btn.appendChild(el('span', 'boss-state', stateTxt));
+      btn.title = (boss.name || meta.id) + ' — ' + stateTxt;
+      btn.addEventListener('click', function () {
+        if (soon || !unlocked) return;
+        startBoss(meta.id);
+      });
+      return btn;
+    }
+
+    function startBoss(lv) {
+      if (!ctx) return;
+      var meta = levelMeta(lv);
+      if (!meta.boss || meta.boss.soon) return;
+      var stats = ctx.stats || gameStats(ctx.data.points, ctx.ms, ctx.doc);
+      if (!bossProgress(stats, meta).ready) return;
+      var seed = hashStr(lv + ':' + Date.now() + ':' + Math.random());
+      var qs = bossPool(ctx.data, lv, seed);
+      if (!qs.length) return;
+      bossState = emptyBossState();
+      bossState.lv = lv;
+      bossState.qs = qs;
+      bossState.maxHp = qs.length * 20;
+      bossState.hp = bossState.maxHp;
+      renderBosses(stats, ctx.ms);
+      var first = document.querySelector('#gBosses .g-quiz-opt');
+      if (first) { try { first.focus(); } catch (e) {} }
+    }
+
+    function bossAnswer(oi) {
+      if (!ctx || !bossState.qs || bossState.answered !== null) return;
+      var q = bossState.qs[bossState.idx];
+      bossState.answered = oi;
+      var good = oi === q.correct;
+      bossState.results[bossState.idx] = good;
+      if (good) {
+        bossState.score++;
+        bossState.hp = Math.max(0, bossState.hp - 20);
+      } else {
+        bossState.hearts = Math.max(0, bossState.hearts - 1);
+      }
+      renderBosses(ctx.stats, ctx.ms);
+      var nb = document.querySelector('#gBosses .g-boss-next');
+      if (nb) { try { nb.focus(); } catch (e) {} }
+    }
+
+    function finishBoss() {
+      if (!ctx || !bossState.qs) return;
+      var lv = bossState.lv;
+      var score = bossState.score;
+      var total = bossState.qs.length;
+      var hearts = bossState.hearts;
+      var win = score === total && hearts > 0;
+      var meta = levelMeta(lv);
+      var boss = meta.boss || {};
+      game = loadGame();
+      if (!game.bosses || typeof game.bosses !== 'object') game.bosses = {};
+      var rec = game.bosses[lv] && typeof game.bosses[lv] === 'object'
+        ? game.bosses[lv] : { wins: 0, attempts: 0, best: 0, last: 0 };
+      rec.attempts = (rec.attempts || 0) + 1;
+      rec.best = Math.max(rec.best || 0, score);
+      rec.last = Date.now();
+      if (win) rec.wins = (rec.wins || 0) + 1;
+      game.bosses[lv] = rec;
+      saveGame(game);
+      bossState = emptyBossState();
+      bossState.lv = lv;
+      bossState.result = {
+        lv: lv, win: win, score: score, total: total, hearts: hearts,
+        name: boss.name || lv, emoji: boss.emoji || '👾', best: rec.best,
+        wins: rec.wins || 0, attempts: rec.attempts || 1
+      };
+      var note = win ? 'Boss vaincu : ' + (boss.name || lv) + ' !' : '';
+      drawGame(ctx.data, ctx.ms, ctx.doc, ctx.has, note);
+      if (!win) {
+        showToast(hearts <= 0
+          ? 'Le boss vous a terrassé — réessayez !'
+          : 'Le boss résiste — ' + score + '/' + total + ' ; réessayez !');
+      }
+    }
+
+    function renderBossResult() {
+      var r = bossState.result;
+      var meta = levelMeta(r.lv);
+      var box = el('div', 'boss-result ' + (r.win ? 'win' : 'lose'));
+      if (meta.color) box.style.setProperty('--lv', meta.color);
+      box.appendChild(el('span', 'boss-avatar', r.emoji));
+      box.appendChild(el('div', 'boss-result-title', r.win ? '🏆 Boss vaincu !' : '🛡️ Le boss résiste…'));
+      var msg;
+      if (r.win) msg = 'Vous avez vaincu ' + r.name + ' avec ' + r.score + '/' + r.total + ' !';
+      else if (r.hearts <= 0) msg = 'Vous avez perdu vos 3 cœurs avant la fin (' + r.score + '/' + r.total + ').';
+      else msg = 'Score : ' + r.score + '/' + r.total + '. Il faut un sans-faute pour terrasser ' + r.name + '.';
+      box.appendChild(el('p', null, msg));
+      box.appendChild(el('p', 'boss-result-sub',
+        'Meilleur score : ' + r.best + '/' + r.total + ' · ' + r.wins + ' victoire' + (r.wins > 1 ? 's' : '') +
+        ' · ' + r.attempts + ' tentative' + (r.attempts > 1 ? 's' : '')));
+      var actions = el('div', 'g-actions');
+      var replay = el('button', 'g-btn', 'Rejouer le boss');
+      replay.type = 'button';
+      replay.addEventListener('click', function () { startBoss(r.lv); });
+      actions.appendChild(replay);
+      var back = el('button', 'g-btn ghost', 'Retour aux boss');
+      back.type = 'button';
+      back.addEventListener('click', function () {
+        if (!ctx) return;
+        bossState = emptyBossState();
+        renderBosses(ctx.stats, ctx.ms);
+      });
+      actions.appendChild(back);
+      box.appendChild(actions);
+      return box;
+    }
+
+    function renderBossBattle(wrap, stats) {
+      var bs = bossState;
+      var meta = levelMeta(bs.lv);
+      var boss = meta.boss || {};
+      var q = bs.qs[bs.idx];
+      var arena = el('div', 'boss-battle');
+      if (meta.color) arena.style.setProperty('--lv', meta.color);
+      var top = el('div', 'boss-topline');
+      var chip = el('span', 'g-lvchip', bs.lv);
+      if (meta.color) chip.style.setProperty('--lv', meta.color);
+      top.appendChild(chip);
+      top.appendChild(el('span', 'boss-avatar', boss.emoji || '👾'));
+      var id = el('div', 'boss-id');
+      id.appendChild(el('div', 'boss-title', boss.name || ('Boss ' + bs.lv)));
+      var pct = Math.round(100 * bs.hp / Math.max(1, bs.maxHp));
+      id.appendChild(el('div', 'boss-sub', 'Question ' + (bs.idx + 1) + ' / ' + bs.qs.length + ' · ' + pct + ' % de PV'));
+      top.appendChild(id);
+      var hearts = el('span', 'boss-hearts', '❤️'.repeat(bs.hearts) + '🤍'.repeat(3 - bs.hearts));
+      hearts.setAttribute('aria-label', bs.hearts + ' cœur' + (bs.hearts > 1 ? 's' : '') + ' sur 3');
+      hearts.title = 'Cœurs : ' + bs.hearts + ' / 3';
+      top.appendChild(hearts);
+      arena.appendChild(top);
+      var hp = el('div', 'boss-hp');
+      hp.setAttribute('role', 'progressbar');
+      hp.setAttribute('aria-label', 'PV du boss');
+      hp.setAttribute('aria-valuemin', '0');
+      hp.setAttribute('aria-valuemax', String(bs.maxHp));
+      hp.setAttribute('aria-valuenow', String(bs.hp));
+      var hpi = el('i');
+      hpi.style.width = pct + '%';
+      hp.appendChild(hpi);
+      hp.appendChild(el('span', null, bs.hp + ' / ' + bs.maxHp + ' PV'));
+      arena.appendChild(hp);
+      arena.appendChild(el('p', 'g-quiz-intro', 'Traduisez en français :'));
+      arena.appendChild(el('p', 'g-quiz-en', '« ' + q.q.en + ' »'));
+      var opts = el('div', 'g-quiz-opts');
+      q.options.forEach(function (opt, oi) {
+        var b = el('button', 'g-quiz-opt', opt);
+        b.type = 'button';
+        b.setAttribute('data-letter', 'ABC'.charAt(oi) || '?');
+        b.disabled = bs.answered !== null;
+        if (bs.answered !== null) {
+          if (oi === q.correct) b.classList.add('correct');
+          else if (oi === bs.answered) b.classList.add('wrong');
+          else b.classList.add('dim');
+        }
+        b.addEventListener('click', function () { bossAnswer(oi); });
+        opts.appendChild(b);
+      });
+      arena.appendChild(opts);
+      if (bs.answered !== null) {
+        var good = bs.answered === q.correct;
+        var fb = el('p', 'g-quiz-fb ' + (good ? 'ok' : 'ko'));
+        fb.appendChild(document.createTextNode(good
+          ? 'Touché ! −20 PV.'
+          : 'Raté ! Le boss riposte (−1 cœur)' + (bs.hearts <= 0 ? ' — plus de cœurs !' : '') +
+            ' La bonne réponse est : « ' + q.options[q.correct] + ' »'));
+        var topic = el('button', 'g-link g-quiz-topic', 'Règle : ' + q.q.t + ' — revoir');
+        topic.type = 'button';
+        topic.setAttribute('data-open', q.q.p);
+        fb.appendChild(topic);
+        arena.appendChild(fb);
+        var last = bs.hearts <= 0 || bs.idx >= bs.qs.length - 1;
+        var next = el('button', 'g-btn g-boss-next', last ? 'Voir le résultat' : 'Attaque suivante →');
+        next.type = 'button';
+        next.addEventListener('click', function () {
+          if (!ctx || !bossState.qs) return;
+          if (bossState.hearts <= 0 || bossState.idx >= bossState.qs.length - 1) {
+            finishBoss();
+            return;
+          }
+          bossState.idx++;
+          bossState.answered = null;
+          renderBosses(ctx.stats, ctx.ms);
+          var first = document.querySelector('#gBosses .g-quiz-opt');
+          if (first) { try { first.focus(); } catch (e) {} }
+        });
+        arena.appendChild(next);
+      }
+      var flee = el('button', 'g-link g-boss-flee', 'Fuir le combat');
+      flee.type = 'button';
+      flee.addEventListener('click', function () {
+        if (!ctx) return;
+        bossState = emptyBossState();
+        renderBosses(ctx.stats, ctx.ms);
+      });
+      arena.appendChild(flee);
+      wrap.appendChild(arena);
+    }
+
+    function renderBosses(stats, ms) {
+      var wrap = document.getElementById('gBosses');
+      if (!wrap) return;
+      wrap.textContent = '';
+      var bosses = (data.levels || []).filter(function (m) { return m.boss; });
+      if (!bosses.length) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      var total = bosses.filter(function (m) { return !bossProgress(stats, m).soon; }).length;
+      var recs = (game && game.bosses) || {};
+      var won = bosses.filter(function (m) { return recs[m.id] && recs[m.id].wins > 0; }).length;
+      var head = el('div', 'g-card-head');
+      head.appendChild(el('h3', null, 'Boss des mondes'));
+      var count = el('span', 'g-muted', won + ' / ' + total + ' vaincus');
+      count.id = 'gBossCount';
+      head.appendChild(count);
+      wrap.appendChild(head);
+      if (bossState.result) { wrap.appendChild(renderBossResult()); return; }
+      if (bossState.qs) { renderBossBattle(wrap, stats); return; }
+      var grid = el('div', 'g-bosses');
+      bosses.forEach(function (meta) { grid.appendChild(bossTile(meta, stats, recs)); });
+      wrap.appendChild(grid);
+    }
+
     function renderQuests(doc) {
       var wrap = document.getElementById('gQuests');
       if (!wrap) return null;
@@ -834,6 +1132,7 @@
     function drawGame(d, ms, doc, has, extraNote) {
       ctx = { data: d, ms: ms, doc: doc, has: has };
       var stats = gameStats(d.points, ms, doc);
+      ctx.stats = stats;
       var badges = badgesOf(stats, game, d.levels || []);
       var notes = syncSeen(stats, badges);
       var qnote = renderQuests(doc);
@@ -841,6 +1140,7 @@
       if (extraNote) notes.push(extraNote);
       renderHud(stats, badges);
       renderWorlds(stats, ms);
+      renderBosses(stats, ms);
       renderMission(ms);
       renderBadges(badges);
       renderQuiz();
@@ -903,7 +1203,8 @@
   root.Parcours = {
     nextUp: nextUp, currentLevel: currentLevel, evidence: evidence,
     LEVEL_MIN_POINTS: LEVEL_MIN_POINTS,
-    rankOf: rankOf, gameStats: gameStats, badgesOf: badgesOf, RANKS: RANKS, XP_BY_STATE: XP_BY_STATE
+    rankOf: rankOf, gameStats: gameStats, badgesOf: badgesOf, RANKS: RANKS, XP_BY_STATE: XP_BY_STATE,
+    bossProgress: bossProgress, bossPool: bossPool
   };
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

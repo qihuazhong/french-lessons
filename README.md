@@ -143,14 +143,20 @@ progress and « vous êtes ici »; **Mission suivante** picks up to 3 next conce
 (same `nextUp` rules) with « Ouvrir la leçon » and « Voir la règle » (opens the
 point's explanation in place); a **Défi éclair** asks 3 translation questions
 built from the taught points' example sentences (`gp-data.quiz`, deterministic
-per day, replayable); **13 badges** cover first steps, mastery, streak, the
-daily quiz and each world. The UI is a chunky cartoon-style arcade layer —
+per day, replayable); **Boss des mondes** adds one boss per world (A1→C2,
+C2 « Bientôt »): a boss unlocks once half of its world's taught points are
+acquired, then asks up to 5 level-specific translations (2 for C1) with 100 PV
+and 3 hearts — each correct answer deals 20 damage, a sans-faute defeats the
+boss; wins, attempts and best scores live in `fr-parcours-game-v1.bosses`;
+**15 badges** cover first steps, mastery, streak, the daily quiz, boss wins and
+each world. The UI is a chunky cartoon-style arcade layer —
 mascot « Piaf », illustrated world tiles on a trail, pressable buttons with
 3D edges, trophy badges and flashcard quiz options — all CSS/SVG with reduced-motion
-support. Rank/badge unlocks trigger a toast + confetti; only
-UI state (seen rank/badges, today's quiz result) lives in localStorage
-`fr-parcours-game-v1` — XP, badges and worlds are recomputed from the synced
-progress doc, so they follow the learner across devices. The game overlay hides
+support. Rank/badge/quest/boss unlocks trigger a toast + confetti; UI state
+(seen rank/badges, today's quiz result, boss wins/attempts/best) and quest
+streaks live in localStorage `fr-parcours-game-v1` — XP, badges and worlds are
+recomputed from the synced progress doc + boss results, so badges follow the
+learner across devices once boss data is present. The game overlay hides
 with « Masquer ma progression »; without progress it invites to start and the
 quiz is still playable. Rules (`SRS.mastery` in `srs.js`):
 
