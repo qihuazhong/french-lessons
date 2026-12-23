@@ -164,7 +164,14 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
 
 ## 8. Progress & spaced repetition (`srs.js`, `progres.html`)
 
-- Storage: localStorage key `fr-lessons-progress-v1`, doc =
+- Lesson progress: `SRS.lessonProgress(doc, file, exoTotal)` → `{status: new|doing|done,
+  done, total, started, attempts, cards}` (done = ≥1 complete sitting per exercise;
+  demo totals embedded by `add_lessons_nav.py` as `data-exos` and `build_review.py` as `x`).
+  Lesson pages inject `#srs-lesson-progress` (strip updated on `exo-graded` / add-deck).
+  Last visit stored locally in `fr-last-visit` (`{f, t, s, sl, ts}`) by `srs.js`;
+  index + progres show « Reprendre … »; `progres.html` also lists all lessons in
+  « Parcours des leçons ».
+- Progress doc: localStorage key `fr-lessons-progress-v1`, doc =
   `{v, created, lastOpen, items: {"<lessonFile>|<data-say>": {st, due, ivl,
   ease, reps, lapses, last, meta}}, removed: {key: ts}, activity: [...],
   exo: {"<lessonFile>|<exoId>": [attempt, …]}}`.

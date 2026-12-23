@@ -7,6 +7,7 @@
   var KEY = 'fr-lessons-progress-v1';
   var SESSION_KEY = 'fr-lessons-session';
   var LAST_KEY = 'fr-lessons-sync-last';
+  var VISIT_KEY = 'fr-last-visit';
   var DAY = 86400000;
   var MIN = 60000;
   var MAX_ACTIVITY = 800;
@@ -399,6 +400,46 @@
   function hasProgress(doc) {
     doc = doc || {};
     return Object.keys(doc.items || {}).length > 0 || Object.keys(doc.exo || {}).length > 0;
+  }
+
+  function lastVisit() {
+    try {
+      var raw = localStorage.getItem(VISIT_KEY);
+      var v = raw ? JSON.parse(raw) : null;
+      return v && typeof v === 'object' && v.f ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function saveLastVisit(v) {
+    try {
+      if (v && v.f) localStorage.setItem(VISIT_KEY, JSON.stringify(v));
+      else localStorage.removeItem(VISIT_KEY);
+    } catch (e) {}
+  }
+
+  function lessonProgress(doc, file, exoTotal) {
+    doc = doc || emptyDoc();
+    var done = {}, exos = {}, attempts = 0, cards = 0;
+    Object.keys(doc.exo || {}).forEach(function (k) {
+      if (k.indexOf(file + '|') !== 0) return;
+      var list = doc.exo[k] || [];
+      if (!list.length) return;
+      var id = k.slice(file.length + 1);
+      exos[id] = 1;
+      attempts += list.length;
+      if (list.some(function (a) { return a && !a.partial && a.total > 0; })) done[id] = 1;
+    });
+    Object.keys(doc.items || {}).forEach(function (k) {
+      var it = doc.items[k];
+      if (it && it.meta && it.meta.lesson === file) cards++;
+    });
+    var total = exoTotal || 0;
+    var doneCount = Object.keys(done).length;
+    var status = 'new';
+    if (doneCount > 0 && total > 0 && doneCount >= total) status = 'done';
+    else if (attempts > 0 || cards > 0) status = 'doing';
+    return { status: status, done: doneCount, total: total, started: Object.keys(exos).length,
+             attempts: attempts, cards: cards };
   }
 
   function dueItems(doc, lessonFilter) {
@@ -816,7 +857,22 @@
     'font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;' +
     'font-size:.74rem;font-weight:800;cursor:pointer;padding:.08rem .55rem;margin-left:.4rem;box-shadow:0 2px 0 #c8d4ea}' +
     '.add-deck-cancel:hover{background:#eef5ff}' +
-    '.gram-add{margin:.15rem 0 1rem}';
+    '.gram-add{margin:.15rem 0 1rem}' +
+    '.lesson-progress{background:#fffaf0;border:2px solid #1c2742;border-radius:16px;padding:.75rem .95rem;' +
+    'margin:0 0 1rem;box-shadow:0 4px 0 rgba(28,39,66,.12);font-family:ui-rounded,"SF Pro Rounded",' +
+    '"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}' +
+    '.lesson-progress .lp-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;' +
+    'font-size:.76rem;font-weight:800;color:#1c2742;text-transform:uppercase;letter-spacing:.06em}' +
+    '.lesson-progress .lp-state{font-size:.64rem;border:1.5px solid #1c2742;border-radius:999px;padding:.08rem .55rem;' +
+    'background:#fff;color:#4d5b73;letter-spacing:.02em}' +
+    '.lesson-progress .lp-state.doing{background:#fff6d6;color:#5b4300;border-color:#e3bf57}' +
+    '.lesson-progress .lp-state.done{background:#e7f8ee;color:#0e6a43;border-color:#1e9e63}' +
+    '.lesson-progress .lp-bar{height:10px;border-radius:999px;background:#edf1f8;border:1.5px solid #d7e1f2;' +
+    'overflow:hidden;margin:.45rem 0 .35rem}' +
+    '.lesson-progress .lp-bar i{display:block;height:100%;background:repeating-linear-gradient(115deg,#ffd95a 0 10px,#ffc93c 10px 20px);border-radius:999px}' +
+    '.lesson-progress .lp-meta{font-size:.78rem;font-weight:600;color:#5c6470;display:flex;gap:.35rem .8rem;flex-wrap:wrap}' +
+    '.lesson-progress .lp-meta a{color:#16357a;font-weight:800;text-decoration:none}' +
+    '.lesson-progress .lp-meta a:hover{text-decoration:underline}';
 
   function initLessonPage() {
     if (typeof document === 'undefined') return;
@@ -827,10 +883,100 @@
     st.textContent = STYLE;
     document.head.appendChild(st);
 
+    var progBox = null;
+    function renderLessonProgress() {
+      var main = document.querySelector('main');
+      if (!main) return;
+      if (!progBox) {
+        progBox = document.createElement('div');
+        progBox.id = 'srs-lesson-progress';
+        progBox.className = 'lesson-progress';
+        main.insertBefore(progBox, main.firstChild);
+      }
+      var doc = load();
+      var total = document.querySelectorAll('.exo').length;
+      var lp = lessonProgress(doc, lesson, total);
+      var label = lp.status === 'done' ? 'Leçon terminée' : lp.status === 'doing' ? 'En cours' : 'Pas commencée';
+      var pct = total ? Math.round(100 * Math.min(lp.done, total) / total) : (lp.status === 'done' ? 100 : 0);
+      progBox.innerHTML = '';
+      var head = document.createElement('div'); head.className = 'lp-head';
+      var title = document.createElement('span'); title.textContent = 'Progression de la leçon';
+      var state = document.createElement('span'); state.className = 'lp-state' + (lp.status === 'new' ? '' : ' ' + lp.status);
+      state.textContent = label;
+      head.appendChild(title); head.appendChild(state); progBox.appendChild(head);
+      var bar = document.createElement('div'); bar.className = 'lp-bar';
+      var fill = document.createElement('i'); fill.style.width = pct + '%'; bar.appendChild(fill); progBox.appendChild(bar);
+      var meta = document.createElement('div'); meta.className = 'lp-meta';
+      var m1 = document.createElement('span'); m1.textContent = lp.done + '/' + lp.total + ' exercice' + (lp.total > 1 ? 's' : '') + ' terminé' + (lp.done > 1 ? 's' : '');
+      var m2 = document.createElement('span'); m2.textContent = lp.cards + ' carte' + (lp.cards > 1 ? 's' : '') + ' en révision';
+      var link = document.createElement('a'); link.href = 'progres.html'; link.textContent = 'Mes progrès →';
+      meta.appendChild(m1); meta.appendChild(m2); meta.appendChild(link); progBox.appendChild(meta);
+    }
+
+    function trackLessonVisit() {
+      var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+      if (!sections.length) return;
+      var labels = {};
+      Array.prototype.forEach.call(document.querySelectorAll('.sidepanel a[href^="#"]'), function (a) {
+        var id = a.getAttribute('href').slice(1);
+        if (labels[id] == null) labels[id] = a.textContent.replace(/\s+/g, ' ').trim();
+      });
+      var lastId = '', lastSave = 0;
+      var titleEl = document.querySelector('header h1');
+      var title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : lesson;
+      function saveSection(sec, force) {
+        if (!sec) return;
+        var t = now();
+        if (!force && sec.id === lastId && t - lastSave < 15000) return;
+        saveLastVisit({ f: lesson, t: title, s: sec.id, sl: labels[sec.id] || sec.id, ts: t });
+        lastId = sec.id; lastSave = t;
+      }
+      function sectionFromHash() {
+        var h = location.hash && location.hash.slice(1);
+        if (!h) return null;
+        var el = document.getElementById(h);
+        if (!el) return null;
+        var s = el.closest ? el.closest('section[id]') : null;
+        return s;
+      }
+      function currentSection() {
+        var hs = sectionFromHash();
+        if (hs) return hs;
+        if ((window.scrollY || 0) < 40) return sections[0];
+        var cur = sections[0];
+        for (var i = 0; i < sections.length; i++) {
+          var r = sections[i].getBoundingClientRect();
+          if (r.top <= 140) cur = sections[i];
+        }
+        return cur;
+      }
+      saveSection(currentSection(), true);
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return; ticking = true;
+        var run = function () { ticking = false; saveSection(currentSection(), false); };
+        if (window.requestAnimationFrame) window.requestAnimationFrame(run); else setTimeout(run, 100);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('hashchange', function () { saveSection(sectionFromHash() || currentSection(), true); });
+      Array.prototype.forEach.call(document.querySelectorAll('.sidepanel a[href^="#"]'), function (a) {
+        a.addEventListener('click', function () {
+          var s = sectionFromHash() || document.getElementById(a.getAttribute('href').slice(1));
+          if (s && !/^SECTION$/i.test(s.tagName) && s.closest) s = s.closest('section[id]') || s;
+          saveSection(s, true);
+        });
+      });
+      window.addEventListener('pagehide', function () { saveSection(currentSection(), true); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') saveSection(currentSection(), true);
+      });
+    }
+
     function addToDeck(list) {
       var doc = load();
       var added = registerItems(doc, lesson, list);
       save(doc);
+      renderLessonProgress();
       return added;
     }
 
@@ -981,10 +1127,13 @@
       }
     });
 
+    renderLessonProgress();
+    trackLessonVisit();
     renderAccountChip();
     if (typeof window !== 'undefined') {
       window.addEventListener('focus', function () {
         renderAccountChip();
+        renderLessonProgress();
         if (auth()) runSync(load(), null);
       });
     }
@@ -1004,6 +1153,7 @@
       recordExo(doc, lesson, d.id, { t: t, score: d.score, total: d.total, almost: d.almost, answered: d.answered,
         first: d.first, firstAlmost: d.firstAlmost, revealed: d.revealed, round: d.round });
       save(doc);
+      renderLessonProgress();
     });
   }
 
@@ -1022,6 +1172,7 @@
     deletePrivateLesson: deletePrivateLesson, privateCards: privateCards,
     parseCardLines: parseCardLines, addPrivateCards: addPrivateCards, removeItem: removeItem, recordActivity: recordActivity,
     mastery: mastery, hasProgress: hasProgress, MASTERY_LABELS: MASTERY_LABELS,
+    lessonProgress: lessonProgress, lastVisit: lastVisit, saveLastVisit: saveLastVisit,
     exoKey: exoKey, recordExo: recordExo, backfillExo: backfillExo, MAX_EXO: MAX_EXO, EXO_SESSION: EXO_SESSION,
     dueItems: dueItems, stats: stats, streak: streak, merge: merge,
     exportJSON: exportJSON, importJSON: importJSON,

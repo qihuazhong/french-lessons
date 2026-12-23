@@ -163,6 +163,19 @@ never counts as right; redoing an exercise right after is a retry, not a new
 sitting), last 5 complete sittings weighted 1 / .8 / .6 / .4 / .2 (newest
 first), « presque » = half a point. Points with no lesson yet carry no label.
 
+## Lesson progress & « Reprendre »
+
+`SRS.lessonProgress(doc, file, exoTotal)` derives each lesson's status from the
+progress doc: **Pas commencée · En cours · Terminée** (Terminée = at least one
+complete sitting for each exercise in the lesson), with exercises done and cards
+added. `index.html` cards show this status/progress; `progres.html` lists all
+lessons under « Parcours des leçons ». Lesson pages get a « Progression de la
+leçon » strip at the top (injected by `srs.js`, updated after `exo-graded` and
+card additions). `srs.js` also records the last visited lesson + section in
+localStorage `fr-last-visit` (`{f, t, s, sl, ts}`, updated on scroll/hash/click);
+`index.html` and `progres.html` show a « Reprendre : … · … → » banner linking to
+that lesson anchor (local-only preference, not synced).
+
 ## Progress & reviews
 
 `srs.js` (loaded by every lesson page) records exercise results. Cards enter the

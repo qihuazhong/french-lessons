@@ -55,6 +55,27 @@
   .review-banner .b-ico svg { width: 22px; height: 22px; }
   .review-banner .b-txt { flex: 1; font-size: .84rem; color: #4d5b73; font-weight: 500; line-height: 1.4; }
   .review-banner strong { display: block; font-family: var(--round); color: var(--encre); font-size: .9rem; margin-top: .12rem; }
+  .resume-banner { margin-bottom: .9rem; }
+  .resume-link { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: #fff6d6;
+    border: 2px solid var(--encre); border-radius: 16px; padding: .65rem .9rem; text-decoration: none;
+    color: var(--encre); box-shadow: 0 4px 0 rgba(28,39,66,.14); transition: transform .1s ease, box-shadow .1s ease; }
+  .resume-link:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(28,39,66,.16); }
+  .resume-link .r-kicker { font-family: var(--round); font-size: .63rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .08em; background: var(--encre); color: #fff; border-radius: 999px; padding: .1rem .55rem; }
+  .resume-link .r-txt { flex: 1; font-family: var(--round); font-weight: 800; font-size: .88rem; min-width: 180px; }
+  .resume-link strong { font-family: var(--round); font-size: .8rem; color: var(--bleu); white-space: nowrap; }
+  .card .lp { margin-top: .65rem; }
+  .card .lp-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+    font-family: var(--round); font-size: .7rem; font-weight: 800; }
+  .card .lp-state { border: 1.5px solid var(--encre); border-radius: 999px; padding: .05rem .45rem;
+    background: #fff; color: #4d5b73; }
+  .card .lp.doing .lp-state { background: #fff6d6; color: #5b4300; border-color: #e3bf57; }
+  .card .lp.done .lp-state { background: #e7f8ee; color: #0e6a43; border-color: #1e9e63; }
+  .card .lp-txt { color: var(--gris); font-weight: 700; font-size: .66rem; }
+  .card .lp-bar { height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2;
+    overflow: hidden; margin-top: .3rem; }
+  .card .lp-bar i { display: block; height: 100%; border-radius: 999px;
+    background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
   section.cat { margin: 1.9rem 0 2.2rem; }
   .cat-title { display: flex; align-items: center; gap: .5rem; font-family: var(--round); font-weight: 800;
                color: var(--encre); font-size: 1.42rem; margin: 0 0 .22rem; line-height: 1.2; }
@@ -119,6 +140,7 @@
   </div>
 </header>
 <main>
+  <div id="resume" class="resume-banner" hidden></div>
   <div class="quests">
     <a class="review-banner" href="progres.html">
       <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="currentColor"/></svg></span>
@@ -133,29 +155,33 @@
     <h2 class="cat-title" id="cat-0">Vidéos YouTube</h2>
     <p class="cat-desc">Des vidéos et des chansons authentiques : transcription complète, parcours par niveau et extraits audio — la vidéo saute au passage choisi.</p>
     <div class="grid">
-      <a class="card" href="lecon-opinions-impopulaires.html">
+      <a class="card" href="lecon-opinions-impopulaires.html" data-file="lecon-opinions-impopulaires.html" data-exos="8">
         <div class="ep">Easy French 259</div>
         <h2>Les opinions impopulaires</h2>
         <p>Des passants parisiens partagent leurs goûts et leurs aversions — du métro aux crocs, en passant par le rap et les romans de gare.</p>
         <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>
-      <a class="card" href="lecon-ai.html">
+      <a class="card" href="lecon-ai.html" data-file="lecon-ai.html" data-exos="9">
         <div class="ep">Easy French 199</div>
         <h2>L'intelligence artificielle au quotidien</h2>
         <p>Les Français utilisent-ils l'IA ? ChatGPT, PhotoMath, dérives et périls imminents — une leçon pour parler technologie, études et travail.</p>
         <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>
-      <a class="card" href="lecon-dommage.html">
+      <a class="card" href="lecon-dommage.html" data-file="lecon-dommage.html" data-exos="9">
         <div class="ep">Chanson · Bigflo &amp; Oli</div>
         <h2>Les regrets — « Dommage »</h2>
         <p>Quatre histoires d'occasions manquées, en chanson : conditionnel passé, métaphores, remords et regrets — par Bigflo &amp; Oli.</p>
         <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>
-      <a class="card" href="lecon-france.html">
+      <a class="card" href="lecon-france.html" data-file="lecon-france.html" data-exos="12">
         <div class="ep">Français avec Nelly</div>
         <h2>La colère des lycéens — leçon d'actualité</h2>
         <p>Pourquoi les lycéens français manifestent, ce qui s'est vraiment passé — et comment lire l'actualité avec un esprit critique. Quatre parcours, du A2 au C1.</p>
         <div class="meta"><span class="chip">A2 · B1 · B2 · C1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>
     </div>
   </section>
@@ -163,23 +189,26 @@
     <h2 class="cat-title" id="cat-1">Dialogues audio</h2>
     <p class="cat-desc">Des dialogues courts à écouter ligne par ligne, comprendre et réciter : audio officiel, transcription cliquable, mode récitation et exercices.</p>
     <div class="grid">
-      <a class="card" href="lecon-accueil-client.html">
+      <a class="card" href="lecon-accueil-client.html" data-file="lecon-accueil-client.html" data-exos="4">
         <div class="ep">Podcast Français Facile · B1</div>
         <h2>La mission — Accueil client 1/7</h2>
         <p>Sébastien est à son poste de travail quand la directrice lui confie une mission : organiser le séjour d'un client japonais. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
         <div class="meta"><span class="chip">B1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>
-      <a class="card" href="lecon-accueil-client-2.html">
+      <a class="card" href="lecon-accueil-client-2.html" data-file="lecon-accueil-client-2.html" data-exos="4">
         <div class="ep">Podcast Français Facile · B1</div>
         <h2>Le conseil — Accueil client 2/7</h2>
         <p>Sébastien raconte sa mission à sa collègue Maggy : elle l’aide à organiser le séjour du fils Suzuki — liste, informations d’arrivée, hôtel, réunions et sorties selon la météo. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
         <div class="meta"><span class="chip">B1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>
-      <a class="card" href="lecon-accueil-client-3.html">
+      <a class="card" href="lecon-accueil-client-3.html" data-file="lecon-accueil-client-3.html" data-exos="4">
         <div class="ep">Podcast Français Facile · B1</div>
         <h2>Le programme — Accueil client 3/7</h2>
         <p>Sébastien présente à la directrice le programme du séjour de M. Suzuki : arrivée, hôtel, promenade sur la Seine, réunion, Moulin Rouge. Elle vérifie chaque détail et décide de se joindre à la sortie. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
         <div class="meta"><span class="chip">B1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>
     </div>
   </section>
@@ -188,5 +217,49 @@
   Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json</code>) —
   ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py</code>.
 </footer>
+<script src="srs.js"></script>
+<script>
+(function () {
+  var SRS = window.SRS;
+  if (!SRS) return;
+  var doc = SRS.load();
+  var resume = document.getElementById('resume');
+  if (resume) {
+    var last = SRS.lastVisit();
+    var lastCard = last && document.querySelector('.card[data-file="' + last.f + '"]');
+    if (last && lastCard) {
+      var a = document.createElement('a');
+      a.href = last.f + (last.s ? '#' + last.s : '');
+      a.className = 'resume-link';
+      var kicker = document.createElement('span');
+      kicker.className = 'r-kicker';
+      kicker.textContent = 'Reprendre';
+      var txt = document.createElement('span');
+      txt.className = 'r-txt';
+      txt.textContent = (last.t || last.f) + (last.sl ? ' · ' + last.sl : '');
+      var go = document.createElement('strong');
+      go.textContent = 'Continuer →';
+      a.appendChild(kicker); a.appendChild(txt); a.appendChild(go);
+      resume.appendChild(a);
+      resume.hidden = false;
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.card[data-file]'), function (card) {
+    var file = card.getAttribute('data-file');
+    var total = parseInt(card.getAttribute('data-exos'), 10) || 0;
+    var lp = SRS.lessonProgress(doc, file, total);
+    var box = card.querySelector('[data-lp]');
+    if (!box) return;
+    box.hidden = false;
+    box.className = 'lp ' + lp.status;
+    var state = lp.status === 'done' ? 'Terminée' : (lp.status === 'doing' ? 'En cours' : 'Pas commencée');
+    var pct = total ? Math.round(100 * Math.min(lp.done, total) / total) : 0;
+    box.innerHTML = '<div class="lp-row"><span class="lp-state">' + state + '</span>' +
+      '<span class="lp-txt">' + lp.done + '/' + lp.total + ' exercices · ' + lp.cards + ' carte' +
+      (lp.cards > 1 ? 's' : '') + '</span></div>' +
+      '<div class="lp-bar"><i style="width:' + pct + '%"></i></div>';
+  });
+})();
+</script>
 </body>
 </html>

@@ -159,7 +159,8 @@ def build_deck():
             it['l'] = entry['file']
             it['lt'] = entry.get('nav', entry['file'])
             deck['items'].append(it)
-        deck['lessons'].append({'f': entry['file'], 't': entry.get('nav', entry['file']), 'n': len(items)})
+        deck['lessons'].append({'f': entry['file'], 't': entry.get('nav', entry['file']), 'n': len(items),
+                                'x': len(re.findall(r'<div class="exo">', src))})
     return deck
 
 
@@ -339,6 +340,28 @@ TEMPLATE = '''<!DOCTYPE html>
   .autoplay-opt:has(input:checked) { background: #fff6d6; box-shadow: 0 3px 0 #e3bf57; }
   .autoplay-opt input { width: 16px; height: 16px; accent-color: var(--bleu); cursor: pointer; margin: 0; }
   .autoplay-opt:focus-within { outline: 3px solid #5b8def; outline-offset: 2px; }
+  .resume-banner { margin-bottom: 1rem; }
+  .resume-link { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: #fff6d6;
+    border: 2px solid var(--encre); border-radius: 16px; padding: .65rem .9rem; text-decoration: none;
+    color: var(--encre); box-shadow: 0 4px 0 rgba(28,39,66,.14); transition: transform .1s ease, box-shadow .1s ease; }
+  .resume-link:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(28,39,66,.16); }
+  .resume-link .r-kicker { font-family: var(--round); font-size: .63rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .08em; background: var(--encre); color: #fff; border-radius: 999px; padding: .1rem .55rem; }
+  .resume-link .r-txt { flex: 1; font-family: var(--round); font-weight: 800; font-size: .88rem; min-width: 180px; }
+  .resume-link strong { font-family: var(--round); font-size: .8rem; color: var(--bleu); white-space: nowrap; }
+  .ls-list { display: grid; gap: .35rem; }
+  .ls-item { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .35rem .5rem;
+    border: 1.5px solid var(--bordure); border-radius: 10px; background: #fbfdff; text-decoration: none; color: var(--encre); }
+  .ls-item:hover { background: #eef5ff; border-color: #b9cdf0; }
+  .ls-item b { font-family: var(--round); font-size: .8rem; flex: 1 1 180px; }
+  .ls-state { font-family: var(--round); font-size: .64rem; font-weight: 800; border: 1.5px solid var(--encre);
+    border-radius: 999px; padding: .05rem .45rem; background: #fff; color: #4d5b73; }
+  .ls-item.doing .ls-state { background: #fff6d6; color: #5b4300; border-color: #e3bf57; }
+  .ls-item.done .ls-state { background: #e7f8ee; color: #0e6a43; border-color: #1e9e63; }
+  .ls-meta { font-size: .72rem; color: var(--gris); font-weight: 700; }
+  .ls-bar { flex: 1 1 80px; height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2;
+    overflow: hidden; }
+  .ls-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
   .card { background: #fff; border: 2px solid var(--encre); border-radius: 18px; box-shadow: 0 5px 0 rgba(28,39,66,.13); padding: 1.15rem 1.2rem 1.15rem; }
   #review { background: var(--creme); }
   .card .tag { display: inline-block; font-family: var(--round); font-size: .66rem; font-weight: 800; color: var(--bleu);
@@ -420,6 +443,7 @@ TEMPLATE = '''<!DOCTYPE html>
 </header>
 <main>
   <div class="stats" id="stats"></div>
+  <div id="resume" class="resume-banner" hidden></div>
 
   <div class="review-tools">
     <div class="chips" id="filters"></div>
@@ -434,6 +458,9 @@ TEMPLATE = '''<!DOCTYPE html>
     <div class="bar"><i id="qbar"></i></div>
     <div id="qbody"></div>
   </div>
+
+  <h2>Parcours des leçons</h2>
+  <div class="card" id="lesson-status"></div>
 
   <h2>Mes leçons privées</h2>
   <div class="card" id="priv">
@@ -1136,9 +1163,55 @@ TEMPLATE = '''<!DOCTYPE html>
     renderAll();
   });
 
+  function renderResume() {
+    var box = document.getElementById('resume');
+    if (!box) return;
+    box.innerHTML = '';
+    var last = SRS.lastVisit();
+    var known = last && DECK.lessons.some(function (L) { return L.f === last.f; });
+    if (!last || !known) { box.hidden = true; return; }
+    var a = document.createElement('a');
+    a.href = last.f + (last.s ? '#' + last.s : '');
+    a.className = 'resume-link';
+    var k = document.createElement('span'); k.className = 'r-kicker'; k.textContent = 'Reprendre';
+    var txt = document.createElement('span'); txt.className = 'r-txt';
+    txt.textContent = (last.t || lessonTitle(last.f)) + (last.sl ? ' · ' + last.sl : '');
+    var go = document.createElement('strong'); go.textContent = 'Continuer →';
+    a.appendChild(k); a.appendChild(txt); a.appendChild(go);
+    box.appendChild(a);
+    box.hidden = false;
+  }
+
+  function renderLessonStatus() {
+    var box = document.getElementById('lesson-status');
+    if (!box) return;
+    box.innerHTML = '';
+    var wrap = document.createElement('div'); wrap.className = 'ls-list';
+    DECK.lessons.forEach(function (L) {
+      var lp = SRS.lessonProgress(doc, L.f, L.x || 0);
+      var a = document.createElement('a');
+      a.href = L.f;
+      a.className = 'ls-item' + (lp.status === 'new' ? '' : ' ' + lp.status);
+      var b = document.createElement('b'); b.textContent = L.t || L.f;
+      var st = document.createElement('span'); st.className = 'ls-state';
+      st.textContent = lp.status === 'done' ? 'Terminée' : (lp.status === 'doing' ? 'En cours' : 'Pas commencée');
+      var meta = document.createElement('span'); meta.className = 'ls-meta';
+      meta.textContent = lp.done + '/' + lp.total + ' exercices · ' + lp.cards + ' carte' + (lp.cards > 1 ? 's' : '');
+      var bar = document.createElement('span'); bar.className = 'ls-bar';
+      var fill = document.createElement('i');
+      fill.style.width = (lp.total ? Math.round(100 * Math.min(lp.done, lp.total) / lp.total) : 0) + '%';
+      bar.appendChild(fill);
+      a.appendChild(b); a.appendChild(st); a.appendChild(meta); a.appendChild(bar);
+      wrap.appendChild(a);
+    });
+    box.appendChild(wrap);
+  }
+
   function renderAll() {
     renderStats();
+    renderResume();
     renderFilters();
+    renderLessonStatus();
     renderPriv();
     renderCard();
     renderForecast();

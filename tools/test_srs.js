@@ -271,6 +271,28 @@ console.log('== maîtrise des points (SRS.mastery)');
   ok(!SRS.hasProgress(SRS.emptyDoc()) && SRS.hasProgress(docWith({ [L + '|e1']: [att(1, 1, 1)] })), 'hasProgress : vrai dès qu’il y a des cartes ou des exercices');
 }
 
+console.log('== progression des leçons');
+{
+  const L = 'lecon-x.html';
+  const d = SRS.emptyDoc();
+  let p = SRS.lessonProgress(d, L, 2);
+  ok(p.status === 'new' && p.done === 0 && p.total === 2 && p.cards === 0, 'lessonProgress : leçon non commencée');
+  d.exo[L + '|e1'] = [{ t: 1, last: 1, score: 1, total: 3, partial: 1 }];
+  p = SRS.lessonProgress(d, L, 2);
+  ok(p.status === 'doing' && p.done === 0 && p.started === 1, 'lessonProgress : exercice partiel → En cours, pas terminé');
+  d.items[L + '|mot'] = SRS.newItem({ lesson: L, term: 'mot' });
+  p = SRS.lessonProgress(d, L, 2);
+  ok(p.status === 'doing' && p.cards === 1, 'lessonProgress : carte ajoutée comptée');
+  d.exo[L + '|e1'] = [{ t: 1, last: 1, score: 3, total: 3 }];
+  ok(SRS.lessonProgress(d, L, 2).status === 'doing' && SRS.lessonProgress(d, L, 2).done === 1,
+    'lessonProgress : 1 exercice sur 2 → En cours');
+  d.exo[L + '|e2'] = [{ t: 2, last: 2, score: 2, total: 2 }];
+  p = SRS.lessonProgress(d, L, 2);
+  ok(p.status === 'done' && p.done === 2, 'lessonProgress : tous les exercices terminés → Terminée');
+  const other = SRS.lessonProgress(d, 'lecon-y.html', 2);
+  ok(other.status === 'new' && other.done === 0 && other.cards === 0, 'lessonProgress : cloisonné par leçon');
+}
+
 console.log('== jsdom integration');
 const { JSDOM } = require('jsdom');
 function loadPage(file, before) {
@@ -296,6 +318,13 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     return Object.keys(s.items || {}).filter(k => k.indexOf('lecon-france') === 0).length;
   };
   ok(frCount() === 0, 'page de leçon : aucune carte enregistrée à l\'ouverture');
+  const lprog = doc.getElementById('srs-lesson-progress');
+  ok(!!lprog && /Pas commencée/.test(lprog.textContent) && /0\/12 exercices/.test(lprog.textContent),
+    'page de leçon : encart « Progression de la leçon » (Pas commencée)');
+  let lv = null;
+  try { lv = JSON.parse(win.localStorage.getItem('fr-last-visit')); } catch (e) {}
+  ok(lv && lv.f === 'lecon-france.html' && lv.s === 'intro' && lv.sl === 'Votre parcours',
+    'page de leçon : dernière visite mémorisée (leçon + section)');
   const sayBtn = doc.querySelector('#vocabulaire [data-lv]:not([hidden]) .say');
   ok(!!sayBtn, 'bouton 🔊 présent dans le niveau visible');
   sayBtn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
@@ -340,6 +369,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   ok(doc.querySelectorAll('.pick').length === 0, 'Échap annule la sélection (aucune carte expression ajoutée : ' + frCount() + ' vocab)');
   doc.dispatchEvent(new win.CustomEvent('exo-graded', { detail: { id: 'fr-a2-1', score: 3, total: 6 } }));
+  ok(/En cours/.test(doc.querySelector('#srs-lesson-progress .lp-state').textContent) &&
+    /1\/12 exercices/.test(doc.querySelector('#srs-lesson-progress .lp-meta').textContent),
+    'page de leçon : progression mise à jour après un exercice (En cours, 1/12)');
   const stored2 = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
   ok(stored2.activity.some(e => e.k === 'exo' && e.id === 'fr-a2-1' && e.score === 3), 'événement exo-graded enregistré');
   const att = (stored2.exo || {})['lecon-france.html|fr-a2-1'] || [];
@@ -350,6 +382,74 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   ok(att2.length === 1 && att2[0].score === 3 && att2[0].retries === 1, 'deuxième correction dans la séance : retry, score initial conservé');
   ok(!doc.getElementById('account-chip'), 'pas de pastille de compte sans session');
   dom.window.close();
+
+  // ---- Accueil + Mes progrès : progression des leçons & Reprendre ----
+  {
+    const ld = SRS.emptyDoc();
+    ld.exo['lecon-france.html|fr-a2-1'] = [{ t: 1, last: 1, score: 6, total: 6 }];
+    ld.items['lecon-france.html|gram:a2:G1'] = SRS.newItem({ lesson: 'lecon-france.html', key: 'gram:a2:G1', type: 'grammaire' });
+    dom = await loadPage('index.html', w => {
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(ld));
+      w.localStorage.setItem('fr-last-visit', JSON.stringify({ f: 'lecon-france.html',
+        t: 'La colère des lycéens — leçon d\'actualité', s: 'vocabulaire', sl: '2 · Vocabulaire', ts: 123 }));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    const rb = doc.getElementById('resume');
+    ok(!rb.hidden && rb.querySelector('a').getAttribute('href') === 'lecon-france.html#vocabulaire' &&
+      /Reprendre/.test(rb.textContent) && /Vocabulaire/.test(rb.textContent),
+      'index : bandeau « Reprendre » (dernière leçon + section)');
+    const frCard = doc.querySelector('.card[data-file="lecon-france.html"]');
+    ok(/En cours/.test(frCard.querySelector('.lp-state').textContent) &&
+      /1\/12 exercices/.test(frCard.querySelector('.lp-txt').textContent) &&
+      /1 carte/.test(frCard.querySelector('.lp-txt').textContent),
+      'index : carte France « En cours » (1/12 exercices, 1 carte)');
+    const aiCard = doc.querySelector('.card[data-file="lecon-ai.html"]');
+    ok(/Pas commencée/.test(aiCard.querySelector('.lp-state').textContent), 'index : carte IA « Pas commencée »');
+    dom.window.close();
+
+    const doneDoc = SRS.emptyDoc();
+    ['fr-a2-1', 'fr-a2-2', 'fr-a2-3', 'fr-b1-1', 'fr-b1-2', 'fr-b1-3',
+     'fr-b2-1', 'fr-b2-2', 'fr-b2-3', 'fr-c1-1', 'fr-c1-2', 'fr-c1-3'].forEach(id => {
+      doneDoc.exo['lecon-france.html|' + id] = [{ t: 1, last: 1, score: 1, total: 1 }];
+    });
+    dom = await loadPage('index.html', w => {
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(doneDoc));
+      w.localStorage.setItem('fr-last-visit', JSON.stringify({ f: 'lecon-accueil-client-3.html',
+        t: 'Accueil client 3/7 — Le programme', s: 'grammaire', sl: '4 · Grammaire', ts: 5 }));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    const doneCard = doc.querySelector('.card[data-file="lecon-france.html"]');
+    ok(/Terminée/.test(doneCard.querySelector('.lp-state').textContent) &&
+      /12\/12 exercices/.test(doneCard.querySelector('.lp-txt').textContent),
+      'index : tous les exercices terminés → carte France « Terminée » (12/12)');
+    ok(doc.querySelector('#resume a').getAttribute('href') === 'lecon-accueil-client-3.html#grammaire',
+      'index : Reprendre pointe vers la dernière leçon/section');
+    dom.window.close();
+
+    const pd = SRS.emptyDoc();
+    pd.exo['lecon-france.html|fr-a2-1'] = [{ t: 1, last: 1, score: 6, total: 6 }];
+    dom = await loadPage('progres.html', w => {
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(pd));
+      w.localStorage.setItem('fr-last-visit', JSON.stringify({ f: 'lecon-accueil-client-3.html',
+        t: 'Accueil client 3/7 — Le programme', s: 'grammaire', sl: '4 · Grammaire', ts: 999 }));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    const prb = doc.getElementById('resume');
+    ok(!prb.hidden && prb.querySelector('a').getAttribute('href') === 'lecon-accueil-client-3.html#grammaire' &&
+      /Reprendre/.test(prb.textContent) && /Le programme/.test(prb.textContent),
+      'progres : bandeau « Reprendre » (dernière leçon + section)');
+    const lsItems = [...doc.querySelectorAll('#lesson-status .ls-item')];
+    ok(lsItems.length === 7, 'progres : « Parcours des leçons » liste les 7 leçons');
+    const frStatus = doc.querySelector('#lesson-status a[href="lecon-france.html"]');
+    ok(/En cours/.test(frStatus.querySelector('.ls-state').textContent) &&
+      /1\/12 exercices/.test(frStatus.textContent), 'progres : leçon France « En cours » (1/12 exercices)');
+    const aiStatus = doc.querySelector('#lesson-status a[href="lecon-ai.html"]');
+    ok(/Pas commencée/.test(aiStatus.querySelector('.ls-state').textContent), 'progres : leçon IA « Pas commencée »');
+    dom.window.close();
+  }
 
   const PICTURE = 'https://lh3.googleusercontent.com/avatar.png';
   dom = await loadPage('lecon-france.html', w => withSession(w, {

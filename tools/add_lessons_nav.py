@@ -76,14 +76,23 @@ CAT_DESCS = {
 }
 
 
-def card_html(x):
-    return '''      <a class="card" href="{file}">
+def exo_count(file):
+    try:
+        src = open(file, encoding='utf-8').read()
+        return len(re.findall(r'<div class="exo">', src))
+    except OSError:
+        return 0
+
+
+def card_html(x, exos=0):
+    return '''      <a class="card" href="{file}" data-file="{file}" data-exos="{exos}">
         <div class="ep">{ep}</div>
         <h2>{title}</h2>
         <p>{desc}</p>
         <div class="meta"><span class="chip">{levels}</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="lp" data-lp hidden></div>
       </a>'''.format(file=x['file'], ep=esc(x['ep']), title=esc(x['title']),
-                       desc=esc(x['desc']), levels=esc(x.get('levels', '')))
+                       desc=esc(x['desc']), levels=esc(x.get('levels', '')), exos=exos)
 
 
 def build_index(lessons):
@@ -97,7 +106,7 @@ def build_index(lessons):
     sections = []
     palette = ['#2453a6', '#1e9e63', '#7c4dff']
     for i, cat in enumerate(groups):
-        cards = '\n'.join(card_html(x) for x in by_cat[cat])
+        cards = '\n'.join(card_html(x, exo_count(x['file'])) for x in by_cat[cat])
         desc = CAT_DESCS.get(cat, '')
         desc_html = '    <p class="cat-desc">%s</p>\n' % esc(desc) if desc else ''
         sections.append('''  <section class="cat" aria-labelledby="cat-%d" style="--cat:%s">
@@ -164,6 +173,27 @@ def build_index(lessons):
   .review-banner .b-ico svg { width: 22px; height: 22px; }
   .review-banner .b-txt { flex: 1; font-size: .84rem; color: #4d5b73; font-weight: 500; line-height: 1.4; }
   .review-banner strong { display: block; font-family: var(--round); color: var(--encre); font-size: .9rem; margin-top: .12rem; }
+  .resume-banner { margin-bottom: .9rem; }
+  .resume-link { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: #fff6d6;
+    border: 2px solid var(--encre); border-radius: 16px; padding: .65rem .9rem; text-decoration: none;
+    color: var(--encre); box-shadow: 0 4px 0 rgba(28,39,66,.14); transition: transform .1s ease, box-shadow .1s ease; }
+  .resume-link:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(28,39,66,.16); }
+  .resume-link .r-kicker { font-family: var(--round); font-size: .63rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .08em; background: var(--encre); color: #fff; border-radius: 999px; padding: .1rem .55rem; }
+  .resume-link .r-txt { flex: 1; font-family: var(--round); font-weight: 800; font-size: .88rem; min-width: 180px; }
+  .resume-link strong { font-family: var(--round); font-size: .8rem; color: var(--bleu); white-space: nowrap; }
+  .card .lp { margin-top: .65rem; }
+  .card .lp-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+    font-family: var(--round); font-size: .7rem; font-weight: 800; }
+  .card .lp-state { border: 1.5px solid var(--encre); border-radius: 999px; padding: .05rem .45rem;
+    background: #fff; color: #4d5b73; }
+  .card .lp.doing .lp-state { background: #fff6d6; color: #5b4300; border-color: #e3bf57; }
+  .card .lp.done .lp-state { background: #e7f8ee; color: #0e6a43; border-color: #1e9e63; }
+  .card .lp-txt { color: var(--gris); font-weight: 700; font-size: .66rem; }
+  .card .lp-bar { height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2;
+    overflow: hidden; margin-top: .3rem; }
+  .card .lp-bar i { display: block; height: 100%; border-radius: 999px;
+    background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
   section.cat { margin: 1.9rem 0 2.2rem; }
   .cat-title { display: flex; align-items: center; gap: .5rem; font-family: var(--round); font-weight: 800;
                color: var(--encre); font-size: 1.42rem; margin: 0 0 .22rem; line-height: 1.2; }
@@ -228,6 +258,7 @@ def build_index(lessons):
   </div>
 </header>
 <main>
+  <div id="resume" class="resume-banner" hidden></div>
   <div class="quests">
     <a class="review-banner" href="progres.html">
       <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="currentColor"/></svg></span>
@@ -244,6 +275,50 @@ def build_index(lessons):
   Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json</code>) —
   ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py</code>.
 </footer>
+<script src="srs.js"></script>
+<script>
+(function () {
+  var SRS = window.SRS;
+  if (!SRS) return;
+  var doc = SRS.load();
+  var resume = document.getElementById('resume');
+  if (resume) {
+    var last = SRS.lastVisit();
+    var lastCard = last && document.querySelector('.card[data-file="' + last.f + '"]');
+    if (last && lastCard) {
+      var a = document.createElement('a');
+      a.href = last.f + (last.s ? '#' + last.s : '');
+      a.className = 'resume-link';
+      var kicker = document.createElement('span');
+      kicker.className = 'r-kicker';
+      kicker.textContent = 'Reprendre';
+      var txt = document.createElement('span');
+      txt.className = 'r-txt';
+      txt.textContent = (last.t || last.f) + (last.sl ? ' · ' + last.sl : '');
+      var go = document.createElement('strong');
+      go.textContent = 'Continuer →';
+      a.appendChild(kicker); a.appendChild(txt); a.appendChild(go);
+      resume.appendChild(a);
+      resume.hidden = false;
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.card[data-file]'), function (card) {
+    var file = card.getAttribute('data-file');
+    var total = parseInt(card.getAttribute('data-exos'), 10) || 0;
+    var lp = SRS.lessonProgress(doc, file, total);
+    var box = card.querySelector('[data-lp]');
+    if (!box) return;
+    box.hidden = false;
+    box.className = 'lp ' + lp.status;
+    var state = lp.status === 'done' ? 'Terminée' : (lp.status === 'doing' ? 'En cours' : 'Pas commencée');
+    var pct = total ? Math.round(100 * Math.min(lp.done, total) / total) : 0;
+    box.innerHTML = '<div class="lp-row"><span class="lp-state">' + state + '</span>' +
+      '<span class="lp-txt">' + lp.done + '/' + lp.total + ' exercices · ' + lp.cards + ' carte' +
+      (lp.cards > 1 ? 's' : '') + '</span></div>' +
+      '<div class="lp-bar"><i style="width:' + pct + '%"></i></div>';
+  });
+})();
+</script>
 </body>
 </html>
 '''.replace('{sections}', sections)
