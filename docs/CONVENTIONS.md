@@ -164,6 +164,11 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
 
 ## 8. Progress & spaced repetition (`srs.js`, `progres.html`)
 
+- Daily quests: `SRS.dailyQuests(doc, game, t)` → 3 items (rev 10 cartes, exo ≥ 80 %,
+  Défi éclair done today), `allDone`, `weekDays` (Mon–Sun active days), `streak`;
+  `SRS.markQuestComplete(game, allDone, t)` updates `questDone/questLast/questStreak`
+  in `fr-parcours-game-v1` (idempotent per day). Rendered in the parcours HUD
+  (`#gQuests`) and the `progres.html` « Quêtes du jour » card.
 - Lesson progress: `SRS.lessonProgress(doc, file, exoTotal)` → `{status: new|doing|done,
   done, total, started, attempts, cards}` (done = ≥1 complete sitting per exercise;
   demo totals embedded by `add_lessons_nav.py` as `data-exos` and `build_review.py` as `x`).

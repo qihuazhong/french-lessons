@@ -442,6 +442,60 @@
              attempts: attempts, cards: cards };
   }
 
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateKey(t) {
+    var d = new Date(t == null ? now() : t);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dayStart(t) {
+    var d = new Date(t == null ? now() : t);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+  function dailyQuests(doc, game, t) {
+    doc = doc || emptyDoc(); game = game || {};
+    if (t == null) t = now();
+    var start = dayStart(t), end = start + DAY;
+    var revs = 0, exoOk = false;
+    (doc.activity || []).forEach(function (e) {
+      if (!e || e.t < start || e.t >= end) return;
+      if (e.k === 'rev') revs++;
+      else if (e.k === 'exo' && e.total > 0 && ((e.score || 0) / e.total) >= 0.8) exoOk = true;
+    });
+    var quizDone = !!(game.quiz && game.quiz.date === dateKey(t) && typeof game.quiz.score === 'number');
+    var items = [
+      { id: 'rev', label: 'Réviser 10 cartes', value: Math.min(revs, 10), goal: 10 },
+      { id: 'exo', label: 'Réussir un exercice à 80 %', value: exoOk ? 1 : 0, goal: 1 },
+      { id: 'quiz', label: 'Terminer le Défi éclair', value: quizDone ? 1 : 0, goal: 1 }
+    ];
+    items.forEach(function (it) { it.done = it.value >= it.goal; });
+    var d = new Date(t);
+    var dow = (d.getDay() + 6) % 7;
+    var wstart = start - dow * DAY;
+    var days = {};
+    (doc.activity || []).forEach(function (e) {
+      if (e && e.t >= wstart && e.t < wstart + 7 * DAY) days[dateKey(e.t)] = 1;
+    });
+    var doneCount = items.filter(function (it) { return it.done; }).length;
+    return {
+      date: dateKey(t), items: items, doneCount: doneCount, allDone: doneCount === items.length,
+      streak: game.questStreak || 0, weekDays: Object.keys(days).length, weekGoal: 3
+    };
+  }
+  function markQuestComplete(game, allDone, t) {
+    game = game || {};
+    if (!allDone) return false;
+    if (t == null) t = now();
+    var key = dateKey(t);
+    if (game.questDone === key) return false;
+    var d = new Date(t);
+    var y = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+    var ykey = dateKey(y.getTime());
+    game.questStreak = (game.questLast === ykey) ? (game.questStreak || 1) + 1 : 1;
+    game.questLast = key;
+    game.questDone = key;
+    return true;
+  }
+
   function dueItems(doc, lessonFilter) {
     var t = now();
     var out = [];
@@ -1173,6 +1227,7 @@
     parseCardLines: parseCardLines, addPrivateCards: addPrivateCards, removeItem: removeItem, recordActivity: recordActivity,
     mastery: mastery, hasProgress: hasProgress, MASTERY_LABELS: MASTERY_LABELS,
     lessonProgress: lessonProgress, lastVisit: lastVisit, saveLastVisit: saveLastVisit,
+    dailyQuests: dailyQuests, markQuestComplete: markQuestComplete, dateKey: dateKey,
     exoKey: exoKey, recordExo: recordExo, backfillExo: backfillExo, MAX_EXO: MAX_EXO, EXO_SESSION: EXO_SESSION,
     dueItems: dueItems, stats: stats, streak: streak, merge: merge,
     exportJSON: exportJSON, importJSON: importJSON,

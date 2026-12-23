@@ -196,6 +196,26 @@
   .ls-bar { flex: 1 1 80px; height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2;
     overflow: hidden; }
   .ls-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
+  .quests-card { margin-bottom: 1rem; background: #fffdf5; }
+  .quests-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-bottom: .4rem; }
+  .quests-head h3 { font-family: var(--round); font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--encre); margin: 0; }
+  .quests-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .45rem; }
+  .quest { display: flex; align-items: center; gap: .5rem; padding: .42rem .55rem; border: 2px solid var(--bordure);
+           border-radius: 12px; background: #fff; font-size: .78rem; }
+  .quest .q-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--encre); background: #fff;
+                    display: grid; place-items: center; font-weight: 800; font-size: .72rem; flex: 0 0 auto; color: var(--gris); }
+  .quest.done { background: #e7f8ee; border-color: #1e9e63; }
+  .quest.done .q-check { background: #1e9e63; color: #fff; }
+  .q-body { min-width: 0; flex: 1; }
+  .q-label { font-family: var(--round); font-weight: 800; color: var(--encre); line-height: 1.25; }
+  .q-meta { font-size: .66rem; color: var(--gris); font-weight: 700; margin-top: .12rem; }
+  .q-bar { height: 6px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2; overflow: hidden; margin-top: .2rem; }
+  .q-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
+  .quests-week { margin: .55rem 0 0; font-size: .75rem; font-weight: 700; color: var(--gris);
+                 display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .quests-week b { color: var(--encre); }
+  .quests-week-bar { flex: 1 1 80px; height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2; overflow: hidden; }
+  .quests-week-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
   .card { background: #fff; border: 2px solid var(--encre); border-radius: 18px; box-shadow: 0 5px 0 rgba(28,39,66,.13); padding: 1.15rem 1.2rem 1.15rem; }
   #review { background: var(--creme); }
   .card .tag { display: inline-block; font-family: var(--round); font-size: .66rem; font-weight: 800; color: var(--bleu);
@@ -278,6 +298,12 @@
 <main>
   <div class="stats" id="stats"></div>
   <div id="resume" class="resume-banner" hidden></div>
+
+  <div class="card quests-card" id="quests-card">
+    <div class="quests-head"><h3>Quêtes du jour</h3><span class="note" id="quest-streak"></span></div>
+    <div class="quests-list" id="quests"></div>
+    <p class="quests-week" id="quests-week"></p>
+  </div>
 
   <div class="review-tools">
     <div class="chips" id="filters"></div>
@@ -722,6 +748,7 @@
     renderCard();
     renderForecast();
     renderHistory();
+    renderQuests();
   }
 
   function renderActivity() {
@@ -997,6 +1024,54 @@
     renderAll();
   });
 
+  var QUEST_GAME_KEY = 'fr-parcours-game-v1';
+  function loadQuestGame() {
+    try { var g = JSON.parse(localStorage.getItem(QUEST_GAME_KEY) || '{}'); return g && typeof g === 'object' ? g : {}; }
+    catch (e) { return {}; }
+  }
+  function saveQuestGame(g) {
+    try { localStorage.setItem(QUEST_GAME_KEY, JSON.stringify(g)); } catch (e) {}
+  }
+  function renderQuests() {
+    var card = document.getElementById('quests-card');
+    if (!card) return;
+    if (!SRS.dailyQuests) { card.hidden = true; return; }
+    var g = loadQuestGame();
+    var q = SRS.dailyQuests(doc, g);
+    if (q.allDone && SRS.markQuestComplete(g, true)) { saveQuestGame(g); q = SRS.dailyQuests(doc, g); }
+    var wrap = document.getElementById('quests');
+    wrap.innerHTML = '';
+    q.items.forEach(function (it) {
+      var d = document.createElement('div'); d.className = 'quest' + (it.done ? ' done' : '');
+      var c = document.createElement('span'); c.className = 'q-check'; c.textContent = it.done ? '✓' : '';
+      var b = document.createElement('div'); b.className = 'q-body';
+      var lab = document.createElement('div'); lab.className = 'q-label'; lab.textContent = it.label;
+      var meta = document.createElement('div'); meta.className = 'q-meta';
+      meta.textContent = it.done ? 'Terminée' : it.value + '/' + it.goal;
+      b.appendChild(lab); b.appendChild(meta);
+      if (!it.done && it.goal > 0) {
+        var bar = document.createElement('div'); bar.className = 'q-bar';
+        var fill = document.createElement('i'); fill.style.width = Math.round(100 * it.value / it.goal) + '%';
+        bar.appendChild(fill); b.appendChild(bar);
+      }
+      d.appendChild(c); d.appendChild(b); wrap.appendChild(d);
+    });
+    var streak = document.getElementById('quest-streak');
+    if (streak) streak.textContent = q.allDone ? 'Quêtes terminées !' :
+      (q.doneCount + '/3 aujourd’hui' + (q.streak ? ' · série ' + q.streak + ' j' : ''));
+    var wk = document.getElementById('quests-week');
+    if (wk) {
+      wk.innerHTML = '';
+      wk.appendChild(document.createTextNode('Cette semaine : '));
+      var b = document.createElement('b'); b.textContent = q.weekDays + '/' + q.weekGoal + ' jours actifs';
+      var wb = document.createElement('span'); wb.className = 'quests-week-bar';
+      var wf = document.createElement('i');
+      wf.style.width = Math.round(100 * Math.min(q.weekDays, q.weekGoal) / q.weekGoal) + '%';
+      wb.appendChild(wf);
+      wk.appendChild(b); wk.appendChild(wb);
+    }
+  }
+
   function renderResume() {
     var box = document.getElementById('resume');
     if (!box) return;
@@ -1044,6 +1119,7 @@
   function renderAll() {
     renderStats();
     renderResume();
+    renderQuests();
     renderFilters();
     renderLessonStatus();
     renderPriv();

@@ -240,6 +240,27 @@
   .g-step.ok { background: var(--vert); }
   .g-step.ko { background: var(--rouge); }
 
+  /* ---- Daily quests ---- */
+  .g-quests-card { background: #fff; margin-top: .85rem; }
+  .g-quests-card h3::before { background: #7fe0c0; }
+  .g-quests { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .45rem; margin-top: .45rem; }
+  .quest { display: flex; align-items: center; gap: .5rem; padding: .42rem .55rem; border: 2px solid var(--bordure);
+           border-radius: 12px; background: #fbfdff; font-size: .78rem; }
+  .quest .q-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--encre); background: #fff;
+                    display: grid; place-items: center; font-weight: 800; font-size: .72rem; flex: 0 0 auto; color: var(--gris); }
+  .quest.done { background: #e7f8ee; border-color: #1e9e63; }
+  .quest.done .q-check { background: #1e9e63; color: #fff; }
+  .q-body { min-width: 0; flex: 1; }
+  .q-label { font-family: var(--rond); font-weight: 800; color: var(--encre); line-height: 1.25; }
+  .q-meta { font-size: .66rem; color: var(--gris); font-weight: 700; margin-top: .12rem; }
+  .q-bar { height: 6px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2; overflow: hidden; margin-top: .2rem; }
+  .q-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
+  .g-week { grid-column: 1 / -1; margin: .15rem 0 0; font-size: .74rem; font-weight: 700; color: var(--gris);
+            display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .g-week b { color: var(--encre); }
+  .g-week-bar { flex: 1 1 80px; height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2; overflow: hidden; }
+  .g-week-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
+
   /* ---- Badges (trophy shelf) ---- */
   .g-badges-card { background: #fffdf5; margin-top: .85rem; }
   .g-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: .5rem; margin-top: .5rem; }
@@ -539,6 +560,10 @@
     <div class="g-mid">
       <div class="g-card g-mission" id="gMission"></div>
       <div class="g-card g-quiz" id="gQuiz"></div>
+    </div>
+    <div class="g-card g-quests-card">
+      <div class="g-card-head"><h3>Quêtes du jour</h3><span class="g-muted" id="gQuestStreak"></span></div>
+      <div class="g-quests" id="gQuests"></div>
     </div>
     <div class="g-card g-badges-card">
       <div class="g-card-head"><h3>Badges</h3><span class="g-muted" id="gBadgeCount"></span></div>

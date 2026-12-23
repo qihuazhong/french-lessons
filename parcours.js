@@ -787,11 +787,57 @@
       }
     }
 
+    function renderQuests(doc) {
+      var wrap = document.getElementById('gQuests');
+      if (!wrap) return null;
+      if (!SRS || typeof SRS.dailyQuests !== 'function') {
+        var card = wrap.parentNode;
+        if (card) card.hidden = true;
+        return null;
+      }
+      var q = SRS.dailyQuests(doc, game);
+      var note = null;
+      if (q.allDone && SRS.markQuestComplete(game, true)) {
+        saveGame(game);
+        note = 'Quêtes du jour terminées ! Série : ' + game.questStreak + ' j';
+      }
+      wrap.textContent = '';
+      q.items.forEach(function (it) {
+        var d = el('div', 'quest' + (it.done ? ' done' : ''));
+        var c = el('span', 'q-check', it.done ? '✓' : '');
+        var b = el('div', 'q-body');
+        b.appendChild(el('div', 'q-label', it.label));
+        b.appendChild(el('div', 'q-meta', it.done ? 'Terminée' : it.value + '/' + it.goal));
+        if (!it.done && it.goal > 0) {
+          var bar = el('div', 'q-bar');
+          var fill = el('i');
+          fill.style.width = Math.round(100 * it.value / it.goal) + '%';
+          bar.appendChild(fill);
+          b.appendChild(bar);
+        }
+        d.appendChild(c); d.appendChild(b); wrap.appendChild(d);
+      });
+      var week = el('p', 'g-week');
+      week.appendChild(document.createTextNode('Cette semaine : '));
+      week.appendChild(el('b', null, q.weekDays + '/' + q.weekGoal + ' jours actifs'));
+      var wb = el('span', 'g-week-bar');
+      var wf = el('i');
+      wf.style.width = Math.round(100 * Math.min(q.weekDays, q.weekGoal) / q.weekGoal) + '%';
+      wb.appendChild(wf);
+      week.appendChild(wb);
+      wrap.appendChild(week);
+      setText('gQuestStreak', q.allDone ? 'Quêtes terminées !' :
+        (q.doneCount + '/3 aujourd’hui' + (q.streak ? ' · série ' + q.streak + ' j' : '')));
+      return note;
+    }
+
     function drawGame(d, ms, doc, has, extraNote) {
       ctx = { data: d, ms: ms, doc: doc, has: has };
       var stats = gameStats(d.points, ms, doc);
       var badges = badgesOf(stats, game, d.levels || []);
       var notes = syncSeen(stats, badges);
+      var qnote = renderQuests(doc);
+      if (qnote) notes.push(qnote);
       if (extraNote) notes.push(extraNote);
       renderHud(stats, badges);
       renderWorlds(stats, ms);
@@ -800,7 +846,7 @@
       renderQuiz();
       if (notes.length) {
         showToast(notes.join(' · '));
-        if (extraNote) celebrate();
+        if (extraNote || qnote) celebrate();
       }
     }
 

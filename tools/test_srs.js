@@ -293,6 +293,29 @@ console.log('== progression des leçons');
   ok(other.status === 'new' && other.done === 0 && other.cards === 0, 'lessonProgress : cloisonné par leçon');
 }
 
+console.log('== quêtes du jour');
+{
+  const T = new Date(2026, 11, 23, 12, 0, 0).getTime();
+  const d = SRS.emptyDoc();
+  let q = SRS.dailyQuests(d, {}, T);
+  ok(q.items.length === 3 && q.doneCount === 0 && !q.allDone, 'dailyQuests : 3 quêtes à 0');
+  for (let i = 0; i < 10; i++) d.activity.push({ t: T - 1000, k: 'rev', lesson: 'l', term: 'x', g: 2 });
+  q = SRS.dailyQuests(d, {}, T);
+  ok(q.items[0].done && q.items[0].value === 10 && q.doneCount === 1, 'dailyQuests : 10 révisions → quête terminée');
+  d.activity.push({ t: T, k: 'exo', lesson: 'l', id: 'e1', score: 4, total: 5 });
+  q = SRS.dailyQuests(d, {}, T);
+  ok(q.items[1].done && !q.items[2].done && q.doneCount === 2, 'dailyQuests : exercice ≥ 80 % → 2/3');
+  const g = { quiz: { date: SRS.dateKey(T), score: 3, total: 3 } };
+  q = SRS.dailyQuests(d, g, T);
+  ok(q.items[2].done && q.allDone, 'dailyQuests : Défi éclair du jour → 3/3');
+  ok(SRS.markQuestComplete(g, true, T) === true && g.questStreak === 1 && g.questDone === SRS.dateKey(T),
+    'markQuestComplete : série 1 + jour enregistré');
+  ok(SRS.markQuestComplete(g, true, T) === false, 'markQuestComplete : pas de double comptage le même jour');
+  const g2 = { questStreak: 1, questLast: SRS.dateKey(T), questDone: SRS.dateKey(T) };
+  ok(SRS.markQuestComplete(g2, true, T + 86400000) === true && g2.questStreak === 2,
+    'markQuestComplete : lendemain → série +1');
+}
+
 console.log('== jsdom integration');
 const { JSDOM } = require('jsdom');
 function loadPage(file, before) {
@@ -448,6 +471,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       /1\/12 exercices/.test(frStatus.textContent), 'progres : leçon France « En cours » (1/12 exercices)');
     const aiStatus = doc.querySelector('#lesson-status a[href="lecon-ai.html"]');
     ok(/Pas commencée/.test(aiStatus.querySelector('.ls-state').textContent), 'progres : leçon IA « Pas commencée »');
+    ok(doc.querySelectorAll('#quests-card .quest').length === 3, 'progres : 3 quêtes du jour affichées');
     dom.window.close();
   }
 
@@ -847,6 +871,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       }
       ok(/3 \/ 3/.test(d.getElementById('gQuiz').textContent), 'Défi terminé : score 3/3 affiché');
       ok([...d.querySelectorAll('#gBadgesList .bdg.on b')].some(b => b.textContent === 'As du défi'), 'Défi 3/3 : badge « As du défi » débloqué');
+      ok(d.querySelectorAll('#gQuests .quest').length === 3, 'parcours : 3 quêtes du jour affichées');
+      ok([...d.querySelectorAll('#gQuests .quest.done')].some(x => /Défi éclair/.test(x.textContent)),
+        'parcours : « Terminer le Défi éclair » coché après le 3/3');
       const storedGame = JSON.parse(bankPage.window.localStorage.getItem('fr-parcours-game-v1'));
       ok(storedGame.quizAce === true && storedGame.quiz.score === 3 && storedGame.quiz.total === 3, 'Défi : résultat du jour conservé en local');
       bankPage.window.close();

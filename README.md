@@ -176,6 +176,13 @@ localStorage `fr-last-visit` (`{f, t, s, sl, ts}`, updated on scroll/hash/click)
 `index.html` and `progres.html` show a « Reprendre : … · … → » banner linking to
 that lesson anchor (local-only preference, not synced).
 
+**Quêtes du jour** (parcours HUD + `progres.html`): three daily goals derived
+from `SRS.dailyQuests(doc, game, t)` — réviser 10 cartes, réussir un exercice à
+80 %, terminer le Défi éclair — plus a weekly goal (3 active days) and a quest
+streak (`markQuestComplete` stores `questDone/questLast/questStreak` in
+`fr-parcours-game-v1`). Completing all three triggers a toast/confetti and keeps
+the streak alive.
+
 ## Progress & reviews
 
 `srs.js` (loaded by every lesson page) records exercise results. Cards enter the
