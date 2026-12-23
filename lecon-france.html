@@ -630,6 +630,18 @@
               border-radius: 14px; box-shadow: 0 3px 0 #e8eef9; padding: .9rem 1.05rem; }
   .gram-box .formule { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef4ff;
                        border: 1.5px dashed #b9c9ef; border-radius: 10px; font-weight: 600; }
+  .gp-parcours { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .35rem 0 .15rem; }
+  .gp-parcours-lbl { font-family: var(--round); font-size: .62rem; font-weight: 800; text-transform: uppercase;
+                     letter-spacing: .05em; color: var(--gris); }
+  .gp-parcours-link { display: inline-flex; align-items: center; font-family: var(--round); font-size: .72rem;
+                      font-weight: 800; text-decoration: none; color: var(--bleu); background: #eef4ff;
+                      border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .58rem;
+                      transition: transform .1s ease, background .12s ease, border-color .12s ease; }
+  .gp-parcours-link:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); transform: translateY(-1px); }
+  .gp-all { margin-left: auto; font-family: var(--round); font-size: .72rem; font-weight: 800; color: var(--bleu);
+            background: #eef4ff; border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .6rem;
+            text-decoration: none; white-space: nowrap; }
+  .gp-all:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); }
   .expr { background: #fff; border: 2px solid var(--bordure); border-radius: 14px; box-shadow: 0 3px 0 #e4ebf7;
           transition: transform .12s ease, box-shadow .12s ease; }
   .expr:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #dde6f5; }
@@ -695,6 +707,10 @@
   footer { color: var(--gris); }
   a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #5b8def; outline-offset: 3px; }
 
+  @media (max-width: 620px) {
+    h2 { flex-wrap: wrap; }
+    .gp-all { margin-left: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -705,6 +721,7 @@
   }
 
 </style>
+
 
 <link rel="stylesheet" href="exos.css">
 </head>
@@ -1083,7 +1100,7 @@
 </section>
 
 <section id="grammaire">
-  <h2><span class="num">4</span>Grammaire</h2>
+  <h2><span class="num">4</span>Grammaire<a class="gp-all" href="parcours.html" title="Ouvrir le parcours de grammaire A1 → C2">Tout le parcours →</a></h2>
 
   <div data-lv="a2">
     <h3 id="gram-a2-G1" data-gp="questions-mots questions-est-ce-que">G1 — Poser des questions : pourquoi, comment, est-ce que</h3>
@@ -1096,6 +1113,7 @@
         <li>« <b>Comment</b> on est passé de la canicule à l'automne ? »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-questions-mots" title="Voir « Les mots interrogatifs » dans le parcours A1">A1 · Les mots interrogatifs →</a> <a class="gp-parcours-link" href="parcours.html#gp-questions-est-ce-que" title="Voir « La question avec « est-ce que » » dans le parcours A1">A1 · La question avec « est-ce que » →</a></p>
     <h3 id="gram-a2-G2" data-gp="verbe-avoir-expressions">G2 — Le verbe avoir de la vie quotidienne</h3>
     <div class="gram-box">
       <p>« avoir » sert à tout dire, sans conjuguer un autre verbe :</p>
@@ -1106,6 +1124,7 @@
         <li><b>avoir</b> un contrôle : « On a énormément de contrôles. » (= des examens pendant l'année)</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-verbe-avoir-expressions" title="Voir « Expressions avec avoir et « il y a » » dans le parcours A1">A1 · Expressions avec avoir et « il y a » →</a></p>
   </div>
 
   <div data-lv="b1" hidden>
@@ -1119,6 +1138,7 @@
       </ul>
       <div class="astuce"><strong>Astuce</strong> À l'oral, le « ne » disparaît : « On a plus de prof ! » — c'est exactement ce que crient les lycéens.</div>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-neg-avancee" title="Voir « La négation avancée » dans le parcours B1">B1 · La négation avancée →</a></p>
     <h3 id="gram-b1-G2" data-gp="phrase-but">G2 — Exprimer le but : pour, pour que, afin de</h3>
     <div class="gram-box">
       <p>Trois structures, selon ce qui suit :</p>
@@ -1129,6 +1149,7 @@
         <li>« Le ministre a créé un formulaire <b>pour que</b> les lycéens <b>puissent</b> s'exprimer. » (sujets différents → subjonctif !)</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-phrase-but" title="Voir « Exprimer le but » dans le parcours B1">B1 · Exprimer le but →</a></p>
     <h3 id="gram-b1-G3" data-gp="verbe-passif">G3 — Le passif : quand on ne dit pas qui agit</h3>
     <div class="gram-box">
       <p>Très utilisé dans l'actualité : <b>être + participe passé</b>.</p>
@@ -1139,6 +1160,7 @@
         <li>« Une grenade <b>utilisée par</b> les forces de l'ordre. » (avec l'agent : <em>par + qqn</em>)</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-verbe-passif" title="Voir « La voix passive » dans le parcours B1">B1 · La voix passive →</a></p>
   </div>
 
   <div data-lv="b2" hidden>
@@ -1152,6 +1174,7 @@
         <li><b>même si</b> : « <b>Même si</b> l'usage de la force est parfois nécessaire, il doit rester proportionné. »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-phrase-concession" title="Voir « La concession » dans le parcours B2">B2 · La concession →</a></p>
     <h3 id="gram-b2-G2" data-gp="disc-nominalisation">G2 — La nominalisation : le style de la presse</h3>
     <div class="gram-box">
       <p>Le français de l'information transforme les verbes en noms — plus dense, plus neutre :</p>
@@ -1163,6 +1186,7 @@
         <tr><td class="ex">On utilise des grenades.</td><td class="ex">l'utilisation de grenades</td></tr>
       </table>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-nominalisation" title="Voir « La nominalisation » dans le parcours B2">B2 · La nominalisation →</a></p>
     <h3 id="gram-b2-G3" data-gp="mode-subj-expressions">G3 — Le subjonctif après la nécessité et la probabilité</h3>
     <div class="gram-box">
       <p>Après <b>il faut que</b>, <b>pour que</b> et <b>il y a une probabilité pour que</b> : subjonctif — présent ou passé !</p>
@@ -1172,6 +1196,7 @@
         <li>« Il y a une forte probabilité pour que sa blessure <b>ait été causée</b> par une grenade. » (subjonctif passé : <em>ait été + participe</em>)</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-mode-subj-expressions" title="Voir « Le subjonctif : nécessité, doute, possibilité, sentiment » dans le parcours B2">B2 · Le subjonctif : nécessité, doute, possibilité, sentiment →</a></p>
   </div>
 
   <div data-lv="c1" hidden>
@@ -1184,6 +1209,7 @@
       </ul>
       <div class="astuce"><strong>Analyse</strong> Repérez, dans un article, les passifs sans agent : demandez-vous toujours <em>qui</em> est effacé — un individu, une institution, une responsabilité ?</div>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-passif-effacement" title="Voir « Effacer l&#x27;agent » dans le parcours C1">C1 · Effacer l'agent →</a></p>
     <h3 id="gram-c1-G2" data-gp="disc-modalisation">G2 — La modalisation : nuancer sans mentir</h3>
     <div class="gram-box">
       <p>Le registre de Nelly est remarquable : jamais catégorique. Voici ses outils de nuance (que vous pouvez voler !) :</p>
@@ -1195,6 +1221,7 @@
         <tr><td class="ex">« Ça peut <b>paraître</b> effrayant. »</td><td>reconnaît une apparence sans la valider</td></tr>
       </table>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-modalisation" title="Voir « La modalisation » dans le parcours C1">C1 · La modalisation →</a></p>
     <h3 id="gram-c1-G3" data-gp="phrase-mise-en-relief">G3 — La mise en relief : ce qui… c'est / c'est… que</h3>
     <div class="gram-box">
       <p>Pour souligner une information, le français la « met en relief » :</p>
@@ -1205,6 +1232,7 @@
         <li>« <b>C'est un peu</b> se tirer une balle dans le pied <b>de faire</b> ce genre de choses. »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-phrase-mise-en-relief" title="Voir « La mise en relief » dans le parcours B2">B2 · La mise en relief →</a></p>
   </div>
 </section>
 

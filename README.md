@@ -108,6 +108,13 @@ buttons, rounded display font, mascot « Piaf » on the landing, progress and
 roadmap pages) is shared across `index.html`, all lesson pages
 (`tools/framework/style.html` + `exos.css`) and `progres.html`.
 
+Each grammar point is linked both ways: `tools/tag_grammar.py` derives a
+**« Voir dans le parcours »** chip after every `.gram-box` from its `data-gp`
+tags and `curriculum.json` (e.g. `parcours.html#gp-questions-inversion`), plus
+a **« Tout le parcours → »** link in the Grammaire heading; `parcours.html`
+links back via « Étudier dans » and highlights the target card
+(`.gp:target` pulse). Multiple concepts per heading give one chip each.
+
 Whenever this browser has progress (signed in or not), `parcours.js` overlays
 **your mastery** on every point: Non commencé · Découvert · En cours · Acquis ·
 Maîtrisé (or « À revoir » after 90 days without practice), with the evidence

@@ -630,6 +630,18 @@
               border-radius: 14px; box-shadow: 0 3px 0 #e8eef9; padding: .9rem 1.05rem; }
   .gram-box .formule { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef4ff;
                        border: 1.5px dashed #b9c9ef; border-radius: 10px; font-weight: 600; }
+  .gp-parcours { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .35rem 0 .15rem; }
+  .gp-parcours-lbl { font-family: var(--round); font-size: .62rem; font-weight: 800; text-transform: uppercase;
+                     letter-spacing: .05em; color: var(--gris); }
+  .gp-parcours-link { display: inline-flex; align-items: center; font-family: var(--round); font-size: .72rem;
+                      font-weight: 800; text-decoration: none; color: var(--bleu); background: #eef4ff;
+                      border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .58rem;
+                      transition: transform .1s ease, background .12s ease, border-color .12s ease; }
+  .gp-parcours-link:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); transform: translateY(-1px); }
+  .gp-all { margin-left: auto; font-family: var(--round); font-size: .72rem; font-weight: 800; color: var(--bleu);
+            background: #eef4ff; border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .6rem;
+            text-decoration: none; white-space: nowrap; }
+  .gp-all:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); }
   .expr { background: #fff; border: 2px solid var(--bordure); border-radius: 14px; box-shadow: 0 3px 0 #e4ebf7;
           transition: transform .12s ease, box-shadow .12s ease; }
   .expr:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #dde6f5; }
@@ -695,6 +707,10 @@
   footer { color: var(--gris); }
   a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #5b8def; outline-offset: 3px; }
 
+  @media (max-width: 620px) {
+    h2 { flex-wrap: wrap; }
+    .gp-all { margin-left: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -705,6 +721,7 @@
   }
 
 </style>
+
 
 <link rel="stylesheet" href="exos.css">
 </head>
@@ -1009,7 +1026,7 @@
 </section>
 
 <section id="grammaire">
-  <h2><span class="num">4</span>Grammaire</h2>
+  <h2><span class="num">4</span>Grammaire<a class="gp-all" href="parcours.html" title="Ouvrir le parcours de grammaire A1 → C2">Tout le parcours →</a></h2>
 
   <div data-lv="a2">
     <h3 id="gram-a2-G1" data-gp="pronoms-y-lieu pron-y-en">G1 — Le pronom y : y aller, y penser</h3>
@@ -1021,6 +1038,7 @@
         <li>« Elle veut même pas <b>y</b> penser. » (= penser à ça)</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-pronoms-y-lieu" title="Voir « y (lieu) et en (quantité) » dans le parcours A2">A2 · y (lieu) et en (quantité) →</a> <a class="gp-parcours-link" href="parcours.html#gp-pron-y-en" title="Voir « Les pronoms y et en » dans le parcours B1">B1 · Les pronoms y et en →</a></p>
     <h3 id="gram-a2-G2" data-gp="temps-passe-compose">G2 — Le passé composé des verbes du quotidien</h3>
     <div class="gram-box">
       <p>La chanson raconte avec des verbes très courants : <b>sourire</b> (avec avoir), <b>descendre</b> (avec être !) et <b>revoir</b>.</p>
@@ -1031,6 +1049,7 @@
       </ul>
       <div class="astuce"><strong>Astuce</strong> Descendre se conjugue avec <b>être</b> quand il n'y a pas de complément d'objet : « elle est descendue » — mais « elle a descendu la poubelle ».</div>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-temps-passe-compose" title="Voir « Le passé composé » dans le parcours A2">A2 · Le passé composé →</a></p>
   </div>
 
   <div data-lv="b1" hidden>
@@ -1049,6 +1068,7 @@
       </table>
       <p>Les petits pronoms (y, le, la) se placent <b>devant l'infinitif</b> : « il aurait dû <b>y</b> aller », « elle aurait dû <b>le</b> faire ».</p>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-cond-passe" title="Voir « Le conditionnel passé : regret et reproche » dans le parcours B1">B1 · Le conditionnel passé : regret et reproche →</a></p>
     <h3 id="gram-b1-G2" data-gp="temps-present-narration">G2 — Le présent de narration</h3>
     <div class="gram-box">
       <p>Pour raconter une histoire de façon vivante, on peut tout dire au <b>présent</b> — même des choses passées. La chanson le fait :</p>
@@ -1058,6 +1078,7 @@
       </ul>
       <p>Puis pour un événement précis : « Une fois, elle lui <b>a souri</b>. » = passé composé. Le mélange présent (décor) + passé composé (événement) raconte toute l'histoire.</p>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-temps-present-narration" title="Voir « Le présent de narration » dans le parcours B1">B1 · Le présent de narration →</a></p>
   </div>
 
   <div data-lv="b2" hidden>
@@ -1074,6 +1095,7 @@
         <tr><td>« le monde est à ses pieds »</td><td class="ex">Elle pourrait tout réussir, tout le monde l'admire.</td></tr>
       </table>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-metaphores" title="Voir « Métaphores et langage figuré du quotidien » dans le parcours B2">B2 · Métaphores et langage figuré du quotidien →</a></p>
     <h3 id="gram-b2-G2" data-gp="disc-nuances-sens">G2 — Remords ou regrets ?</h3>
     <div class="gram-box">
       <p>La phrase finale joue sur une différence importante :</p>
@@ -1083,6 +1105,7 @@
       </ul>
       <p>Le message de la chanson : entre les deux, <b>vaut mieux agir</b> et vivre avec des remords, que rester passif et vivre avec des regrets.</p>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-nuances-sens" title="Voir « Quasi-synonymes et nuances de sens » dans le parcours B2">B2 · Quasi-synonymes et nuances de sens →</a></p>
     <h3 id="gram-b2-G3" data-gp="disc-preference">G3 — « Vaut mieux X que Y »</h3>
     <div class="gram-box">
       <p>Comparer deux actions avec des infinitifs (à l'oral, on omet « il ») :</p>
@@ -1092,6 +1115,7 @@
         <li>« <b>Vaut mieux</b> essayer et se tromper <b>que</b> ne rien faire. »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-preference" title="Voir « Préférence et conseil » dans le parcours B1">B1 · Préférence et conseil →</a></p>
   </div>
 </section>
 

@@ -630,6 +630,18 @@
               border-radius: 14px; box-shadow: 0 3px 0 #e8eef9; padding: .9rem 1.05rem; }
   .gram-box .formule { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef4ff;
                        border: 1.5px dashed #b9c9ef; border-radius: 10px; font-weight: 600; }
+  .gp-parcours { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .35rem 0 .15rem; }
+  .gp-parcours-lbl { font-family: var(--round); font-size: .62rem; font-weight: 800; text-transform: uppercase;
+                     letter-spacing: .05em; color: var(--gris); }
+  .gp-parcours-link { display: inline-flex; align-items: center; font-family: var(--round); font-size: .72rem;
+                      font-weight: 800; text-decoration: none; color: var(--bleu); background: #eef4ff;
+                      border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .58rem;
+                      transition: transform .1s ease, background .12s ease, border-color .12s ease; }
+  .gp-parcours-link:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); transform: translateY(-1px); }
+  .gp-all { margin-left: auto; font-family: var(--round); font-size: .72rem; font-weight: 800; color: var(--bleu);
+            background: #eef4ff; border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .6rem;
+            text-decoration: none; white-space: nowrap; }
+  .gp-all:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); }
   .expr { background: #fff; border: 2px solid var(--bordure); border-radius: 14px; box-shadow: 0 3px 0 #e4ebf7;
           transition: transform .12s ease, box-shadow .12s ease; }
   .expr:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #dde6f5; }
@@ -695,6 +707,10 @@
   footer { color: var(--gris); }
   a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #5b8def; outline-offset: 3px; }
 
+  @media (max-width: 620px) {
+    h2 { flex-wrap: wrap; }
+    .gp-all { margin-left: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -705,6 +721,7 @@
   }
 
 </style>
+
 
 <link rel="stylesheet" href="exos.css">
 </head>
@@ -1018,7 +1035,7 @@
 </section>
 
 <section id="grammaire">
-  <h2><span class="num">4</span>Grammaire</h2>
+  <h2><span class="num">4</span>Grammaire<a class="gp-all" href="parcours.html" title="Ouvrir le parcours de grammaire A1 → C2">Tout le parcours →</a></h2>
 
   <div data-lv="a2">
     <h3 id="gram-a2-G1" data-gp="disc-gouts">G1 — Dire ses goûts : l'échelle des verbes</h3>
@@ -1032,6 +1049,7 @@
       </table>
       <p>Devant un nom, n'oubliez pas l'article : <em>j'adore <b>le</b> métro</em>, <em>j'aime <b>les</b> radis</em>, <em>je déteste <b>les</b> œufs</em>. Devant un verbe, l'infinitif : <em>j'aime <b>grignoter</b></em>.</p>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-gouts" title="Voir « Exprimer ses goûts » dans le parcours A1">A1 · Exprimer ses goûts →</a></p>
     <h3 id="gram-a2-G2" data-gp="questions-intonation">G2 — Poser la question avec l'intonation</h3>
     <div class="gram-box">
       <p>À l'oral, pas besoin de « est-ce que » : on monte la voix à la fin.</p>
@@ -1040,6 +1058,7 @@
         <li>Pour demander l'avis général, il suffit de nommer le thème : « Et Star Wars ? » « Et la mode ? »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-questions-intonation" title="Voir « La question par intonation » dans le parcours A1">A1 · La question par intonation →</a></p>
   </div>
 
   <div data-lv="b1" hidden>
@@ -1053,6 +1072,7 @@
         <li>« Il y <b>en</b> a quelques-unes que j'aime bien. » (= quelques lignes de métro)</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-pron-y-en" title="Voir « Les pronoms y et en » dans le parcours B1">B1 · Les pronoms y et en →</a></p>
     <h3 id="gram-b1-G2" data-gp="phrase-opposition">G2 — même si vs alors que</h3>
     <div class="gram-box">
       <p><b>même si</b> = concession ; <b>alors que</b> = opposition, contraste (« whereas »).</p>
@@ -1061,6 +1081,7 @@
         <li>« J'adore le métro, <b>alors que</b> pour beaucoup de Parisiens, c'est un calvaire. »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-phrase-opposition" title="Voir « L&#x27;opposition : alors que, même si » dans le parcours B1">B1 · L'opposition : alors que, même si →</a></p>
     <h3 id="gram-b1-G3" data-gp="verbe-faire-causatif">G3 — se faire + infinitif</h3>
     <div class="gram-box">
       <p>Pour dire qu'on subit une action : le sujet <b>reçoit</b> l'action.</p>
@@ -1071,6 +1092,7 @@
         <li>Au passé : « Je <b>me suis fait</b> gronder. » Le participe « fait » ne s'accorde pas.</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-verbe-faire-causatif" title="Voir « faire / se faire + infinitif » dans le parcours B2">B2 · faire / se faire + infinitif →</a></p>
   </div>
 
   <div data-lv="b2" hidden>
@@ -1084,6 +1106,7 @@
         <li>« Il faut faire très attention avec <b>ce que</b> vous dites. »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-mode-subj-il-faut-que" title="Voir « Le subjonctif présent : il faut que » dans le parcours B1">B1 · Le subjonctif présent : il faut que →</a></p>
     <h3 id="gram-b2-G2" data-gp="cond-passe">G2 — Le conditionnel passé : aurait dû / aurait pu</h3>
     <div class="gram-box">
       <p>Pour le regret ou le reproche : <em>avoir</em> au conditionnel + participe passé (+ infinitif après dû / pu).</p>
@@ -1093,6 +1116,7 @@
         <li>« J'aurais dû partir plus tôt. » « On aurait pu aller au cinéma. »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-cond-passe" title="Voir « Le conditionnel passé : regret et reproche » dans le parcours B1">B1 · Le conditionnel passé : regret et reproche →</a></p>
     <h3 id="gram-b2-G3" data-gp="disc-opinion disc-nuancer-opinion">G3 — Varier les verbes d'opinion</h3>
     <div class="gram-box">
       <p>Un avis nuancé, c'est d'abord un avis formulé de plusieurs façons :</p>
@@ -1104,6 +1128,7 @@
         <li><b>je peux comprendre que</b> + subjonctif : « Je peux comprendre que ça gêne mes voisins. »</li>
       </ul>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-disc-opinion" title="Voir « Les verbes d&#x27;opinion » dans le parcours B1">B1 · Les verbes d'opinion →</a> <a class="gp-parcours-link" href="parcours.html#gp-disc-nuancer-opinion" title="Voir « Nuancer son opinion » dans le parcours B2">B2 · Nuancer son opinion →</a></p>
   </div>
 </section>
 

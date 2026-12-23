@@ -64,6 +64,7 @@ function grammarTags(html) {
   return out;
 }
 const coverage = {};
+const recipTargets = [];
 let total = 0;
 lessons.forEach(l => {
   const html = fs.readFileSync(path.join(PROJ, l.file), 'utf8');
@@ -75,11 +76,32 @@ lessons.forEach(l => {
   const unknown = [].concat(...tags.map(t => t.ids)).filter(id => !byId[id]);
   ok(unknown.length === 0, l.file + ' : identifiants connus' + (unknown.length ? ' — ' + unknown.join(', ') : ''));
   tags.forEach(t => t.ids.forEach(id => { (coverage[id] = coverage[id] || []).push(l.file); }));
+  const gsecStart = html.indexOf('<section id="grammaire">');
+  const gsec = html.slice(gsecStart, html.indexOf('</section>', gsecStart));
+  const conceptIds = [].concat(...tags.map(t => t.ids));
+  recipTargets.push(...conceptIds);
+  const plinks = [...gsec.matchAll(/<a class="gp-parcours-link" href="parcours\.html#gp-([^"]+)" title="Voir « ([^"]+) » dans le parcours (\w+)">([^<]+) →<\/a>/g)];
+  const linkIds = plinks.map(m => m[1]);
+  const unesc = s => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const badRecip = plinks.filter(m => {
+    const p = byId[m[1]];
+    return !p || p.title !== unesc(m[2]) || p.level !== m[3] ||
+      unesc(m[4]) !== p.level + ' · ' + p.title;
+  });
+  ok(linkIds.join(' ') === conceptIds.join(' ') && badRecip.length === 0,
+    l.file + ' : ' + linkIds.length + ' liens réciproques vers parcours.html' +
+    (badRecip.length ? ' — invalides : ' + badRecip.map(m => m[1]).join(', ') : ''));
+  ok(new RegExp('<h2[^>]*><span class="num">4</span>Grammaire<a class="gp-all" href="parcours\\.html"').test(gsec),
+    l.file + ' : lien « Tout le parcours » dans l’en-tête Grammaire');
   const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france', 'lecon-accueil-client.html': 'accueil-client' }[l.file];
   const src = slug && path.join(PROJ, 'content', slug, 'src', 'part4.html');
   if (src && fs.existsSync(src)) {
-    const same = JSON.stringify(grammarTags(fs.readFileSync(src, 'utf8'))) === JSON.stringify(tags);
+    const shtml = fs.readFileSync(src, 'utf8');
+    const same = JSON.stringify(grammarTags(shtml)) === JSON.stringify(tags);
     ok(same, l.file + ' : tags identiques dans content/' + slug + '/src/part4.html');
+    const sLinks = [...shtml.matchAll(/<a class="gp-parcours-link" href="parcours\.html#gp-([^"]+)"/g)].map(m => m[1]);
+    ok(sLinks.join(' ') === conceptIds.join(' '), l.file + ' : liens réciproques aussi dans content/' + slug + '/src/part4.html');
   }
 });
 ok(total >= 34, total + ' points de grammaire au total');
@@ -146,6 +168,10 @@ console.log('  (information) points enseignés sans exercice : ' + (gramNoExo.jo
 console.log('== parcours.html');
 const { spawnSync } = require('child_process');
 const parcours = fs.readFileSync(path.join(PROJ, 'parcours.html'), 'utf8');
+const parcoursIds = new Set([...parcours.matchAll(/<article class="gp[^"]*" id="gp-([^"]+)"/g)].map(m => m[1]));
+const missingTargets = [...new Set(recipTargets)].filter(id => !parcoursIds.has(id));
+ok(missingTargets.length === 0, 'liens réciproques : toutes les cibles existent dans parcours.html (' +
+  new Set(recipTargets).size + ' points)' + (missingTargets.length ? ' — manquants : ' + missingTargets.join(', ') : ''));
 const fresh = spawnSync('python3', ['-c',
   'import json,sys; sys.path.insert(0,"tools"); import build_roadmap as b; ' +
   'sys.stdout.write(b.build(json.load(open("content/curriculum.json")), json.load(open("lessons.json"))))'],

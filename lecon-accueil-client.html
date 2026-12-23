@@ -630,6 +630,18 @@
               border-radius: 14px; box-shadow: 0 3px 0 #e8eef9; padding: .9rem 1.05rem; }
   .gram-box .formule { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef4ff;
                        border: 1.5px dashed #b9c9ef; border-radius: 10px; font-weight: 600; }
+  .gp-parcours { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .35rem 0 .15rem; }
+  .gp-parcours-lbl { font-family: var(--round); font-size: .62rem; font-weight: 800; text-transform: uppercase;
+                     letter-spacing: .05em; color: var(--gris); }
+  .gp-parcours-link { display: inline-flex; align-items: center; font-family: var(--round); font-size: .72rem;
+                      font-weight: 800; text-decoration: none; color: var(--bleu); background: #eef4ff;
+                      border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .58rem;
+                      transition: transform .1s ease, background .12s ease, border-color .12s ease; }
+  .gp-parcours-link:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); transform: translateY(-1px); }
+  .gp-all { margin-left: auto; font-family: var(--round); font-size: .72rem; font-weight: 800; color: var(--bleu);
+            background: #eef4ff; border: 1.5px solid #c7d8f5; border-radius: 999px; padding: .1rem .6rem;
+            text-decoration: none; white-space: nowrap; }
+  .gp-all:hover { background: var(--jaune); color: var(--encre); border-color: var(--encre); }
   .expr { background: #fff; border: 2px solid var(--bordure); border-radius: 14px; box-shadow: 0 3px 0 #e4ebf7;
           transition: transform .12s ease, box-shadow .12s ease; }
   .expr:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #dde6f5; }
@@ -695,6 +707,10 @@
   footer { color: var(--gris); }
   a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #5b8def; outline-offset: 3px; }
 
+  @media (max-width: 620px) {
+    h2 { flex-wrap: wrap; }
+    .gp-all { margin-left: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -705,6 +721,7 @@
   }
 
 </style>
+
 
 <link rel="stylesheet" href="exos.css">
 </head>
@@ -980,7 +997,7 @@
 </section>
 
 <section id="grammaire">
-  <h2><span class="num">4</span>Grammaire</h2>
+  <h2><span class="num">4</span>Grammaire<a class="gp-all" href="parcours.html" title="Ouvrir le parcours de grammaire A1 → C2">Tout le parcours →</a></h2>
 
   <div data-lv="b1">
     <h3 id="gram-b1-G1" data-gp="mode-subj-il-faut-que">G1 — Vouloir que + subjonctif</h3>
@@ -994,6 +1011,7 @@
       </ul>
       <div class="astuce"><strong>Astuce</strong> Même sujet : infinitif, « Je veux garder un souvenir… ». Sujets différents : <b>que</b> + subjonctif, « Je veux qu’il garde… ».</div>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-mode-subj-il-faut-que" title="Voir « Le subjonctif présent : il faut que » dans le parcours B1">B1 · Le subjonctif présent : il faut que →</a></p>
 
     <h3 id="gram-b1-G2" data-gp="phrase-temps">G2 — Situer dans le temps : dès que, pendant, jusqu’à</h3>
     <div class="gram-box">
@@ -1006,6 +1024,7 @@
       </ul>
       <div class="astuce"><strong>Astuce</strong> Après <b>dès que</b>, on garde le présent pour parler du futur : « Dès qu’il est prêt, je vous l’envoie. »</div>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-phrase-temps" title="Voir « Relier dans le temps » dans le parcours B1">B1 · Relier dans le temps →</a></p>
 
     <h3 id="gram-b1-G3" data-gp="questions-inversion">G3 — La question par inversion</h3>
     <div class="gram-box">
@@ -1018,6 +1037,7 @@
       <div class="formule">Verbe + sujet : Parlez-vous japonais ? · Vouliez-vous me voir ?</div>
       <div class="astuce"><strong>Astuce</strong> À l’écrit professionnel, l’inversion fait plus soigné : « Vouliez-vous me voir ? » plutôt que « Vous vouliez me voir ? ».</div>
     </div>
+    <p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> <a class="gp-parcours-link" href="parcours.html#gp-questions-inversion" title="Voir « La question par inversion » dans le parcours A2">A2 · La question par inversion →</a></p>
   </div>
 </section>
 

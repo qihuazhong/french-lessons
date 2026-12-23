@@ -70,7 +70,9 @@ section.
 Tag every grammar point with the curriculum concept(s) it teaches: add the
 lesson to `TAGS` in `tools/tag_grammar.py` (ids from `content/curriculum.json`;
 add a new point there if none fits), then run `python3 tools/tag_grammar.py`
-— it writes `<h3 data-gp="…">` into `src/part4.html` (and the built page).
+— it writes `<h3 data-gp="…">` into `src/part4.html` (and the built page). It
+also inserts the reciprocal « Voir dans le parcours » chips after each `.gram-box`
+and a « Tout le parcours → » link in the Grammaire heading (idempotent, `--check`).
 Likewise list every exercise id in `EXO_TAGS` (`[]` for vocabulary-only
 exercises); the tool writes `"concepts": [...]` into each spec in `src/part5.html`.
 

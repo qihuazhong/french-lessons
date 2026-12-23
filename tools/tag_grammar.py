@@ -16,6 +16,7 @@ explicit empty list means "checked, no grammar", so every exercise must be liste
 Usage: python3 tools/tag_grammar.py           (apply)
        python3 tools/tag_grammar.py --check   (exit 1 if anything would change)
 """
+import html as html_mod
 import json
 import os
 import re
@@ -84,6 +85,8 @@ EXO_TAGS = {
 }
 
 H3 = re.compile(r'<h3(?:\s[^>]*)?>(.*?)</h3>', re.S)
+GRAM_BOX_H3 = re.compile(r'<h3 id="gram-[^"]+" data-gp="([^"]+)">.*?</h3>\s*(<div class="gram-box">)', re.S)
+DIV_TOKEN = re.compile(r'<div\b|</div>')
 
 
 def src_part4(page):
@@ -172,10 +175,65 @@ def tag_html(html, levels, where):
     return html[:start] + new_sec + html[end:]
 
 
+def box_end(html, start):
+    depth = 0
+    for m in DIV_TOKEN.finditer(html, start):
+        depth += 1 if m.group(0) == '<div' else -1
+        if depth == 0:
+            return m.end()
+    raise SystemExit('unclosed .gram-box')
+
+
+def parcours_links(ids, points):
+    parts = []
+    for cid in ids:
+        p = points[cid]
+        title = p['title']
+        lv = p['level']
+        parts.append(
+            '<a class="gp-parcours-link" href="parcours.html#gp-%s" '
+            'title="Voir « %s » dans le parcours %s">%s · %s →</a>'
+            % (cid, html_mod.escape(title, quote=True), lv, lv, html_mod.escape(title, quote=False)))
+    return ('<p class="gp-parcours"><span class="gp-parcours-lbl">Voir dans le parcours</span> '
+            + ' '.join(parts) + '</p>')
+
+
+def link_html(html, points):
+    """Insert/refresh the reciprocal « Voir dans le parcours » links after each
+    .gram-box (generated from data-gp + curriculum.json; idempotent)."""
+    out, pos = [], 0
+    for m in GRAM_BOX_H3.finditer(html):
+        start = m.start(2)
+        end = box_end(html, start)
+        prev = re.match(r'\s*<p class="gp-parcours">[\s\S]*?</p>', html[end:])
+        skip_to = end + (prev.end() if prev else 0)
+        out.append(html[pos:end])
+        out.append('\n    ' + parcours_links(m.group(1).split(), points))
+        pos = skip_to
+    out.append(html[pos:])
+    html = ''.join(out)
+    return head_link(html)
+
+
+def head_link(html):
+    """Add a small « Tout le parcours → » link in the Grammaire section heading."""
+    start, end = grammar_bounds(html)
+    sec = re.sub(r'\s*<a class="gp-all"[^>]*>.*?</a>', '', html[start:end])
+    sec, n = re.subn(
+        r'(<h2\b[^>]*>[\s\S]*?)</h2>',
+        r'\1<a class="gp-all" href="parcours.html" '
+        r'title="Ouvrir le parcours de grammaire A1 → C2">Tout le parcours →</a></h2>',
+        sec, count=1)
+    if n != 1:
+        raise SystemExit('no Grammaire <h2> found')
+    return html[:start] + sec + html[end:]
+
+
 def main():
     check = '--check' in sys.argv
     with open(os.path.join(ROOT, 'content', 'curriculum.json'), encoding='utf-8') as f:
-        ids = {p['id'] for p in json.load(f)['points']}
+        points = {p['id']: p for p in json.load(f)['points']}
+    ids = set(points)
     used = {c for lv in TAGS.values() for gs in lv.values() for cs in gs.values() for c in cs}
     used |= {c for ex in EXO_TAGS.values() for cs in ex.values() for c in cs}
     unknown = sorted(used - ids)
@@ -191,6 +249,7 @@ def main():
             new = html
             if path in (built, src_part4(page)):
                 new = tag_html(new, levels, where)
+                new = link_html(new, points)
             if path in (built, src_part(page, 5)):
                 new = tag_exos(new, EXO_TAGS[page], where)
             if new != html:

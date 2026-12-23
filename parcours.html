@@ -348,7 +348,10 @@
         border: 2px solid #d7e1f2; border-radius: 15px; padding: .8rem .9rem .7rem;
         box-shadow: 0 3px 0 #e3eaf7; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
   .gp:hover { transform: translateY(-2px); border-color: #b9cdf0; box-shadow: 0 5px 0 #dfe7f5; }
-  .gp:target { outline: 3px solid var(--lv); outline-offset: 2px; }
+  .gp:target { outline: 3px solid var(--lv); outline-offset: 3px;
+               animation: gp-target-pulse 1.25s ease-out 1; }
+  @keyframes gp-target-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,201,60,.85), 0 3px 0 #e3eaf7; }
+                               100% { box-shadow: 0 0 0 14px rgba(255,201,60,0), 0 3px 0 #e3eaf7; } }
   .gp.uncovered { background: #f9fbff; border-style: dashed; box-shadow: none; opacity: .94; }
   .gp.uncovered:hover { transform: none; box-shadow: none; border-color: #d7e1f2; }
   .gp.uncovered h4 { color: #3d4452; }
