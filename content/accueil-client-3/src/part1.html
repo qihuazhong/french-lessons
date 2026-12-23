@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil client 3/7 — Le programme · Podcast Français Facile · B1</title>
+</head>
+<body data-niveau="b1">
+
+<header>
+  <div class="header-inner">
+    <p class="kicker">Podcast Français Facile · Dialogue B1 · Français des affaires</p>
+    <h1>Accueil client 3/7 — Le programme</h1>
+    <p class="sub">Sébastien va au bureau de la directrice pour lui montrer le programme qu’il a préparé pour le séjour de M. Suzuki. Elle vérifie chaque étape : arrivée, hôtel, visites, réunions et sorties.</p>
+  </div>
+</header>
+
+<aside class="sidepanel" id="sidepanel" aria-label="Sommaire de la leçon">
+  <div class="sp-title">Sommaire</div>
+  <nav>
+    <a href="#intro">Votre parcours</a>
+    <a href="#dialogue">Le dialogue</a>
+    <a href="#comprehension">1 · Compréhension orale</a>
+    <a href="#vocabulaire">2 · Vocabulaire</a>
+    <a href="#expressions">3 · Expressions</a>
+    <a href="#grammaire">4 · Grammaire</a>
+    <a href="#parle">5 · Français parlé</a>
+    <a href="#exercices">6 · Exercices</a>
+    <a href="#avous">7 · À vous !</a>
+  </nav>
+</aside>
+<button class="sp-toggle" id="spToggle" type="button" aria-controls="sidepanel" aria-expanded="false">Sommaire</button>
+
+<main>
+
+<section class="intro" id="intro">
+  <h2>Votre parcours</h2>
+  <div class="tricolore"></div>
+  <div class="objectifs" data-lv="b1">
+    <p class="t">Parcours B1 — Français des affaires · Dialogue 3/7</p>
+    <p>Écouter un dialogue professionnel de 1 min 20, présenter un programme et vérifier des détails avec sa directrice : 10 mots, 6 expressions, l’hypothèse avec « si », les pronoms compléments et les pronoms « y » et « en ».</p>
+    <p class="dur">Durée estimée : 35–40 min · Niveau : intermédiaire (B1) · Thème : accueil client</p>
+  </div>
+  <div class="astuce">
+    <strong>Méthode conseillée</strong>
+    Écoutez d’abord le dialogue entier sans lire le texte. Travaillez ensuite le vocabulaire et la grammaire, puis rejouez le dialogue en masquant les répliques d’un personnage. Terminez par les exercices et le défi « À vous ! ».
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2><span class="num">Écouter</span>Le dialogue</h2>
+  <p class="lead">Le dialogue dure 1 min 20. Écoutez-le en entier, puis cliquez sur une réplique pour la réécouter seule. Avec les boutons « Réciter », masquez le texte d’un personnage et dites son rôle à voix haute.</p>
+
+  <div class="dlg" id="dlg" data-start="5.0" data-end="79.6">
+    <div class="dlg-bar">
+      <button class="dlg-btn" id="dlgPlay" type="button" aria-label="Écouter le dialogue en entier">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>
+        <span id="dlgPlayLbl">Écouter le dialogue</span>
+      </button>
+      <input class="dlg-seek" id="dlgSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position dans le dialogue">
+      <span class="dlg-time" id="dlgTime">0:00 / 1:20</span>
+      <button class="dlg-chip" id="dlgRate" type="button" aria-label="Vitesse de lecture : 1×">1×</button>
+      <button class="dlg-chip" id="dlgLoop" type="button" aria-pressed="false">Boucle</button>
+    </div>
+
+    <div class="dlg-tools">
+      <span class="dlg-lbl">Réciter</span>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="directrice" aria-pressed="false">Masquer la directrice</button>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="sebastien" aria-pressed="false">Masquer Sébastien</button>
+      <button class="dlg-chip" id="dlgShowAll" type="button" hidden>Afficher tout</button>
+    </div>
+
+    <ol class="dlg-lines" id="dlgLines">
+      <li class="dlg-item" data-speaker="sebastien" data-didascalie data-start="5.08" data-end="5.90">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Toc toc toc.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="6.35" data-end="7.22">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Entrez !</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="7.65" data-end="11.35">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Bonjour, Madame. Je vous apporte le programme pour le séjour de monsieur Suzuki.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="11.55" data-end="13.28">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Ah, bonjour Sébastien.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="13.55" data-end="15.25">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Alors, vous vous en êtes sorti ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="15.38" data-end="17.50">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Oui, enfin… j’espère.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="17.55" data-end="26.55">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Voyons… alors, arrivée lundi 12h30 par le vol AF275 Charles de Gaulle.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="26.60" data-end="29.05">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Taxi jusqu’à l’hôtel…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="29.50" data-end="32.02">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Vous lui avez réservé une chambre au Sofitel ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="32.05" data-end="33.92">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Oui, c’est au Sofitel Arc de Triomphe.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="33.95" data-end="40.55">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Très bien, et le soir vous lui proposez une promenade sur la Seine en bateau mouche ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="40.60" data-end="42.95">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">En fait, je compte lui demander ce qu’il aimerait faire…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="43.20" data-end="48.08">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Et s’il n’a pas de projet particulier alors je lui proposerai la promenade en bateau mouche.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="48.12" data-end="48.75">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Bien.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="49.15" data-end="52.35">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Et le lendemain, visite de l’entreprise…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="52.55" data-end="55.35">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Oui, j’irai le chercher à son hôtel à huit heures le matin.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="55.70" data-end="57.60">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">La réunion commence à neuf heures…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="58.15" data-end="60.55">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Passez le chercher à l’hôtel à huit heures et demie.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="60.75" data-end="61.45">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Entendu.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="61.95" data-end="64.15">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Le soir, vous l’accompagnez au Moulin Rouge ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="64.30" data-end="65.85">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Oui, je pense qu’il appréciera.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="66.10" data-end="70.10">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">En fait, je n’y suis jamais allée, je crois que je vais venir avec vous…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="70.40" data-end="73.15">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">D’accord, je vais tout de suite réserver une place supplémentaire.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="directrice" data-start="73.20" data-end="79.40">
+        <button class="dlg-line" type="button"><span class="dlg-who">Directrice</span><span class="dlg-text">Merci, je vais lire attentivement votre programme et je vous appelle si je vois quelque chose à modifier.</span></button>
+      </li>
+    </ol>
+
+    <p class="dlg-error" id="dlgError" hidden>L’audio officiel n’a pas pu être chargé. <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-37.mp3" target="_blank" rel="noopener">Ouvrir le MP3</a> ou <a href="https://www.podcastfrancaisfacile.com/dialogue/accueil-client-37.html" target="_blank" rel="noopener">la page source</a>.</p>
+
+    <p class="dlg-hint">Audio officiel : <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-37.mp3" target="_blank" rel="noopener">accueil-client-37.mp3</a> (Podcast Français Facile). Le lecteur saute au passage choisi et s’arrête à la fin de la réplique.</p>
+
+    <audio id="dlgAudio" preload="metadata">
+      <source src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-37.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+
+<section id="comprehension">
+  <h2><span class="num">1</span>Compréhension orale</h2>
+
+  <div data-lv="b1">
+    <p class="lead">Écoutez le dialogue une ou deux fois sans lire la transcription, puis répondez aux questions. Les deux audios ci-dessous sont les questions et le Vrai-Faux de la fiche d’origine.</p>
+
+    <h3>Questions</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/question-accueil-3.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/question-accueil-3.mp3">Écouter les questions (MP3)</a>
+    </audio>
+    <ol>
+      <li>Quel est le numéro de vol ?</li>
+      <li>À quelle heure Sébastien devra-t-il aller chercher son client mardi matin ?</li>
+      <li>Qu’est-il prévu pour le mardi soir ?</li>
+      <li>Que propose la directrice pour le mardi soir ?</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li>C’est <span class="answer">le vol AF 275</span>.</li>
+        <li>Il ira le chercher <span class="answer">à 8h30</span>.</li>
+        <li><span class="answer">Une sortie au Moulin Rouge</span> est prévue.</li>
+        <li>Elle propose <span class="answer">d’y aller elle aussi</span>.</li>
+      </ol>
+    </details>
+
+    <h3>Vrai ou faux ?</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/vrai-faux-accueil-3.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/vrai-faux-accueil-3.mp3">Écouter le Vrai-Faux (MP3)</a>
+    </audio>
+    <ol>
+      <li>Charles de Gaulle arrivera en taxi.</li>
+      <li>Il y a des mouches sur le bateau.</li>
+      <li>La réunion de mardi matin commencera à neuf heures.</li>
+      <li>La directrice ira chercher M. Suzuki à son hôtel.</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li><span class="answer">Faux</span> — Charles de Gaulle est l’aéroport, pas une personne ! Le client prendra un taxi jusqu’à l’hôtel.</li>
+        <li><span class="answer">Faux</span> — un <em>bateau-mouche</em> est un bateau de croisière sur la Seine, pas un bateau plein de mouches !</li>
+        <li><span class="answer">Vrai</span> — « La réunion commence à neuf heures… »</li>
+        <li><span class="answer">Faux</span> — c’est Sébastien qui ira le chercher à l’hôtel, à 8h30.</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Aller plus loin : vidéos de la fiche d’origine</summary>
+      <ul class="compact">
+        <li><a href="https://www.youtube.com/watch?v=jVympWJbR6A" target="_blank" rel="noopener">Vidéo d’explication du dialogue</a></li>
+        <li><a href="https://www.youtube.com/watch?v=si__2PIP2ss" target="_blank" rel="noopener">Exercice de mémorisation</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!--PART2-->
