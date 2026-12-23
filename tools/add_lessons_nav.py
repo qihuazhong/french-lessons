@@ -133,8 +133,6 @@ def build_index(lessons):
   header::before { content: ""; position: absolute; inset: 0; pointer-events: none;
                    background-image: radial-gradient(rgba(255,255,255,.17) 1.6px, transparent 1.8px);
                    background-size: 26px 26px; opacity: .75; }
-  header::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px;
-                  background: linear-gradient(90deg, var(--bleu) 0 33%, #fff 33% 66%, var(--rouge) 66% 100%); opacity: .95; }
   .head-inner { max-width: 1040px; margin: 0 auto; padding: 0 1rem; position: relative; z-index: 1;
                 display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
   .head-copy { min-width: 0; }

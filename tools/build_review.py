@@ -182,8 +182,6 @@ TEMPLATE = '''<!DOCTYPE html>
          background: var(--fond); color: var(--texte); line-height: 1.6; font-size: 16.5px; }
   header { background: linear-gradient(135deg, #16357a 0%, #1d4aa3 60%, #2a5cc4 100%);
            color: #fff; padding: 2.2rem 1.5rem 1.9rem; position: relative; overflow: hidden; }
-  header::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px;
-           background: linear-gradient(90deg, var(--bleu) 0 33%, #fff 33% 66%, var(--rouge) 66% 100%); opacity: .9; }
   .head-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
   .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 700;
             color: #bcd0f7; margin: 0 0 .6rem; }
