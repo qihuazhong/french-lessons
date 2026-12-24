@@ -138,7 +138,7 @@ python3 - <<'EOF'   # HTML well-formedness + spec JSON validity (adapted from ea
 EOF
 node --check <(python3 -c "import re;print(re.search(r'<script>(.*?)</script>', open('lecon-<slug>.html').read(), re.S).group(1))")
 cd tools && npm i jsdom && node test_exos.js   # exercise engine smoke test (31 assertions)
-cd tools && node test_srs.js                   # scheduler + leçons/quêtes + boss + salle de jeux + révisions + Google (328 assertions)
+cd tools && node test_srs.js                   # scheduler + leçons/quêtes + boss + salle de jeux + révisions + Google (341 assertions)
 node tools/test_dialogue.js                    # jeu de rôle / shadowing des dialogues (50 assertions, jsdom)
 node tools/test_curriculum.js                  # curriculum A1–C2 + data-gp tags + i18n FR/EN/中文 (89 assertions)
 ```

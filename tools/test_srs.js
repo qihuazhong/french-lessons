@@ -448,7 +448,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   doc.dispatchEvent(new win.CustomEvent('exo-graded', { detail: { id: 'fr-a2-1', score: 6, total: 6, answered: 6 } }));
   const att2 = JSON.parse(win.localStorage.getItem(SRS.KEY)).exo['lecon-france.html|fr-a2-1'];
   ok(att2.length === 1 && att2[0].score === 3 && att2[0].retries === 1, 'deuxième correction dans la séance : retry, score initial conservé');
-  ok(!doc.getElementById('account-chip'), 'pas de pastille de compte sans session');
+  ok(!doc.getElementById('account-chip') && !!doc.getElementById('sync-widget') &&
+    doc.getElementById('sync-widget-label').textContent === 'Progrès locaux',
+    'widget sync : coin supérieur visible sans session (Progrès locaux sans config)');
   dom.window.close();
 
   // ---- Accueil + Mes progrès : progression des leçons & Reprendre ----
@@ -526,13 +528,21 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   }));
   win = dom.window; doc = win.document;
   await delay(80);
-  let chip = doc.getElementById('account-chip');
-  ok(!!chip && chip.querySelector('img').getAttribute('src') === PICTURE, 'page de leçon : pastille de compte avec la photo');
-  ok(!!chip && chip.getAttribute('href') === 'progres.html' && /moi@example\.com/.test(chip.title), 'pastille : lien vers Mes progrès + email en infobulle');
-  win.localStorage.removeItem('fr-lessons-session');
-  win.dispatchEvent(new win.Event('focus'));
-  await delay(30);
-  ok(!doc.getElementById('account-chip'), 'pastille retirée après déconnexion (focus)');
+  const chip = doc.getElementById('sync-widget');
+  ok(!!chip && !!chip.querySelector('#sync-widget-avatar img') &&
+    chip.querySelector('#sync-widget-avatar img').getAttribute('src') === PICTURE &&
+    doc.getElementById('sync-widget-label').textContent === 'Connecté' &&
+    /moi@example\.com/.test(chip.querySelector('#sync-widget-btn').title),
+    'page de leçon : widget compte en haut à droite (photo, Connecté, email)');
+  chip.querySelector('#sync-widget-btn').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  const panel = doc.getElementById('sync-widget-panel');
+  ok(!panel.hidden && /moi@example\.com/.test(panel.textContent) &&
+    !!panel.querySelector('[data-sync-action="sync"]') && !!panel.querySelector('[data-sync-action="logout"]'),
+    'widget sync : panneau ouvert avec email, « Synchroniser maintenant » et « Se déconnecter »');
+  panel.querySelector('[data-sync-action="logout"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  ok(!win.localStorage.getItem('fr-lessons-session') && panel.hidden &&
+    doc.getElementById('sync-widget-label').textContent === 'Se connecter',
+    'widget sync : déconnexion → session effacée, widget repasse à « Se connecter »');
   dom.window.close();
 
   dom = await loadPage('progres.html');
@@ -786,6 +796,107 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   ok(av.style.display === 'none', 'Mes progrès : photo masquée si le jeton n’en contient pas');
   dom.window.close();
 
+  console.log('== widget connexion / synchronisation (coin supérieur)');
+  {
+    dom = await loadPage('index.html');
+    win = dom.window; doc = win.document;
+    await delay(60);
+    ok(!!doc.getElementById('sync-widget') && !!doc.getElementById('sync-widget-style') &&
+      doc.getElementById('sync-widget-label').textContent === 'Progrès locaux' &&
+      doc.querySelector('header') && doc.documentElement.classList.contains('has-sync-widget'),
+      'index : widget visible dans le coin supérieur (Progrès locaux sans config)');
+    ok(/position:\s*absolute;\s*top:\s*10px;\s*right:\s*12px/.test(doc.getElementById('sync-widget-style').textContent) &&
+      /padding-top:\s*3\.6rem/.test(doc.getElementById('sync-widget-style').textContent),
+      'widget : épinglé en haut à droite, en-tête dégagé');
+    doc.getElementById('sync-widget-btn').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(!doc.getElementById('sync-widget-panel').hidden &&
+      /Synchronisation non configurée/.test(doc.getElementById('sync-widget-panel').textContent),
+      'index : panneau explique la synchronisation non configurée');
+    doc.body.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(doc.getElementById('sync-widget-panel').hidden, 'widget sync : clic extérieur referme le panneau');
+    const idxSrc = fs.readFileSync(path.join(PROJ, 'index.html'), 'utf8');
+    ok(/<script src="config\.js"><\/script>\s*<script src="srs\.js">/.test(idxSrc),
+      'index : config.js chargé avant srs.js (connexion possible depuis l’accueil)');
+    dom.window.close();
+
+    dom = await loadPage('lecon-accueil-client.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(doc.getElementById('sync-widget-label').textContent === 'Se connecter' &&
+      doc.getElementById('sync-widget-btn').className.indexOf('signin') >= 0,
+      'page de leçon configurée sans session : bouton « Se connecter » en haut');
+    doc.getElementById('sync-widget-btn').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const outPanel = doc.getElementById('sync-widget-panel');
+    ok(!outPanel.hidden && /Connectez-vous avec Google/.test(outPanel.textContent) &&
+      !!doc.getElementById('sync-widget-gsi'), 'widget déconnecté : panneau avec bouton Google');
+    // panneau : fermeture par Échap
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    ok(outPanel.hidden, 'widget sync : Échap referme le panneau');
+    dom.window.close();
+
+    // session + fetch simulé → statut Synchronisé puis bouton « Synchroniser maintenant »
+    const calls = [];
+    dom = await loadPage('parcours.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      const exp = Math.floor(Date.now() / 1000) + 3600;
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({
+        idToken: 'jeton', sub: 's1', email: 'moi@example.com', exp: exp, picture: ''
+      }));
+      w.fetch = function (url, opts) {
+        calls.push((opts && opts.method) || 'GET');
+        return Promise.resolve({ status: 200, ok: true, json: function () { return Promise.resolve({}); } });
+      };
+    });
+    win = dom.window; doc = win.document;
+    await delay(160);
+    const w = doc.getElementById('sync-widget');
+    ok(w.querySelector('#sync-widget-label').textContent === 'Synchronisé' &&
+      w.querySelector('#sync-widget-btn').className.indexOf('ok') >= 0 &&
+      w.querySelector('#sync-widget-sub').textContent === 'moi@example.com' &&
+      Number(win.localStorage.getItem('fr-lessons-sync-last')) > 0 && calls.length === 2,
+      'widget connecté : synchronisation au chargement → Synchronisé (GET + PUT)');
+    w.querySelector('#sync-widget-btn').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const inPanel = doc.getElementById('sync-widget-panel');
+    ok(/Synchronisé/.test(inPanel.textContent) && /Dernière synchro/.test(inPanel.textContent) &&
+      !!inPanel.querySelector('[data-sync-action="sync"]'), 'widget connecté : panneau avec statut et dernière synchro');
+    const before = calls.length;
+    inPanel.querySelector('[data-sync-action="sync"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    await delay(90);
+    ok(calls.length === before + 2 && doc.getElementById('sync-widget-label').textContent === 'Synchronisé',
+      'widget connecté : « Synchroniser maintenant » relance GET + PUT');
+    dom.window.close();
+
+    // erreur de synchronisation → statut visible
+    dom = await loadPage('parcours.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      const exp = Math.floor(Date.now() / 1000) + 3600;
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({ idToken: 'jeton', sub: 's1', email: 'moi@example.com', exp: exp }));
+      w.fetch = function () { return Promise.resolve({ status: 500, ok: false, json: function () { return Promise.resolve({}); } }); };
+    });
+    win = dom.window; doc = win.document;
+    await delay(160);
+    ok(doc.getElementById('sync-widget-label').textContent === 'Synchro impossible' &&
+      doc.getElementById('sync-widget-btn').className.indexOf('error') >= 0 && doc.getElementById('sync-widget-panel').hidden === true,
+      'widget connecté : échec réseau → « Synchro impossible » visible en haut');
+    dom.window.close();
+
+    // persistance du statut sur une autre page (progres) avec la même préférence de session
+    dom = await loadPage('progres.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      const exp = Math.floor(Date.now() / 1000) + 3600;
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({ idToken: 'jeton', sub: 's1', email: 'moi@example.com', exp: exp }));
+      w.fetch = function () { return Promise.resolve({ status: 200, ok: true, json: function () { return Promise.resolve({}); } }); };
+    });
+    win = dom.window; doc = win.document;
+    await delay(160);
+    ok(!!doc.getElementById('sync-widget') && doc.getElementById('sync-widget-label').textContent === 'Synchronisé' &&
+      doc.getElementById('sync-in').style.display !== 'none',
+      'progres : widget en haut + panneau Sync de la page synchronisés');
+    dom.window.close();
+  }
+
   console.log('== salle de jeux');
   {
     dom = await loadPage('progres.html');
@@ -961,8 +1072,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       doc.querySelector('header h1').textContent === 'The grammar to master, from A1 to C2' &&
       /All lessons/.test(doc.querySelector('header p[data-i18n-html]').textContent) &&
       doc.querySelector('.cat h3').textContent === 'Verbs: tense and conjugation' &&
-      doc.querySelector('#niveau-a1 h2').textContent.indexOf('Discovery') >= 0,
-      'parcours EN : titre, en-tête, catégories et niveaux traduits');
+      doc.querySelector('#niveau-a1 h2').textContent.indexOf('Discovery') >= 0 &&
+      doc.getElementById('sync-widget-label').textContent === 'Local progress',
+      'parcours EN : titre, en-tête, catégories, niveaux et widget sync traduits');
     ok(doc.querySelector('#gp-nom-articles h4').textContent === 'Definite and indefinite articles' &&
       /and when to use which/.test(doc.querySelector('#gp-nom-articles .sum').textContent) &&
       doc.querySelector('#gp-nom-articles .gp-more summary').textContent === 'Detailed explanation' &&
@@ -987,8 +1099,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       doc.getElementById('gRank').textContent === '等级 1 · 好奇者' &&
       doc.querySelector('#gQuiz h3').textContent === '闪电挑战' &&
       doc.querySelector('#niveau-a1 h2').textContent.indexOf('入门发现') >= 0 &&
+      doc.getElementById('sync-widget-label').textContent === '本地进度' &&
       win.localStorage.getItem('fr-lang') === 'zh',
-      'parcours 中文 : en-tête, point, explication (exemples zh), HUD et défi traduits');
+      'parcours 中文 : en-tête, point, explication (exemples zh), HUD, défi et widget sync traduits');
     clickL(doc.querySelector('[data-lang-btn="fr"]'));
     ok(doc.documentElement.lang === 'fr' &&
       doc.querySelector('#gp-nom-articles h4').textContent === 'Articles définis et indéfinis' &&
@@ -1014,16 +1127,18 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === 'Start the quiz' &&
       doc.querySelector('#forecast .fbar-l').textContent === 'Today' &&
       doc.querySelector('h2[data-i18n="priv.title"]').textContent === 'My private lessons' &&
-      doc.querySelector('#export').textContent === 'Export my progress (.json)',
-      'progres EN (préférence partagée fr-lang) : stats, nav, quêtes, leçons, jeux, suivi et sauvegarde traduits');
+      doc.querySelector('#export').textContent === 'Export my progress (.json)' &&
+      doc.getElementById('sync-widget-label').textContent === 'Local progress',
+      'progres EN (préférence partagée fr-lang) : stats, nav, quêtes, leçons, jeux, suivi, sauvegarde et widget traduits');
     clickL(doc.querySelector('[data-lang-btn="zh"]'));
     ok(doc.querySelector('header h1').textContent === '我的进度' &&
       doc.querySelectorAll('.stat .l')[0].textContent === '待复习' &&
       doc.querySelector('.q-label').textContent === '复习 10 张卡片' &&
       doc.querySelector('#arcade-tabs [data-game="quiz"] span').textContent === '闪电问答' &&
       doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === '开始问答' &&
+      doc.getElementById('sync-widget-label').textContent === '本地进度' &&
       win.localStorage.getItem('fr-lang') === 'zh',
-      'progres 中文 : tableau de bord, quêtes et onglets Salle de jeux traduits');
+      'progres 中文 : tableau de bord, quêtes, onglets Salle de jeux et widget traduits');
     clickL(doc.getElementById('arcade-start'));
     ok(/第 1 \/ 5 题/.test(doc.querySelector('.arcade-status').textContent) &&
       /(英文意思|用法语怎么说)/.test(doc.querySelector('.arcade-prompt').textContent),

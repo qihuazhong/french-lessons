@@ -257,14 +257,26 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   10/15 min, review interval ×ease, ease clamped 1.3–2.8, max 365 days.
 - Lesson pages log `exo-graded` results into the activity log.
 - Optional sync, Google-account-based: `config.js` holds the public
-  `workerUrl` + `googleClientId`; the page obtains a Google ID token (GIS) and
+  `workerUrl` + `googleClientId` (loaded before `srs.js` on every page,
+  including `index.html`); the page obtains a Google ID token (GIS) and
   stores it in localStorage `fr-lessons-session` (`{idToken, sub, email, exp}`).
   `SRS.auth()` = config + non-expired session. Every push is **GET → merge →
   PUT** (a stale device can't clobber the server), with a busy queue and a
   401 → `auth` result that clears the session and asks to reconnect; sync runs
   on save (debounced 2.5s), on progres.html load, and on window focus (both
-  pages). When signed in, lesson pages show a small round photo chip
-  (`#account-chip`, bottom-right, rendered by `srs.js`) linking to progres.html. `fr-lessons-sync-last` holds the last successful sync time.
+  pages). **Top-corner widget:** `srs.js` injects `#sync-widget` on every page
+  (`position:absolute; top:10px; right:12px`, plus reserved header top padding
+  and compact mobile styling): signed out shows « Se connecter » (or
+  « Progrès locaux » when `config.js` is absent), signed in shows avatar +
+  status (`Connecté` / `À synchroniser` / `Synchronisation…` / `Synchronisé` /
+  `Synchro impossible`). Clicking opens `#sync-widget-panel` with the GSI button
+  (shared `SRS.mountGoogleButton`, singleton `google.accounts.id.initialize`),
+  or when signed in email, `Synchroniser maintenant`, `Mes progrès →` and
+  `Se déconnecter`. `handleCredential` sets the session, runs sync and fires
+  `srs-auth` / `srs-sync` on `document`; progres listens to those events (and
+  calls `SRS.renderAccountChip()` on logout) so the bottom sync panel and the
+  widget stay in sync. Widget strings use `ui-sync.json` through `I18N` on
+  parcours/progres (`i18n-change` re-renders it); elsewhere French fallback. `fr-lessons-sync-last` holds the last successful sync time.
   Merge = latest `last` wins per item, activities are unioned then
   de-duplicated by event signature (t/k/lesson/term/g/id/score/total) — repeated
   GET→merge→PUT cycles are idempotent; `wipedAt`

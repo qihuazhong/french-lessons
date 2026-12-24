@@ -264,10 +264,17 @@ the lesson key `prive:<id>`, get their own filter chip, and travel with export
 tombstones). Links are restricted to http(s).
 
 Everything is **localStorage-first** (free, offline, no account). Optional $0
-cloud sync ties progress to a **Google account**: sign in with Google on
-progres.html, and the same progress follows you on every device. It needs a
-Worker + D1 (both free) and a public Google Client ID — ~15 minutes once; see
-`cloudflare/README.md`, then fill `config.js` (workerUrl + googleClientId).
+cloud sync ties progress to a **Google account**: sign in with Google from the
+**top-right corner widget** present on every page (`index.html`, every lesson,
+`progres.html`, `parcours.html` — injected by `srs.js`). The widget always shows
+the login / sync state: « Se connecter » when signed out (open it for the Google
+sign-in button), or the avatar + « Synchronisé » / « Synchronisation… » /
+« À synchroniser » / « Synchro impossible » / « Connecté » when signed in. Its
+popover offers « Synchroniser maintenant », « Mes progrès → » and
+« Se déconnecter ». On `parcours.html` and `progres.html` it follows the
+FR/EN/中文 switch. It needs a Worker + D1 (both free) and a public Google Client
+ID — ~15 minutes once; see `cloudflare/README.md`, then fill `config.js`
+(workerUrl + googleClientId).
 
 ## Deploying
 

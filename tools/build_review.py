@@ -802,11 +802,17 @@ TEMPLATE = '''<!DOCTYPE html>
     if (err === 'auth') {
       SRS.clearSession();
       document.getElementById('sync-msg').textContent = T('sync.expired');
+      if (SRS.renderAccountChip) SRS.renderAccountChip();
     }
     renderAccount();
   }
   SRS.syncNow(onSync);
   window.addEventListener('focus', function () { SRS.syncNow(onSync); });
+  document.addEventListener('srs-sync', function (e) {
+    var d = e.detail || {};
+    onSync(d.doc, d.err, d.changed);
+  });
+  document.addEventListener('srs-auth', function () { renderAccount(); });
 
   var queue = [];
   var pos = 0;
@@ -1193,42 +1199,15 @@ TEMPLATE = '''<!DOCTYPE html>
     return { configured: true, valid: valid };
   }
 
-  function loadGis(cb) {
-    if (typeof google !== 'undefined' && google.accounts && google.accounts.id) { cb(); return; }
-    var s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client';
-    s.async = true;
-    s.defer = true;
-    s.onload = cb;
-    s.onerror = function () {
-      var n = document.getElementById('sync-note');
-      n.textContent = T('sync.gsiUnavailable');
-      n.style.display = '';
-    };
-    document.head.appendChild(s);
-  }
-
-  function onCredential(resp) {
-    if (!resp || !resp.credential) return;
-    SRS.setSession(resp.credential);
-    document.getElementById('sync-msg').textContent = '';
-    renderAccount();
-    SRS.syncNow(onSync);
-  }
-
   function initGoogle() {
     var st = renderAccount();
     if (!st.configured) return;
-    loadGis(function () {
-      google.accounts.id.initialize({
-        client_id: SRS.config().clientId,
-        callback: onCredential,
-        auto_select: false
+    if (SRS && typeof SRS.mountGoogleButton === 'function') {
+      SRS.mountGoogleButton(document.getElementById('gsi-btn'), {
+        theme: 'outline', size: 'large', text: 'signin_with',
+        locale: lang() === 'zh' ? 'zh_CN' : (lang() === 'en' ? 'en' : 'fr'), shape: 'pill'
       });
-      google.accounts.id.renderButton(document.getElementById('gsi-btn'), {
-        theme: 'outline', size: 'large', text: 'signin_with', locale: 'fr', shape: 'pill'
-      });
-    });
+    }
   }
 
   // ---- Leçons privées --------------------------------------------------
@@ -2154,6 +2133,7 @@ TEMPLATE = '''<!DOCTYPE html>
     } catch (e) {}
     SRS.clearSession();
     document.getElementById('sync-msg').textContent = T('sync.disconnected');
+    if (SRS.renderAccountChip) SRS.renderAccountChip();
     renderAccount();
   });
   document.getElementById('reset').addEventListener('click', function () {
@@ -2225,6 +2205,10 @@ def main():
     deck = build_deck()
     ui_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'i18n', 'ui-progres.json')
     ui = json.load(open(ui_path, encoding='utf-8')) if os.path.exists(ui_path) else {'fr': {}, 'en': {}, 'zh': {}}
+    sync_path = os.path.join(os.path.dirname(ui_path), 'ui-sync.json')
+    sync_ui = json.load(open(sync_path, encoding='utf-8')) if os.path.exists(sync_path) else {'fr': {}, 'en': {}, 'zh': {}}
+    for lang in ('fr', 'en', 'zh'):
+        ui.setdefault(lang, {}).update(sync_ui.get(lang) or {})
     doc = TEMPLATE.replace('{deck}', json.dumps(deck, ensure_ascii=False, separators=(',', ':')))
     doc = doc.replace('{i18n}', json.dumps(ui, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     open(OUT, 'w', encoding='utf-8').write(doc)

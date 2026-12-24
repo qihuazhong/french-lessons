@@ -93,6 +93,7 @@
     current = lang;
     applyStatic();
     listeners.forEach(function (fn) { try { fn(current); } catch (e) {} });
+    try { document.dispatchEvent(new CustomEvent('i18n-change', { detail: { lang: current } })); } catch (e) {}
   }
 
   function setLang(lang) {

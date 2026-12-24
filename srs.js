@@ -696,30 +696,379 @@
     return { url: c.url, idToken: s.idToken, email: s.email };
   }
 
+  var syncState = 'idle'; // idle | pending | syncing | ok | error
+
+  function tw(key, fallback, vars) {
+    var v = null;
+    try {
+      if (typeof I18N !== 'undefined' && I18N && typeof I18N.t === 'function') {
+        var got = I18N.t(key, vars || {});
+        if (got && got !== key) v = got;
+      }
+    } catch (e) {}
+    if (v == null) v = fallback || key;
+    if (vars) Object.keys(vars).forEach(function (k) { v = v.split('{' + k + '}').join(String(vars[k])); });
+    return v;
+  }
+  function widgetLocale() {
+    try {
+      if (typeof I18N !== 'undefined' && I18N && I18N.getLang) {
+        var l = I18N.getLang();
+        return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR');
+      }
+    } catch (e) {}
+    return 'fr-FR';
+  }
+  function widgetGsiLocale() {
+    try {
+      if (typeof I18N !== 'undefined' && I18N && I18N.getLang) {
+        var l = I18N.getLang();
+        return l === 'zh' ? 'zh_CN' : (l === 'en' ? 'en' : 'fr');
+      }
+    } catch (e) {}
+    return 'fr';
+  }
+
+  function syncEl(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  var SYNC_STYLE = [
+    'html.has-sync-widget header { padding-top: 3.6rem !important; }',
+    '#sync-widget { position: absolute; top: 10px; right: 12px; z-index: 100; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2742; text-align: left; line-height: 1.25; }',
+    '#sync-widget * { box-sizing: border-box; }',
+    '#sync-widget [hidden] { display: none !important; }',
+    '#sync-widget .sync-pill { display: flex; align-items: center; gap: .45rem; background: #fffdf7; border: 2px solid #1c2742; border-radius: 999px; padding: 4px 10px 4px 5px; box-shadow: 0 3px 0 rgba(28,39,66,.16), 0 5px 14px rgba(20,40,90,.16); cursor: pointer; font: inherit; color: #1c2742; min-height: 38px; max-width: 230px; }',
+    '#sync-widget .sync-pill:hover { background: #fff6d6; }',
+    '#sync-widget .sync-pill:focus-visible { outline: 3px solid #5b8def; outline-offset: 2px; }',
+    '#sync-widget .sync-avatar { width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; background: #e8f0ff; border: 1.5px solid #1c2742; overflow: hidden; font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; font-weight: 800; font-size: .78rem; color: #16357a; }',
+    '#sync-widget .sync-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }',
+    '#sync-widget .sync-avatar svg { width: 17px; height: 17px; display: block; }',
+    '#sync-widget .sync-copy { display: flex; flex-direction: column; min-width: 0; gap: 1px; }',
+    '#sync-widget .sync-label { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; font-size: .72rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+    '#sync-widget .sync-sub { font-size: .58rem; font-weight: 700; color: #5c6470; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 132px; }',
+    '#sync-widget .sync-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: #9aa6b8; border: 1px solid rgba(28,39,66,.25); }',
+    '#sync-widget .sync-pill.connected .sync-dot { background: #5b8def; }',
+    '#sync-widget .sync-pill.ok .sync-dot { background: #1e9e63; }',
+    '#sync-widget .sync-pill.syncing .sync-dot, #sync-widget .sync-pill.pending .sync-dot { background: #f0b429; animation: sync-pulse 1s ease-in-out infinite; }',
+    '#sync-widget .sync-pill.error .sync-dot { background: #e63946; }',
+    '#sync-widget .sync-pill.signin .sync-dot, #sync-widget .sync-pill.local .sync-dot { display: none; }',
+    '@keyframes sync-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }',
+    '#sync-widget .sync-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 286px; max-width: calc(100vw - 16px); background: #fffdf7; border: 2px solid #1c2742; border-radius: 16px; padding: .75rem .8rem .8rem; box-shadow: 0 5px 0 rgba(28,39,66,.16), 0 12px 28px rgba(20,40,90,.22); }',
+    '#sync-widget .sync-panel-head { display: flex; align-items: center; gap: .55rem; margin-bottom: .4rem; }',
+    '#sync-widget .sync-panel .sync-avatar { width: 38px; height: 38px; font-size: .95rem; }',
+    '#sync-widget .sync-id { min-width: 0; }',
+    '#sync-widget .sync-email { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; font-weight: 800; font-size: .78rem; overflow-wrap: anywhere; }',
+    '#sync-widget .sync-status-line { font-size: .68rem; color: #5c6470; font-weight: 700; }',
+    '#sync-widget .sync-note { font-size: .72rem; color: #4d5b73; margin: .35rem 0 .55rem; line-height: 1.4; }',
+    '#sync-widget .sync-note.warn { color: #a3081f; font-weight: 700; }',
+    '#sync-widget .sync-actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }',
+    '#sync-widget .sync-btn { font: inherit; font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; font-size: .72rem; font-weight: 800; border-radius: 10px; padding: .32rem .65rem; cursor: pointer; border: 2px solid #1c2742; background: #fff; color: #1c2742; box-shadow: 0 2px 0 #c8d4ea; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 34px; }',
+    '#sync-widget .sync-btn:hover { background: #eef5ff; }',
+    '#sync-widget .sync-btn.primary { background: #ffc93c; box-shadow: 0 2px 0 #b37800; }',
+    '#sync-widget .sync-btn.primary:hover { background: #ffd75e; }',
+    '#sync-widget .sync-btn:disabled { opacity: .55; cursor: default; }',
+    '#sync-widget .sync-link { font-size: .7rem; font-weight: 700; color: #16357a; text-decoration: underline; }',
+    '#sync-widget .sync-gsi { min-height: 40px; margin: .25rem 0 .4rem; }',
+    '#sync-widget .sync-gsi-error { font-size: .7rem; color: #a3081f; font-weight: 700; }',
+    '#sync-widget .sync-last { font-size: .65rem; color: #5c6470; font-weight: 600; margin-top: .3rem; }',
+    '@media (max-width: 560px) {',
+    '  html.has-sync-widget header { padding-top: 3.25rem !important; }',
+    '  #sync-widget { top: 8px; right: 8px; }',
+    '  #sync-widget .sync-pill { min-height: 34px; padding: 3px 8px 3px 4px; gap: .35rem; max-width: 172px; }',
+    '  #sync-widget .sync-avatar { width: 25px; height: 25px; }',
+    '  #sync-widget .sync-sub { display: none; }',
+    '  #sync-widget .sync-label { font-size: .68rem; }',
+    '  #sync-widget .sync-panel { width: 256px; }',
+    '}'
+  ].join('\n');
+
+  function ensureSyncStyle() {
+    if (document.getElementById('sync-widget-style')) return;
+    var st = document.createElement('style');
+    st.id = 'sync-widget-style';
+    st.textContent = SYNC_STYLE;
+    document.head.appendChild(st);
+  }
+
+  function syncInitial(s) {
+    var v = (s && (s.email || s.sub)) || 'G';
+    return String(v).trim().charAt(0).toUpperCase() || 'G';
+  }
+
+  function fillSyncAvatar(el, s) {
+    el.textContent = '';
+    if (!s) {
+      el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.5 4-7 8-7s7 2.5 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      return;
+    }
+    var pic = s.picture || (decodeJwt(s.idToken) || {}).picture || '';
+    if (!pic) { el.textContent = syncInitial(s); return; }
+    var img = document.createElement('img');
+    img.alt = '';
+    img.referrerPolicy = 'no-referrer';
+    img.src = pic;
+    img.onerror = function () { if (img.parentNode) img.parentNode.textContent = syncInitial(s); };
+    el.appendChild(img);
+  }
+
+  function syncSnapshot() {
+    var c = config();
+    var s = session();
+    var valid = !!(s && (!s.exp || s.exp * 1000 > now()));
+    var a = auth();
+    return { c: c, s: s, configured: !!(c.url && c.clientId), signedIn: !!(a && valid) };
+  }
+
+  function closeSyncPanel() {
+    var panel = document.getElementById('sync-widget-panel');
+    var btn = document.getElementById('sync-widget-btn');
+    if (panel) panel.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function syncStateLabel(snap) {
+    if (syncState === 'syncing') return { cls: 'syncing', label: tw('syncw.syncing', 'Synchronisation…'), line: tw('syncw.syncingLine', 'Envoi et réception de vos progrès…') };
+    if (syncState === 'pending') return { cls: 'pending', label: tw('syncw.pending', 'À synchroniser'), line: tw('syncw.pendingLine', 'Modifications en attente d’envoi.') };
+    if (syncState === 'error') return { cls: 'error', label: tw('syncw.error', 'Synchro impossible'), line: tw('syncw.errorLine', 'La synchronisation a échoué — vos progrès restent enregistrés ici.') };
+    if (lastSync()) return { cls: 'ok', label: tw('syncw.synced', 'Synchronisé'), line: tw('syncw.syncedLine', 'Vos progrès sont synchronisés sur tous vos appareils.') };
+    return { cls: 'connected', label: tw('syncw.connected', 'Connecté'), line: tw('syncw.connectedLine', 'Connecté — lancez une synchronisation pour envoyer vos progrès.') };
+  }
+
+  function renderSyncPanel() {
+    var panel = document.getElementById('sync-widget-panel');
+    if (!panel) return;
+    panel.textContent = '';
+    var snap = syncSnapshot();
+    if (snap.signedIn) {
+      var st = syncStateLabel(snap);
+      var head = syncEl('div', 'sync-panel-head');
+      var av = syncEl('span', 'sync-avatar');
+      fillSyncAvatar(av, snap.s);
+      var id = syncEl('div', 'sync-id');
+      id.appendChild(syncEl('div', 'sync-email', snap.s.email || snap.s.sub || tw('syncw.googleAccount', 'Compte Google')));
+      id.appendChild(syncEl('div', 'sync-status-line', st.label));
+      head.appendChild(av); head.appendChild(id); panel.appendChild(head);
+      var note = syncEl('p', 'sync-note' + (syncState === 'error' ? ' warn' : ''), st.line);
+      panel.appendChild(note);
+      var actions = syncEl('div', 'sync-actions');
+      var btn = syncEl('button', 'sync-btn primary', syncState === 'syncing' ? tw('syncw.syncing', 'Synchronisation…') : tw('syncw.syncNow', 'Synchroniser maintenant'));
+      btn.type = 'button';
+      btn.setAttribute('data-sync-action', 'sync');
+      btn.disabled = syncState === 'syncing';
+      actions.appendChild(btn);
+      var link = syncEl('a', 'sync-link', tw('syncw.progressLink', 'Mes progrès →'));
+      link.href = 'progres.html';
+      actions.appendChild(link);
+      var out = syncEl('button', 'sync-btn', tw('syncw.logout', 'Se déconnecter'));
+      out.type = 'button';
+      out.setAttribute('data-sync-action', 'logout');
+      actions.appendChild(out);
+      panel.appendChild(actions);
+      var ls = lastSync();
+      panel.appendChild(syncEl('div', 'sync-last', ls
+        ? tw('syncw.lastSync', 'Dernière synchro : {date}', {
+            date: new Date(ls).toLocaleString(widgetLocale(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+          })
+        : tw('syncw.never', 'Aucune synchronisation effectuée pour le moment.')));
+      return;
+    }
+    if (snap.configured) {
+      panel.appendChild(syncEl('p', 'sync-note', tw('syncw.signinNote', 'Connectez-vous avec Google pour synchroniser vos progrès sur tous vos appareils.')));
+      var gsi = syncEl('div', 'sync-gsi'); gsi.id = 'sync-widget-gsi';
+      panel.appendChild(gsi);
+      mountGoogleButton(gsi, { theme: 'outline', size: 'large', text: 'signin_with', locale: widgetGsiLocale(), shape: 'pill' });
+      var row = syncEl('div', 'sync-actions');
+      var plink = syncEl('a', 'sync-link', tw('syncw.progressLink', 'Mes progrès →'));
+      plink.href = 'progres.html';
+      row.appendChild(plink);
+      panel.appendChild(row);
+      panel.appendChild(syncEl('div', 'sync-last', tw('syncw.localNote', 'Vos progrès restent dans ce navigateur tant que vous n’êtes pas connecté.')));
+    } else {
+      panel.appendChild(syncEl('p', 'sync-note', tw('syncw.unconfiguredNote', 'Synchronisation non configurée — vos progrès restent dans ce navigateur.')));
+      var row2 = syncEl('div', 'sync-actions');
+      var l2 = syncEl('a', 'sync-link', tw('syncw.progressLink', 'Mes progrès →'));
+      l2.href = 'progres.html';
+      row2.appendChild(l2);
+      panel.appendChild(row2);
+    }
+  }
+
+  function getSyncWidget() {
+    if (typeof document === 'undefined' || !document.body) return null;
+    ensureSyncStyle();
+    var root = document.getElementById('sync-widget');
+    if (root) return root;
+    try { document.documentElement.classList.add('has-sync-widget'); } catch (e) {}
+    root = syncEl('div'); root.id = 'sync-widget';
+    var btn = syncEl('button', 'sync-pill'); btn.type = 'button'; btn.id = 'sync-widget-btn';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'sync-widget-panel');
+    var avatar = syncEl('span', 'sync-avatar'); avatar.id = 'sync-widget-avatar';
+    var copy = syncEl('span', 'sync-copy');
+    var label = syncEl('span', 'sync-label'); label.id = 'sync-widget-label';
+    var sub = syncEl('span', 'sync-sub'); sub.id = 'sync-widget-sub';
+    copy.appendChild(label); copy.appendChild(sub);
+    btn.appendChild(avatar); btn.appendChild(copy); btn.appendChild(syncEl('span', 'sync-dot'));
+    var panel = syncEl('div', 'sync-panel'); panel.id = 'sync-widget-panel'; panel.hidden = true;
+    root.appendChild(btn); root.appendChild(panel);
+    document.body.appendChild(root);
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) renderSyncPanel();
+    });
+    panel.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-sync-action]') : null;
+      if (!t) return;
+      var action = t.getAttribute('data-sync-action');
+      if (action === 'sync') syncFromWidget();
+      else if (action === 'logout') signOutWidget();
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && root && !root.contains(e.target)) closeSyncPanel();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) closeSyncPanel();
+    });
+    return root;
+  }
+
   function renderAccountChip() {
     if (typeof document === 'undefined' || !document.body) return;
     var old = document.getElementById('account-chip');
     if (old && old.parentNode) old.parentNode.removeChild(old);
+    var root = getSyncWidget();
+    if (!root) return;
+    var btn = root.querySelector('#sync-widget-btn');
+    var avatar = root.querySelector('#sync-widget-avatar');
+    var label = root.querySelector('#sync-widget-label');
+    var sub = root.querySelector('#sync-widget-sub');
+    var panel = root.querySelector('#sync-widget-panel');
+    var snap = syncSnapshot();
+    var cls = 'sync-pill';
+    if (snap.signedIn) {
+      var st = syncStateLabel(snap);
+      cls += ' ' + st.cls;
+      fillSyncAvatar(avatar, snap.s);
+      label.textContent = st.label;
+      sub.textContent = snap.s.email || tw('syncw.googleAccount', 'Compte Google');
+      btn.title = (snap.s.email || snap.s.sub || tw('syncw.googleAccount', 'Compte Google')) + ' — ' + st.label;
+      btn.setAttribute('aria-label', (snap.s.email || tw('syncw.googleAccount', 'Compte Google')) + ' — ' + st.label);
+    } else {
+      fillSyncAvatar(avatar, null);
+      if (snap.configured) {
+        cls += ' signin';
+        label.textContent = tw('syncw.login', 'Se connecter');
+        sub.textContent = tw('syncw.loginSub', 'Synchroniser mes progrès');
+        btn.title = tw('syncw.titleLogin', 'Se connecter avec Google pour synchroniser vos progrès');
+      } else {
+        cls += ' local';
+        label.textContent = tw('syncw.local', 'Progrès locaux');
+        sub.textContent = tw('syncw.localSub', 'Synchronisation indisponible');
+        btn.title = tw('syncw.titleLocal', 'Synchronisation non configurée — progrès stockés dans ce navigateur');
+      }
+      btn.setAttribute('aria-label', label.textContent + ' — ' + sub.textContent);
+    }
+    btn.className = cls;
+    if (panel && !panel.hidden) renderSyncPanel();
+  }
+
+  var gsiState = 0, gsiQueue = [];
+  function withGis(cb) {
     var c = config();
-    var s = session();
-    if (!c.url || !c.clientId || !s || (s.exp && s.exp * 1000 <= now())) return;
-    var pic = s.picture || (decodeJwt(s.idToken) || {}).picture || '';
-    if (!pic) return;
-    var a = document.createElement('a');
-    a.id = 'account-chip';
-    a.href = 'progres.html';
-    a.title = 'Compte Google : ' + (s.email || s.sub) + ' — synchronisation des progrès';
-    a.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:80;width:34px;height:34px;' +
-      'border-radius:50%;border:2px solid #fff;background:#fff;display:block;' +
-      'box-shadow:0 3px 12px rgba(20,40,90,.3);';
-    var img = document.createElement('img');
-    img.alt = '';
-    img.referrerPolicy = 'no-referrer';
-    img.style.cssText = 'width:100%;height:100%;border-radius:50%;display:block;';
-    img.onerror = function () { if (a.parentNode) a.parentNode.removeChild(a); };
-    a.appendChild(img);
-    img.src = pic;
-    document.body.appendChild(a);
+    if (!c.clientId) { cb(false); return; }
+    if (gsiState === 2) { cb(true); return; }
+    gsiQueue.push(cb);
+    if (gsiState === 1) return;
+    gsiState = 1;
+    function flush(ok) {
+      var q = gsiQueue.slice();
+      gsiQueue = [];
+      q.forEach(function (fn) { try { fn(ok); } catch (e) {} });
+    }
+    function ready() {
+      if (typeof google === 'undefined' || !google.accounts || !google.accounts.id) {
+        gsiState = 0; flush(false); return;
+      }
+      try {
+        google.accounts.id.initialize({
+          client_id: config().clientId,
+          callback: handleCredential,
+          auto_select: false
+        });
+        gsiState = 2;
+        flush(true);
+      } catch (e) { gsiState = 0; flush(false); }
+    }
+    function fail() { gsiState = 0; flush(false); }
+    if (typeof google !== 'undefined' && google.accounts && google.accounts.id) { ready(); return; }
+    var sc = document.createElement('script');
+    sc.src = 'https://accounts.google.com/gsi/client';
+    sc.async = true; sc.defer = true;
+    sc.onload = ready;
+    sc.onerror = fail;
+    document.head.appendChild(sc);
+  }
+
+  function mountGoogleButton(container, opts) {
+    if (!container) return;
+    container.textContent = '';
+    var c = config();
+    if (!c.clientId) return;
+    withGis(function (ok) {
+      if (!container.parentNode) return;
+      if (!ok) {
+        container.innerHTML = '<span class="sync-gsi-error"></span>';
+        container.firstChild.textContent = tw('syncw.gsiError', 'Connexion Google indisponible (script bloqué ?).');
+        return;
+      }
+      try {
+        var o = {};
+        var base = opts || { theme: 'outline', size: 'large', text: 'signin_with', locale: widgetGsiLocale(), shape: 'pill' };
+        Object.keys(base).forEach(function (k) { o[k] = base[k]; });
+        if (!opts) o.locale = widgetGsiLocale();
+        google.accounts.id.renderButton(container, o);
+      } catch (e) {
+        container.innerHTML = '<span class="sync-gsi-error"></span>';
+        container.firstChild.textContent = tw('syncw.gsiErrorShort', 'Connexion Google indisponible.');
+      }
+    });
+  }
+
+  function syncFromWidget() {
+    if (!auth()) return;
+    runSync(load(), function (doc, err, changed) {
+      if (err === 'auth') { clearSession(); }
+      renderAccountChip();
+      try {
+        document.dispatchEvent(new CustomEvent('srs-sync', { detail: { doc: doc, err: err, changed: changed } }));
+      } catch (e) {}
+    });
+  }
+
+  function handleCredential(resp) {
+    if (!resp || !resp.credential) return;
+    setSession(resp.credential);
+    syncState = 'syncing';
+    renderAccountChip();
+    try {
+      document.dispatchEvent(new CustomEvent('srs-auth', { detail: { signedIn: true, session: session() } }));
+    } catch (e) {}
+    syncFromWidget();
+  }
+
+  function signOutWidget() {
+    clearSession();
+    syncState = 'idle';
+    renderAccountChip();
+    try {
+      document.dispatchEvent(new CustomEvent('srs-auth', { detail: { signedIn: false, session: null } }));
+    } catch (e) {}
   }
 
   var syncTimer = null;
@@ -736,6 +1085,7 @@
 
   function scheduleSync(doc) {
     if (!auth() || typeof fetch === 'undefined') return;
+    if (syncState !== 'syncing') { syncState = 'pending'; renderAccountChip(); }
     clearTimeout(syncTimer);
     syncTimer = setTimeout(function () { runSync(doc, null); }, 2500);
   }
@@ -748,6 +1098,8 @@
     }
     if (syncing) { syncQueued = { doc: doc, cb: cb }; return; }
     syncing = true;
+    syncState = 'syncing';
+    renderAccountChip();
     fetch(a.url + '/progress', { headers: { 'Authorization': 'Bearer ' + a.idToken } })
       .then(function (r) {
         if (r.status === 401) throw { code: 'auth' };
@@ -774,14 +1126,21 @@
           if (r2.status === 401) throw { code: 'auth' };
           if (!r2.ok) throw { code: 'http' };
           setLastSync();
+          syncState = 'ok';
           finish(merged, cb, null, changed);
         });
       })
-      .catch(function (e) { finish(doc, cb, (e && e.code) || 'err', false); });
+      .catch(function (e) {
+        var code = (e && e.code) || 'err';
+        if (code === 'auth') { clearSession(); syncState = 'idle'; }
+        else syncState = 'error';
+        finish(doc, cb, code, false);
+      });
   }
 
   function finish(doc, cb, err, changed) {
     syncing = false;
+    renderAccountChip();
     if (cb) cb(doc, err, changed);
     if (syncQueued) {
       var q = syncQueued;
@@ -1257,6 +1616,17 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLessonPage);
     else initLessonPage();
   }
+  if (typeof document !== 'undefined') {
+    var syncWidgetBooted = false;
+    function bootSyncWidget() {
+      if (syncWidgetBooted) return;
+      syncWidgetBooted = true;
+      renderAccountChip();
+      document.addEventListener('i18n-change', function () { renderAccountChip(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootSyncWidget);
+    else bootSyncWidget();
+  }
 
   return {
     KEY: KEY,
@@ -1275,6 +1645,7 @@
     exportJSON: exportJSON, importJSON: importJSON,
     config: config, session: session, setSession: setSession, clearSession: clearSession,
     auth: auth, decodeJwt: decodeJwt, pull: pull, syncNow: syncNow, lastSync: lastSync,
+    mountGoogleButton: mountGoogleButton, renderAccountChip: renderAccountChip,
     itemFromButton: itemFromButton, elementsOfRoot: elementsOfRoot,
     collectFromRoot: collectFromRoot, collectFromDom: collectFromDom,
     initLessonPage: initLessonPage

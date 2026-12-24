@@ -303,6 +303,7 @@ def build_index(lessons):
   Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json</code>) —
   ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py</code>.
 </footer>
+<script src="config.js"></script>
 <script src="srs.js"></script>
 <script>
 (function () {

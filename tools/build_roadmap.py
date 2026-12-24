@@ -191,6 +191,10 @@ def build(cur, lessons):
         qcounts[q['lv']] = qcounts.get(q['lv'], 0) + 1
     cur_i18n = load_curriculum_i18n()
     ui = load_ui_dict('ui-parcours.json')
+    sync_ui = load_ui_dict('ui-sync.json')
+    for lang in ('fr', 'en', 'zh'):
+        for sk, sv in (sync_ui.get(lang) or {}).items():
+            ui.setdefault(lang, {})[sk] = sv
     for lang in ('fr', 'en', 'zh'):
         table = ui.setdefault(lang, {})
         if lang == 'fr':
