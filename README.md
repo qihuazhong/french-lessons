@@ -237,8 +237,10 @@ translations in `content/explications/en/<LEVEL>.json` and `zh/<LEVEL>.json`.
 
 **Salle de jeux** (on progres.html, just after the review card; also linked in
 the header): three arcade mini-games built from the words and expressions of
-your deck — or from the full catalog when fewer than 4 saved cards match, always
-respecting the active lesson filter. **⚡ Quiz éclair** asks 5 multiple-choice
+your deck that are **due for review** — the pool label counts due cards and
+drops live as you answer in a game or grade cards in the review card. When no
+saved card is due it falls back to all your saved cards, and to the full catalog
+when fewer than 4 saved cards match, always respecting the active lesson filter. **⚡ Quiz éclair** asks 5 multiple-choice
 translations FR↔EN with instant feedback and an audio replay; **🧩 Association**
 asks you to match 5 French terms with their translations against the clock;
 **⏱ Course au chrono** is a 45-second rapid-fire translation quiz (a correct

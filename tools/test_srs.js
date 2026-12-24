@@ -949,9 +949,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     gameDoc = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
     ok(Object.keys(gameDoc.items).length === 5 && gameDoc.activity.filter(e => e.k === 'rev' && e.game === 'quiz').length === 5 &&
       /5 cartes mises à jour/.test(doc.querySelector('.arcade-learned').textContent) &&
-      doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (5 cartes)' &&
+      doc.getElementById('arcade-pool').textContent === 'Toutes tes cartes (5 cartes)' &&
       doc.querySelectorAll('#quests .quest')[0].querySelector('.q-meta').textContent === '5/10',
-      'jeu → révisions : 5 cartes au paquet, 5 révisions, quête « Réviser 10 cartes » à 5/10');
+      'jeu → révisions : 5 cartes au paquet (plus dues), 5 révisions, quête « Réviser 10 cartes » à 5/10');
     ok(doc.querySelectorAll('#stats .stat')[3].querySelector('.n').textContent === '5' &&
       doc.querySelectorAll('#stats .stat')[4].querySelector('.n').textContent === '5',
       'jeu → tableau de bord : 5 cartes acquises et 5 révisions affichées');
@@ -1055,6 +1055,57 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     await delay(20);
     ok(!doc.querySelector('.arcade-quiz') && !!doc.getElementById('arcade-start'),
       'salle de jeux : changer de filtre réinitialise le jeu en cours');
+    dom.window.close();
+
+    // Pool « cartes à réviser » = cartes dues uniquement ; le compteur suit réponses et révisions.
+    const playable = DECK2.items.filter(it => it.l === 'lecon-france.html' && it.g && it.ty !== 'grammaire').slice(0, 8);
+    const seedCards = (d, list) => {
+      list.forEach(it => {
+        SRS.registerItems(d, it.l, [{ key: it.k || it.t, type: it.ty, term: it.t, gloss: it.g,
+          example: it.e, audio: it.a, level: it.lv }]);
+      });
+    };
+    const dueDoc = SRS.emptyDoc();
+    seedCards(dueDoc, playable);
+    Object.keys(dueDoc.items).slice(0, 2).forEach(k => {
+      dueDoc.items[k].st = 2; dueDoc.items[k].ivl = 3; dueDoc.items[k].reps = 2;
+      dueDoc.items[k].due = Date.now() + 2 * 86400000;
+    });
+    dom = await loadPage('progres.html', w => w.localStorage.setItem(SRS.KEY, JSON.stringify(dueDoc)));
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (6 cartes)',
+      'salle de jeux : seules les cartes dues sont comptées dans le pool (' + doc.getElementById('arcade-pool').textContent + ')');
+    clickA(doc.getElementById('arcade-start'));
+    answerArcade(true);
+    ok(doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (5 cartes)',
+      'salle de jeux : le compteur baisse dès la première réponse (' + doc.getElementById('arcade-pool').textContent + ')');
+    clickA(doc.querySelector('.arcade-next'));
+    for (let k = 0; k < 4; k++) { answerArcade(true); clickA(doc.querySelector('.arcade-next')); }
+    ok(!!doc.querySelector('.arcade-done') &&
+      doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (1 carte)',
+      'salle de jeux : après 5 réponses, le compteur est à jour (' + doc.getElementById('arcade-pool').textContent + ')');
+    dom.window.close();
+
+    const revDoc = SRS.emptyDoc();
+    seedCards(revDoc, playable.slice(0, 6));
+    dom = await loadPage('progres.html', w => w.localStorage.setItem(SRS.KEY, JSON.stringify(revDoc)));
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (6 cartes)',
+      'salle de jeux : 6 cartes dues avant révision');
+    doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    doc.querySelector('#qbody .grade button.g2').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (5 cartes)',
+      'révision : le compteur de la salle de jeux baisse après notation (' + doc.getElementById('arcade-pool').textContent + ')');
+    for (let k = 0; k < 5; k++) {
+      const rv = doc.querySelector('#qbody .reveal button');
+      if (rv) rv.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+      const gb = doc.querySelector('#qbody .grade button.g2');
+      if (gb) gb.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    }
+    ok(doc.getElementById('arcade-pool').textContent === 'Toutes tes cartes (6 cartes)',
+      'salle de jeux : plus aucune carte due → « Toutes tes cartes » (' + doc.getElementById('arcade-pool').textContent + ')');
     dom.window.close();
   }
 
@@ -1248,6 +1299,25 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       /(What does|How do you say)/.test(doc.querySelector('.arcade-prompt').textContent) &&
       doc.querySelector('.arcade-score').textContent === '1 correct answer',
       'Salle de jeux EN : changement de langue en pleine partie (question 2 conservée, interface traduite)');
+    dom.window.close();
+
+    const notDueDoc = SRS.emptyDoc();
+    for (let i = 0; i < 4; i++) {
+      notDueDoc.items['lecon-france.html|nd' + i] = Object.assign(SRS.newItem({
+        lesson: 'lecon-france.html', key: 'nd' + i, type: 'mot', term: 'mot' + i, gloss: 'word ' + i
+      }), { st: 2, due: Date.now() + 86400000, ivl: 1 });
+    }
+    dom = await loadPage('progres.html', w => {
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(notDueDoc));
+      w.localStorage.setItem('fr-lang', 'en');
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(doc.getElementById('arcade-pool').textContent === 'All your cards (4 cards)',
+      'Salle de jeux EN : pool « toutes tes cartes » quand rien n’est dû (' + doc.getElementById('arcade-pool').textContent + ')');
+    doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(doc.getElementById('arcade-pool').textContent === '你的全部卡片（4 张）',
+      'Salle de jeux 中文 : pool « toutes tes cartes » traduit (' + doc.getElementById('arcade-pool').textContent + ')');
     dom.window.close();
   }
 

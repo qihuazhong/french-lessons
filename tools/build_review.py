@@ -1141,6 +1141,7 @@ TEMPLATE = '''<!DOCTYPE html>
     renderForecast();
     renderHistory();
     renderQuests();
+    renderArcade();
   }
 
   function renderActivity() {
@@ -1554,20 +1555,25 @@ TEMPLATE = '''<!DOCTYPE html>
   }
   function getArcadePool() {
     if (!arcadeCatalog) arcadeCatalog = arcadeBuildCatalog();
-    var saved = [], seen = {};
+    var t = Date.now();
+    var saved = [], dueSaved = [], seen = {};
     Object.keys(doc.items).forEach(function (k) {
-      var m = doc.items[k] && doc.items[k].meta;
+      var it = doc.items[k];
+      var m = it && it.meta;
       if (!m || !m.term || !m.gloss || m.type === 'grammaire') return;
       if (lessonFilter && m.lesson !== lessonFilter) return;
       var nk = arcadeKey(m.term) + '|' + arcadeKey(m.gloss);
       if (seen[nk]) return;
       seen[nk] = 1;
       var sep = k.indexOf('|');
-      saved.push({ term: m.term, gloss: m.gloss, lesson: m.lesson, lt: m.lesson ? lessonTitle(m.lesson) : '',
+      var card = { term: m.term, gloss: m.gloss, lesson: m.lesson, lt: m.lesson ? lessonTitle(m.lesson) : '',
                    type: m.type, lv: m.level, key: m.key || (sep >= 0 ? k.slice(sep + 1) : k),
-                   example: m.example || '', audio: m.audio || '', docKey: k });
+                   example: m.example || '', audio: m.audio || '', docKey: k };
+      saved.push(card);
+      if ((it.due || 0) <= t) dueSaved.push(card);
     });
-    if (saved.length >= 4) return { items: saved, source: lessonFilter ? 'filter-saved' : 'saved' };
+    if (dueSaved.length) return { items: dueSaved, source: lessonFilter ? 'filter-saved' : 'saved' };
+    if (saved.length >= 4) return { items: saved, source: lessonFilter ? 'filter-saved' : 'saved-all' };
     var catPool = arcadeCatalog.filter(function (it) { return !lessonFilter || it.lesson === lessonFilter; });
     if (catPool.length >= 4) return { items: catPool, source: lessonFilter ? 'filter-catalog' : 'catalog' };
     return { items: arcadeCatalog, source: 'catalog' };
@@ -2039,8 +2045,10 @@ TEMPLATE = '''<!DOCTYPE html>
     if (src === 'filter-saved' || src === 'filter-catalog') {
       return T('arcade.poolFiltered', { title: lessonTitle(lessonFilter), n: pool.items.length });
     }
-    if (src === 'saved') return T('arcade.poolSaved', { n: pool.items.length });
-    return T('arcade.poolCatalog', { n: pool.items.length });
+    var s = pool.items.length > 1 ? 's' : '';
+    if (src === 'saved') return T('arcade.poolSaved', { n: pool.items.length, s: s });
+    if (src === 'saved-all') return T('arcade.poolAll', { n: pool.items.length, s: s });
+    return T('arcade.poolCatalog', { n: pool.items.length, s: s });
   }
   function renderArcade() {
     var stage = document.getElementById('arcade-stage');
