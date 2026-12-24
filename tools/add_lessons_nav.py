@@ -13,6 +13,7 @@ Adding a future lesson: append one entry to lessons.json, run
 """
 import html
 import json
+import os
 import re
 
 REG = 'lessons.json'
@@ -73,6 +74,48 @@ CAT_DESCS = {
     'Vidéos YouTube': "Des vidéos et des chansons authentiques : transcription complète, parcours par niveau et extraits audio — la vidéo saute au passage choisi.",
     'Dialogues audio': "Des dialogues courts à écouter ligne par ligne, comprendre et réciter : audio officiel, transcription cliquable, mode récitation et exercices.",
 }
+CAT_KEYS = {'Vidéos YouTube': 'videos', 'Dialogues audio': 'dialogues'}
+
+
+def cat_key(cat):
+    return CAT_KEYS.get(cat) or re.sub(r'[^a-z0-9]+', '-', cat.lower()).strip('-') or 'cat'
+
+
+def build_index_i18n(lessons):
+    here = os.path.dirname(os.path.abspath(__file__))
+    i18n_dir = os.path.join(here, '..', 'content', 'i18n')
+    ui_path = os.path.join(i18n_dir, 'ui-index.json')
+    ui = json.load(open(ui_path, encoding='utf-8')) if os.path.exists(ui_path) else {'fr': {}, 'en': {}, 'zh': {}}
+    sync_path = os.path.join(i18n_dir, 'ui-sync.json')
+    sync_ui = json.load(open(sync_path, encoding='utf-8')) if os.path.exists(sync_path) else {}
+    for lang in ('fr', 'en', 'zh'):
+        ui.setdefault(lang, {})
+        ui[lang].update(sync_ui.get(lang) or {})
+    for x in lessons:
+        f = x['file']
+        ui['fr']['card.%s.ep' % f] = x.get('ep', '')
+        ui['fr']['card.%s.title' % f] = x.get('title', '')
+        ui['fr']['card.%s.desc' % f] = x.get('desc', '')
+    for cat in CAT_KEYS:
+        ui['fr']['cat.%s.title' % cat_key(cat)] = cat
+        ui['fr']['cat.%s.desc' % cat_key(cat)] = CAT_DESCS.get(cat, '')
+    for lang in ('en', 'zh'):
+        meta_path = os.path.join(i18n_dir, 'index-%s.json' % lang)
+        meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
+        cats = meta.get('cats') or {}
+        for cat in CAT_KEYS:
+            tr = cats.get(cat) or {}
+            ck = cat_key(cat)
+            ui[lang]['cat.%s.title' % ck] = tr.get('title') or ui['fr']['cat.%s.title' % ck]
+            ui[lang]['cat.%s.desc' % ck] = tr.get('desc') or ui['fr']['cat.%s.desc' % ck]
+        lmap = meta.get('lessons') or {}
+        for x in lessons:
+            f = x['file']
+            tr = lmap.get(f) or {}
+            ui[lang]['card.%s.ep' % f] = tr.get('ep') or ui['fr']['card.%s.ep' % f]
+            ui[lang]['card.%s.title' % f] = tr.get('title') or ui['fr']['card.%s.title' % f]
+            ui[lang]['card.%s.desc' % f] = tr.get('desc') or ui['fr']['card.%s.desc' % f]
+    return ui
 
 
 def exo_count(file):
@@ -85,10 +128,10 @@ def exo_count(file):
 
 def card_html(x, exos=0):
     return '''      <a class="card" href="{file}" data-file="{file}" data-exos="{exos}">
-        <div class="ep">{ep}</div>
-        <h2>{title}</h2>
-        <p>{desc}</p>
-        <div class="meta"><span class="chip">{levels}</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.{file}.ep">{ep}</div>
+        <h2 data-i18n="card.{file}.title">{title}</h2>
+        <p data-i18n="card.{file}.desc">{desc}</p>
+        <div class="meta"><span class="chip">{levels}</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>'''.format(file=x['file'], ep=esc(x['ep']), title=esc(x['title']),
                        desc=esc(x['desc']), levels=esc(x.get('levels', '')), exos=exos)
@@ -104,16 +147,18 @@ def build_index(lessons):
         by_cat[cat].append(x)
     sections = []
     palette = ['#2453a6', '#1e9e63', '#7c4dff']
+    ui = build_index_i18n(lessons)
     for i, cat in enumerate(groups):
         cards = '\n'.join(card_html(x, exo_count(x['file'])) for x in by_cat[cat])
         desc = CAT_DESCS.get(cat, '')
-        desc_html = '    <p class="cat-desc">%s</p>\n' % esc(desc) if desc else ''
+        ck = cat_key(cat)
+        desc_html = '    <p class="cat-desc" data-i18n="cat.%s.desc">%s</p>\n' % (ck, esc(desc)) if desc else ''
         sections.append('''  <section class="cat" aria-labelledby="cat-%d" style="--cat:%s">
-    <h2 class="cat-title" id="cat-%d">%s</h2>
+    <h2 class="cat-title" id="cat-%d" data-i18n="cat.%s.title">%s</h2>
 %s    <div class="grid">
 %s
     </div>
-  </section>''' % (i, palette[i % len(palette)], i, esc(cat), desc_html, cards))
+  </section>''' % (i, palette[i % len(palette)], i, ck, esc(cat), desc_html, cards))
     sections = '\n'.join(sections)
     doc = '''<!DOCTYPE html>
 <html lang="fr">
@@ -124,7 +169,7 @@ def build_index(lessons):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#16357a">
-<title>Leçons de français — index</title>
+<title data-i18n="page.title">Leçons de français — index</title>
 <style>
   :root { --bleu: #16357a; --bleu-clair: #e8eefb; --rouge: #e63946; --jaune: #ffc93c; --jaune-fonce: #b37800;
           --vert: #1e9e63; --violet: #7c4dff; --encre: #1c2742; --texte: #1f2937; --gris: #5c6470;
@@ -144,6 +189,16 @@ def build_index(lessons):
   .head-inner { max-width: 1040px; margin: 0 auto; padding: 0 1rem; position: relative; z-index: 1;
                 display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
   .head-copy { min-width: 0; }
+  .head-meta { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .7rem; }
+  .head-meta .kicker { margin: 0; }
+  .lang-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; background: #fffdf7;
+                 border: 2px solid var(--encre); border-radius: 999px; padding: 2px; box-shadow: 0 2px 0 rgba(8,24,60,.32); }
+  .lang-switch button { font: inherit; font-family: var(--round); font-size: .68rem; font-weight: 800;
+                        border: 0; background: transparent; color: #4d5b73; border-radius: 999px;
+                        padding: .16rem .5rem; min-height: 26px; cursor: pointer; line-height: 1.35; }
+  .lang-switch button:hover { background: #eef5ff; color: var(--encre); }
+  .lang-switch button.on { background: var(--bleu); color: #fff; box-shadow: 0 1px 0 #0b214f; }
+  .lang-switch button:focus-visible { outline: 2px solid #5b8def; outline-offset: 2px; }
   .kicker { display: inline-block; text-transform: uppercase; letter-spacing: .1em; font-size: .68rem;
             font-weight: 800; font-family: var(--round); color: #fff; background: rgba(255,255,255,.14);
             border: 1.5px solid rgba(255,255,255,.28); border-radius: 999px; padding: .16rem .7rem; margin: 0 0 .7rem; }
@@ -262,15 +317,22 @@ def build_index(lessons):
 <header>
   <div class="head-inner">
     <div class="head-copy">
-      <p class="kicker">Français avec un tuteur · Leçons guidées</p>
-      <h1>Leçons de français à partir de vraies vidéos et de vrais dialogues</h1>
-      <p>Chaque leçon suit la même recette : transcription complète, vocabulaire et expressions avec les
+      <div class="head-meta">
+        <p class="kicker" data-i18n="header.kicker">Français avec un tuteur · Leçons guidées</p>
+        <div class="lang-switch" role="group" aria-label="Langue / Language / 语言">
+          <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <h1 data-i18n="header.h1">Leçons de français à partir de vraies vidéos et de vrais dialogues</h1>
+      <p data-i18n-html="header.intro">Chaque leçon suit la même recette : transcription complète, vocabulaire et expressions avec les
       <strong>extraits audio</strong>, grammaire, français parlé, exercices corrigés et révisions espacées.
       Les leçons vidéo embarquent la vidéo qui saute au bon passage ; les dialogues audio se travaillent
       ligne par ligne, jusqu’à la récitation.</p>
     </div>
     <div class="head-bird" aria-hidden="true">
-      <span class="bird-bubble">Choisis ta leçon !</span>
+      <span class="bird-bubble" data-i18n="header.bubble">Choisis ta leçon !</span>
       <svg class="piaf" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
         <ellipse cx="70" cy="126" rx="34" ry="7" fill="#0e2250" opacity=".28"/>
         <path d="M96 94c14 3 24 11 28 24-14 3-28-2-35-12" fill="#2f6fc4" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/>
@@ -290,92 +352,137 @@ def build_index(lessons):
   <div class="quests">
     <a class="review-banner" href="progres.html">
       <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="currentColor"/></svg></span>
-      <span class="b-txt">Révisions espacées : vos mots et expressions reviennent au bon moment.<strong>Mes progrès →</strong></span>
+      <span class="b-txt"><span data-i18n="banner.review">Révisions espacées : vos mots et expressions reviennent au bon moment.</span><strong data-i18n="banner.reviewCta">Mes progrès →</strong></span>
     </a>
     <a class="review-banner parcours" href="parcours.html">
       <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
-      <span class="b-txt">Le parcours de grammaire, du A1 au C2 : ce qu’il faut maîtriser à chaque niveau, et où l’étudier.<strong>Parcours A1 → C2 →</strong></span>
+      <span class="b-txt"><span data-i18n="banner.parcours">Le parcours de grammaire, du A1 au C2 : ce qu’il faut maîtriser à chaque niveau, et où l’étudier.</span><strong data-i18n="banner.parcoursCta">Parcours A1 → C2 →</strong></span>
     </a>
   </div>
 {sections}
 </main>
-<footer>
+<footer data-i18n-html="footer.text">
   Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json</code>) —
   ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py</code>.
 </footer>
+<script type="application/json" id="i18n-data">{i18n}</script>
 <script src="config.js"></script>
 <script src="srs.js"></script>
+<script src="i18n.js"></script>
 <script>
 (function () {
   var SRS = window.SRS;
   if (!SRS) return;
+  var UI = {};
+  try { UI = JSON.parse(document.getElementById('i18n-data').textContent) || {}; } catch (e) {}
+  function T(k, vars) {
+    if (window.I18N && typeof window.I18N.t === 'function') {
+      var v = window.I18N.t(k, vars || {});
+      if (v !== k) return v;
+    }
+    return k;
+  }
+  function lang() { return window.I18N ? window.I18N.getLang() : 'fr'; }
   var doc = SRS.load();
-  var resume = document.getElementById('resume');
-  if (resume) {
+
+  function localizedSection(sl) {
+    if (!sl) return T('resume.lastLesson');
+    var parts = String(sl).split(' · ');
+    var num = parts.length > 1 ? parts[0] : '';
+    var name = parts.length > 1 ? parts.slice(1).join(' · ') : sl;
+    var map = { 'Votre parcours': 'parcours', 'Le dialogue': 'dialogue', 'Compréhension orale': 'comprehension',
+      'Vocabulaire': 'vocabulaire', 'Expressions': 'expressions', 'Grammaire': 'grammaire',
+      'Français parlé': 'parle', 'Exercices': 'exercices', 'À vous !': 'avous' };
+    var slug = map[name];
+    if (!slug) return T('resume.section', { name: sl });
+    var loc = T('section.' + slug);
+    if (loc === 'section.' + slug) loc = name;
+    return T('resume.section', { name: (num ? num + ' · ' : '') + loc });
+  }
+
+  function renderResume() {
+    var resume = document.getElementById('resume');
+    if (!resume) return;
+    resume.textContent = '';
     var last = SRS.lastVisit();
     var lastCard = last && document.querySelector('.card[data-file="' + last.f + '"]');
-    if (last && lastCard) {
-      var totalEx = parseInt(lastCard.getAttribute('data-exos'), 10) || 0;
-      var lp = SRS.lessonProgress(doc, last.f, totalEx);
-      var pct = totalEx ? Math.round(100 * Math.min(lp.done, totalEx) / totalEx) : 0;
-      var a = document.createElement('a');
-      a.href = last.f + (last.s ? '#' + last.s : '');
-      a.className = 'resume-link';
-      var art = document.createElement('span');
-      art.className = 'resume-art';
-      art.setAttribute('aria-hidden', 'true');
-      art.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5c2.8-.8 5.2-.5 8 1.2 2.8-1.7 5.2-2 8-1.2v12.4c-2.8-.8-5.2-.5-8 1.2-2.8-1.7-5.2-2-8-1.2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.4" stroke="currentColor" stroke-width="2"/></svg>';
-      var copy = document.createElement('span');
-      copy.className = 'resume-copy';
-      var kicker = document.createElement('span');
-      kicker.className = 'r-kicker';
-      kicker.textContent = 'Reprendre';
-      var title = document.createElement('span');
-      title.className = 'r-title';
-      title.textContent = last.t || last.f;
-      var sub = document.createElement('span');
-      sub.className = 'r-sub';
-      sub.textContent = last.sl ? 'Section : ' + last.sl : 'Dernière leçon consultée';
-      var prog = document.createElement('span');
-      prog.className = 'r-prog';
-      var ptxt = document.createElement('span');
-      ptxt.textContent = lp.total ? lp.done + '/' + lp.total + ' exercice' + (lp.total > 1 ? 's' : '') +
-        (lp.status === 'done' ? ' · terminée' : '') : 'Progression enregistrée';
-      var bar = document.createElement('span');
-      bar.className = 'r-bar';
-      var fill = document.createElement('i');
-      fill.style.width = pct + '%';
-      bar.appendChild(fill);
-      prog.appendChild(ptxt); prog.appendChild(bar);
-      copy.appendChild(kicker); copy.appendChild(title); copy.appendChild(sub); copy.appendChild(prog);
-      var go = document.createElement('strong');
-      go.className = 'r-cta';
-      go.textContent = 'Continuer →';
-      a.appendChild(art); a.appendChild(copy); a.appendChild(go);
-      resume.appendChild(a);
-      resume.hidden = false;
-    }
+    if (!last || !lastCard) { resume.hidden = true; return; }
+    var totalEx = parseInt(lastCard.getAttribute('data-exos'), 10) || 0;
+    var lp = SRS.lessonProgress(doc, last.f, totalEx);
+    var pct = totalEx ? Math.round(100 * Math.min(lp.done, totalEx) / totalEx) : 0;
+    var a = document.createElement('a');
+    a.href = last.f + (last.s ? '#' + last.s : '');
+    a.className = 'resume-link';
+    var art = document.createElement('span');
+    art.className = 'resume-art';
+    art.setAttribute('aria-hidden', 'true');
+    art.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5c2.8-.8 5.2-.5 8 1.2 2.8-1.7 5.2-2 8-1.2v12.4c-2.8-.8-5.2-.5-8 1.2-2.8-1.7-5.2-2-8-1.2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.4" stroke="currentColor" stroke-width="2"/></svg>';
+    var copy = document.createElement('span');
+    copy.className = 'resume-copy';
+    var kicker = document.createElement('span');
+    kicker.className = 'r-kicker';
+    kicker.textContent = T('resume.kicker');
+    var titleKey = 'card.' + last.f + '.title';
+    var locTitle = T(titleKey);
+    var title = document.createElement('span');
+    title.className = 'r-title';
+    title.textContent = locTitle !== titleKey ? locTitle : (last.t || last.f);
+    var sub = document.createElement('span');
+    sub.className = 'r-sub';
+    sub.textContent = localizedSection(last.sl);
+    var prog = document.createElement('span');
+    prog.className = 'r-prog';
+    var ptxt = document.createElement('span');
+    ptxt.textContent = lp.total ? T('resume.progress', { done: lp.done, total: lp.total, s: lp.total > 1 ? 's' : '' }) +
+      (lp.status === 'done' ? T('resume.finished') : '') : T('resume.saved');
+    var bar = document.createElement('span');
+    bar.className = 'r-bar';
+    var fill = document.createElement('i');
+    fill.style.width = pct + '%';
+    bar.appendChild(fill);
+    prog.appendChild(ptxt); prog.appendChild(bar);
+    copy.appendChild(kicker); copy.appendChild(title); copy.appendChild(sub); copy.appendChild(prog);
+    var go = document.createElement('strong');
+    go.className = 'r-cta';
+    go.textContent = T('resume.cta');
+    a.appendChild(art); a.appendChild(copy); a.appendChild(go);
+    resume.appendChild(a);
+    resume.hidden = false;
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.card[data-file]'), function (card) {
-    var file = card.getAttribute('data-file');
-    var total = parseInt(card.getAttribute('data-exos'), 10) || 0;
-    var lp = SRS.lessonProgress(doc, file, total);
-    var box = card.querySelector('[data-lp]');
-    if (!box) return;
-    box.hidden = false;
-    box.className = 'lp ' + lp.status;
-    var state = lp.status === 'done' ? 'Terminée' : (lp.status === 'doing' ? 'En cours' : 'Pas commencée');
-    var pct = total ? Math.round(100 * Math.min(lp.done, total) / total) : 0;
-    box.innerHTML = '<div class="lp-row"><span class="lp-state">' + state + '</span>' +
-      '<span class="lp-txt">' + lp.done + '/' + lp.total + ' exercices · ' + lp.cards + ' carte' +
-      (lp.cards > 1 ? 's' : '') + '</span></div>' +
-      '<div class="lp-bar"><i style="width:' + pct + '%"></i></div>';
-  });
+
+  function renderProgress() {
+    Array.prototype.forEach.call(document.querySelectorAll('.card[data-file]'), function (card) {
+      var file = card.getAttribute('data-file');
+      var total = parseInt(card.getAttribute('data-exos'), 10) || 0;
+      var lp = SRS.lessonProgress(doc, file, total);
+      var box = card.querySelector('[data-lp]');
+      if (!box) return;
+      box.hidden = false;
+      box.className = 'lp ' + lp.status;
+      var state = lp.status === 'done' ? T('lp.done') : (lp.status === 'doing' ? T('lp.doing') : T('lp.new'));
+      var pct = total ? Math.round(100 * Math.min(lp.done, total) / total) : 0;
+      var cardS = lp.cards > 1 || (lang() === 'en' && lp.cards === 0) ? 's' : '';
+      box.innerHTML = '<div class="lp-row"><span class="lp-state">' + state + '</span>' +
+        '<span class="lp-txt">' + T('lp.meta', { done: lp.done, total: lp.total, cards: lp.cards, s: cardS }) + '</span></div>' +
+        '<div class="lp-bar"><i style="width:' + pct + '%"></i></div>';
+    });
+  }
+
+  var ready = false;
+  if (window.I18N) {
+    window.I18N.init(UI, function () {
+      if (ready) { renderResume(); renderProgress(); }
+    });
+  }
+  ready = true;
+  renderResume();
+  renderProgress();
 })();
 </script>
 </body>
 </html>
 '''.replace('{sections}', sections)
+    doc = doc.replace('{i18n}', json.dumps(ui, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     open('index.html', 'w', encoding='utf-8').write(doc)
     print('wrote index.html (%d lessons, %d categories)' % (len(lessons), len(groups)))
 

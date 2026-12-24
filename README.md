@@ -216,10 +216,13 @@ title, the back its explanation and examples. Once
 the answer is shown, « Retirer du paquet » removes a card from the deck (confirm
 first; re-addable from the lesson — the removal syncs across devices).
 
-**Multi-language (FR / EN / 中文)** — `parcours.html` and `progres.html` share
-the `i18n.js` runtime and a compact **FR · EN · 中文** switch in their sticky
-navigation bar. The choice is saved locally in `fr-lang` (also honoured via
-`?lang=en|zh`), so it carries from the pathway to My progress and back. On
+**Multi-language (FR / EN / 中文)** — `index.html`, `parcours.html` and
+`progres.html` share the `i18n.js` runtime and a compact **FR · EN · 中文** switch
+(in the landing header; in the sticky navigation bars of the pathway and My
+progress). The choice is saved locally in `fr-lang` (also honoured via
+`?lang=en|zh`), so it carries across all three pages. On `index.html` it
+translates the header, banners, categories, every lesson card (source label,
+title, description, CTA), progress status, the Reprendre hero and the footer. On
 `parcours.html` it switches the whole interface, grammar point titles/summaries,
 categories, level descriptions, bosses, HUD/mission/quiz/badges, and the
 **detailed explanations** (rules, forms, pitfalls, tips; French examples keep
@@ -227,7 +230,8 @@ their English gloss in EN and get a Chinese translation in 中文). On
 `progres.html` it translates the dashboard, stats, quests, review card, private
 lessons, forecast/history/activity, backup/sync UI and the whole **Salle de jeux**
 (including live quiz prompts and feedback). UI dictionaries live in
-`content/i18n/ui-parcours.json` and `content/i18n/ui-progres.json`; curriculum
+`content/i18n/ui-index.json`, `ui-parcours.json` and `ui-progres.json`; landing
+card metadata in `content/i18n/index-en.json` / `index-zh.json`; curriculum
 metadata in `content/i18n/curriculum-en.json` / `curriculum-zh.json`; explanation
 translations in `content/explications/en/<LEVEL>.json` and `zh/<LEVEL>.json`.
 

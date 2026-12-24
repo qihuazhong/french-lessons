@@ -1,0 +1,49 @@
+{
+  "cats": {
+    "Vidéos YouTube": {
+      "title": "YouTube videos",
+      "desc": "Authentic videos and songs: full transcript, pathways by level and audio clips — the video jumps to the selected excerpt."
+    },
+    "Dialogues audio": {
+      "title": "Audio dialogues",
+      "desc": "Short dialogues to listen to line by line, understand and recite: official audio, clickable transcript, recitation mode and exercises."
+    }
+  },
+  "lessons": {
+    "lecon-opinions-impopulaires.html": {
+      "ep": "Easy French 259",
+      "title": "Unpopular opinions",
+      "desc": "Parisian passers-by share their likes and dislikes — from the metro to Crocs, via rap and airport novels."
+    },
+    "lecon-ai.html": {
+      "ep": "Easy French 199",
+      "title": "Artificial intelligence in everyday life",
+      "desc": "Do French people use AI? ChatGPT, PhotoMath, abuses and imminent perils — a lesson to talk about technology, studies and work."
+    },
+    "lecon-dommage.html": {
+      "ep": "Song · Bigflo & Oli",
+      "title": "Regrets — “Dommage”",
+      "desc": "Four stories of missed opportunities, in song: past conditional, metaphors, remorse and regrets — by Bigflo & Oli."
+    },
+    "lecon-france.html": {
+      "ep": "Français avec Nelly",
+      "title": "High-school students' anger — news lesson",
+      "desc": "Why French high-school students are protesting, what really happened — and how to read the news critically. Four pathways, from A2 to C1."
+    },
+    "lecon-accueil-client.html": {
+      "ep": "Podcast Français Facile · B1",
+      "title": "The assignment — Client welcome 1/7",
+      "desc": "Sébastien is at his desk when the director entrusts him with a mission: organise the stay of a Japanese client. A business French dialogue to listen to line by line, understand and recite."
+    },
+    "lecon-accueil-client-2.html": {
+      "ep": "Podcast Français Facile · B1",
+      "title": "The advice — Client welcome 2/7",
+      "desc": "Sébastien tells his colleague Maggy about his assignment: she helps him organise the stay of Mr Suzuki's son — list, arrival information, hotel, meetings and outings according to the weather. A business French dialogue to listen to line by line, understand and recite."
+    },
+    "lecon-accueil-client-3.html": {
+      "ep": "Podcast Français Facile · B1",
+      "title": "The programme — Client welcome 3/7",
+      "desc": "Sébastien presents the programme for Mr Suzuki's stay to the director: arrival, hotel, a walk along the Seine, a meeting, the Moulin Rouge. She checks every detail and decides to join the outing. A business French dialogue to listen to line by line, understand and recite."
+    }
+  }
+}

@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#16357a">
-<title>Leçons de français — index</title>
+<title data-i18n="page.title">Leçons de français — index</title>
 <style>
   :root { --bleu: #16357a; --bleu-clair: #e8eefb; --rouge: #e63946; --jaune: #ffc93c; --jaune-fonce: #b37800;
           --vert: #1e9e63; --violet: #7c4dff; --encre: #1c2742; --texte: #1f2937; --gris: #5c6470;
@@ -27,6 +27,16 @@
   .head-inner { max-width: 1040px; margin: 0 auto; padding: 0 1rem; position: relative; z-index: 1;
                 display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
   .head-copy { min-width: 0; }
+  .head-meta { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .7rem; }
+  .head-meta .kicker { margin: 0; }
+  .lang-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; background: #fffdf7;
+                 border: 2px solid var(--encre); border-radius: 999px; padding: 2px; box-shadow: 0 2px 0 rgba(8,24,60,.32); }
+  .lang-switch button { font: inherit; font-family: var(--round); font-size: .68rem; font-weight: 800;
+                        border: 0; background: transparent; color: #4d5b73; border-radius: 999px;
+                        padding: .16rem .5rem; min-height: 26px; cursor: pointer; line-height: 1.35; }
+  .lang-switch button:hover { background: #eef5ff; color: var(--encre); }
+  .lang-switch button.on { background: var(--bleu); color: #fff; box-shadow: 0 1px 0 #0b214f; }
+  .lang-switch button:focus-visible { outline: 2px solid #5b8def; outline-offset: 2px; }
   .kicker { display: inline-block; text-transform: uppercase; letter-spacing: .1em; font-size: .68rem;
             font-weight: 800; font-family: var(--round); color: #fff; background: rgba(255,255,255,.14);
             border: 1.5px solid rgba(255,255,255,.28); border-radius: 999px; padding: .16rem .7rem; margin: 0 0 .7rem; }
@@ -145,15 +155,22 @@
 <header>
   <div class="head-inner">
     <div class="head-copy">
-      <p class="kicker">Français avec un tuteur · Leçons guidées</p>
-      <h1>Leçons de français à partir de vraies vidéos et de vrais dialogues</h1>
-      <p>Chaque leçon suit la même recette : transcription complète, vocabulaire et expressions avec les
+      <div class="head-meta">
+        <p class="kicker" data-i18n="header.kicker">Français avec un tuteur · Leçons guidées</p>
+        <div class="lang-switch" role="group" aria-label="Langue / Language / 语言">
+          <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <h1 data-i18n="header.h1">Leçons de français à partir de vraies vidéos et de vrais dialogues</h1>
+      <p data-i18n-html="header.intro">Chaque leçon suit la même recette : transcription complète, vocabulaire et expressions avec les
       <strong>extraits audio</strong>, grammaire, français parlé, exercices corrigés et révisions espacées.
       Les leçons vidéo embarquent la vidéo qui saute au bon passage ; les dialogues audio se travaillent
       ligne par ligne, jusqu’à la récitation.</p>
     </div>
     <div class="head-bird" aria-hidden="true">
-      <span class="bird-bubble">Choisis ta leçon !</span>
+      <span class="bird-bubble" data-i18n="header.bubble">Choisis ta leçon !</span>
       <svg class="piaf" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
         <ellipse cx="70" cy="126" rx="34" ry="7" fill="#0e2250" opacity=".28"/>
         <path d="M96 94c14 3 24 11 28 24-14 3-28-2-35-12" fill="#2f6fc4" stroke="#0e2250" stroke-width="3.5" stroke-linejoin="round"/>
@@ -173,147 +190,191 @@
   <div class="quests">
     <a class="review-banner" href="progres.html">
       <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="currentColor"/></svg></span>
-      <span class="b-txt">Révisions espacées : vos mots et expressions reviennent au bon moment.<strong>Mes progrès →</strong></span>
+      <span class="b-txt"><span data-i18n="banner.review">Révisions espacées : vos mots et expressions reviennent au bon moment.</span><strong data-i18n="banner.reviewCta">Mes progrès →</strong></span>
     </a>
     <a class="review-banner parcours" href="parcours.html">
       <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
-      <span class="b-txt">Le parcours de grammaire, du A1 au C2 : ce qu’il faut maîtriser à chaque niveau, et où l’étudier.<strong>Parcours A1 → C2 →</strong></span>
+      <span class="b-txt"><span data-i18n="banner.parcours">Le parcours de grammaire, du A1 au C2 : ce qu’il faut maîtriser à chaque niveau, et où l’étudier.</span><strong data-i18n="banner.parcoursCta">Parcours A1 → C2 →</strong></span>
     </a>
   </div>
   <section class="cat" aria-labelledby="cat-0" style="--cat:#2453a6">
-    <h2 class="cat-title" id="cat-0">Vidéos YouTube</h2>
-    <p class="cat-desc">Des vidéos et des chansons authentiques : transcription complète, parcours par niveau et extraits audio — la vidéo saute au passage choisi.</p>
+    <h2 class="cat-title" id="cat-0" data-i18n="cat.videos.title">Vidéos YouTube</h2>
+    <p class="cat-desc" data-i18n="cat.videos.desc">Des vidéos et des chansons authentiques : transcription complète, parcours par niveau et extraits audio — la vidéo saute au passage choisi.</p>
     <div class="grid">
       <a class="card" href="lecon-opinions-impopulaires.html" data-file="lecon-opinions-impopulaires.html" data-exos="8">
-        <div class="ep">Easy French 259</div>
-        <h2>Les opinions impopulaires</h2>
-        <p>Des passants parisiens partagent leurs goûts et leurs aversions — du métro aux crocs, en passant par le rap et les romans de gare.</p>
-        <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.lecon-opinions-impopulaires.html.ep">Easy French 259</div>
+        <h2 data-i18n="card.lecon-opinions-impopulaires.html.title">Les opinions impopulaires</h2>
+        <p data-i18n="card.lecon-opinions-impopulaires.html.desc">Des passants parisiens partagent leurs goûts et leurs aversions — du métro aux crocs, en passant par le rap et les romans de gare.</p>
+        <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>
       <a class="card" href="lecon-ai.html" data-file="lecon-ai.html" data-exos="9">
-        <div class="ep">Easy French 199</div>
-        <h2>L'intelligence artificielle au quotidien</h2>
-        <p>Les Français utilisent-ils l'IA ? ChatGPT, PhotoMath, dérives et périls imminents — une leçon pour parler technologie, études et travail.</p>
-        <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.lecon-ai.html.ep">Easy French 199</div>
+        <h2 data-i18n="card.lecon-ai.html.title">L'intelligence artificielle au quotidien</h2>
+        <p data-i18n="card.lecon-ai.html.desc">Les Français utilisent-ils l'IA ? ChatGPT, PhotoMath, dérives et périls imminents — une leçon pour parler technologie, études et travail.</p>
+        <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>
       <a class="card" href="lecon-dommage.html" data-file="lecon-dommage.html" data-exos="9">
-        <div class="ep">Chanson · Bigflo &amp; Oli</div>
-        <h2>Les regrets — « Dommage »</h2>
-        <p>Quatre histoires d'occasions manquées, en chanson : conditionnel passé, métaphores, remords et regrets — par Bigflo &amp; Oli.</p>
-        <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.lecon-dommage.html.ep">Chanson · Bigflo &amp; Oli</div>
+        <h2 data-i18n="card.lecon-dommage.html.title">Les regrets — « Dommage »</h2>
+        <p data-i18n="card.lecon-dommage.html.desc">Quatre histoires d'occasions manquées, en chanson : conditionnel passé, métaphores, remords et regrets — par Bigflo &amp; Oli.</p>
+        <div class="meta"><span class="chip">A2 · B1 · B2</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>
       <a class="card" href="lecon-france.html" data-file="lecon-france.html" data-exos="12">
-        <div class="ep">Français avec Nelly</div>
-        <h2>La colère des lycéens — leçon d'actualité</h2>
-        <p>Pourquoi les lycéens français manifestent, ce qui s'est vraiment passé — et comment lire l'actualité avec un esprit critique. Quatre parcours, du A2 au C1.</p>
-        <div class="meta"><span class="chip">A2 · B1 · B2 · C1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.lecon-france.html.ep">Français avec Nelly</div>
+        <h2 data-i18n="card.lecon-france.html.title">La colère des lycéens — leçon d'actualité</h2>
+        <p data-i18n="card.lecon-france.html.desc">Pourquoi les lycéens français manifestent, ce qui s'est vraiment passé — et comment lire l'actualité avec un esprit critique. Quatre parcours, du A2 au C1.</p>
+        <div class="meta"><span class="chip">A2 · B1 · B2 · C1</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>
     </div>
   </section>
   <section class="cat" aria-labelledby="cat-1" style="--cat:#1e9e63">
-    <h2 class="cat-title" id="cat-1">Dialogues audio</h2>
-    <p class="cat-desc">Des dialogues courts à écouter ligne par ligne, comprendre et réciter : audio officiel, transcription cliquable, mode récitation et exercices.</p>
+    <h2 class="cat-title" id="cat-1" data-i18n="cat.dialogues.title">Dialogues audio</h2>
+    <p class="cat-desc" data-i18n="cat.dialogues.desc">Des dialogues courts à écouter ligne par ligne, comprendre et réciter : audio officiel, transcription cliquable, mode récitation et exercices.</p>
     <div class="grid">
       <a class="card" href="lecon-accueil-client.html" data-file="lecon-accueil-client.html" data-exos="4">
-        <div class="ep">Podcast Français Facile · B1</div>
-        <h2>La mission — Accueil client 1/7</h2>
-        <p>Sébastien est à son poste de travail quand la directrice lui confie une mission : organiser le séjour d'un client japonais. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
-        <div class="meta"><span class="chip">B1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.lecon-accueil-client.html.ep">Podcast Français Facile · B1</div>
+        <h2 data-i18n="card.lecon-accueil-client.html.title">La mission — Accueil client 1/7</h2>
+        <p data-i18n="card.lecon-accueil-client.html.desc">Sébastien est à son poste de travail quand la directrice lui confie une mission : organiser le séjour d'un client japonais. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
+        <div class="meta"><span class="chip">B1</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>
       <a class="card" href="lecon-accueil-client-2.html" data-file="lecon-accueil-client-2.html" data-exos="4">
-        <div class="ep">Podcast Français Facile · B1</div>
-        <h2>Le conseil — Accueil client 2/7</h2>
-        <p>Sébastien raconte sa mission à sa collègue Maggy : elle l’aide à organiser le séjour du fils Suzuki — liste, informations d’arrivée, hôtel, réunions et sorties selon la météo. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
-        <div class="meta"><span class="chip">B1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.lecon-accueil-client-2.html.ep">Podcast Français Facile · B1</div>
+        <h2 data-i18n="card.lecon-accueil-client-2.html.title">Le conseil — Accueil client 2/7</h2>
+        <p data-i18n="card.lecon-accueil-client-2.html.desc">Sébastien raconte sa mission à sa collègue Maggy : elle l’aide à organiser le séjour du fils Suzuki — liste, informations d’arrivée, hôtel, réunions et sorties selon la météo. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
+        <div class="meta"><span class="chip">B1</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>
       <a class="card" href="lecon-accueil-client-3.html" data-file="lecon-accueil-client-3.html" data-exos="4">
-        <div class="ep">Podcast Français Facile · B1</div>
-        <h2>Le programme — Accueil client 3/7</h2>
-        <p>Sébastien présente à la directrice le programme du séjour de M. Suzuki : arrivée, hôtel, promenade sur la Seine, réunion, Moulin Rouge. Elle vérifie chaque détail et décide de se joindre à la sortie. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
-        <div class="meta"><span class="chip">B1</span><span class="go">Ouvrir la leçon →</span></div>
+        <div class="ep" data-i18n="card.lecon-accueil-client-3.html.ep">Podcast Français Facile · B1</div>
+        <h2 data-i18n="card.lecon-accueil-client-3.html.title">Le programme — Accueil client 3/7</h2>
+        <p data-i18n="card.lecon-accueil-client-3.html.desc">Sébastien présente à la directrice le programme du séjour de M. Suzuki : arrivée, hôtel, promenade sur la Seine, réunion, Moulin Rouge. Elle vérifie chaque détail et décide de se joindre à la sortie. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.</p>
+        <div class="meta"><span class="chip">B1</span><span class="go" data-i18n="card.go">Ouvrir la leçon →</span></div>
         <div class="lp" data-lp hidden></div>
       </a>
     </div>
   </section>
 </main>
-<footer>
+<footer data-i18n-html="footer.text">
   Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json</code>) —
   ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py</code>.
 </footer>
+<script type="application/json" id="i18n-data">{"fr":{"page.title":"Leçons de français — index","header.kicker":"Français avec un tuteur · Leçons guidées","header.h1":"Leçons de français à partir de vraies vidéos et de vrais dialogues","header.intro":"Chaque leçon suit la même recette : transcription complète, vocabulaire et expressions avec les <strong>extraits audio<\/strong>, grammaire, français parlé, exercices corrigés et révisions espacées. Les leçons vidéo embarquent la vidéo qui saute au bon passage ; les dialogues audio se travaillent ligne par ligne, jusqu’à la récitation.","header.bubble":"Choisis ta leçon !","banner.review":"Révisions espacées : vos mots et expressions reviennent au bon moment.","banner.reviewCta":"Mes progrès →","banner.parcours":"Le parcours de grammaire, du A1 au C2 : ce qu’il faut maîtriser à chaque niveau, et où l’étudier.","banner.parcoursCta":"Parcours A1 → C2 →","card.go":"Ouvrir la leçon →","lp.new":"Pas commencée","lp.doing":"En cours","lp.done":"Terminée","lp.meta":"{done}/{total} exercices · {cards} carte{s}","resume.kicker":"Reprendre","resume.section":"Section : {name}","resume.lastLesson":"Dernière leçon consultée","resume.progress":"{done}/{total} exercice{s}","resume.finished":" · terminée","resume.saved":"Progression enregistrée","resume.cta":"Continuer →","section.parcours":"Votre parcours","section.dialogue":"Le dialogue","section.comprehension":"Compréhension orale","section.vocabulaire":"Vocabulaire","section.expressions":"Expressions","section.grammaire":"Grammaire","section.parle":"Français parlé","section.exercices":"Exercices","section.avous":"À vous !","footer.text":"Sources : Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · Ce fichier est généré (voir <code>lessons.json<\/code>) — ajoutez une leçon au registre puis relancez <code>python3 add_lessons_nav.py<\/code>.","syncw.login":"Se connecter","syncw.loginSub":"Synchroniser mes progrès","syncw.local":"Progrès locaux","syncw.localSub":"Synchronisation indisponible","syncw.syncing":"Synchronisation…","syncw.syncingSub":"En cours","syncw.pending":"À synchroniser","syncw.pendingSub":"En attente","syncw.error":"Synchro impossible","syncw.errorSub":"Réessayer","syncw.synced":"Synchronisé","syncw.connected":"Connecté","syncw.googleAccount":"Compte Google","syncw.syncingLine":"Envoi et réception de vos progrès…","syncw.pendingLine":"Modifications en attente d’envoi.","syncw.errorLine":"La synchronisation a échoué — vos progrès restent enregistrés ici.","syncw.syncedLine":"Vos progrès sont synchronisés sur tous vos appareils.","syncw.connectedLine":"Connecté — lancez une synchronisation pour envoyer vos progrès.","syncw.syncNow":"Synchroniser maintenant","syncw.progressLink":"Mes progrès →","syncw.logout":"Se déconnecter","syncw.lastSync":"Dernière synchro : {date}","syncw.never":"Aucune synchronisation effectuée pour le moment.","syncw.signinNote":"Connectez-vous avec Google pour synchroniser vos progrès sur tous vos appareils.","syncw.localNote":"Vos progrès restent dans ce navigateur tant que vous n’êtes pas connecté.","syncw.unconfiguredNote":"Synchronisation non configurée — vos progrès restent dans ce navigateur.","syncw.gsiError":"Connexion Google indisponible (script bloqué ?).","syncw.gsiErrorShort":"Connexion Google indisponible.","syncw.titleLogin":"Se connecter avec Google pour synchroniser vos progrès","syncw.titleLocal":"Synchronisation non configurée — progrès stockés dans ce navigateur","card.lecon-opinions-impopulaires.html.ep":"Easy French 259","card.lecon-opinions-impopulaires.html.title":"Les opinions impopulaires","card.lecon-opinions-impopulaires.html.desc":"Des passants parisiens partagent leurs goûts et leurs aversions — du métro aux crocs, en passant par le rap et les romans de gare.","card.lecon-ai.html.ep":"Easy French 199","card.lecon-ai.html.title":"L'intelligence artificielle au quotidien","card.lecon-ai.html.desc":"Les Français utilisent-ils l'IA ? ChatGPT, PhotoMath, dérives et périls imminents — une leçon pour parler technologie, études et travail.","card.lecon-dommage.html.ep":"Chanson · Bigflo & Oli","card.lecon-dommage.html.title":"Les regrets — « Dommage »","card.lecon-dommage.html.desc":"Quatre histoires d'occasions manquées, en chanson : conditionnel passé, métaphores, remords et regrets — par Bigflo & Oli.","card.lecon-france.html.ep":"Français avec Nelly","card.lecon-france.html.title":"La colère des lycéens — leçon d'actualité","card.lecon-france.html.desc":"Pourquoi les lycéens français manifestent, ce qui s'est vraiment passé — et comment lire l'actualité avec un esprit critique. Quatre parcours, du A2 au C1.","card.lecon-accueil-client.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client.html.title":"La mission — Accueil client 1/7","card.lecon-accueil-client.html.desc":"Sébastien est à son poste de travail quand la directrice lui confie une mission : organiser le séjour d'un client japonais. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.","card.lecon-accueil-client-2.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client-2.html.title":"Le conseil — Accueil client 2/7","card.lecon-accueil-client-2.html.desc":"Sébastien raconte sa mission à sa collègue Maggy : elle l’aide à organiser le séjour du fils Suzuki — liste, informations d’arrivée, hôtel, réunions et sorties selon la météo. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.","card.lecon-accueil-client-3.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client-3.html.title":"Le programme — Accueil client 3/7","card.lecon-accueil-client-3.html.desc":"Sébastien présente à la directrice le programme du séjour de M. Suzuki : arrivée, hôtel, promenade sur la Seine, réunion, Moulin Rouge. Elle vérifie chaque détail et décide de se joindre à la sortie. Un dialogue de français des affaires à écouter ligne par ligne, comprendre et réciter.","cat.videos.title":"Vidéos YouTube","cat.videos.desc":"Des vidéos et des chansons authentiques : transcription complète, parcours par niveau et extraits audio — la vidéo saute au passage choisi.","cat.dialogues.title":"Dialogues audio","cat.dialogues.desc":"Des dialogues courts à écouter ligne par ligne, comprendre et réciter : audio officiel, transcription cliquable, mode récitation et exercices."},"en":{"page.title":"French lessons — index","header.kicker":"French with a tutor · Guided lessons","header.h1":"French lessons from real videos and real dialogues","header.intro":"Each lesson follows the same recipe: full transcript, vocabulary and expressions with <strong>audio clips<\/strong>, grammar, spoken French, corrected exercises and spaced repetition. Video lessons embed the video that jumps to the right moment; audio dialogues are studied line by line, right up to recitation.","header.bubble":"Choose your lesson!","banner.review":"Spaced repetition: your words and expressions come back at just the right time.","banner.reviewCta":"My progress →","banner.parcours":"The grammar pathway, from A1 to C2: what to master at each level, and where to study it.","banner.parcoursCta":"A1 → C2 pathway →","card.go":"Open the lesson →","lp.new":"Not started","lp.doing":"In progress","lp.done":"Complete","lp.meta":"{done}/{total} exercises · {cards} card{s}","resume.kicker":"Resume","resume.section":"Section: {name}","resume.lastLesson":"Last visited lesson","resume.progress":"{done}/{total} exercise{s}","resume.finished":" · complete","resume.saved":"Progress saved","resume.cta":"Continue →","section.parcours":"Your pathway","section.dialogue":"The dialogue","section.comprehension":"Listening comprehension","section.vocabulaire":"Vocabulary","section.expressions":"Expressions","section.grammaire":"Grammar","section.parle":"Spoken French","section.exercices":"Exercises","section.avous":"Your turn!","footer.text":"Sources: Easy French, Bigflo &amp; Oli, Français avec Nelly, Podcast Français Facile · This file is generated (see <code>lessons.json<\/code>) — add a lesson to the registry then run <code>python3 add_lessons_nav.py<\/code>.","syncw.login":"Sign in","syncw.loginSub":"Sync my progress","syncw.local":"Local progress","syncw.localSub":"Sync unavailable","syncw.syncing":"Syncing…","syncw.syncingSub":"In progress","syncw.pending":"To sync","syncw.pendingSub":"Pending","syncw.error":"Sync failed","syncw.errorSub":"Retry","syncw.synced":"Synced","syncw.connected":"Signed in","syncw.googleAccount":"Google account","syncw.syncingLine":"Sending and receiving your progress…","syncw.pendingLine":"Changes waiting to be sent.","syncw.errorLine":"Sync failed — your progress is still saved here.","syncw.syncedLine":"Your progress is synced across all your devices.","syncw.connectedLine":"Signed in — start a sync to send your progress.","syncw.syncNow":"Sync now","syncw.progressLink":"My progress →","syncw.logout":"Sign out","syncw.lastSync":"Last sync: {date}","syncw.never":"No sync performed yet.","syncw.signinNote":"Sign in with Google to sync your progress across all your devices.","syncw.localNote":"Your progress stays in this browser while you are signed out.","syncw.unconfiguredNote":"Sync is not configured — your progress stays in this browser.","syncw.gsiError":"Google sign-in unavailable (script blocked?).","syncw.gsiErrorShort":"Google sign-in unavailable.","syncw.titleLogin":"Sign in with Google to sync your progress","syncw.titleLocal":"Sync not configured — progress stored in this browser","cat.videos.title":"YouTube videos","cat.videos.desc":"Authentic videos and songs: full transcript, pathways by level and audio clips — the video jumps to the selected excerpt.","cat.dialogues.title":"Audio dialogues","cat.dialogues.desc":"Short dialogues to listen to line by line, understand and recite: official audio, clickable transcript, recitation mode and exercises.","card.lecon-opinions-impopulaires.html.ep":"Easy French 259","card.lecon-opinions-impopulaires.html.title":"Unpopular opinions","card.lecon-opinions-impopulaires.html.desc":"Parisian passers-by share their likes and dislikes — from the metro to Crocs, via rap and airport novels.","card.lecon-ai.html.ep":"Easy French 199","card.lecon-ai.html.title":"Artificial intelligence in everyday life","card.lecon-ai.html.desc":"Do French people use AI? ChatGPT, PhotoMath, abuses and imminent perils — a lesson to talk about technology, studies and work.","card.lecon-dommage.html.ep":"Song · Bigflo & Oli","card.lecon-dommage.html.title":"Regrets — “Dommage”","card.lecon-dommage.html.desc":"Four stories of missed opportunities, in song: past conditional, metaphors, remorse and regrets — by Bigflo & Oli.","card.lecon-france.html.ep":"Français avec Nelly","card.lecon-france.html.title":"High-school students' anger — news lesson","card.lecon-france.html.desc":"Why French high-school students are protesting, what really happened — and how to read the news critically. Four pathways, from A2 to C1.","card.lecon-accueil-client.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client.html.title":"The assignment — Client welcome 1/7","card.lecon-accueil-client.html.desc":"Sébastien is at his desk when the director entrusts him with a mission: organise the stay of a Japanese client. A business French dialogue to listen to line by line, understand and recite.","card.lecon-accueil-client-2.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client-2.html.title":"The advice — Client welcome 2/7","card.lecon-accueil-client-2.html.desc":"Sébastien tells his colleague Maggy about his assignment: she helps him organise the stay of Mr Suzuki's son — list, arrival information, hotel, meetings and outings according to the weather. A business French dialogue to listen to line by line, understand and recite.","card.lecon-accueil-client-3.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client-3.html.title":"The programme — Client welcome 3/7","card.lecon-accueil-client-3.html.desc":"Sébastien presents the programme for Mr Suzuki's stay to the director: arrival, hotel, a walk along the Seine, a meeting, the Moulin Rouge. She checks every detail and decides to join the outing. A business French dialogue to listen to line by line, understand and recite."},"zh":{"page.title":"法语课程 — 目录","header.kicker":"跟导师学法语 · 精品课程","header.h1":"用真实视频与真实对话学习法语","header.intro":"每门课程都采用相同的结构：完整文本、带<strong>音频片段<\/strong>的词汇与表达、语法、口语、带批改的练习以及间隔复习。视频课程内嵌可跳转到对应片段的视频；音频对话则可逐句精听、跟读，直到能够背诵。","header.bubble":"选择你的课程吧！","banner.review":"间隔复习：单词和表达会在最合适的时机再次出现。","banner.reviewCta":"我的进度 →","banner.parcours":"A1 → C2 语法学习路径：每个级别需要掌握的内容，以及在哪里学习。","banner.parcoursCta":"A1 → C2 学习路径 →","card.go":"打开课程 →","lp.new":"未开始","lp.doing":"进行中","lp.done":"已完成","lp.meta":"{done}/{total} 个练习 · {cards} 张卡片","resume.kicker":"继续学习","resume.section":"章节：{name}","resume.lastLesson":"上次查看的课程","resume.progress":"{done}/{total} 个练习","resume.finished":" · 已完成","resume.saved":"进度已保存","resume.cta":"继续 →","section.parcours":"学习路径","section.dialogue":"对话","section.comprehension":"听力理解","section.vocabulaire":"词汇","section.expressions":"表达","section.grammaire":"语法","section.parle":"口语","section.exercices":"练习","section.avous":"轮到你了！","footer.text":"来源：Easy French、Bigflo &amp; Oli、Français avec Nelly、Podcast Français Facile · 本文件自动生成（见 <code>lessons.json<\/code>）— 在注册表中添加课程后运行 <code>python3 add_lessons_nav.py<\/code>。","syncw.login":"登录","syncw.loginSub":"同步我的进度","syncw.local":"本地进度","syncw.localSub":"同步不可用","syncw.syncing":"同步中……","syncw.syncingSub":"进行中","syncw.pending":"待同步","syncw.pendingSub":"等待中","syncw.error":"同步失败","syncw.errorSub":"请重试","syncw.synced":"已同步","syncw.connected":"已登录","syncw.googleAccount":"Google 账户","syncw.syncingLine":"正在上传和下载你的进度……","syncw.pendingLine":"有修改等待上传。","syncw.errorLine":"同步失败 — 你的进度仍保存在本地。","syncw.syncedLine":"你的进度已在所有设备上同步。","syncw.connectedLine":"已登录 — 点击同步即可上传你的进度。","syncw.syncNow":"立即同步","syncw.progressLink":"我的进度 →","syncw.logout":"退出登录","syncw.lastSync":"上次同步：{date}","syncw.never":"尚未进行同步。","syncw.signinNote":"使用 Google 登录，在所有设备上同步你的进度。","syncw.localNote":"未登录时，你的进度只保存在当前浏览器中。","syncw.unconfiguredNote":"尚未配置同步 — 你的进度保存在当前浏览器中。","syncw.gsiError":"Google 登录不可用（脚本被拦截？）。","syncw.gsiErrorShort":"Google 登录不可用。","syncw.titleLogin":"使用 Google 登录以同步进度","syncw.titleLocal":"同步未配置 — 进度保存在当前浏览器","cat.videos.title":"YouTube 视频","cat.videos.desc":"真实视频与歌曲：完整文本、分级学习路径和音频片段——视频可跳转到所选片段。","cat.dialogues.title":"音频对话","cat.dialogues.desc":"短对话逐句聆听、理解与背诵：官方音频、可点击文本、背诵模式和练习。","card.lecon-opinions-impopulaires.html.ep":"Easy French 259","card.lecon-opinions-impopulaires.html.title":"不受欢迎的观点","card.lecon-opinions-impopulaires.html.desc":"巴黎路人分享他们的喜好与厌恶——从地铁到洞洞鞋，再到说唱和机场小说。","card.lecon-ai.html.ep":"Easy French 199","card.lecon-ai.html.title":"日常生活中的 AI","card.lecon-ai.html.desc":"法国人会用 AI 吗？ChatGPT、PhotoMath、滥用与迫在眉睫的风险——一堂谈论科技、学业与工作的课。","card.lecon-dommage.html.ep":"歌曲 · Bigflo & Oli","card.lecon-dommage.html.title":"遗憾——《Dommage》","card.lecon-dommage.html.desc":"四段错失机会的故事，化作一首歌：过去条件式、隐喻、懊悔与遗憾——来自 Bigflo & Oli。","card.lecon-france.html.ep":"Français avec Nelly","card.lecon-france.html.title":"高中生之怒——时事课","card.lecon-france.html.desc":"法国高中生为什么抗议？究竟发生了什么？——以及如何批判性地阅读新闻。四个学习路径，从 A2 到 C1。","card.lecon-accueil-client.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client.html.title":"任务——接待客户 1/7","card.lecon-accueil-client.html.desc":"Sébastien 正在工位上，主管交给他一项任务：安排一位日本客户的行程。一段商务法语对话，可逐句聆听、理解并背诵。","card.lecon-accueil-client-2.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client-2.html.title":"建议——接待客户 2/7","card.lecon-accueil-client-2.html.desc":"Sébastien 向同事 Maggy 讲述自己的任务：她帮他安排铃木先生之子的行程——清单、抵达信息、酒店、会议以及视天气而定的外出活动。一段商务法语对话，可逐句聆听、理解并背诵。","card.lecon-accueil-client-3.html.ep":"Podcast Français Facile · B1","card.lecon-accueil-client-3.html.title":"行程安排——接待客户 3/7","card.lecon-accueil-client-3.html.desc":"Sébastien 向主管介绍铃木先生此行的行程安排：抵达、酒店、塞纳河畔散步、会议、红磨坊。她逐一核对细节，并决定一同参加外出活动。一段商务法语对话，可逐句聆听、理解并背诵。"}}</script>
 <script src="config.js"></script>
 <script src="srs.js"></script>
+<script src="i18n.js"></script>
 <script>
 (function () {
   var SRS = window.SRS;
   if (!SRS) return;
+  var UI = {};
+  try { UI = JSON.parse(document.getElementById('i18n-data').textContent) || {}; } catch (e) {}
+  function T(k, vars) {
+    if (window.I18N && typeof window.I18N.t === 'function') {
+      var v = window.I18N.t(k, vars || {});
+      if (v !== k) return v;
+    }
+    return k;
+  }
+  function lang() { return window.I18N ? window.I18N.getLang() : 'fr'; }
   var doc = SRS.load();
-  var resume = document.getElementById('resume');
-  if (resume) {
+
+  function localizedSection(sl) {
+    if (!sl) return T('resume.lastLesson');
+    var parts = String(sl).split(' · ');
+    var num = parts.length > 1 ? parts[0] : '';
+    var name = parts.length > 1 ? parts.slice(1).join(' · ') : sl;
+    var map = { 'Votre parcours': 'parcours', 'Le dialogue': 'dialogue', 'Compréhension orale': 'comprehension',
+      'Vocabulaire': 'vocabulaire', 'Expressions': 'expressions', 'Grammaire': 'grammaire',
+      'Français parlé': 'parle', 'Exercices': 'exercices', 'À vous !': 'avous' };
+    var slug = map[name];
+    if (!slug) return T('resume.section', { name: sl });
+    var loc = T('section.' + slug);
+    if (loc === 'section.' + slug) loc = name;
+    return T('resume.section', { name: (num ? num + ' · ' : '') + loc });
+  }
+
+  function renderResume() {
+    var resume = document.getElementById('resume');
+    if (!resume) return;
+    resume.textContent = '';
     var last = SRS.lastVisit();
     var lastCard = last && document.querySelector('.card[data-file="' + last.f + '"]');
-    if (last && lastCard) {
-      var totalEx = parseInt(lastCard.getAttribute('data-exos'), 10) || 0;
-      var lp = SRS.lessonProgress(doc, last.f, totalEx);
-      var pct = totalEx ? Math.round(100 * Math.min(lp.done, totalEx) / totalEx) : 0;
-      var a = document.createElement('a');
-      a.href = last.f + (last.s ? '#' + last.s : '');
-      a.className = 'resume-link';
-      var art = document.createElement('span');
-      art.className = 'resume-art';
-      art.setAttribute('aria-hidden', 'true');
-      art.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5c2.8-.8 5.2-.5 8 1.2 2.8-1.7 5.2-2 8-1.2v12.4c-2.8-.8-5.2-.5-8 1.2-2.8-1.7-5.2-2-8-1.2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.4" stroke="currentColor" stroke-width="2"/></svg>';
-      var copy = document.createElement('span');
-      copy.className = 'resume-copy';
-      var kicker = document.createElement('span');
-      kicker.className = 'r-kicker';
-      kicker.textContent = 'Reprendre';
-      var title = document.createElement('span');
-      title.className = 'r-title';
-      title.textContent = last.t || last.f;
-      var sub = document.createElement('span');
-      sub.className = 'r-sub';
-      sub.textContent = last.sl ? 'Section : ' + last.sl : 'Dernière leçon consultée';
-      var prog = document.createElement('span');
-      prog.className = 'r-prog';
-      var ptxt = document.createElement('span');
-      ptxt.textContent = lp.total ? lp.done + '/' + lp.total + ' exercice' + (lp.total > 1 ? 's' : '') +
-        (lp.status === 'done' ? ' · terminée' : '') : 'Progression enregistrée';
-      var bar = document.createElement('span');
-      bar.className = 'r-bar';
-      var fill = document.createElement('i');
-      fill.style.width = pct + '%';
-      bar.appendChild(fill);
-      prog.appendChild(ptxt); prog.appendChild(bar);
-      copy.appendChild(kicker); copy.appendChild(title); copy.appendChild(sub); copy.appendChild(prog);
-      var go = document.createElement('strong');
-      go.className = 'r-cta';
-      go.textContent = 'Continuer →';
-      a.appendChild(art); a.appendChild(copy); a.appendChild(go);
-      resume.appendChild(a);
-      resume.hidden = false;
-    }
+    if (!last || !lastCard) { resume.hidden = true; return; }
+    var totalEx = parseInt(lastCard.getAttribute('data-exos'), 10) || 0;
+    var lp = SRS.lessonProgress(doc, last.f, totalEx);
+    var pct = totalEx ? Math.round(100 * Math.min(lp.done, totalEx) / totalEx) : 0;
+    var a = document.createElement('a');
+    a.href = last.f + (last.s ? '#' + last.s : '');
+    a.className = 'resume-link';
+    var art = document.createElement('span');
+    art.className = 'resume-art';
+    art.setAttribute('aria-hidden', 'true');
+    art.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5c2.8-.8 5.2-.5 8 1.2 2.8-1.7 5.2-2 8-1.2v12.4c-2.8-.8-5.2-.5-8 1.2-2.8-1.7-5.2-2-8-1.2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.4" stroke="currentColor" stroke-width="2"/></svg>';
+    var copy = document.createElement('span');
+    copy.className = 'resume-copy';
+    var kicker = document.createElement('span');
+    kicker.className = 'r-kicker';
+    kicker.textContent = T('resume.kicker');
+    var titleKey = 'card.' + last.f + '.title';
+    var locTitle = T(titleKey);
+    var title = document.createElement('span');
+    title.className = 'r-title';
+    title.textContent = locTitle !== titleKey ? locTitle : (last.t || last.f);
+    var sub = document.createElement('span');
+    sub.className = 'r-sub';
+    sub.textContent = localizedSection(last.sl);
+    var prog = document.createElement('span');
+    prog.className = 'r-prog';
+    var ptxt = document.createElement('span');
+    ptxt.textContent = lp.total ? T('resume.progress', { done: lp.done, total: lp.total, s: lp.total > 1 ? 's' : '' }) +
+      (lp.status === 'done' ? T('resume.finished') : '') : T('resume.saved');
+    var bar = document.createElement('span');
+    bar.className = 'r-bar';
+    var fill = document.createElement('i');
+    fill.style.width = pct + '%';
+    bar.appendChild(fill);
+    prog.appendChild(ptxt); prog.appendChild(bar);
+    copy.appendChild(kicker); copy.appendChild(title); copy.appendChild(sub); copy.appendChild(prog);
+    var go = document.createElement('strong');
+    go.className = 'r-cta';
+    go.textContent = T('resume.cta');
+    a.appendChild(art); a.appendChild(copy); a.appendChild(go);
+    resume.appendChild(a);
+    resume.hidden = false;
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.card[data-file]'), function (card) {
-    var file = card.getAttribute('data-file');
-    var total = parseInt(card.getAttribute('data-exos'), 10) || 0;
-    var lp = SRS.lessonProgress(doc, file, total);
-    var box = card.querySelector('[data-lp]');
-    if (!box) return;
-    box.hidden = false;
-    box.className = 'lp ' + lp.status;
-    var state = lp.status === 'done' ? 'Terminée' : (lp.status === 'doing' ? 'En cours' : 'Pas commencée');
-    var pct = total ? Math.round(100 * Math.min(lp.done, total) / total) : 0;
-    box.innerHTML = '<div class="lp-row"><span class="lp-state">' + state + '</span>' +
-      '<span class="lp-txt">' + lp.done + '/' + lp.total + ' exercices · ' + lp.cards + ' carte' +
-      (lp.cards > 1 ? 's' : '') + '</span></div>' +
-      '<div class="lp-bar"><i style="width:' + pct + '%"></i></div>';
-  });
+
+  function renderProgress() {
+    Array.prototype.forEach.call(document.querySelectorAll('.card[data-file]'), function (card) {
+      var file = card.getAttribute('data-file');
+      var total = parseInt(card.getAttribute('data-exos'), 10) || 0;
+      var lp = SRS.lessonProgress(doc, file, total);
+      var box = card.querySelector('[data-lp]');
+      if (!box) return;
+      box.hidden = false;
+      box.className = 'lp ' + lp.status;
+      var state = lp.status === 'done' ? T('lp.done') : (lp.status === 'doing' ? T('lp.doing') : T('lp.new'));
+      var pct = total ? Math.round(100 * Math.min(lp.done, total) / total) : 0;
+      var cardS = lp.cards > 1 || (lang() === 'en' && lp.cards === 0) ? 's' : '';
+      box.innerHTML = '<div class="lp-row"><span class="lp-state">' + state + '</span>' +
+        '<span class="lp-txt">' + T('lp.meta', { done: lp.done, total: lp.total, cards: lp.cards, s: cardS }) + '</span></div>' +
+        '<div class="lp-bar"><i style="width:' + pct + '%"></i></div>';
+    });
+  }
+
+  var ready = false;
+  if (window.I18N) {
+    window.I18N.init(UI, function () {
+      if (ready) { renderResume(); renderProgress(); }
+    });
+  }
+  ready = true;
+  renderResume();
+  renderProgress();
 })();
 </script>
 </body>

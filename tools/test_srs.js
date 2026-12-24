@@ -1060,6 +1060,91 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
 
   console.log('== i18n FR / EN / 中文');
   {
+    const idxNow = Date.now();
+    const idxDoc = SRS.emptyDoc();
+    idxDoc.exo['lecon-france.html|fr-a2-1'] = [{ t: 1, last: 1, score: 6, total: 6 }];
+    idxDoc.items['lecon-france.html|gram:a2:G1'] = SRS.newItem({
+      lesson: 'lecon-france.html', key: 'gram:a2:G1', type: 'grammaire', term: 'G1', gloss: ''
+    });
+    const seedIndex = w => {
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(idxDoc));
+      w.localStorage.setItem('fr-last-visit', JSON.stringify({
+        f: 'lecon-france.html', t: "La colère des lycéens — leçon d'actualité",
+        s: 'vocabulaire', sl: '2 · Vocabulaire', ts: idxNow
+      }));
+    };
+    dom = await loadPage('index.html', seedIndex);
+    win = dom.window; doc = win.document;
+    await delay(70);
+    const clickI = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(doc.querySelectorAll('header .lang-switch [data-lang-btn]').length === 3 &&
+      doc.querySelector('header .lang-switch [data-lang-btn="fr"]').classList.contains('on') &&
+      doc.querySelector('header h1').textContent === 'Leçons de français à partir de vraies vidéos et de vrais dialogues',
+      'index : sélecteur FR / EN / 中文 dans l’en-tête (FR par défaut)');
+    clickI(doc.querySelector('header [data-lang-btn="en"]'));
+    ok(doc.documentElement.lang === 'en' && doc.title === 'French lessons — index' &&
+      doc.querySelector('header h1').textContent === 'French lessons from real videos and real dialogues' &&
+      doc.querySelector('.bird-bubble').textContent === 'Choose your lesson!' &&
+      /My progress →/.test(doc.querySelector('.review-banner .b-txt').textContent) &&
+      /A1 → C2 pathway →/.test(doc.querySelectorAll('.review-banner .b-txt')[1].textContent) &&
+      doc.getElementById('sync-widget-label').textContent === 'Local progress',
+      'index EN : titre, en-tête, bandeaux et widget sync traduits');
+    const frCardEn = doc.querySelector('.card[data-file="lecon-france.html"]');
+    ok(doc.querySelector('.cat-title').textContent === 'YouTube videos' &&
+      /Authentic videos and songs/.test(doc.querySelector('.cat-desc').textContent) &&
+      doc.querySelector('.card[data-file="lecon-opinions-impopulaires.html"] h2').textContent === 'Unpopular opinions' &&
+      doc.querySelector('.card[data-file="lecon-ai.html"] .go').textContent === 'Open the lesson →' &&
+      /Why French high-school students are protesting/.test(frCardEn.querySelector('p').textContent) &&
+      frCardEn.querySelector('.lp-state').textContent === 'In progress' &&
+      /1\/12 exercises · 1 card/.test(frCardEn.querySelector('.lp-txt').textContent) &&
+      /High-school students' anger/.test(frCardEn.querySelector('h2').textContent),
+      'index EN : catégories, descriptions et 7 cartes traduites (titre, desc, CTA, progression)');
+    const resEn = doc.getElementById('resume');
+    ok(/Resume/.test(resEn.textContent) && /High-school students' anger/.test(resEn.textContent) &&
+      /Section: 2 · Vocabulary/.test(resEn.textContent) && /1\/12 exercises/.test(resEn.textContent) &&
+      /Continue →/.test(resEn.textContent) && resEn.querySelector('a').getAttribute('href') === 'lecon-france.html#vocabulaire' &&
+      /This file is generated/.test(doc.querySelector('footer').textContent),
+      'index EN : carte Reprendre (titre, section, progression, CTA) et pied de page traduits');
+    clickI(doc.querySelector('header [data-lang-btn="zh"]'));
+    ok(doc.documentElement.lang === 'zh-CN' &&
+      doc.querySelector('header h1').textContent === '用真实视频与真实对话学习法语' &&
+      doc.querySelector('.bird-bubble').textContent === '选择你的课程吧！' &&
+      doc.querySelector('.cat-title').textContent === 'YouTube 视频' &&
+      doc.querySelector('.card[data-file="lecon-opinions-impopulaires.html"] h2').textContent === '不受欢迎的观点' &&
+      doc.querySelector('.card[data-file="lecon-ai.html"] .go').textContent === '打开课程 →' &&
+      frCardEn.querySelector('.lp-state').textContent === '进行中' &&
+      /1\/12 个练习 · 1 张卡片/.test(frCardEn.querySelector('.lp-txt').textContent) &&
+      /继续学习/.test(doc.getElementById('resume').textContent) &&
+      /章节：2 · 词汇/.test(doc.getElementById('resume').textContent) &&
+      doc.getElementById('sync-widget-label').textContent === '本地进度' &&
+      win.localStorage.getItem('fr-lang') === 'zh',
+      'index 中文 : en-tête, catégories, cartes, progression, Reprendre et widget traduits');
+    clickI(doc.querySelector('header [data-lang-btn="fr"]'));
+    ok(doc.documentElement.lang === 'fr' &&
+      doc.querySelector('header h1').textContent === 'Leçons de français à partir de vraies vidéos et de vrais dialogues' &&
+      doc.querySelector('.cat-title').textContent === 'Vidéos YouTube' &&
+      doc.querySelector('.card[data-file="lecon-opinions-impopulaires.html"] h2').textContent === 'Les opinions impopulaires' &&
+      doc.querySelector('.card[data-file="lecon-ai.html"] .go').textContent === 'Ouvrir la leçon →' &&
+      frCardEn.querySelector('.lp-state').textContent === 'En cours' &&
+      /1\/12 exercices · 1 carte/.test(frCardEn.querySelector('.lp-txt').textContent) &&
+      /Reprendre/.test(doc.getElementById('resume').textContent) &&
+      /Vocabulaire/.test(doc.getElementById('resume').textContent),
+      'index FR : retour à la version française d’origine');
+    dom.window.close();
+
+    dom = await loadPage('index.html', w => {
+      seedIndex(w);
+      w.localStorage.setItem('fr-lang', 'en');
+    });
+    win = dom.window; doc = win.document;
+    await delay(70);
+    ok(doc.documentElement.lang === 'en' &&
+      doc.querySelector('.card[data-file="lecon-france.html"] h2').textContent === "High-school students' anger — news lesson" &&
+      doc.querySelector('header .lang-switch [data-lang-btn="en"]').classList.contains('on') &&
+      /In progress/.test(doc.querySelector('.card[data-file="lecon-france.html"] .lp-state').textContent),
+      'index : préférence fr-lang partagée respectée au chargement (EN)');
+    dom.window.close();
+
     dom = await loadPage('parcours.html');
     win = dom.window; doc = win.document;
     await delay(60);

@@ -263,8 +263,8 @@ const hasLangSwitch = f => {
   return /data-lang-btn="fr"/.test(h) && /data-lang-btn="en"/.test(h) && /data-lang-btn="zh"/.test(h) &&
     /src="i18n\.js"/.test(h) && /id="(i18n-data|gp-i18n)"/.test(h);
 };
-ok(hasLangSwitch('parcours.html') && hasLangSwitch('progres.html'),
-  'parcours.html et progres.html : sélecteur FR/EN/中文 + dictionnaire i18n embarqué');
+ok(hasLangSwitch('parcours.html') && hasLangSwitch('progres.html') && hasLangSwitch('index.html'),
+  'parcours.html, progres.html et index.html : sélecteur FR/EN/中文 + dictionnaire i18n embarqué');
 
 let JSDOM = null;
 try { JSDOM = require('jsdom').JSDOM; } catch (e) {}

@@ -315,8 +315,11 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   Checked by `tools/test_srs.js`.
 - Multi-language (`i18n.js`, `fr-lang`): `data-i18n` / `data-i18n-html` /
   `data-i18n-attr="attr:key"` static hooks plus `I18N.t(key, vars)`; `I18N.init(dict,
-  onChange, baseVars)` applies the stored/query language and calls `onChange` on later
-  switches. `parcours.html` embeds `#gp-i18n` (`ui`, `curriculum` EN/中文, `explanations`
+  onChange, baseVars)` applies the stored/query language, dispatches `i18n-change`
+  (the sync widget re-renders from it) and calls `onChange` on later switches.
+  `index.html` embeds `#i18n-data` (`ui-index.json` + `index-en/zh.json` merged by
+  `add_lessons_nav.py` into `cat.<key>.title/desc` and `card.<file>.ep/title/desc`,
+  plus `ui-sync.json`) and re-renders the Reprendre hero + card progress. `parcours.html` embeds `#gp-i18n` (`ui`, `curriculum` EN/中文, `explanations`
   EN/中文, `vars`) and re-renders point titles/summaries, prerequisite links and
   `.gp-more` explanations client-side from `content/explications/<lang>/<LEVEL>.json`
   (FR DOM is cached and restored on switch back). `progres.html` embeds `#i18n-data`

@@ -1,0 +1,49 @@
+{
+  "cats": {
+    "Vidéos YouTube": {
+      "title": "YouTube 视频",
+      "desc": "真实视频与歌曲：完整文本、分级学习路径和音频片段——视频可跳转到所选片段。"
+    },
+    "Dialogues audio": {
+      "title": "音频对话",
+      "desc": "短对话逐句聆听、理解与背诵：官方音频、可点击文本、背诵模式和练习。"
+    }
+  },
+  "lessons": {
+    "lecon-opinions-impopulaires.html": {
+      "ep": "Easy French 259",
+      "title": "不受欢迎的观点",
+      "desc": "巴黎路人分享他们的喜好与厌恶——从地铁到洞洞鞋，再到说唱和机场小说。"
+    },
+    "lecon-ai.html": {
+      "ep": "Easy French 199",
+      "title": "日常生活中的 AI",
+      "desc": "法国人会用 AI 吗？ChatGPT、PhotoMath、滥用与迫在眉睫的风险——一堂谈论科技、学业与工作的课。"
+    },
+    "lecon-dommage.html": {
+      "ep": "歌曲 · Bigflo & Oli",
+      "title": "遗憾——《Dommage》",
+      "desc": "四段错失机会的故事，化作一首歌：过去条件式、隐喻、懊悔与遗憾——来自 Bigflo & Oli。"
+    },
+    "lecon-france.html": {
+      "ep": "Français avec Nelly",
+      "title": "高中生之怒——时事课",
+      "desc": "法国高中生为什么抗议？究竟发生了什么？——以及如何批判性地阅读新闻。四个学习路径，从 A2 到 C1。"
+    },
+    "lecon-accueil-client.html": {
+      "ep": "Podcast Français Facile · B1",
+      "title": "任务——接待客户 1/7",
+      "desc": "Sébastien 正在工位上，主管交给他一项任务：安排一位日本客户的行程。一段商务法语对话，可逐句聆听、理解并背诵。"
+    },
+    "lecon-accueil-client-2.html": {
+      "ep": "Podcast Français Facile · B1",
+      "title": "建议——接待客户 2/7",
+      "desc": "Sébastien 向同事 Maggy 讲述自己的任务：她帮他安排铃木先生之子的行程——清单、抵达信息、酒店、会议以及视天气而定的外出活动。一段商务法语对话，可逐句聆听、理解并背诵。"
+    },
+    "lecon-accueil-client-3.html": {
+      "ep": "Podcast Français Facile · B1",
+      "title": "行程安排——接待客户 3/7",
+      "desc": "Sébastien 向主管介绍铃木先生此行的行程安排：抵达、酒店、塞纳河畔散步、会议、红磨坊。她逐一核对细节，并决定一同参加外出活动。一段商务法语对话，可逐句聆听、理解并背诵。"
+    }
+  }
+}
