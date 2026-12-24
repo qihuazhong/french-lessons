@@ -241,7 +241,16 @@ asks you to match 5 French terms with their translations against the clock;
 answer moves straight to the next question, a mistake shows the answer and lets
 you continue while the clock keeps running). Best scores/records (quiz, best
 time, chrono score) are stored locally in `fr-salle-jeux-v1`; changing the
-lesson filter resets a game in progress. The page also has a sticky section nav
+lesson filter resets a game in progress. **Games feed the spaced-repetition
+scheduler** (`SRS.gameReview`): played cards missing from the deck join it
+(unless explicitly removed), first-try successes on new/learning cards advance
+them to a 1-day review, successes on due review cards get a gentle « Difficile »
+step, successes on cards not yet due change nothing, and mistakes reschedule
+them in 10 minutes (lapsing review cards). Each unique answered item is recorded
+once per game in `doc.activity` (`k: 'rev'`, `game`, `ok`) so games count in the
+daily « Réviser 10 cartes » quest, streak, review totals and history; the result
+screen shows « N cartes mises à jour dans tes révisions » and the dashboard /
+forecast / lesson progress refresh when a game ends. The page also has a sticky section nav
 (Réviser · Salle de jeux · Parcours · Suivi · Sauvegarde), calmer top-accent stat
 cards, and a blue « Reprendre » hero card with progress bar on both `index.html`
 and `progres.html`.

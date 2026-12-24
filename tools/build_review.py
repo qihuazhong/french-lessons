@@ -512,6 +512,9 @@ TEMPLATE = '''<!DOCTYPE html>
                        margin: .2rem 0; text-shadow: 0 2px 0 #dfe9ff; }
   .arcade-done p { margin: .1rem 0 .55rem; font-size: .82rem; color: #4d5b73; }
   .arcade-done .arcade-actions { justify-content: center; }
+  .arcade-done p.arcade-learned { display: inline-block; margin: .2rem 0 .5rem; padding: .18rem .65rem;
+                                  border-radius: 999px; background: #e7f8ee; color: #0e5a37; border: 1.5px solid #9fd7b9;
+                                  font-weight: 700; font-size: .74rem; }
   .arcade-record { display: inline-block; font-family: var(--round); font-size: .68rem; font-weight: 800; color: #8a5a00;
                    background: #fff6d6; border: 1.5px solid #e3bf57; border-radius: 999px; padding: .05rem .5rem; margin-bottom: .2rem; }
   .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .8rem; margin-top: .35rem; }
@@ -1565,7 +1568,8 @@ TEMPLATE = '''<!DOCTYPE html>
       var k = arcadeKey(it.t) + '|' + arcadeKey(it.g);
       if (seen[k]) return;
       seen[k] = 1;
-      out.push({ term: it.t, gloss: it.g, lesson: it.l, lt: it.lt, type: it.ty, lv: it.lv, audio: it.a || '' });
+      out.push({ term: it.t, gloss: it.g, lesson: it.l, lt: it.lt, type: it.ty, lv: it.lv,
+                 key: it.k || it.t, example: it.e || '', audio: it.a || '' });
     });
     return out;
   }
@@ -1579,8 +1583,10 @@ TEMPLATE = '''<!DOCTYPE html>
       var nk = arcadeKey(m.term) + '|' + arcadeKey(m.gloss);
       if (seen[nk]) return;
       seen[nk] = 1;
+      var sep = k.indexOf('|');
       saved.push({ term: m.term, gloss: m.gloss, lesson: m.lesson, lt: m.lesson ? lessonTitle(m.lesson) : '',
-                   type: m.type, lv: m.level, audio: m.audio || '' });
+                   type: m.type, lv: m.level, key: m.key || (sep >= 0 ? k.slice(sep + 1) : k),
+                   example: m.example || '', audio: m.audio || '', docKey: k });
     });
     if (saved.length >= 4) return { items: saved, source: lessonFilter ? 'filter-saved' : 'saved' };
     var catPool = arcadeCatalog.filter(function (it) { return !lessonFilter || it.lesson === lessonFilter; });
@@ -1620,6 +1626,38 @@ TEMPLATE = '''<!DOCTYPE html>
     arcadeStore.last[game] = value;
     saveArcadeStore();
     return isNew;
+  }
+  function arcadeOutcome(item, ok) {
+    var st = arcadeState;
+    if (!st || !item || !item.lesson) return null;
+    var id = item.docKey || (item.lesson + '|' + (item.key || item.term));
+    if (!st.seenOutcomes) st.seenOutcomes = {};
+    if (st.seenOutcomes[id]) return null;
+    st.seenOutcomes[id] = true;
+    if (!SRS || typeof SRS.gameReview !== 'function') return null;
+    var res = SRS.gameReview(doc, item.lesson, {
+      key: item.key, type: item.type, term: item.term, gloss: item.gloss,
+      example: item.example || '', audio: item.audio || '', level: item.lv || item.level || '',
+      docKey: item.docKey
+    }, !!ok, Date.now());
+    if (!res) return null;
+    if (res.added) st.added = (st.added || 0) + 1;
+    st.touched = (st.touched || 0) + 1;
+    SRS.recordActivity(doc, {
+      k: 'rev', lesson: item.lesson, term: item.term,
+      g: res.grade == null ? 2 : res.grade, game: st.game, ok: ok ? 1 : 0
+    });
+    SRS.save(doc);
+    return res;
+  }
+  function refreshAfterArcade() {
+    if (!arcadeState) return;
+    var added = arcadeState.added || 0;
+    if (added > 0 && typeof cardsAdded === 'function') {
+      cardsAdded(0);
+    } else {
+      renderAll();
+    }
   }
   function arcadeQuestion(item, pool, dir) {
     if (!arcadeCatalog) arcadeCatalog = arcadeBuildCatalog();
@@ -1684,6 +1722,7 @@ TEMPLATE = '''<!DOCTYPE html>
     var good = oi === q.correct;
     st.results[st.idx] = good;
     if (good) st.score++;
+    arcadeOutcome(q.item, good);
     renderArcade();
   }
   function arcadeQuizNext() {
@@ -1692,7 +1731,7 @@ TEMPLATE = '''<!DOCTYPE html>
     if (st.idx >= st.qs.length - 1) {
       st.phase = 'done';
       st.isNew = arcadeRecordBest('quiz', { score: st.score, total: st.qs.length });
-      renderArcade();
+      refreshAfterArcade();
       return;
     }
     st.idx++;
@@ -1707,7 +1746,7 @@ TEMPLATE = '''<!DOCTYPE html>
     var pairs = picked.map(function (it, i) { return { id: i, item: it }; });
     arcadeState = { game: 'match', phase: 'play', filter: lessonFilter, pairs: pairs,
                     left: arcadeShuffle(pairs.slice()), right: arcadeShuffle(pairs.slice()),
-                    sel: null, matched: {}, found: 0, errors: 0, started: Date.now(), elapsed: 0,
+                    sel: null, matched: {}, pairErr: {}, found: 0, errors: 0, started: Date.now(), elapsed: 0,
                     bad: null, badTimer: null, isNew: false };
     arcadeTimer = setInterval(arcadeTick, 100);
     renderArcade();
@@ -1726,17 +1765,22 @@ TEMPLATE = '''<!DOCTYPE html>
       st.matched[pair.id] = true;
       st.found++;
       st.sel = null;
+      arcadeOutcome(pair.item, !(st.pairErr && st.pairErr[pair.id]));
       if (st.found >= st.pairs.length) {
         st.elapsed = Date.now() - st.started;
         st.phase = 'done';
         arcadeStopTimer();
         st.isNew = arcadeRecordBest('match', st.elapsed);
+        refreshAfterArcade();
+        return;
       }
       renderArcade();
       return;
     }
     var prev = st.sel;
     st.errors++;
+    st.pairErr[prev.id] = 1;
+    st.pairErr[pair.id] = 1;
     st.sel = null;
     st.bad = { aSide: prev.side, a: prev.id, bSide: side, b: pair.id };
     st.badTimer = setTimeout(function () {
@@ -1775,13 +1819,15 @@ TEMPLATE = '''<!DOCTYPE html>
     st.phase = 'done';
     st.remaining = Math.max(0, st.endsAt - Date.now());
     st.isNew = arcadeRecordBest('chrono', st.score);
-    renderArcade();
+    refreshAfterArcade();
   }
   function arcadeChronoAnswer(oi) {
     var st = arcadeState;
     if (!st || st.game !== 'chrono' || st.phase !== 'play' || st.answered !== null) return;
     if (Date.now() >= st.endsAt) { finishArcadeChrono(); return; }
-    if (oi === st.q.correct) {
+    var good = oi === st.q.correct;
+    arcadeOutcome(st.q.item, good);
+    if (good) {
       st.score++;
       arcadeNextChronoQuestion();
     } else {
@@ -1872,6 +1918,11 @@ TEMPLATE = '''<!DOCTYPE html>
     box.appendChild(el('div', 'arcade-done-title', title));
     box.appendChild(el('div', 'arcade-done-score', score));
     box.appendChild(el('p', null, desc));
+    if (st.touched) {
+      box.appendChild(el('p', 'arcade-learned', T('arcade.learned', {
+        n: st.touched, s: st.touched > 1 ? 's' : ''
+      })));
+    }
     var actions = el('div', 'arcade-actions');
     var replay = el('button', 'btn arcade-btn', T('arcade.done.replay'));
     replay.type = 'button';
@@ -2044,10 +2095,18 @@ TEMPLATE = '''<!DOCTYPE html>
       if (!b) return;
       var g = b.getAttribute('data-game');
       if (!g) return;
+      var hadOutcomes = !!(arcadeState && arcadeState.touched);
       arcadeStopTimer();
       arcadeState = null;
       arcadeGame = g;
       renderArcade();
+      if (hadOutcomes) {
+        renderStats();
+        renderForecast();
+        renderHistory();
+        renderLessonStatus();
+        renderQuests();
+      }
     });
   }
 

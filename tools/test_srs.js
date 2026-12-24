@@ -41,6 +41,51 @@ SRS.grade(a.items['lecon-x.html|un truc'], 2, 0);
 ok(SRS.dueItems(a, 'lecon-y.html').length === 0, 'filtre par leçon');
 ok(SRS.stats(a, 'lecon-x.html').known === 1, 'stats.known après un Bien');
 
+console.log('== jeux et révisions (gameReview)');
+{
+  const L = 'lecon-x.html', T = 1000000;
+  let d = SRS.emptyDoc();
+  let r = SRS.gameReview(d, L, { key: 'mot', type: 'mot', term: 'mot', gloss: 'word' }, true, T);
+  let it = d.items[L + '|mot'];
+  ok(r && r.added && r.graded && r.grade === 2 && it && it.st === 2 && it.ivl === 1 && it.reps === 1 && it.due === T + DAY,
+    'jeu : nouvelle carte juste → ajoutée au paquet et planifiée à 1 jour');
+  let d2 = SRS.emptyDoc();
+  r = SRS.gameReview(d2, L, { key: 'mot2', type: 'mot', term: 'mot2', gloss: 'word 2' }, false, T);
+  it = d2.items[L + '|mot2'];
+  ok(r && r.added && r.graded && r.grade === 0 && it.st === 1 && it.due === T + 10 * MIN,
+    'jeu : nouvelle carte ratée → étape d’apprentissage (10 min)');
+  let d3 = SRS.emptyDoc();
+  d3.items[L + '|rev'] = { st: 2, due: T - 1000, ivl: 10, ease: 2.5, reps: 3, lapses: 0, last: T - 10 * DAY };
+  r = SRS.gameReview(d3, L, { key: 'rev', type: 'mot', term: 'rev', gloss: 'reviewed' }, true, T);
+  it = d3.items[L + '|rev'];
+  ok(r.graded && r.grade === 1 && !r.added && it.st === 2 && it.ivl === 12 && Math.abs(it.ease - 2.35) < 1e-9 &&
+    it.reps === 4 && it.due === T + 12 * DAY,
+    'jeu : carte due réussie → revue « Difficile » prudente (×1,2, ease −0,15)');
+  let d4 = SRS.emptyDoc();
+  d4.items[L + '|rev'] = { st: 2, due: T + 5 * DAY, ivl: 10, ease: 2.5, reps: 3, lapses: 0, last: T - 10 * DAY };
+  r = SRS.gameReview(d4, L, { key: 'rev', type: 'mot', term: 'rev', gloss: 'reviewed' }, true, T);
+  it = d4.items[L + '|rev'];
+  ok(!r.graded && r.grade === null && it.st === 2 && it.ivl === 10 && it.due === T + 5 * DAY && it.reps === 3,
+    'jeu : carte non due réussie → simple exposition, planning inchangé');
+  let d5 = SRS.emptyDoc();
+  d5.items[L + '|rev'] = { st: 2, due: T + 5 * DAY, ivl: 10, ease: 2.5, reps: 3, lapses: 0, last: T - 10 * DAY };
+  r = SRS.gameReview(d5, L, { key: 'rev', type: 'mot', term: 'rev', gloss: 'reviewed' }, false, T);
+  it = d5.items[L + '|rev'];
+  ok(r.graded && r.grade === 0 && it.st === 1 && it.lapses === 1 && it.ivl === 5 &&
+    Math.abs(it.ease - 2.3) < 1e-9 && it.due === T + 10 * MIN,
+    'jeu : erreur sur carte non due → lapsus signalé et revue rapprochée (10 min)');
+  let d6 = SRS.emptyDoc();
+  d6.items[L + '|learn'] = { st: 1, due: T - 1000, ivl: 0, ease: 2.5, reps: 0, lapses: 0, last: T - 10 * MIN };
+  r = SRS.gameReview(d6, L, { key: 'learn', type: 'mot', term: 'learn', gloss: 'learning' }, true, T);
+  it = d6.items[L + '|learn'];
+  ok(r.graded && r.grade === 2 && it.st === 2 && it.ivl === 1 && it.due === T + DAY,
+    'jeu : carte en apprentissage réussie → passe en révision à 1 jour');
+  let d7 = SRS.emptyDoc();
+  d7.removed[L + '|gone'] = T;
+  r = SRS.gameReview(d7, L, { key: 'gone', type: 'mot', term: 'gone', gloss: 'removed' }, true, T);
+  ok(r === null && !d7.items[L + '|gone'], 'jeu : carte retirée explicitement → jamais ré-ajoutée');
+}
+
 console.log('== merge');
 let b = SRS.emptyDoc();
 b.items['lecon-x.html|un truc'] = SRS.newItem({ term: 'un truc', lesson: 'lecon-x.html' });
@@ -776,29 +821,51 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     ok(doc.querySelectorAll('#arcade-stage .arcade-opt').length === 4 &&
       /Question 1 \/ 5/.test(doc.querySelector('.arcade-status').textContent) &&
       doc.querySelectorAll('.arcade-dot').length === 5, 'quiz éclair : 5 questions, 4 propositions');
-    answerArcade(true);
+    const qFirst = answerArcade(true);
     ok(!!doc.querySelector('.arcade-fb.ok') && /Bonne réponse/.test(doc.querySelector('.arcade-fb').textContent) &&
       doc.querySelectorAll('.arcade-opt.correct').length === 1 &&
       /1 bonne réponse/.test(doc.querySelector('.arcade-score').textContent), 'quiz : bonne réponse → feedback vert + score 1');
+    let gameDoc = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
+    const firstKey = qFirst.l + '|' + (qFirst.k || qFirst.t);
+    ok(!!gameDoc.items[firstKey] && gameDoc.items[firstKey].st === 2 && gameDoc.items[firstKey].reps === 1 &&
+      gameDoc.items[firstKey].ivl === 1 && gameDoc.activity.some(e => e.k === 'rev' && e.game === 'quiz' && e.term === qFirst.t && e.ok === 1),
+      'jeu → révisions : bonne réponse ajoute la carte au paquet (Acquis, 1 j) et une activité de révision');
     clickA(doc.querySelector('.arcade-next'));
     for (let k = 0; k < 4; k++) { answerArcade(true); clickA(doc.querySelector('.arcade-next')); }
     ok(!!doc.querySelector('.arcade-done') && doc.querySelector('.arcade-done-score').textContent === '5 / 5' &&
       /Sans faute/.test(doc.querySelector('.arcade-done-title').textContent) &&
       /Nouveau record/.test(doc.querySelector('.arcade-done').textContent), 'quiz terminé : 5/5, sans faute, nouveau record');
+    gameDoc = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
+    ok(Object.keys(gameDoc.items).length === 5 && gameDoc.activity.filter(e => e.k === 'rev' && e.game === 'quiz').length === 5 &&
+      /5 cartes mises à jour/.test(doc.querySelector('.arcade-learned').textContent) &&
+      doc.getElementById('arcade-pool').textContent === 'Tes cartes à réviser (5 cartes)' &&
+      doc.querySelectorAll('#quests .quest')[0].querySelector('.q-meta').textContent === '5/10',
+      'jeu → révisions : 5 cartes au paquet, 5 révisions, quête « Réviser 10 cartes » à 5/10');
+    ok(doc.querySelectorAll('#stats .stat')[3].querySelector('.n').textContent === '5' &&
+      doc.querySelectorAll('#stats .stat')[4].querySelector('.n').textContent === '5',
+      'jeu → tableau de bord : 5 cartes acquises et 5 révisions affichées');
     let ast = JSON.parse(win.localStorage.getItem('fr-salle-jeux-v1'));
     ok(ast.best.quiz.score === 5 && ast.best.quiz.total === 5 && /5\/5/.test(doc.getElementById('arcade-best').textContent),
       'quiz : record 5/5 enregistré et affiché');
 
     clickA([...doc.querySelectorAll('.arcade-done .btn')].find(b => b.textContent === 'Rejouer'));
-    answerArcade(false);
+    const qWrong = answerArcade(false);
     ok(!!doc.querySelector('.arcade-fb.ko') && /La bonne réponse est/.test(doc.querySelector('.arcade-fb').textContent) &&
       doc.querySelectorAll('.arcade-opt.wrong').length === 1 && doc.querySelectorAll('.arcade-opt.correct').length === 1,
       'quiz : mauvaise réponse → bonne réponse révélée');
+    gameDoc = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
+    const wrongKey = qWrong.l + '|' + (qWrong.k || qWrong.t);
+    ok(gameDoc.items[wrongKey].st === 1 && gameDoc.items[wrongKey].lapses === 1 && gameDoc.items[wrongKey].ivl === 1 &&
+      gameDoc.items[wrongKey].due > Date.now() && gameDoc.items[wrongKey].due < Date.now() + 11 * 60000,
+      'jeu → révisions : erreur sur une carte non due → lapsus et retour en apprentissage (10 min)');
     clickA(doc.querySelector('.arcade-next'));
     for (let k = 0; k < 4; k++) { answerArcade(true); clickA(doc.querySelector('.arcade-next')); }
     ok(doc.querySelector('.arcade-done-score').textContent === '4 / 5' && !doc.querySelector('.arcade-record') &&
       JSON.parse(win.localStorage.getItem('fr-salle-jeux-v1')).best.quiz.score === 5,
       'quiz : 4/5 ne remplace pas le record 5/5');
+    ok(doc.querySelectorAll('#quests .quest')[0].classList.contains('done') &&
+      JSON.parse(win.localStorage.getItem(SRS.KEY)).activity.filter(e => e.k === 'rev').length === 10,
+      'jeu → quêtes : 10 réponses de quiz valident « Réviser 10 cartes »');
 
     clickA(doc.querySelector('#arcade-tabs .arcade-tab[data-game="match"]'));
     ok(doc.querySelector('.arcade-tab[data-game="match"]').classList.contains('on') &&

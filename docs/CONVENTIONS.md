@@ -274,6 +274,17 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
 - `progres.html` is generated (deck embedded as JSON) by
   `tools/build_review.py`; regenerate after any content edit (also run
   automatically at the end of `tools/add_lessons_nav.py`).
+- Salle de jeux → spaced repetition: `SRS.gameReview(doc, lesson, meta, ok, t)`
+  returns `{key, added, graded, grade, card}`. Played cards absent from
+  `doc.items` are registered (unless tombstoned in `doc.removed`); a mistake
+  gets quality 0 (`Encore`, +10 min, lapse if reviewing); a first-try success
+  gets quality 2 on new/learning cards and quality 1 (« Difficile », ×1.2) on
+  due review cards; a success on a not-yet-due review card changes nothing. The
+  arcade records one outcome per unique item per game (`seenOutcomes`) into
+  `doc.activity` as `{k:'rev', lesson, term, g, game, ok}`, saves `doc`
+  immediately (also on abandon), and refreshes dashboard/forecast/history/
+  quests/lesson status when a game finishes or the tab changes. Matching marks
+  both pairs involved in a wrong attempt (`pairErr`) as non-first-try.
 - « Salle de jeux » (`#arcade` on `progres.html`): `getArcadePool()` prefers the
   player's saved non-grammar cards (≥ 4, filtered by the active lesson chip),
   else the matching catalog cards, else the deduplicated full catalog
@@ -286,7 +297,10 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   (`best.quiz {score,total}`, `best.match` ms, `best.chrono` pts) live in
   localStorage `fr-salle-jeux-v1`; `arcadeState.filter` resets the active game
   when the lesson filter changes, and `#arcade` targets are excluded from the
-  global review keyboard shortcuts. Checked by `tools/test_srs.js`.
+  global review keyboard shortcuts. Game answers call `SRS.gameReview` and
+  `SRS.recordActivity`, so they add cards, update the SRS schedule, count in
+  the daily quest/streak/history, and refresh the learning views (see below).
+  Checked by `tools/test_srs.js`.
 - Multi-language (`i18n.js`, `fr-lang`): `data-i18n` / `data-i18n-html` /
   `data-i18n-attr="attr:key"` static hooks plus `I18N.t(key, vars)`; `I18N.init(dict,
   onChange, baseVars)` applies the stored/query language and calls `onChange` on later

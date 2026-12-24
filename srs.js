@@ -232,6 +232,48 @@
     });
   }
 
+  // Game answers feed the same scheduler as flashcard reviews.
+  // Recognition in a mini-game is weaker evidence than unaided recall:
+  //  - a mistake always reschedules soon (gameReview quality 0 = Encore);
+  //  - new / learning cards move forward on a first-try success (quality 2);
+  //  - a review card that is due only gets a gentle « Difficile » step (quality 1);
+  //  - a correct answer on a review card that is not due yet changes nothing
+  //    (early recognition must not push the next review further away).
+  // A played card missing from the deck joins it (unless the learner removed it).
+  function gameReview(doc, lesson, meta, ok, t) {
+    if (!doc || !lesson || !meta) return null;
+    t = t == null ? now() : t;
+    if (!doc.items) doc.items = {};
+    var rawKey = meta.key || meta.term || '';
+    if (!rawKey) return null;
+    var key = itemKey(lesson, rawKey);
+    var card = doc.items[key];
+    var added = false;
+    if (!card && meta.docKey && doc.items[meta.docKey]) {
+      key = meta.docKey;
+      card = doc.items[key];
+    }
+    if (!card) {
+      if (!meta.term || !meta.gloss) return null;
+      if (doc.removed && doc.removed[key]) return null;
+      registerItems(doc, lesson, [{
+        key: rawKey, type: meta.type || 'mot', term: meta.term, gloss: meta.gloss,
+        example: meta.example || '', audio: meta.audio || '', level: meta.level || ''
+      }]);
+      card = doc.items[key];
+      if (!card) return null;
+      added = true;
+    }
+    var st = card.st || 0;
+    var due = (card.due || 0) <= t;
+    var q = null;
+    if (!ok) q = 0;
+    else if (st < 2) q = 2;
+    else if (due) q = 1;
+    if (q != null) grade(card, q, t);
+    return { key: key, added: added, graded: q != null, grade: q, card: card };
+  }
+
   function recordActivity(doc, entry) {
     if (entry.t == null) entry.t = now();
     doc.activity.push(entry);
@@ -1227,7 +1269,7 @@
     parseCardLines: parseCardLines, addPrivateCards: addPrivateCards, removeItem: removeItem, recordActivity: recordActivity,
     mastery: mastery, hasProgress: hasProgress, MASTERY_LABELS: MASTERY_LABELS,
     lessonProgress: lessonProgress, lastVisit: lastVisit, saveLastVisit: saveLastVisit,
-    dailyQuests: dailyQuests, markQuestComplete: markQuestComplete, dateKey: dateKey,
+    dailyQuests: dailyQuests, markQuestComplete: markQuestComplete, dateKey: dateKey, gameReview: gameReview,
     exoKey: exoKey, recordExo: recordExo, backfillExo: backfillExo, MAX_EXO: MAX_EXO, EXO_SESSION: EXO_SESSION,
     dueItems: dueItems, stats: stats, streak: streak, merge: merge,
     exportJSON: exportJSON, importJSON: importJSON,

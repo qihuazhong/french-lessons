@@ -74,7 +74,7 @@
     "forecast.d47": "4-7 j",
     "forecast.d7": "+7 j",
     "history.title": "Historique",
-    "history.note": "Révisions notées par jour (14 derniers jours) — le filtre de leçon s’applique.",
+    "history.note": "Révisions et réponses aux jeux notées par jour (14 derniers jours) — le filtre de leçon s’applique.",
     "history.tooltip": "{date} : {n} révision(s)",
     "activity.title": "Activité récente",
     "activity.empty": "Aucune activité pour le moment — faites un exercice dans une leçon !",
@@ -186,7 +186,8 @@
     "review.flipTitle": "Cliquer pour afficher la réponse",
     "arcade.tabsAria": "Jeux de la salle",
     "arcade.title": "Salle de jeux",
-    "nav.aria": "Sections de Mes progrès"
+    "nav.aria": "Sections de Mes progrès",
+    "arcade.learned": "{n} carte{s} mise{s} à jour dans tes révisions"
   },
   "en": {
     "page.title": "My progress — spaced repetition",
@@ -263,7 +264,7 @@
     "forecast.d47": "4-7 d",
     "forecast.d7": "+7 d",
     "history.title": "History",
-    "history.note": "Reviews graded per day (last 14 days) — the lesson filter applies.",
+    "history.note": "Flashcard reviews and game answers per day (last 14 days) — the lesson filter applies.",
     "history.tooltip": "{date}: {n} review(s)",
     "activity.title": "Recent activity",
     "activity.empty": "No activity yet — do an exercise in a lesson!",
@@ -375,7 +376,8 @@
     "review.flipTitle": "Click to show the answer",
     "arcade.tabsAria": "Game room games",
     "arcade.title": "Game room",
-    "nav.aria": "My progress sections"
+    "nav.aria": "My progress sections",
+    "arcade.learned": "{n} card{s} updated in your reviews"
   },
   "zh": {
     "page.title": "我的进度 — 间隔复习",
@@ -452,7 +454,7 @@
     "forecast.d47": "4-7 天",
     "forecast.d7": "+7 天",
     "history.title": "历史记录",
-    "history.note": "每日复习评分次数（最近 14 天）— 受课程筛选影响。",
+    "history.note": "每日闪卡复习与游戏答题次数（最近 14 天）— 受课程筛选影响。",
     "history.tooltip": "{date}：{n} 次复习",
     "activity.title": "最近活动",
     "activity.empty": "暂无活动 — 去完成课程中的练习吧！",
@@ -564,6 +566,7 @@
     "review.flipTitle": "点击显示答案",
     "arcade.tabsAria": "游戏厅游戏",
     "arcade.title": "游戏厅",
-    "nav.aria": "我的进度页面导航"
+    "nav.aria": "我的进度页面导航",
+    "arcade.learned": "已更新 {n} 张复习卡片"
   }
 }
