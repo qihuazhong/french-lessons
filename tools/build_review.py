@@ -164,6 +164,34 @@ def build_deck():
     return deck
 
 
+def load_explanations(lang):
+    """Translated detailed explanations from content/explications/<lang>/*.json."""
+    out = {}
+    d = os.path.join('content', 'explications', lang)
+    if not os.path.isdir(d):
+        return out
+    for name in sorted(os.listdir(d)):
+        if name.endswith('.json'):
+            with open(os.path.join(d, name), encoding='utf-8') as f:
+                out.update(json.load(f))
+    return out
+
+
+def grammar_explanations(deck):
+    """Only the translated concepts referenced by grammar cards in the deck."""
+    used = []
+    for it in deck['items']:
+        if it.get('ty') == 'grammaire':
+            for cid in it.get('gp') or []:
+                if cid not in used:
+                    used.append(cid)
+    out = {}
+    for lang in ('en', 'zh'):
+        ex = load_explanations(lang)
+        out[lang] = {cid: ex[cid] for cid in used if cid in ex}
+    return out
+
+
 TEMPLATE = '''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -768,17 +796,67 @@ TEMPLATE = '''<!DOCTYPE html>
 
 <script id="deck" type="application/json">{deck}</script>
 <script type="application/json" id="i18n-data">{i18n}</script>
+<script type="application/json" id="gram-explanations">{gram_expl}</script>
 <script src="config.js"></script>
 <script src="srs.js"></script>
 <script src="i18n.js"></script>
 <script>
 (function () {
   var DECK = JSON.parse(document.getElementById('deck').textContent);
+  var DECK_BY_KEY = {};
+  DECK.items.forEach(function (it) { DECK_BY_KEY[it.l + '|' + (it.k || it.t)] = it; });
+  var GRAM_EXPL = {};
+  try { GRAM_EXPL = JSON.parse(document.getElementById('gram-explanations').textContent) || {}; } catch (e) {}
   var UI_I18N = {};
   try { UI_I18N = JSON.parse(document.getElementById('i18n-data').textContent) || {}; } catch (e) {}
   function T(key, vars) { return (typeof I18N !== 'undefined' && I18N) ? I18N.t(key, vars) : key; }
   function lang() { return (typeof I18N !== 'undefined' && I18N) ? I18N.getLang() : 'fr'; }
   function langLocale() { var l = lang(); return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR'); }
+
+  function cleanMarkup(s) {
+    return String(s == null ? '' : s)
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/~~(.+?)~~/g, '$1')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function explanationText(e, lng) {
+    if (!e) return '';
+    var out = [];
+    if (e.intro) out.push(cleanMarkup(e.intro));
+    if (e.regles && e.regles.length) {
+      out.push('', T('ex.rules'));
+      e.regles.forEach(function (r) { out.push('• ' + cleanMarkup(r)); });
+    }
+    if (e.forme && e.forme.length) {
+      out.push('', T('ex.form'));
+      e.forme.forEach(function (f) { out.push('• ' + cleanMarkup(f)); });
+    }
+    if (e.exemples && e.exemples.length) {
+      out.push('', T('ex.examples'));
+      e.exemples.forEach(function (x) {
+        var tr = lng === 'zh' ? (x.zh || x.en || '') : (x.en || x.zh || '');
+        out.push('• ' + cleanMarkup(x.fr) + (tr ? ' — ' + cleanMarkup(tr) : ''));
+      });
+    }
+    if (e.pieges && e.pieges.length) {
+      out.push('', T('ex.pitfalls'));
+      e.pieges.forEach(function (p) { out.push('• ' + cleanMarkup(p)); });
+    }
+    if (e.astuce) out.push('', T('ex.tip') + ' ' + cleanMarkup(e.astuce));
+    return out.join('\\n').trim();
+  }
+  function grammarExplanationText(m) {
+    var lng = lang();
+    if (lng !== 'fr') {
+      var di = DECK_BY_KEY[(m.lesson || '') + '|' + (m.key || '')];
+      var gp = (m.gp && m.gp.length) ? m.gp : ((di && di.gp) || []);
+      var table = GRAM_EXPL[lng] || {};
+      var parts = [];
+      gp.forEach(function (id) { if (table[id]) parts.push(explanationText(table[id], lng)); });
+      if (parts.length) return parts.join('\\n\\n');
+    }
+    return m.example || '';
+  }
   var GRADE_KEYS = ['grade.0', 'grade.1', 'grade.2', 'grade.3'];
   var DAY = 86400000;
   var AUTOPLAY_KEY = 'fr-review-autoplay';
@@ -1052,10 +1130,11 @@ TEMPLATE = '''<!DOCTYPE html>
     term.className = 'term';
     term.textContent = m.term;
     back.appendChild(term);
-    if (m.example) {
+    var exText = m.type === 'grammaire' ? grammarExplanationText(m) : m.example;
+    if (exText) {
       var ex = document.createElement('div');
       ex.className = m.type === 'grammaire' ? 'expl' : 'ex';
-      ex.textContent = m.example;
+      ex.textContent = exText;
       back.appendChild(ex);
     }
     if (m.audio) {
@@ -2219,6 +2298,7 @@ def main():
         ui.setdefault(lang, {}).update(sync_ui.get(lang) or {})
     doc = TEMPLATE.replace('{deck}', json.dumps(deck, ensure_ascii=False, separators=(',', ':')))
     doc = doc.replace('{i18n}', json.dumps(ui, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    doc = doc.replace('{gram_expl}', json.dumps(grammar_explanations(deck), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     open(OUT, 'w', encoding='utf-8').write(doc)
     vocab = sum(1 for i in deck['items'] if i['ty'] == 'mot')
     exprs = sum(1 for i in deck['items'] if i['ty'] == 'expression')

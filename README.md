@@ -239,7 +239,9 @@ title, description, CTA), progress status, the Reprendre hero and the footer. On
 categories, level descriptions, bosses, HUD/mission/quiz/badges, and the
 **detailed explanations** (rules, forms, pitfalls, tips; French examples keep
 their English gloss in EN and get a Chinese translation in 中文). On
-`progres.html` it translates the dashboard, stats, quests, review card, private
+`progres.html` it translates the dashboard, stats, quests, review card (including
+the revealed explanation of grammar cards, which follows the selected language
+from the same `content/explications` translations as `parcours.html`), private
 lessons, forecast/history/activity, backup/sync UI and the whole **Salle de jeux**
 (including live quiz prompts and feedback). UI dictionaries live in
 `content/i18n/ui-index.json`, `ui-parcours.json` and `ui-progres.json`; landing

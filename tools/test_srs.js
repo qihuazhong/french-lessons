@@ -709,6 +709,35 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   dom.window.close();
 
   dom = await loadPage('progres.html', w => {
+    w.localStorage.setItem('fr-lang', 'en');
+    const it = SRS.newItem({ lesson: 'lecon-accueil-client.html', key: 'gram:b1:G1', type: 'grammaire',
+      term: 'G1 — Vouloir que + subjonctif', gloss: '',
+      example: 'Pour exprimer une volonté, vouloir que et il faut que demandent le subjonctif.', audio: '', level: 'b1' });
+    it.last = Date.now();
+    const st = SRS.emptyDoc();
+    st.items['lecon-accueil-client.html|gram:b1:G1'] = it;
+    w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+  });
+  win = dom.window; doc = win.document;
+  await delay(80);
+  doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  let gExpl = doc.querySelector('#qbody .back .expl');
+  ok(!!gExpl && /The present subjunctive is used after/.test(gExpl.textContent) &&
+    /Triggers to know/.test(gExpl.textContent) && /You have to come with us tonight/.test(gExpl.textContent) &&
+    !/Pour exprimer une volonté/.test(gExpl.textContent),
+    'révision grammaire EN : explication traduite (règles et exemples)');
+  doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  gExpl = doc.querySelector('#qbody .back .expl');
+  ok(!!gExpl && /虚拟式现在时用在/.test(gExpl.textContent) &&
+    doc.querySelector('#qbody .back').style.display === 'block',
+    'révision grammaire 中文 : explication traduite, verso resté affiché');
+  doc.querySelector('[data-lang-btn="fr"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  gExpl = doc.querySelector('#qbody .back .expl');
+  ok(!!gExpl && /Pour exprimer une volonté/.test(gExpl.textContent),
+    'révision grammaire FR : explication d’origine');
+  dom.window.close();
+
+  dom = await loadPage('progres.html', w => {
     const st = SRS.emptyDoc();
     st.activity = [
       { t: 1000, k: 'rev', lesson: 'l', term: 'x', g: 2 },
