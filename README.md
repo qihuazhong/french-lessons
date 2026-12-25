@@ -69,6 +69,7 @@ page's side panel keeps only « Mes progrès », « Parcours A1 → C2 » and
 ├── content/curriculum.json  CEFR grammar inventory A1–C2 (roadmap source)
 ├── content/i18n/          UI dictionaries + EN/中文 curriculum metadata
 ├── content/explications/  detailed explanation per point, one JSON per level (fr source + en/ and zh/ translations)
+├── content/grammar-drills.json  curated grammar review drills for points without lesson exercise items
 ├── audio-accueil-client/  clips audio du dialogue 1/7 (mots, expressions, français parlé)
 ├── audio-accueil-client-2/  clips audio du dialogue 2/7
 ├── audio-accueil-client-3/  clips audio du dialogue 3/7
@@ -223,9 +224,14 @@ export/import, and a reset button. The « Lecture auto à l’affichage » check
 (localStorage `fr-review-autoplay`, off by default) auto-plays a card's audio
 when its answer is revealed; cards without audio stay silent, re-renders don't
 replay, and R still replays manually. Grammar points can be added to the deck from
-each lesson (« + Ajouter ces N point(s) de grammaire »): the card shows the rule
-title, the back its explanation and examples. Once
-the answer is shown, « Retirer du paquet » removes a card from the deck (confirm
+each lesson (« + Ajouter ces N point(s) de grammaire »): each due grammar card
+opens a short auto-graded drill (3 atomic prompts — choice or typed fill — built
+from the lesson exercises attached to the point's concept ids, with curated
+extras from `content/grammar-drills.json` where needed). Each answer gives
+immediate feedback and a short rule reminder; the final score maps to the SRS
+grade and keeps one scheduled item per grammar point. The full formatted
+explanation from `parcours.html` stays available on the summary under
+« Revoir la règle ». « Retirer du paquet » removes a card from the deck (confirm
 first; re-addable from the lesson — the removal syncs across devices).
 
 **Multi-language (FR / EN / 中文)** — `index.html`, `parcours.html` and
@@ -239,14 +245,15 @@ title, description, CTA), progress status, the Reprendre hero and the footer. On
 categories, level descriptions, bosses, HUD/mission/quiz/badges, and the
 **detailed explanations** (rules, forms, pitfalls, tips; French examples keep
 their English gloss in EN and get a Chinese translation in 中文). On
-`progres.html` it translates the dashboard, stats, quests, review card (including
-the revealed explanation of grammar cards, which follows the selected language
-from the same `content/explications` translations as `parcours.html`, with the
-same formatted rules/forms/examples/pitfalls sections and a monthly activity
-calendar), private
-lessons, forecast/history/activity, backup/sync UI and the whole **Salle de jeux**
-(including live quiz prompts and feedback). UI dictionaries live in
-`content/i18n/ui-index.json`, `ui-parcours.json` and `ui-progres.json`; landing
+`progres.html` it translates the dashboard, stats, quests, review card (grammar
+cards are auto-graded drills whose interface, feedback and rule reminders follow
+the selected language; the full explanation is available on the summary and uses
+the same `content/explications` translations and formatted
+rules/forms/examples/pitfalls sections as `parcours.html`), a monthly activity
+calendar, private lessons, forecast/history/activity, backup/sync UI and the
+whole **Salle de jeux** (including live quiz prompts and feedback). UI
+dictionaries live in `content/i18n/ui-index.json`, `ui-parcours.json` and
+`ui-progres.json`; landing
 card metadata in `content/i18n/index-en.json` / `index-zh.json`; curriculum
 metadata in `content/i18n/curriculum-en.json` / `curriculum-zh.json`; explanation
 translations in `content/explications/en/<LEVEL>.json` and `zh/<LEVEL>.json`.

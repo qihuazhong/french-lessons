@@ -566,6 +566,16 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   const progresSrc = fs.readFileSync(path.join(PROJ, 'progres.html'), 'utf8');
   ok(/<script src="config\.js"><\/script>\s*<script src="srs\.js">/.test(progresSrc), 'progres.html charge config.js avant srs.js');
   ok((progresSrc.match(/"ty":"grammaire"/g) || []).length === 55, 'catalogue : 55 points de grammaire');
+  const drillData = JSON.parse(/<script type="application\/json" id="gram-drills">([\s\S]*?)<\/script>/.exec(progresSrc)[1]);
+  const deckData = JSON.parse(/<script id="deck" type="application\/json">([\s\S]*?)<\/script>/.exec(progresSrc)[1]);
+  const gramCards = deckData.items.filter(it => it.ty === 'grammaire');
+  const noDrill = gramCards.filter(it => (it.gp || []).reduce((n, c) => n + ((drillData[c] || []).length), 0) < 3);
+  ok(noDrill.length === 0 && Object.keys(drillData).length === 46 &&
+    Object.values(drillData).every(list => list.length >= 3 && list.every(q => q.c &&
+      ((q.type === 'choice' && q.prompt && q.options.length >= 2 && q.correct.length > 0 &&
+        q.correct.every(c => q.options.includes(c))) ||
+       (q.type === 'fill' && q.prompt && q.answers.length > 0)))),
+    'drills grammaire : 46 concepts, ≥3 questions valides par concept, toutes les cartes couvertes');
   const fN = () => Array.prototype.map.call(doc.querySelectorAll('#forecast .fbar-n'), e => parseInt(e.textContent, 10));
   ok(!doc.querySelector('#forecast .fbar').classList.contains('hot'), 'paquet vide : pas de pic « Auj. »');
   const addAll = doc.getElementById('add-all');
@@ -691,69 +701,138 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     });
     win = dom.window; doc = win.document;
     await delay(80);
-    doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-    ok(win.__plays.length === 0 && doc.querySelector('#qbody .back').style.display === 'block',
-      'lecture auto : carte sans audio → aucune lecture, pas d’erreur');
+    ok(!!doc.querySelector('#qbody .gd') && !doc.querySelector('#qbody .reveal') && win.__plays.length === 0,
+      'lecture auto : carte de grammaire en drill → aucune lecture, pas de recto/verso');
     dom.window.close();
   }
 
-  dom = await loadPage('progres.html', w => {
-    const it = SRS.newItem({ lesson: 'lecon-france.html', key: 'gram:a2:G1', type: 'grammaire',
-      term: 'G1 — Poser des questions : pourquoi, comment, est-ce que', gloss: '',
-      example: 'Pourquoi ?\n• « Pourquoi tu ris ? »', audio: '', level: 'a2' });
-    it.last = Date.now();
-    const st = SRS.emptyDoc();
-    st.items['lecon-france.html|gram:a2:G1'] = it;
-    w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
-  });
-  win = dom.window; doc = win.document;
-  await delay(80);
-  ok(/grammaire/.test(doc.querySelector('#qbody .tag').textContent), 'révision grammaire : étiquette « grammaire »');
-  ok(/Rappelez-vous la règle/.test(doc.querySelector('#qbody .hint').textContent), 'révision grammaire : consigne adaptée');
-  ok(/pourquoi, comment/.test(doc.querySelector('#qbody .front').textContent), 'révision grammaire : le titre est au recto');
-  doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-  const expl = doc.querySelector('#qbody .back .expl');
-  ok(!!expl && expl.classList.contains('rich') && /Pourquoi \?/.test(expl.textContent) &&
-    !!expl.querySelector('h5') && !!expl.querySelector('.ex-ex'),
-    'révision grammaire : explication formatée au verso (comme parcours.html)');
-  ok(!doc.querySelector('#qbody .back .play'), 'révision grammaire : pas de bouton audio');
-  dom.window.close();
+  // ---- Grammaire : drill auto-corrigé en 3 questions ----
+  {
+    const click = (d, win, el) => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const optByText = (d, text) => [...d.querySelectorAll('.gd-opt')].find(b => b.textContent === text);
+    dom = await loadPage('progres.html', w => {
+      const it = SRS.newItem({ lesson: 'lecon-ai.html', key: 'gram:a2:G2', type: 'grammaire',
+        term: 'G2 — Les négations : pas du tout, jamais, pas plus que ça', gloss: '',
+        example: 'Après ne… pas, d’autres négations permettent d’être plus précis.', audio: '', level: 'a2' });
+      it.last = Date.now();
+      const st = SRS.emptyDoc();
+      st.items['lecon-ai.html|gram:a2:G2'] = it;
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(/grammaire/.test(doc.querySelector('#qbody .tag').textContent), 'révision grammaire : étiquette « grammaire »');
+    ok(!!doc.querySelector('#qbody .gd') && !doc.querySelector('#qbody .reveal') && !doc.querySelector('#qbody .grade'),
+      'révision grammaire : drill affiché (pas de carte recto/verso)');
+    ok(/Question 1 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
+      /Je ne vois/.test(doc.querySelector('.gd-prompt').textContent) &&
+      doc.querySelectorAll('.gd-opt').length === 3 && doc.querySelectorAll('.gd-dot').length === 3,
+      'drill grammaire : question à choix, 3 options et 3 étapes');
+    click(doc, win, optByText(doc, 'personne'));
+    ok(!!doc.querySelector('.gd-fb.ok') && /Correct/.test(doc.querySelector('.gd-fb').textContent) &&
+      !!doc.querySelector('.gd-opt.ok') && !!doc.querySelector('.gd-dot.ok') &&
+      /Question suivante/.test(doc.querySelector('.gd-next').textContent),
+      'drill grammaire : bonne réponse → retour immédiat et étape suivante');
+    click(doc, win, doc.querySelector('.gd-next'));
+    ok(/Question 2 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
+      /Je n'ai/.test(doc.querySelector('.gd-prompt').textContent),
+      'drill grammaire : question 2');
+    click(doc, win, optByText(doc, 'rien'));
+    click(doc, win, doc.querySelector('.gd-next'));
+    ok(/Question 3 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
+      /Quelle phrase est correcte/.test(doc.querySelector('.gd-prompt').textContent),
+      'drill grammaire : question 3');
+    click(doc, win, optByText(doc, 'Je ne vois pas personne.'));
+    ok(!!doc.querySelector('.gd-fb.ko') && /Réponse attendue : Je ne vois personne/.test(doc.querySelector('.gd-fb').textContent) &&
+      !!doc.querySelector('.gd-opt.ko') && !!doc.querySelector('.gd-opt.ok') &&
+      /Après ne… pas/.test(doc.querySelector('.gd-why').textContent) &&
+      /Voir le bilan/.test(doc.querySelector('.gd-next').textContent),
+      'drill grammaire : mauvaise réponse → bonne option, explication et rappel');
+    click(doc, win, doc.querySelector('.gd-next'));
+    ok(doc.querySelector('.gd-score').textContent === '2/3' &&
+      /Bien joué/.test(doc.querySelector('.gd-verdict').textContent) &&
+      /2 bonne\(s\) réponse\(s\) sur 3/.test(doc.querySelector('.gd-summary .note').textContent) &&
+      /Niveau : Bien/.test(doc.querySelector('.gd-summary .note').textContent),
+      'drill grammaire : bilan 2/3 → niveau « Bien »');
+    const fiche = doc.querySelector('.gd-fiche');
+    ok(!!fiche && /Revoir la règle/.test(fiche.querySelector('summary').textContent),
+      'drill grammaire : fiche complète repliable sur le bilan');
+    fiche.open = true;
+    const ficheExpl = doc.querySelector('.gd-fiche .expl.rich');
+    ok(!!ficheExpl && /Les règles/.test(ficheExpl.querySelector('h5').textContent) &&
+      !!ficheExpl.querySelector('.ex-ex') && !!ficheExpl.querySelector('.ex-pieges s'),
+      'drill grammaire : fiche formatée comme parcours.html (titres, exemples, pièges)');
+    click(doc, win, doc.querySelector('.gd-continue'));
+    ok(/Session terminée : 1 carte\(s\) révisée\(s\)/.test(doc.querySelector('#qbody .empty').textContent),
+      'drill grammaire : fin de session comptée');
+    const stG = JSON.parse(win.localStorage.getItem(SRS.KEY));
+    ok(stG.items['lecon-ai.html|gram:a2:G2'].st === 2 && stG.items['lecon-ai.html|gram:a2:G2'].reps === 1 &&
+      stG.activity.slice(-1)[0].k === 'rev' && stG.activity.slice(-1)[0].g === 2,
+      'drill grammaire : score 2/3 → note Bien programmée et activité enregistrée');
+    dom.window.close();
 
-  dom = await loadPage('progres.html', w => {
-    w.localStorage.setItem('fr-lang', 'en');
-    const it = SRS.newItem({ lesson: 'lecon-accueil-client.html', key: 'gram:b1:G1', type: 'grammaire',
-      term: 'G1 — Vouloir que + subjonctif', gloss: '',
-      example: 'Pour exprimer une volonté, vouloir que et il faut que demandent le subjonctif.', audio: '', level: 'b1' });
-    it.last = Date.now();
-    const st = SRS.emptyDoc();
-    st.items['lecon-accueil-client.html|gram:b1:G1'] = it;
-    w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
-  });
-  win = dom.window; doc = win.document;
-  await delay(80);
-  doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-  let gExpl = doc.querySelector('#qbody .back .expl');
-  ok(!!gExpl && gExpl.classList.contains('rich') &&
-    /The present subjunctive is used after/.test(gExpl.textContent) &&
-    /Triggers to know/.test(gExpl.textContent) && /You have to come with us tonight/.test(gExpl.textContent) &&
-    !/Pour exprimer une volonté/.test(gExpl.textContent) &&
-    gExpl.querySelectorAll('h5').length === 4 && !!gExpl.querySelector('.ex-forme') &&
-    !!gExpl.querySelector('.ex-ex .fr') && !!gExpl.querySelector('.ex-ex .en') &&
-    !!gExpl.querySelector('.ex-pieges s') && !!gExpl.querySelector('b'),
-    'révision grammaire EN : explication traduite et formatée (titres, forme, exemples, pièges)');
-  doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-  gExpl = doc.querySelector('#qbody .back .expl');
-  ok(!!gExpl && gExpl.classList.contains('rich') && /虚拟式现在时用在/.test(gExpl.textContent) &&
-    /你今晚必须和我们一起来/.test(gExpl.querySelector('.ex-ex .en').textContent) &&
-    doc.querySelector('#qbody .back').style.display === 'block',
-    'révision grammaire 中文 : explication traduite et formatée, verso resté affiché');
-  doc.querySelector('[data-lang-btn="fr"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-  gExpl = doc.querySelector('#qbody .back .expl');
-  ok(!!gExpl && gExpl.classList.contains('rich') && /Le subjonctif présent s'emploie/.test(gExpl.textContent) &&
-    /Les règles/.test(gExpl.querySelector('h5').textContent) &&
-    !!gExpl.querySelector('.ex-forme') && !!gExpl.querySelector('.ex-pieges s'),
-    'révision grammaire FR : explication détaillée formatée');
-  dom.window.close();
+    dom = await loadPage('progres.html', w => {
+      w.localStorage.setItem('fr-lang', 'en');
+      const it = SRS.newItem({ lesson: 'lecon-accueil-client.html', key: 'gram:b1:G1', type: 'grammaire',
+        term: 'G1 — Vouloir que + subjonctif', gloss: '',
+        example: 'Pour exprimer une volonté, vouloir que et il faut que demandent le subjonctif.', audio: '', level: 'b1' });
+      it.last = Date.now();
+      const st = SRS.emptyDoc();
+      st.items['lecon-accueil-client.html|gram:b1:G1'] = it;
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(!!doc.querySelector('.gd-input') && doc.querySelector('.gd-check').textContent === 'Check' &&
+      /Question 1 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
+      /Je veux qu’il ___ \(garder\)/.test(doc.querySelector('.gd-prompt').textContent),
+      'drill grammaire EN : question à saisir et interface traduite');
+    let gInput = doc.querySelector('.gd-input');
+    gInput.value = 'mange';
+    gInput.dispatchEvent(new win.Event('input', { bubbles: true }));
+    click(doc, win, doc.querySelector('.gd-check'));
+    ok(!!doc.querySelector('.gd-fb.ko') && /Expected answer: garde/.test(doc.querySelector('.gd-fb').textContent) &&
+      /The present subjunctive is used after/.test(doc.querySelector('.gd-why').textContent) &&
+      doc.querySelector('.gd-input').disabled,
+      'drill grammaire EN : mauvaise réponse → réponse attendue et rappel traduits');
+    click(doc, win, doc.querySelector('[data-lang-btn="zh"]'));
+    ok(/第 1 \/ 3 题/.test(doc.querySelector('.gd-step').textContent) &&
+      /正确答案：garde/.test(doc.querySelector('.gd-fb.ko').textContent) &&
+      /虚拟式现在时用在/.test(doc.querySelector('.gd-why').textContent) &&
+      doc.querySelector('.gd-input').disabled,
+      'drill grammaire 中文 : changement de langue en cours de question, état conservé');
+    click(doc, win, doc.querySelector('[data-lang-btn="en"]'));
+    click(doc, win, doc.querySelector('.gd-next'));
+    gInput = doc.querySelector('.gd-input');
+    gInput.value = 'prépariez';
+    gInput.dispatchEvent(new win.Event('input', { bubbles: true }));
+    click(doc, win, doc.querySelector('.gd-check'));
+    ok(!!doc.querySelector('.gd-fb.ok') && /Correct/.test(doc.querySelector('.gd-fb').textContent),
+      'drill grammaire EN : bonne réponse à la question 2');
+    click(doc, win, doc.querySelector('.gd-next'));
+    gInput = doc.querySelector('.gd-input');
+    gInput.value = 'puisse';
+    gInput.dispatchEvent(new win.Event('input', { bubbles: true }));
+    click(doc, win, doc.querySelector('.gd-check'));
+    click(doc, win, doc.querySelector('.gd-next'));
+    ok(doc.querySelector('.gd-score').textContent === '2/3' &&
+      /Well done/.test(doc.querySelector('.gd-verdict').textContent) &&
+      /Review the rule/.test(doc.querySelector('.gd-fiche summary').textContent),
+      'drill grammaire EN : bilan 2/3 et fiche « Review the rule »');
+    doc.querySelector('.gd-fiche').open = true;
+    const enExpl = doc.querySelector('.gd-fiche .expl.rich');
+    ok(!!enExpl && /The present subjunctive is used after/.test(enExpl.textContent) &&
+      /Rules/.test(enExpl.querySelector('h5').textContent) &&
+      !!enExpl.querySelector('.ex-forme') && !!enExpl.querySelector('.ex-ex .fr') &&
+      !!enExpl.querySelector('.ex-pieges s'),
+      'drill grammaire EN : fiche détaillée traduite et formatée');
+    click(doc, win, doc.querySelector('.gd-continue'));
+    const stGEn = JSON.parse(win.localStorage.getItem(SRS.KEY));
+    ok(stGEn.items['lecon-accueil-client.html|gram:b1:G1'].st === 2 &&
+      stGEn.activity.slice(-1)[0].g === 2,
+      'drill grammaire EN : bilan 2/3 → note Bien enregistrée');
+    dom.window.close();
+  }
 
   // ---- Calendrier des activités passées ----
   {

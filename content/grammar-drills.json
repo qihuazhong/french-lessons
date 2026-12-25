@@ -1,0 +1,57 @@
+{
+  "questions-intonation": [
+    {"type": "choice", "prompt": "Pour poser une question à l'oral sans changer l'ordre des mots, on…", "options": ["monte la voix à la fin", "descend la voix à la fin"], "correct": ["monte la voix à la fin"]},
+    {"type": "choice", "prompt": "Quelle question orale est correcte ?", "options": ["Tu fais quoi dans la vie ?", "Quoi tu fais dans la vie ?"], "correct": ["Tu fais quoi dans la vie ?"]},
+    {"type": "fill", "prompt": "Transformez en question orale : « Tu aimes le jazz. »", "answers": ["Tu aimes le jazz ?"]}
+  ],
+  "phrase-opposition": [
+    {"type": "choice", "prompt": "Quel connecteur exprime une concession ?", "options": ["même si", "alors que", "par contre"], "correct": ["même si"]},
+    {"type": "fill", "prompt": "« ___ fait froid, je sors. » (même si)", "answers": ["Même s'il", "même s'il"]},
+    {"type": "choice", "prompt": "« Même si tu ___ demain, préviens-moi. »", "options": ["viens", "viendras"], "correct": ["viens"]}
+  ],
+  "disc-opinion": [
+    {"type": "choice", "prompt": "À l'affirmatif : « Je pense que ce ___ une bonne idée. »", "options": ["est", "soit"], "correct": ["est"]},
+    {"type": "choice", "prompt": "À la négative : « Je ne pense pas que ce ___ une bonne idée. »", "options": ["est", "soit"], "correct": ["soit"]},
+    {"type": "choice", "prompt": "Quelle formule est correcte ?", "options": ["Selon moi, c'est faux.", "Selon moi que c'est faux."], "correct": ["Selon moi, c'est faux."]}
+  ],
+  "disc-nuancer-opinion": [
+    {"type": "choice", "prompt": "« Il me semble qu'il ___ trop tard. »", "options": ["est", "soit"], "correct": ["est"]},
+    {"type": "choice", "prompt": "« Je ne dirais pas que ce ___ inutile. »", "options": ["est", "soit"], "correct": ["soit"]},
+    {"type": "choice", "prompt": "Quelle expression atténue une opinion ?", "options": ["dans une certaine mesure", "absolument", "tout à fait"], "correct": ["dans une certaine mesure"]}
+  ],
+  "neg-adverbes": [
+    {"type": "choice", "prompt": "« Je ne vois ___ dans la rue. » (aucune personne)", "options": ["personne", "rien", "jamais"], "correct": ["personne"]},
+    {"type": "choice", "prompt": "« Je n'ai ___ compris au film. »", "options": ["rien", "personne", "plus"], "correct": ["rien"]},
+    {"type": "choice", "prompt": "Quelle phrase est correcte ?", "options": ["Je ne vois personne.", "Je ne vois pas personne."], "correct": ["Je ne vois personne."]}
+  ],
+  "phrase-but": [
+    {"type": "choice", "prompt": "« Je parle lentement pour que tu ___ . »", "options": ["comprennes", "comprends"], "correct": ["comprennes"]},
+    {"type": "choice", "prompt": "Même sujet : « Je travaille pour ___ ma vie. »", "options": ["gagner", "que je gagne"], "correct": ["gagner"]},
+    {"type": "choice", "prompt": "À l'écrit, quelle forme est correcte ?", "options": ["pour ne pas être en retard", "pour pas être en retard"], "correct": ["pour ne pas être en retard"]}
+  ],
+  "disc-passif-effacement": [
+    {"type": "choice", "prompt": "« Des erreurs ___ commises. » (passif sans agent)", "options": ["ont été", "ont"], "correct": ["ont été"]},
+    {"type": "choice", "prompt": "Tournure impersonnelle correcte :", "options": ["Il a été décidé de reporter la réunion.", "Il ont été décidé de reporter la réunion."], "correct": ["Il a été décidé de reporter la réunion."]},
+    {"type": "choice", "prompt": "Dans « On a fermé l'usine », l'agent est…", "options": ["vague / indéfini", "clairement identifié"], "correct": ["vague / indéfini"]}
+  ],
+  "phrase-mise-en-relief": [
+    {"type": "choice", "prompt": "« C'est moi qui ___ raison. »", "options": ["ai", "a"], "correct": ["ai"]},
+    {"type": "choice", "prompt": "« Ce ___ j'ai besoin, c'est d'un peu de calme. »", "options": ["dont", "que"], "correct": ["dont"]},
+    {"type": "choice", "prompt": "« C'est de ça ___ je parle. »", "options": ["que", "dont"], "correct": ["que"]}
+  ],
+  "pronoms-y-lieu": [
+    {"type": "choice", "prompt": "« Tu vas à la plage ? — Oui, j'___ vais. »", "options": ["y", "en", "le"], "correct": ["y"]},
+    {"type": "choice", "prompt": "« Le musée ? On ___ va demain. »", "options": ["y", "en", "lui"], "correct": ["y"]},
+    {"type": "fill", "prompt": "« Tu es allé chez le boulanger ? — Oui, j'___ suis allé. » (pronom y)", "answers": ["y"]}
+  ],
+  "temps-futur-proche": [
+    {"type": "choice", "prompt": "Quelle phrase est au futur proche ?", "options": ["Je vais partir.", "Je partirai.", "Je partais."], "correct": ["Je vais partir."]},
+    {"type": "fill", "prompt": "Transformez au futur proche : « Nous mangeons à huit heures. » → Nous ___ à huit heures.", "answers": ["allons manger"]},
+    {"type": "choice", "prompt": "« Elle ___ arriver dans dix minutes. »", "options": ["va", "vais", "allez"], "correct": ["va"]}
+  ],
+  "mode-subj-expressions": [
+    {"type": "choice", "prompt": "« Il est important que vous ___ plusieurs sources. » (lire)", "options": ["lisiez", "lisez"], "correct": ["lisiez"]},
+    {"type": "choice", "prompt": "« Je doute qu'il ___ déjà parti. »", "options": ["soit", "est"], "correct": ["soit"]},
+    {"type": "choice", "prompt": "« Il se peut qu'il ___ demain. » (pleuvoir)", "options": ["pleuve", "pleut"], "correct": ["pleuve"]}
+  ]
+}

@@ -194,6 +194,138 @@ def grammar_explanations(deck):
     return out
 
 
+# Mixed lesson exercises tag several grammar points at the exercise level; each
+# item belongs to one of them. Map item index → concept id so review drills stay
+# on the concept of the card being reviewed.
+EXO_ITEM_CONCEPTS = {
+    'do-a2-2': {0: 'pronoms-y-lieu', 1: 'pronoms-cod-coi', 2: 'pronoms-y-lieu', 3: 'pronoms-cod-coi'},
+    'fr-b1-2': {0: 'neg-avancee', 1: 'neg-avancee', 2: 'neg-avancee', 3: 'verbe-passif'},
+    'fr-c1-2': {0: 'mode-subj-il-faut-que', 1: 'mode-subj-il-faut-que', 2: 'mode-subj-il-faut-que',
+                3: 'mode-subj-expressions'},
+    'ac-b1-3': {0: 'mode-subj-il-faut-que', 1: 'mode-subj-il-faut-que', 2: 'phrase-temps',
+                3: 'phrase-temps', 4: 'phrase-temps'},
+    'ac2-b1-3': {0: 'modes-cond-politesse', 1: 'modes-cond-politesse', 2: 'modes-imperatif',
+                 3: 'modes-imperatif', 4: 'modes-imperatif', 5: 'modes-imperatif'},
+    'ac2-b1-4': {0: 'temps-futur-simple', 1: 'temps-futur-simple', 2: 'temps-futur-simple',
+                 3: 'temps-futur-proche'},
+    'ac3-b1-4': {0: 'pronoms-cod-coi', 1: 'pronoms-cod-coi', 2: 'pron-y-en', 3: 'pron-y-en',
+                 4: 'pron-y-en', 5: 'pronoms-cod-coi'},
+    'ac4-b1-4': {0: 'modes-imperatif', 1: 'modes-imperatif', 2: 'modes-imperatif',
+                 3: 'pronoms-relatifs-simples', 4: 'pronoms-relatifs-simples', 5: 'pronoms-relatifs-simples'},
+    'ac5-b1-4': {0: 'neg-avancee', 1: 'neg-avancee', 2: 'neg-avancee', 3: 'verbe-passif',
+                 4: 'verbe-passif', 5: 'verbe-passif'},
+    'ac6-b1-4': {0: 'temps-pc-imparfait', 1: 'temps-pc-imparfait', 2: 'temps-pc-imparfait',
+                 3: 'pron-relatifs-dont', 4: 'pron-relatifs-dont', 5: 'pron-relatifs-dont'},
+    'ac7-b1-4': {0: 'disc-discours-indirect', 1: 'disc-discours-indirect', 2: 'disc-discours-indirect',
+                 3: 'prep-adverbes-ment', 4: 'prep-adverbes-ment', 5: 'prep-adverbes-ment'},
+}
+
+
+def _drill_item_from_spec(spec, idx=None):
+    t = spec.get('type')
+    if t == 'choice':
+        opts = spec.get('options') or []
+        it = (spec.get('items') or [])[idx] if idx is not None else None
+        if not it:
+            return None
+        options = it.get('options') or opts
+        correct = it.get('correct') or []
+        prompt = it.get('prompt')
+        if not prompt or not options or not correct:
+            return None
+        return {'type': 'choice', 'prompt': prompt, 'options': options, 'correct': correct}
+    if t == 'fill':
+        it = (spec.get('items') or [])[idx] if idx is not None else None
+        if not it:
+            return None
+        answers = it.get('answers') or []
+        prompt = it.get('prompt')
+        if not prompt or not answers:
+            return None
+        out = {'type': 'fill', 'prompt': prompt, 'answers': answers}
+        if spec.get('instructions'):
+            out['instr'] = spec['instructions']
+        return out
+    if t == 'match':
+        pairs = spec.get('pairs') or []
+        rights = [p.get('right') for p in pairs if p.get('right')]
+        if idx is None or idx >= len(pairs) or len(rights) < 2:
+            return None
+        p = pairs[idx]
+        left, right = p.get('left'), p.get('right')
+        if not left or not right:
+            return None
+        return {'type': 'choice', 'prompt': '« ' + left.strip('«» ') + ' » = ?',
+                'options': rights, 'correct': [right]}
+    return None
+
+
+def grammar_drills(deck):
+    """Atomic review drills per grammar concept: lesson exercise items (mapped
+    per item for mixed exercises) plus curated extras in content/grammar-drills.json."""
+    used = []
+    for it in deck['items']:
+        if it.get('ty') == 'grammaire':
+            for cid in it.get('gp') or []:
+                if cid not in used:
+                    used.append(cid)
+    used_set = set(used)
+    by = {cid: [] for cid in used}
+    seen = {cid: set() for cid in used}
+
+    def add(cid, item, lesson):
+        if cid not in used_set or not item:
+            return
+        key = (item.get('type'), item.get('prompt'))
+        if key in seen[cid]:
+            return
+        seen[cid].add(key)
+        d = dict(item)
+        d['c'] = cid
+        if lesson:
+            d['l'] = lesson
+        by[cid].append(d)
+
+    reg = json.load(open(REG, encoding='utf-8'))
+    for entry in reg:
+        if not os.path.exists(entry['file']):
+            continue
+        src = open(entry['file'], encoding='utf-8').read()
+        for m in re.finditer(r'<div class="exo"><script type="application/json">(.*?)</script>', src, re.S):
+            try:
+                spec = json.loads(m.group(1))
+            except Exception:
+                continue
+            sid = spec.get('id')
+            concepts = spec.get('concepts') or []
+            t = spec.get('type')
+            if sid in EXO_ITEM_CONCEPTS:
+                mapping = EXO_ITEM_CONCEPTS[sid]
+                n = len(spec.get('pairs') or []) if t == 'match' else len(spec.get('items') or [])
+                for idx in range(n):
+                    cid = mapping.get(idx)
+                    if cid in used_set:
+                        add(cid, _drill_item_from_spec(spec, idx), entry['file'])
+            elif len(concepts) == 1 and concepts[0] in used_set:
+                cid = concepts[0]
+                if t == 'match':
+                    for idx in range(len(spec.get('pairs') or [])):
+                        add(cid, _drill_item_from_spec(spec, idx), entry['file'])
+                else:
+                    for idx in range(len(spec.get('items') or [])):
+                        add(cid, _drill_item_from_spec(spec, idx), entry['file'])
+
+    extra_path = os.path.join('content', 'grammar-drills.json')
+    if os.path.exists(extra_path):
+        with open(extra_path, encoding='utf-8') as f:
+            extra = json.load(f)
+        for cid, items in extra.items():
+            if cid in used_set:
+                for it in items or []:
+                    add(cid, it, None)
+    return by
+
+
 TEMPLATE = '''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -244,25 +376,67 @@ TEMPLATE = '''<!DOCTYPE html>
   .back.gram .term { font-size: 1.05rem; color: var(--bleu); }
   .back .expl { text-align: left; white-space: pre-line; margin: .6rem auto 0; max-width: 560px;
                 font-size: .92rem; line-height: 1.55; color: #33415c; }
-  .back .expl.rich { white-space: normal; max-width: 640px; background: #fffdf7; border: 1.5px dashed #e5dcc3;
-                     border-radius: 10px; padding: .55rem .75rem; }
-  .back .expl.rich p { margin: .3rem 0; }
-  .back .expl.rich h5 { margin: .75rem 0 .25rem; font-family: var(--round); font-size: .68rem; font-weight: 800;
-                        text-transform: uppercase; letter-spacing: .08em; color: var(--bleu); }
-  .back .expl.rich ul { margin: .2rem 0; padding-left: 1.2rem; }
-  .back .expl.rich li { margin: .15rem 0; }
-  .back .expl.rich .ex-intro { font-size: .96rem; }
-  .back .expl.rich .ex-forme { background: #f3f6fc; border: 1.5px solid var(--bordure); border-radius: 8px;
-                               padding: .45rem .7rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-                               font-size: .83rem; overflow-x: auto; }
-  .back .expl.rich .ex-forme div { margin: .1rem 0; }
-  .back .expl.rich .ex-ex { list-style: none; padding-left: 0; }
-  .back .expl.rich .ex-ex li { border-left: 3px solid #b9cdf0; padding: .1rem 0 .1rem .6rem; margin: .35rem 0; }
-  .back .expl.rich .ex-ex .fr { display: block; }
-  .back .expl.rich .ex-ex .en { display: block; color: var(--gris); font-size: .84rem; font-style: italic; }
-  .back .expl.rich .ex-pieges s { color: #b4372f; }
-  .back .expl.rich .ex-astuce { background: #fff6da; border-radius: 8px; padding: .4rem .7rem; }
-  .back .expl.rich .expl-block + .expl-block { margin-top: .9rem; padding-top: .85rem; border-top: 1.5px dashed var(--bordure); }
+  .expl.rich { text-align: left; white-space: normal; font-size: .92rem; line-height: 1.55; color: #33415c;
+               background: #fffdf7; border: 1.5px dashed #e5dcc3; border-radius: 10px; padding: .55rem .75rem; }
+  .back .expl.rich { max-width: 640px; }
+  .expl.rich p { margin: .3rem 0; }
+  .expl.rich h5 { margin: .75rem 0 .25rem; font-family: var(--round); font-size: .68rem; font-weight: 800;
+                  text-transform: uppercase; letter-spacing: .08em; color: var(--bleu); }
+  .expl.rich ul { margin: .2rem 0; padding-left: 1.2rem; }
+  .expl.rich li { margin: .15rem 0; }
+  .expl.rich .ex-intro { font-size: .96rem; }
+  .expl.rich .ex-forme { background: #f3f6fc; border: 1.5px solid var(--bordure); border-radius: 8px;
+                         padding: .45rem .7rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                         font-size: .83rem; overflow-x: auto; }
+  .expl.rich .ex-forme div { margin: .1rem 0; }
+  .expl.rich .ex-ex { list-style: none; padding-left: 0; }
+  .expl.rich .ex-ex li { border-left: 3px solid #b9cdf0; padding: .1rem 0 .1rem .6rem; margin: .35rem 0; }
+  .expl.rich .ex-ex .fr { display: block; }
+  .expl.rich .ex-ex .en { display: block; color: var(--gris); font-size: .84rem; font-style: italic; }
+  .expl.rich .ex-pieges s { color: #b4372f; }
+  .expl.rich .ex-astuce { background: #fff6da; border-radius: 8px; padding: .4rem .7rem; }
+  .expl.rich .expl-block + .expl-block { margin-top: .9rem; padding-top: .85rem; border-top: 1.5px dashed var(--bordure); }
+  .gd { text-align: left; }
+  .gd-head { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .75rem; margin: .1rem 0 .65rem; }
+  .gd-title { flex: 1 1 100%; font-family: var(--round); font-weight: 800; color: var(--bleu); font-size: 1.02rem; line-height: 1.3; }
+  .gd-step { font-family: var(--round); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+  .gd-dots { display: flex; gap: .28rem; margin-left: auto; }
+  .gd-dot { width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 1.5px solid var(--encre); }
+  .gd-dot.ok { background: var(--vert); }
+  .gd-dot.ko { background: var(--rouge); }
+  .gd-dot.on { background: var(--jaune); transform: scale(1.1); }
+  .gd-box { background: #fffcf2; border: 1.5px dashed #d8cba8; border-radius: 12px; padding: .8rem .85rem; }
+  .gd-instr { font-size: .78rem; color: var(--gris); font-style: italic; margin-bottom: .35rem; }
+  .gd-prompt { font-weight: 700; color: var(--encre); font-size: 1.02rem; line-height: 1.45; white-space: pre-line; }
+  .gd-opts { display: grid; gap: .42rem; margin-top: .7rem; }
+  .gd-opt { font: inherit; font-size: .9rem; font-weight: 600; text-align: left; padding: .44rem .65rem;
+            border: 2px solid var(--encre); border-radius: 10px; background: #fff; color: var(--encre);
+            cursor: pointer; box-shadow: 0 2px 0 #c8d4ea; }
+  .gd-opt:hover:not(:disabled) { background: #eef5ff; transform: translateY(-1px); }
+  .gd-opt:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 #c8d4ea; }
+  .gd-opt:disabled { cursor: default; opacity: .78; }
+  .gd-opt.ok { background: #e7f8ee; border-color: #1e9e63; color: #0e5a37; box-shadow: 0 2px 0 #9fd7b9; opacity: 1; }
+  .gd-opt.ko { background: #fff0f0; border-color: #d64253; color: #8a1c2a; box-shadow: 0 2px 0 #f2b8bf; opacity: 1; }
+  .gd-fill { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+  .gd-input { flex: 1 1 220px; min-width: 0; font: inherit; font-size: .95rem; padding: .42rem .58rem;
+              border: 2px solid var(--encre); border-radius: 10px; background: #fff; color: var(--encre); }
+  .gd-input:focus { outline: 3px solid #5b8def; outline-offset: 2px; }
+  .gd-input:disabled { background: #f5f7fb; color: #4d5b73; }
+  .gd-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .7rem; }
+  .gd-actions-center { justify-content: center; }
+  .gd-actions .btn { padding: .4rem 1.1rem; font-size: .86rem; }
+  .gd-fb { margin-top: .65rem; border-radius: 10px; padding: .45rem .65rem; font-size: .86rem; font-weight: 700; }
+  .gd-fb.ok { background: #e7f8ee; color: #0e5a37; border: 1.5px solid #9fd7b9; }
+  .gd-fb.ko { background: #fff0f0; color: #8a1c2a; border: 1.5px solid #f2b8bf; }
+  .gd-why { display: block; margin-top: .2rem; color: #44506a; font-weight: 600; font-size: .8rem; }
+  .gd-foot { margin-top: .8rem; text-align: right; }
+  .gd .gd-remove { font-size: .76rem; padding: .26rem .85rem; }
+  .gd-summary { text-align: center; margin: .4rem 0 .5rem; }
+  .gd-score { font-family: var(--round); font-weight: 800; font-size: 2rem; color: var(--bleu); line-height: 1.1; }
+  .gd-verdict { font-family: var(--round); font-weight: 800; color: var(--encre); margin: .15rem 0; }
+  .gd-fiche { margin-top: .85rem; }
+  .gd-fiche summary { cursor: pointer; font-family: var(--round); font-weight: 800; color: var(--bleu); }
+  .gd-fiche .expl.rich { margin-top: .5rem; }
   .back .play { margin-top: .7rem; }
   .reveal { margin-top: 1.2rem; }
   .reveal .btn { padding: .6rem 2rem; font-size: .95rem; }
@@ -852,6 +1026,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <script id="deck" type="application/json">{deck}</script>
 <script type="application/json" id="i18n-data">{i18n}</script>
 <script type="application/json" id="gram-explanations">{gram_expl}</script>
+<script type="application/json" id="gram-drills">{gram_drills}</script>
 <script src="config.js"></script>
 <script src="srs.js"></script>
 <script src="i18n.js"></script>
@@ -862,6 +1037,8 @@ TEMPLATE = '''<!DOCTYPE html>
   DECK.items.forEach(function (it) { DECK_BY_KEY[it.l + '|' + (it.k || it.t)] = it; });
   var GRAM_EXPL = {};
   try { GRAM_EXPL = JSON.parse(document.getElementById('gram-explanations').textContent) || {}; } catch (e) {}
+  var GRAM_DRILLS = {};
+  try { GRAM_DRILLS = JSON.parse(document.getElementById('gram-drills').textContent) || {}; } catch (e) {}
   var UI_I18N = {};
   try { UI_I18N = JSON.parse(document.getElementById('i18n-data').textContent) || {}; } catch (e) {}
   function T(key, vars) { return (typeof I18N !== 'undefined' && I18N) ? I18N.t(key, vars) : key; }
@@ -895,14 +1072,81 @@ TEMPLATE = '''<!DOCTYPE html>
     if (e.astuce) parts.push('<p class="ex-astuce"><b>' + escHtml(T('ex.tip')) + '</b> ' + inlineFmt(e.astuce) + '</p>');
     return '<div class="expl-block">' + parts.join('') + '</div>';
   }
+  function gramDeckItem(m) {
+    return DECK_BY_KEY[(m.lesson || '') + '|' + (m.key || '')];
+  }
   function grammarExplanationHtml(m) {
     var lng = lang();
-    var di = DECK_BY_KEY[(m.lesson || '') + '|' + (m.key || '')];
+    var di = gramDeckItem(m);
     var gp = (m.gp && m.gp.length) ? m.gp : ((di && di.gp) || []);
     var table = GRAM_EXPL[lng] || {};
     var parts = [];
     gp.forEach(function (id) { if (table[id]) parts.push(explanationHtml(table[id], lng)); });
     return parts.join('');
+  }
+
+  function rotateCopy(list, n) {
+    if (!list.length) return [];
+    n = ((n % list.length) + list.length) % list.length;
+    return list.slice(n).concat(list.slice(0, n));
+  }
+  function grammarDrillQuestions(m, item) {
+    var di = gramDeckItem(m);
+    var gp = (m.gp && m.gp.length) ? m.gp : ((di && di.gp) || []);
+    var seed = item ? ((item.reps || 0) + (item.lapses || 0) + (item.st || 0)) : 0;
+    var lists = [];
+    gp.forEach(function (id, k) {
+      var bank = GRAM_DRILLS[id];
+      if (bank && bank.length) {
+        var own = [], other = [];
+        bank.forEach(function (q) { (q.l && q.l === m.lesson ? own : other).push(q); });
+        lists.push(rotateCopy(own, seed + k).concat(rotateCopy(other, seed + k)));
+      }
+    });
+    if (!lists.length) return null;
+    var out = [];
+    var guard = 0;
+    while (out.length < 3 && guard < 20) {
+      var added = false;
+      for (var i = 0; i < lists.length && out.length < 3; i++) {
+        if (lists[i].length) { out.push(lists[i].shift()); added = true; }
+      }
+      if (!added) break;
+      guard++;
+    }
+    return out.length ? out : null;
+  }
+
+  function ansNorm(s) {
+    return String(s == null ? '' : s)
+      .toLowerCase()
+      .replace(/[\\u2019\\u2018\\u02bc]/g, "'")
+      .replace(/[\\u2010\\u2011\\u2012\\u2013\\u2014-]/g, ' ')
+      .replace(/[.,!?;:«»"“”()[\\]{}…]/g, ' ')
+      .replace(/\\s+/g, ' ')
+      .trim();
+  }
+  function ansDeacc(s) {
+    return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+  }
+  function fillVerdict(given, accepted) {
+    var g = ansNorm(given);
+    var i;
+    if (!g) return { state: 'ko', correct: accepted[0] || '' };
+    for (i = 0; i < accepted.length; i++) {
+      if (g === ansNorm(accepted[i])) return { state: 'ok', correct: accepted[i] };
+    }
+    var gd = ansDeacc(g);
+    for (i = 0; i < accepted.length; i++) {
+      if (gd === ansDeacc(ansNorm(accepted[i]))) return { state: 'almost', correct: accepted[i] };
+    }
+    var gc = gd.replace(/['\\s]/g, '');
+    for (i = 0; i < accepted.length; i++) {
+      if (gc === ansDeacc(ansNorm(accepted[i])).replace(/['\\s]/g, '')) {
+        return { state: 'almost', correct: accepted[i] };
+      }
+    }
+    return { state: 'ko', correct: accepted[0] || '' };
   }
   var GRADE_KEYS = ['grade.0', 'grade.1', 'grade.2', 'grade.3'];
   var DAY = 86400000;
@@ -943,6 +1187,7 @@ TEMPLATE = '''<!DOCTYPE html>
   var pos = 0;
   var done = 0;
   var flipped = false;
+  var drillState = null;
 
   function itemsMatching() {
     return SRS.dueItems(doc, lessonFilter || null);
@@ -953,6 +1198,7 @@ TEMPLATE = '''<!DOCTYPE html>
     pos = 0;
     done = 0;
     flipped = false;
+    drillState = null;
   }
 
   function renderStats() {
@@ -1243,6 +1489,282 @@ TEMPLATE = '''<!DOCTYPE html>
     if (m.audio) playAudio(m.audio);
   }
 
+  function drillGrade() {
+    if (!drillState) return 0;
+    var total = drillState.qs.length;
+    var score = 0;
+    drillState.results.forEach(function (r) { if (r && r.ok) score++; });
+    if (total && score === total) return 3;
+    if (total && score / total >= 0.66) return 2;
+    if (score >= 1) return 1;
+    return 0;
+  }
+  function drillScore() {
+    var n = 0;
+    if (drillState) drillState.results.forEach(function (r) { if (r && r.ok) n++; });
+    return n;
+  }
+  function grammarFeedbackWhy(q) {
+    var table = GRAM_EXPL[lang()] || {};
+    var e = q && q.c ? table[q.c] : null;
+    return e && e.intro ? e.intro : '';
+  }
+  function answerDrillChoice(i, q) {
+    if (!drillState || drillState.results[drillState.idx]) return;
+    var picked = (q.options || [])[i];
+    var ok = (q.correct || []).indexOf(picked) >= 0;
+    drillState.results[drillState.idx] = { ok: ok, given: i, answer: (q.correct || [])[0] || '' };
+    renderCard();
+  }
+  function answerDrillFill(val, q) {
+    if (!drillState || drillState.results[drillState.idx]) return;
+    var v = fillVerdict(val, q.answers || []);
+    drillState.results[drillState.idx] = {
+      ok: v.state === 'ok', almost: v.state === 'almost',
+      given: String(val == null ? '' : val), answer: v.correct
+    };
+    drillState.input = String(val == null ? '' : val);
+    renderCard();
+  }
+  function drillNext() {
+    if (!drillState) return;
+    if (drillState.idx + 1 < drillState.qs.length) {
+      drillState.idx++;
+      drillState.input = '';
+      renderCard();
+    } else {
+      drillState.finished = true;
+      renderCard();
+    }
+  }
+  function finishDrill() {
+    if (!drillState) return;
+    var g = drillGrade();
+    drillState = null;
+    doGrade(g);
+  }
+  function removeCurrentCard(key, term) {
+    if (!key || !doc.items[key]) return;
+    if (!window.confirm(T('review.removeConfirm', { term: term }))) return;
+    SRS.removeItem(doc, key);
+    SRS.save(doc);
+    pos++;
+    flipped = false;
+    drillState = null;
+    renderStats();
+    renderCard();
+    renderForecast();
+    renderCalendar();
+    renderHistory();
+  }
+
+  function grammarDrillRemove(wrap, key, m) {
+    var foot = document.createElement('div');
+    foot.className = 'gd-foot';
+    var rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'btn danger gd-remove';
+    rm.textContent = T('review.remove');
+    rm.title = T('review.removeTitle');
+    rm.addEventListener('click', function () { removeCurrentCard(key, m.term); });
+    foot.appendChild(rm);
+    wrap.appendChild(foot);
+  }
+
+  function renderDrillSummary(body, m, key, item) {
+    var d = drillState;
+    var total = d.qs.length;
+    var score = drillScore();
+    var g = drillGrade();
+    var wrap = document.createElement('div');
+    wrap.className = 'gd gd-summary-wrap';
+    var head = document.createElement('div');
+    head.className = 'gd-head';
+    var title = document.createElement('div');
+    title.className = 'gd-title';
+    title.textContent = m.term;
+    head.appendChild(title);
+    wrap.appendChild(head);
+    var sum = document.createElement('div');
+    sum.className = 'gd-summary';
+    var scoreEl = document.createElement('div');
+    scoreEl.className = 'gd-score';
+    scoreEl.textContent = score + '/' + total;
+    sum.appendChild(scoreEl);
+    var verdict = document.createElement('div');
+    verdict.className = 'gd-verdict';
+    verdict.textContent = T(score === total ? 'drill.perfect' : (score >= Math.ceil(total * 2 / 3) ? 'drill.good' : 'drill.retry'));
+    sum.appendChild(verdict);
+    var msg = document.createElement('div');
+    msg.className = 'note';
+    msg.textContent = T('drill.summary', { score: score, total: total }) + ' · ' +
+      T('drill.schedule', { grade: T('grade.' + g), ivl: previewIvl(item, g) });
+    sum.appendChild(msg);
+    wrap.appendChild(sum);
+    var actions = document.createElement('div');
+    actions.className = 'gd-actions gd-actions-center';
+    var cont = document.createElement('button');
+    cont.type = 'button';
+    cont.className = 'btn gd-continue';
+    cont.textContent = T('drill.continue');
+    cont.addEventListener('click', finishDrill);
+    actions.appendChild(cont);
+    wrap.appendChild(actions);
+    var ficheHtml = grammarExplanationHtml(m);
+    if (ficheHtml || m.example) {
+      var det = document.createElement('details');
+      det.className = 'gd-fiche';
+      var sm = document.createElement('summary');
+      sm.textContent = T('drill.rule');
+      det.appendChild(sm);
+      if (ficheHtml) {
+        var fbox = document.createElement('div');
+        fbox.className = 'expl rich';
+        fbox.innerHTML = ficheHtml;
+        det.appendChild(fbox);
+      } else {
+        var ftext = document.createElement('div');
+        ftext.className = 'expl';
+        ftext.textContent = m.example;
+        det.appendChild(ftext);
+      }
+      wrap.appendChild(det);
+    }
+    grammarDrillRemove(wrap, key, m);
+    body.appendChild(wrap);
+  }
+
+  function renderGrammarDrill(body, m, key, item) {
+    var d = drillState;
+    if (!d) return;
+    if (d.finished) { renderDrillSummary(body, m, key, item); return; }
+    var total = d.qs.length;
+    var q = d.qs[d.idx];
+    var res = d.results[d.idx] || null;
+    var wrap = document.createElement('div');
+    wrap.className = 'gd';
+    wrap.setAttribute('data-drill', key);
+    var head = document.createElement('div');
+    head.className = 'gd-head';
+    var title = document.createElement('div');
+    title.className = 'gd-title';
+    title.textContent = m.term;
+    head.appendChild(title);
+    var step = document.createElement('div');
+    step.className = 'gd-step';
+    step.textContent = T('drill.step', { i: d.idx + 1, n: total });
+    head.appendChild(step);
+    var dots = document.createElement('div');
+    dots.className = 'gd-dots';
+    for (var di = 0; di < total; di++) {
+      var dot = document.createElement('i');
+      var prevRes = d.results[di];
+      dot.className = 'gd-dot' + (prevRes ? (prevRes.ok ? ' ok' : ' ko') : (di === d.idx ? ' on' : ''));
+      dots.appendChild(dot);
+    }
+    head.appendChild(dots);
+    wrap.appendChild(head);
+
+    var box = document.createElement('div');
+    box.className = 'gd-box';
+    if (q.instr) {
+      var instr = document.createElement('div');
+      instr.className = 'gd-instr';
+      instr.textContent = q.instr;
+      box.appendChild(instr);
+    }
+    var prompt = document.createElement('div');
+    prompt.className = 'gd-prompt';
+    prompt.textContent = q.prompt;
+    box.appendChild(prompt);
+
+    var input = null;
+    if (q.type === 'choice') {
+      var opts = document.createElement('div');
+      opts.className = 'gd-opts';
+      (q.options || []).forEach(function (optText, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gd-opt';
+        b.textContent = optText;
+        var isCorrect = (q.correct || []).indexOf(optText) >= 0;
+        if (res) {
+          b.disabled = true;
+          if (isCorrect) b.classList.add('ok');
+          else if (res.given === i) b.classList.add('ko');
+        }
+        b.addEventListener('click', function () { answerDrillChoice(i, q); });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+    } else if (q.type === 'fill') {
+      var row = document.createElement('div');
+      row.className = 'gd-fill';
+      input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'gd-input';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.placeholder = T('drill.placeholder');
+      input.setAttribute('aria-label', T('drill.answerLabel'));
+      input.value = res ? res.given : (d.input || '');
+      if (res) input.disabled = true;
+      input.addEventListener('input', function () { d.input = input.value; });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (res) drillNext();
+          else answerDrillFill(input.value, q);
+        }
+      });
+      row.appendChild(input);
+      if (!res) {
+        var checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'btn gd-check';
+        checkBtn.textContent = T('drill.check');
+        checkBtn.addEventListener('click', function () { answerDrillFill(input.value, q); });
+        row.appendChild(checkBtn);
+      }
+      box.appendChild(row);
+    }
+    wrap.appendChild(box);
+
+    if (res) {
+      var fb = document.createElement('div');
+      fb.className = 'gd-fb ' + (res.ok ? 'ok' : 'ko');
+      fb.textContent = res.ok ? T('drill.correct')
+        : (res.almost ? T('drill.almost', { answer: res.answer }) : T('drill.wrong', { answer: res.answer }));
+      if (!res.ok) {
+        var why = grammarFeedbackWhy(q);
+        if (why) {
+          var whyEl = document.createElement('span');
+          whyEl.className = 'gd-why';
+          whyEl.textContent = why;
+          fb.appendChild(whyEl);
+        }
+      }
+      wrap.appendChild(fb);
+    }
+
+    var actions = document.createElement('div');
+    actions.className = 'gd-actions';
+    if (res) {
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn gd-next';
+      nextBtn.textContent = T(d.idx + 1 >= total ? 'drill.finish' : 'drill.next');
+      nextBtn.addEventListener('click', drillNext);
+      actions.appendChild(nextBtn);
+    }
+    wrap.appendChild(actions);
+    grammarDrillRemove(wrap, key, m);
+    body.appendChild(wrap);
+    if (q.type === 'fill' && !res && input) {
+      setTimeout(function () { try { input.focus(); } catch (e) {} }, 0);
+    }
+  }
+
   function renderCard() {
     var body = document.getElementById('qbody');
     var count = document.getElementById('qcount');
@@ -1281,6 +1803,7 @@ TEMPLATE = '''<!DOCTYPE html>
     }
     var item = doc.items[queue[pos]];
     var m = item.meta;
+    var curKey = queue[pos];
     count.textContent = (pos + 1) + ' / ' + queue.length;
     bar.style.width = (100 * pos / queue.length) + '%';
     next.textContent = '';
@@ -1292,6 +1815,20 @@ TEMPLATE = '''<!DOCTYPE html>
     tag.textContent = [lessonTitle(m.lesson), typeLbl, m.level ? String(m.level).toUpperCase() : '']
       .filter(Boolean).join(' · ');
     body.appendChild(tag);
+    if (m.type === 'grammaire') {
+      if (!drillState || drillState.key !== curKey) {
+        var qs = grammarDrillQuestions(m, item);
+        drillState = (qs && qs.length)
+          ? { key: curKey, qs: qs, idx: 0, results: [], input: '', finished: false }
+          : null;
+      }
+      if (drillState) {
+        renderGrammarDrill(body, m, curKey, item);
+        return;
+      }
+    } else {
+      drillState = null;
+    }
     var front = document.createElement('div');
     front.className = 'front' + (m.type === 'grammaire' ? ' gram' : '');
     front.textContent = m.gloss || m.term;
@@ -1360,16 +1897,7 @@ TEMPLATE = '''<!DOCTYPE html>
     rmBtn.className = 'btn danger';
     rmBtn.textContent = T('review.remove');
     rmBtn.title = T('review.removeTitle');
-    rmBtn.addEventListener('click', function () {
-      if (!window.confirm(T('review.removeConfirm', { term: m.term }))) return;
-      SRS.removeItem(doc, queue[pos]);
-      SRS.save(doc);
-      pos++;
-      flipped = false;
-      renderStats();
-      renderCard();
-      renderForecast();
-    });
+    rmBtn.addEventListener('click', function () { removeCurrentCard(curKey, m.term); });
     rmRow.appendChild(rmBtn);
     body.appendChild(rmRow);
     if (flipped) showBack(true);
@@ -1398,7 +1926,9 @@ TEMPLATE = '''<!DOCTYPE html>
     SRS.recordActivity(doc, { k: 'rev', lesson: doc.items[key].meta.lesson, term: doc.items[key].meta.term, g: g });
     SRS.save(doc);
     pos++;
+    done++;
     flipped = false;
+    drillState = null;
     renderStats();
     renderCard();
     renderForecast();
@@ -2421,6 +2951,14 @@ TEMPLATE = '''<!DOCTYPE html>
   document.addEventListener('keydown', function (e) {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.target && e.target.closest && e.target.closest('#arcade')) return;
+    if (drillState) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        if (drillState.finished) { e.preventDefault(); finishDrill(); }
+        else if (drillState.results[drillState.idx]) { e.preventDefault(); drillNext(); }
+        else if (e.key === ' ') e.preventDefault();
+      }
+      return;
+    }
     if (e.key === ' ' && !flipped) { e.preventDefault(); flip(); return; }
     if (flipped && e.key >= '1' && e.key <= '4') { e.preventDefault(); doGrade(parseInt(e.key, 10) - 1); return; }
     if (flipped && (e.key === 'r' || e.key === 'R')) {
@@ -2486,6 +3024,7 @@ def main():
     doc = TEMPLATE.replace('{deck}', json.dumps(deck, ensure_ascii=False, separators=(',', ':')))
     doc = doc.replace('{i18n}', json.dumps(ui, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     doc = doc.replace('{gram_expl}', json.dumps(grammar_explanations(deck), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    doc = doc.replace('{gram_drills}', json.dumps(grammar_drills(deck), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     open(OUT, 'w', encoding='utf-8').write(doc)
     vocab = sum(1 for i in deck['items'] if i['ty'] == 'mot')
     exprs = sum(1 for i in deck['items'] if i['ty'] == 'expression')
