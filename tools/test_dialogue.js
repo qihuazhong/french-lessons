@@ -255,7 +255,7 @@ async function waitFor(fn, timeout) {
   seeded.window.close();
 
   console.log('== autres dialogues');
-  for (const file of ['lecon-accueil-client-2.html', 'lecon-accueil-client-3.html']) {
+  for (const file of ['lecon-accueil-client-2.html', 'lecon-accueil-client-3.html', 'lecon-accueil-client-4.html', 'lecon-accueil-client-5.html', 'lecon-accueil-client-6.html', 'lecon-accueil-client-7.html']) {
     const d = await loadDialogue(file);
     const roles = [...d.window.document.querySelectorAll('#dlgRpRoleRow [data-rp-role]')].map(b => b.getAttribute('data-rp-role'));
     ok(!!d.window.document.getElementById('dlgRpToggle') && roles.length === 2,

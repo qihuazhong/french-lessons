@@ -57,6 +57,18 @@ TAGS = {
     'lecon-accueil-client-3.html': {
         'b1': {'G1': ['hypothese-si'], 'G2': ['pronoms-cod-coi'], 'G3': ['pron-y-en']},
     },
+    'lecon-accueil-client-4.html': {
+        'b1': {'G1': ['temps-plus-que-parfait'], 'G2': ['modes-imperatif'], 'G3': ['pronoms-relatifs-simples']},
+    },
+    'lecon-accueil-client-5.html': {
+        'b1': {'G1': ['temps-futur-simple'], 'G2': ['neg-avancee'], 'G3': ['verbe-passif']},
+    },
+    'lecon-accueil-client-6.html': {
+        'b1': {'G1': ['cond-passe'], 'G2': ['temps-pc-imparfait'], 'G3': ['pron-relatifs-dont']},
+    },
+    'lecon-accueil-client-7.html': {
+        'b1': {'G1': ['modes-cond-politesse'], 'G2': ['disc-discours-indirect'], 'G3': ['prep-adverbes-ment']},
+    },
 }
 
 # page -> exercise id -> [concept ids]   ([] = vocabulary / comprehension only)
@@ -99,6 +111,26 @@ EXO_TAGS = {
         'ac3-b1-3': ['hypothese-si'],
         'ac3-b1-4': ['pronoms-cod-coi', 'pron-y-en'],
     },
+    'lecon-accueil-client-4.html': {
+        'ac4-b1-1': [], 'ac4-b1-2': [],
+        'ac4-b1-3': ['temps-plus-que-parfait'],
+        'ac4-b1-4': ['modes-imperatif', 'pronoms-relatifs-simples'],
+    },
+    'lecon-accueil-client-5.html': {
+        'ac5-b1-1': [], 'ac5-b1-2': [],
+        'ac5-b1-3': ['temps-futur-simple'],
+        'ac5-b1-4': ['neg-avancee', 'verbe-passif'],
+    },
+    'lecon-accueil-client-6.html': {
+        'ac6-b1-1': [], 'ac6-b1-2': [],
+        'ac6-b1-3': ['cond-passe'],
+        'ac6-b1-4': ['temps-pc-imparfait', 'pron-relatifs-dont'],
+    },
+    'lecon-accueil-client-7.html': {
+        'ac7-b1-1': [], 'ac7-b1-2': [],
+        'ac7-b1-3': ['modes-cond-politesse'],
+        'ac7-b1-4': ['disc-discours-indirect', 'prep-adverbes-ment'],
+    },
 }
 
 H3 = re.compile(r'<h3(?:\s[^>]*)?>(.*?)</h3>', re.S)
@@ -111,7 +143,11 @@ def src_part4(page):
             'lecon-france.html': 'france',
             'lecon-accueil-client.html': 'accueil-client',
             'lecon-accueil-client-2.html': 'accueil-client-2',
-            'lecon-accueil-client-3.html': 'accueil-client-3'}.get(page)
+            'lecon-accueil-client-3.html': 'accueil-client-3',
+            'lecon-accueil-client-4.html': 'accueil-client-4',
+            'lecon-accueil-client-5.html': 'accueil-client-5',
+            'lecon-accueil-client-6.html': 'accueil-client-6',
+            'lecon-accueil-client-7.html': 'accueil-client-7'}.get(page)
     if not slug:
         return None
     p = os.path.join(ROOT, 'content', slug, 'src', 'part4.html')

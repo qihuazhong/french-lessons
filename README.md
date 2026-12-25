@@ -1,11 +1,11 @@
 # Leçons de français — guided lessons from real videos & dialogues
 
-Seven self-contained French lessons in two categories. The four video lessons
+Eleven self-contained French lessons in two categories. The four video lessons
 (Easy French, Français avec Nelly, Bigflo & Oli) offer **A2 · B1 · B2 (+ C1)**
 parcours, authentic audio clips cut from the video, a floating video panel that
 jumps to each excerpt, and **auto-corrected interactive exercises**. The
-**Dialogues audio** category has three B1 business-French dialogues from
-Podcast Français Facile (Accueil client 1/7, 2/7 and 3/7): clickable line-by-line
+**Dialogues audio** category has seven B1 business-French dialogues from
+Podcast Français Facile (Accueil client 1/7 to 7/7): clickable line-by-line
 transcript over the official MP3, recitation mode (hide one speaker's lines),
 **jeu de rôle & shadowing** guided speaking mode (mask your role, timed pauses
 to speak, « Écouter le modèle », replayable lines), loop and slow-down controls,
@@ -24,6 +24,10 @@ vocabulary clips, interactive exercises and review cards.
 | `lecon-accueil-client.html` | Dialogues audio | Podcast Français Facile — Accueil client 1/7 (français des affaires) | B1 |
 | `lecon-accueil-client-2.html` | Dialogues audio | Podcast Français Facile — Accueil client 2/7 : Le conseil (français des affaires) | B1 |
 | `lecon-accueil-client-3.html` | Dialogues audio | Podcast Français Facile — Accueil client 3/7 : Le programme (français des affaires) | B1 |
+| `lecon-accueil-client-4.html` | Dialogues audio | Podcast Français Facile — Accueil client 4/7 : L’aéroport (français des affaires) | B1 |
+| `lecon-accueil-client-5.html` | Dialogues audio | Podcast Français Facile — Accueil client 5/7 : Le taxi (français des affaires) | B1 |
+| `lecon-accueil-client-6.html` | Dialogues audio | Podcast Français Facile — Accueil client 6/7 : Après la réunion (français des affaires) | B1 |
+| `lecon-accueil-client-7.html` | Dialogues audio | Podcast Français Facile — Accueil client 7/7 : Le compte rendu (français des affaires) | B1 |
 
 `index.html` is generated from `lessons.json` (grouped by the `cat` field); every
 page's side panel keeps only « Mes progrès », « Parcours A1 → C2 » and
@@ -68,9 +72,17 @@ page's side panel keeps only « Mes progrès », « Parcours A1 → C2 » and
 ├── audio-accueil-client/  clips audio du dialogue 1/7 (mots, expressions, français parlé)
 ├── audio-accueil-client-2/  clips audio du dialogue 2/7
 ├── audio-accueil-client-3/  clips audio du dialogue 3/7
+├── audio-accueil-client-4/  clips audio du dialogue 4/7
+├── audio-accueil-client-5/  clips audio du dialogue 5/7
+├── audio-accueil-client-6/  clips audio du dialogue 6/7
+├── audio-accueil-client-7/  clips audio du dialogue 7/7
 ├── content/accueil-client/ sources du dialogue 1/7 (src/, transcript, timings, overrides)
 ├── content/accueil-client-2/  sources du dialogue 2/7
 ├── content/accueil-client-3/  sources du dialogue 3/7
+├── content/accueil-client-4/  sources du dialogue 4/7
+├── content/accueil-client-5/  sources du dialogue 5/7
+├── content/accueil-client-6/  sources du dialogue 6/7
+├── content/accueil-client-7/  sources du dialogue 7/7
 ├── content/<slug>/        per-lesson sources & data (NOT served)
 │   ├── src/part1..5.html  authored lesson content
 │   ├── transcript*.{json,txt}  YouTube captions (+ readble text)

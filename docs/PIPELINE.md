@@ -139,9 +139,9 @@ EOF
 node --check <(python3 -c "import re;print(re.search(r'<script>(.*?)</script>', open('lecon-<slug>.html').read(), re.S).group(1))")
 cd tools && npm i jsdom && node test_exos.js   # exercise engine smoke test (31 assertions)
 cd tools && node test_srs.js                   # scheduler + leçons/quêtes + boss + salle de jeux + révisions + Google (361 assertions)
-node tools/test_dialogue.js                    # jeu de rôle / shadowing des dialogues (50 assertions, jsdom)
+node tools/test_dialogue.js                    # jeu de rôle / shadowing des dialogues (54 assertions, jsdom)
 node tools/test_worker.js                      # Worker : échange Google → session 30 j glissante, /progress, révocation (20 assertions)
-node tools/test_curriculum.js                  # curriculum A1–C2 + data-gp tags + i18n FR/EN/中文 (89 assertions)
+node tools/test_curriculum.js                  # curriculum A1–C2 + data-gp tags + i18n FR/EN/中文 (121 assertions)
 ```
 
 Spot-play a few clips: `afplay audio-<slug>/v001.m4a` — and click around in the

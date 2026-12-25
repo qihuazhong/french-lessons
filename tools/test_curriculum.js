@@ -94,7 +94,7 @@ lessons.forEach(l => {
     (badRecip.length ? ' — invalides : ' + badRecip.map(m => m[1]).join(', ') : ''));
   ok(new RegExp('<h2[^>]*><span class="num">4</span>Grammaire<a class="gp-all" href="parcours\\.html"').test(gsec),
     l.file + ' : lien « Tout le parcours » dans l’en-tête Grammaire');
-  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france', 'lecon-accueil-client.html': 'accueil-client', 'lecon-accueil-client-2.html': 'accueil-client-2', 'lecon-accueil-client-3.html': 'accueil-client-3' }[l.file];
+  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france', 'lecon-accueil-client.html': 'accueil-client', 'lecon-accueil-client-2.html': 'accueil-client-2', 'lecon-accueil-client-3.html': 'accueil-client-3', 'lecon-accueil-client-4.html': 'accueil-client-4', 'lecon-accueil-client-5.html': 'accueil-client-5', 'lecon-accueil-client-6.html': 'accueil-client-6', 'lecon-accueil-client-7.html': 'accueil-client-7' }[l.file];
   const src = slug && path.join(PROJ, 'content', slug, 'src', 'part4.html');
   if (src && fs.existsSync(src)) {
     const shtml = fs.readFileSync(src, 'utf8');
@@ -154,7 +154,7 @@ lessons.forEach(l => {
     if (x.concepts && x.concepts.length) nExoGram++;
     (x.concepts || []).forEach(c => { (exoCov[c] = exoCov[c] || []).push(l.file + '|' + x.id); });
   });
-  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france', 'lecon-accueil-client.html': 'accueil-client', 'lecon-accueil-client-2.html': 'accueil-client-2', 'lecon-accueil-client-3.html': 'accueil-client-3' }[l.file];
+  const slug = { 'lecon-ai.html': 'ai', 'lecon-dommage.html': 'dommage', 'lecon-france.html': 'france', 'lecon-accueil-client.html': 'accueil-client', 'lecon-accueil-client-2.html': 'accueil-client-2', 'lecon-accueil-client-3.html': 'accueil-client-3', 'lecon-accueil-client-4.html': 'accueil-client-4', 'lecon-accueil-client-5.html': 'accueil-client-5', 'lecon-accueil-client-6.html': 'accueil-client-6', 'lecon-accueil-client-7.html': 'accueil-client-7' }[l.file];
   const src = slug && path.join(PROJ, 'content', slug, 'src', 'part5.html');
   if (src && fs.existsSync(src)) {
     const pick = a => JSON.stringify(a.map(x => [x.id, x.concepts]));

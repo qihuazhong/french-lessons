@@ -233,7 +233,7 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   the level script selects that parcours before scrolling to the anchor
   (`tools/framework/script.html`).
 - `progres.html` never auto-registers either: an empty deck shows a button to
-  add the whole catalog (296 cards), and a « Réinitialiser » button clears the
+  add the whole catalog (372 cards), and a « Réinitialiser » button clears the
   local doc.
 - Removal: once the answer is shown, the review card offers « Retirer du
   paquet » (confirm first) → `SRS.removeItem` deletes `items[key]` and writes a

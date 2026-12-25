@@ -512,7 +512,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       /Reprendre/.test(prb.textContent) && /Le programme/.test(prb.textContent),
       'progres : bandeau « Reprendre » (dernière leçon + section)');
     const lsItems = [...doc.querySelectorAll('#lesson-status .ls-item')];
-    ok(lsItems.length === 7, 'progres : « Parcours des leçons » liste les 7 leçons');
+    ok(lsItems.length === 11, 'progres : « Parcours des leçons » liste les 11 leçons');
     const frStatus = doc.querySelector('#lesson-status a[href="lecon-france.html"]');
     ok(/En cours/.test(frStatus.querySelector('.ls-state').textContent) &&
       /1\/12 exercices/.test(frStatus.textContent), 'progres : leçon France « En cours » (1/12 exercices)');
@@ -548,7 +548,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   dom = await loadPage('progres.html');
   win = dom.window; doc = win.document;
   await delay(80);
-  ok(doc.querySelectorAll('.chip').length === 8, 'filtres : toutes + 7 leçons');
+  ok(doc.querySelectorAll('.chip').length === 12, 'filtres : toutes + 11 leçons');
   ok(doc.querySelectorAll('.stat').length === 6, '6 cartes de stats');
   ok(doc.querySelectorAll('#forecast .fbar').length === 5, 'graphique « À venir » : 5 périodes');
   ok(doc.querySelectorAll('#history .fbar').length === 14, 'historique : 14 barres journalières');
@@ -556,7 +556,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   ok(doc.getElementById('sync-out').style.display === 'none', 'sync : bouton Google masqué sans configuration');
   const progresSrc = fs.readFileSync(path.join(PROJ, 'progres.html'), 'utf8');
   ok(/<script src="config\.js"><\/script>\s*<script src="srs\.js">/.test(progresSrc), 'progres.html charge config.js avant srs.js');
-  ok((progresSrc.match(/"ty":"grammaire"/g) || []).length === 43, 'catalogue : 43 points de grammaire');
+  ok((progresSrc.match(/"ty":"grammaire"/g) || []).length === 55, 'catalogue : 55 points de grammaire');
   const fN = () => Array.prototype.map.call(doc.querySelectorAll('#forecast .fbar-n'), e => parseInt(e.textContent, 10));
   ok(!doc.querySelector('#forecast .fbar').classList.contains('hot'), 'paquet vide : pas de pic « Auj. »');
   const addAll = doc.getElementById('add-all');
@@ -567,7 +567,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   await delay(50);
   const before = doc.getElementById('qcount').textContent;
   ok(/\d+ \/ \d+/.test(before), 'après « ajouter tout le catalogue » : file affichée (' + before + ')');
-  ok(fN()[0] === 296 && fN()[1] === 0, 'prévision : 296 cartes dues aujourd’hui (' + fN().join('/') + ')');
+  ok(fN()[0] === 372 && fN()[1] === 0, 'prévision : 372 cartes dues aujourd’hui (' + fN().join('/') + ')');
   ok(doc.querySelector('#forecast .fbar').classList.contains('hot'), 'barre « Auj. » mise en évidence');
   const reveal = doc.querySelector('#qbody .reveal button');
   if (reveal) {
@@ -583,7 +583,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     doc.querySelector('#qbody .grade button.g2').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     const after = doc.getElementById('qcount').textContent;
     ok(after !== before, 'après notation, carte suivante (' + after + ')');
-    ok(fN()[0] === 295 && fN()[1] === 1, 'après « Bien » : 295 aujourd’hui / 1 demain (' + fN().join('/') + ')');
+    ok(fN()[0] === 371 && fN()[1] === 1, 'après « Bien » : 371 aujourd’hui / 1 demain (' + fN().join('/') + ')');
     const st = JSON.parse(win.localStorage.getItem(SRS.KEY));
     ok(st.activity.some(e => e.k === 'rev' && e.g === 2), 'révision enregistrée (g=2)');
     ok(doc.querySelectorAll('#history .fbar-n')[13].textContent === '1', 'historique : révision du jour comptée');
@@ -597,7 +597,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     const remStored = JSON.parse(win.localStorage.getItem(SRS.KEY));
     ok(Object.keys(remStored.items).length === beforeRem - 1, 'carte retirée du paquet (' + beforeRem + ' → ' + Object.keys(remStored.items).length + ')');
     ok(Object.keys(remStored.removed || {}).length === 1, 'tombstone « removed » enregistré');
-    ok(fN()[0] === 294 && fN()[1] === 1, 'prévision après retrait : 294 aujourd’hui (' + fN().join('/') + ')');
+    ok(fN()[0] === 370 && fN()[1] === 1, 'prévision après retrait : 370 aujourd’hui (' + fN().join('/') + ')');
     ok(doc.querySelectorAll('#history .fbar-n')[13].textContent === '1', 'historique : un retrait n’ajoute pas de révision');
     const cancStored = JSON.parse(win.localStorage.getItem(SRS.KEY));
     win.confirm = function () { return false; };
@@ -745,7 +745,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   ok(plink && plink.getAttribute('href') === 'https://meet.example/abc' && plink.target === '_blank' && /noopener/.test(plink.rel), 'lien de la leçon : nouvel onglet, noopener');
   ok(/Le subjonctif/.test(pbox.querySelector('.pnotes').textContent), 'notes affichées');
   const chips = Array.prototype.map.call(doc.querySelectorAll('.chip'), c => c.textContent);
-  ok(chips.length === 9 && chips[8] === 'Cours avec Marie' && doc.querySelectorAll('.chip.priv').length === 1, 'filtre : puce pour la leçon privée');
+  ok(chips.length === 13 && chips[12] === 'Cours avec Marie' && doc.querySelectorAll('.chip.priv').length === 1, 'filtre : puce pour la leçon privée');
   const pta = pbox.querySelector('.padd textarea');
   ok(!pbox.querySelector('.padd').hidden, 'après création : zone d’ajout de cartes ouverte');
   pta.value = 'le subjonctif = the subjunctive\nil faut que = it is necessary that = Il faut que tu viennes.';
@@ -773,7 +773,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   doc.querySelector('.plesson .p-del').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
   pst = JSON.parse(win.localStorage.getItem(SRS.KEY));
   ok(doc.querySelectorAll('.plesson').length === 0 && Object.keys(pst.items).length === 0 && pst.priv[pid].deleted > 0, 'supprimer : leçon + cartes retirées (tombstone)');
-  ok(doc.querySelectorAll('.chip').length === 8 && doc.querySelector('.chip').classList.contains('on'), 'supprimer : puce retirée, filtre remis sur « Toutes »');
+  ok(doc.querySelectorAll('.chip').length === 12 && doc.querySelector('.chip').classList.contains('on'), 'supprimer : puce retirée, filtre remis sur « Toutes »');
   dom.window.close();
 
   dom = await loadPage('progres.html', w => withSession(w, {
@@ -1618,8 +1618,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       d = gp.window.document;
       ok(/Niveau 2 · Apprenti/.test(d.getElementById('gRank').textContent) && /50 XP/.test(d.getElementById('gXp').textContent),
         'progression : 50 XP (2+3 points) → Niveau 2 · Apprenti');
-      ok(d.getElementById('gPoints').textContent === '1/40' && d.getElementById('gBadges').textContent === '2/15',
-        'HUD : 1/40 points acquis, 2/15 badges');
+      ok(d.getElementById('gPoints').textContent === '1/46' && d.getElementById('gBadges').textContent === '2/15',
+        'HUD : 1/46 points acquis, 2/15 badges');
       ok([...d.querySelectorAll('#gBadgesList .bdg.on b')].map(b => b.textContent).join('|') === 'Premier pas|Premier acquis',
         'badges débloqués : Premier pas + Premier acquis');
       ok(!d.getElementById('gToast').hidden && /Nouveau rang : 2 · Apprenti/.test(d.getElementById('gToast').textContent) &&
@@ -1627,7 +1627,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
         'toast : nouveau rang + nouveaux badges');
       ok(/Le gérondif/.test(d.querySelector('#gMission .mission-title').textContent), 'mission suivante : Le gérondif');
       const here = d.querySelectorAll('#gWorlds .world.here');
-      ok(here.length === 1 && /1\/14 acquis/.test(here[0].textContent), 'carte : monde B1 « ici », 1/14 acquis');
+      ok(here.length === 1 && /1\/19 acquis/.test(here[0].textContent), 'carte : monde B1 « ici », 1/19 acquis');
       const rule = d.querySelector('#gMission [data-open]');
       const pid = rule.getAttribute('data-open');
       rule.dispatchEvent(new gp.window.MouseEvent('click', { bubbles: true }));
@@ -1672,8 +1672,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       ok(!a1Tile().disabled && a1Tile().classList.contains('ready') && /Le Dragon des bases/.test(a1Tile().textContent) &&
         /Affronter/.test(a1Tile().textContent), 'boss A1 : débloqué (3/6 points acquis), bouton « Affronter »');
       const a2Tile = d.querySelector('#gBosses .boss[data-boss="A2"]');
-      ok(a2Tile.disabled && /Verrouillé/.test(a2Tile.textContent) && /0\/4 points acquis/.test(a2Tile.textContent),
-        'boss A2 : verrouillé (0/4 points acquis)');
+      ok(a2Tile.disabled && /Verrouillé/.test(a2Tile.textContent) && /0\/5 points acquis/.test(a2Tile.textContent),
+        'boss A2 : verrouillé (0/5 points acquis)');
       const c2Tile = d.querySelector('#gBosses .boss[data-boss="C2"]');
       ok(c2Tile.disabled && /Bientôt/.test(c2Tile.textContent) && /Gardien du seuil/.test(c2Tile.textContent),
         'boss C2 : « Bientôt », pas encore de leçons');

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil client 4/7 — L’aéroport · Podcast Français Facile · B1</title>
+</head>
+<body data-niveau="b1">
+
+<header>
+  <div class="header-inner">
+    <p class="kicker">Podcast Français Facile · Dialogue B1 · Français des affaires</p>
+    <h1>Accueil client 4/7 — L’aéroport</h1>
+    <p class="sub">Sébastien attend monsieur Suzuki à l’aéroport. Une jeune femme s’approche : c’est Mlle Suzuki, envoyée par Suzuki Corporation pour remplacer M. Suzuki, qui a annulé son voyage à la dernière minute.</p>
+  </div>
+</header>
+
+<aside class="sidepanel" id="sidepanel" aria-label="Sommaire de la leçon">
+  <div class="sp-title">Sommaire</div>
+  <nav>
+    <a href="#intro">Votre parcours</a>
+    <a href="#dialogue">Le dialogue</a>
+    <a href="#comprehension">1 · Compréhension orale</a>
+    <a href="#vocabulaire">2 · Vocabulaire</a>
+    <a href="#expressions">3 · Expressions</a>
+    <a href="#grammaire">4 · Grammaire</a>
+    <a href="#parle">5 · Français parlé</a>
+    <a href="#exercices">6 · Exercices</a>
+    <a href="#avous">7 · À vous !</a>
+  </nav>
+</aside>
+<button class="sp-toggle" id="spToggle" type="button" aria-controls="sidepanel" aria-expanded="false">Sommaire</button>
+
+<main>
+
+<section class="intro" id="intro">
+  <h2>Votre parcours</h2>
+  <div class="tricolore"></div>
+  <div class="objectifs" data-lv="b1">
+    <p class="t">Parcours B1 — Français des affaires · Dialogue 4/7</p>
+    <p>Écouter un dialogue professionnel de 56 secondes, accueillir un client à l’aéroport et gérer un imprévu : 10 mots, 6 expressions, le plus-que-parfait, l’impératif et les pronoms relatifs simples.</p>
+    <p class="dur">Durée estimée : 35–40 min · Niveau : intermédiaire (B1) · Thème : accueil client</p>
+  </div>
+  <div class="astuce">
+    <strong>Méthode conseillée</strong>
+    Écoutez d’abord le dialogue entier sans lire le texte. Travaillez ensuite le vocabulaire et la grammaire, puis rejouez le dialogue en masquant les répliques d’un personnage. Terminez par les exercices et le défi « À vous ! ».
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2><span class="num">Écouter</span>Le dialogue</h2>
+  <p class="lead">Le dialogue dure 56 secondes. Écoutez-le en entier, puis cliquez sur une réplique pour la réécouter seule. Avec les boutons « Réciter », masquez le texte d’un personnage et dites son rôle à voix haute.</p>
+
+  <div class="dlg" id="dlg" data-start="4.3" data-end="54.9">
+    <div class="dlg-bar">
+      <button class="dlg-btn" id="dlgPlay" type="button" aria-label="Écouter le dialogue en entier">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>
+        <span id="dlgPlayLbl">Écouter le dialogue</span>
+      </button>
+      <input class="dlg-seek" id="dlgSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position dans le dialogue">
+      <span class="dlg-time" id="dlgTime">0:00 / 0:54</span>
+      <button class="dlg-chip" id="dlgRate" type="button" aria-label="Vitesse de lecture : 1×">1×</button>
+      <button class="dlg-chip" id="dlgLoop" type="button" aria-pressed="false">Boucle</button>
+    </div>
+
+    <div class="dlg-tools">
+      <span class="dlg-lbl">Réciter</span>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="suzuki" aria-pressed="false">Masquer Mlle Suzuki</button>
+      <button class="dlg-chip dlg-hide" type="button" data-hide="sebastien" aria-pressed="false">Masquer Sébastien</button>
+      <button class="dlg-chip" id="dlgShowAll" type="button" hidden>Afficher tout</button>
+    </div>
+
+    <ol class="dlg-lines" id="dlgLines">
+      <li class="dlg-item" data-speaker="suzuki" data-start="4.32" data-end="6.98">
+        <button class="dlg-line" type="button"><span class="dlg-who">Mlle Suzuki</span><span class="dlg-text">Vous êtes Sébastien Legendre ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="7.80" data-end="9.46">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Euh… oui, c’est moi.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="suzuki" data-start="10.14" data-end="15.38">
+        <button class="dlg-line" type="button"><span class="dlg-who">Mlle Suzuki</span><span class="dlg-text">Bonjour monsieur Legendre, je suis Suzuki Mayu de Suzuki Corporation.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="16.04" data-end="18.64">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Bon… bonjour. Je m’attendais à rencontrer…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="suzuki" data-start="19.36" data-end="24.48">
+        <button class="dlg-line" type="button"><span class="dlg-who">Mlle Suzuki</span><span class="dlg-text">Monsieur Suzuki ? Il a dû annuler son voyage, vous n’aviez pas été prévenu ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="24.56" data-end="28.22">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Non, enfin je m’attendais à voir monsieur Junichiro Suzuki.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="suzuki" data-start="28.25" data-end="33.88">
+        <button class="dlg-line" type="button"><span class="dlg-who">Mlle Suzuki</span><span class="dlg-text">Il a eu un empêchement de dernière minute. J’espère que cela ne changera pas votre organisation.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="34.12" data-end="40.00">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Mais, pas du tout. Je suis très heureux de faire votre connaissance. Avez-vous fait bon voyage ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="suzuki" data-start="40.24" data-end="42.56">
+        <button class="dlg-line" type="button"><span class="dlg-who">Mlle Suzuki</span><span class="dlg-text">Oui, tout s’est très bien passé.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="42.86" data-end="47.42">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Laissez-moi porter vos affaires, nous allons prendre un taxi qui va nous conduire à votre hôtel.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="suzuki" data-start="47.46" data-end="48.58">
+        <button class="dlg-line" type="button"><span class="dlg-who">Mlle Suzuki</span><span class="dlg-text">Merci. Tenez…</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="48.92" data-end="50.54">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Vous n’avez pas d’autres bagages ?</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="suzuki" data-start="50.80" data-end="52.68">
+        <button class="dlg-line" type="button"><span class="dlg-who">Mlle Suzuki</span><span class="dlg-text">Non, c’est tout ce que j’ai.</span></button>
+      </li>
+      <li class="dlg-item" data-speaker="sebastien" data-start="52.90" data-end="54.94">
+        <button class="dlg-line" type="button"><span class="dlg-who">Sébastien</span><span class="dlg-text">Et bien, allons-y ! C’est par là.</span></button>
+      </li>
+    </ol>
+
+    <p class="dlg-error" id="dlgError" hidden>L’audio officiel n’a pas pu être chargé. <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-4.mp3" target="_blank" rel="noopener">Ouvrir le MP3</a> ou <a href="https://www.podcastfrancaisfacile.com/dialogue/accueil-client-47.html" target="_blank" rel="noopener">la page source</a>.</p>
+
+    <p class="dlg-hint">Audio officiel : <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-4.mp3" target="_blank" rel="noopener">accueil-client-4.mp3</a> (Podcast Français Facile). Le lecteur saute au passage choisi et s’arrête à la fin de la réplique.</p>
+
+    <audio id="dlgAudio" preload="metadata">
+      <source src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/accueil-client-4.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+
+<section id="comprehension">
+  <h2><span class="num">1</span>Compréhension orale</h2>
+
+  <div data-lv="b1">
+    <p class="lead">Écoutez le dialogue une ou deux fois sans lire la transcription, puis répondez aux questions. Les deux audios ci-dessous sont les questions et le Vrai-Faux de la fiche d’origine.</p>
+
+    <h3>Questions</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission3-questions.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission3-questions.mp3">Écouter les questions (MP3)</a>
+    </audio>
+    <ol>
+      <li>Est-ce que tout se passe comme prévu au début du dialogue ? Expliquez !</li>
+      <li>Pourquoi monsieur Suzuki n’a-t-il pas pu venir ?</li>
+      <li>Comment le voyage de Mlle Suzuki s’est-il passé ?</li>
+      <li>Mlle Suzuki a-t-elle beaucoup de bagages ?</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li><span class="answer">Non, Sébastien s’attendait à voir un homme et non une femme ; il n’avait pas été prévenu du changement.</span></li>
+        <li><span class="answer">Parce qu’il a eu un empêchement de dernière minute.</span></li>
+        <li><span class="answer">Très bien : « tout s’est très bien passé ».</span></li>
+        <li><span class="answer">Non, elle n’a qu’un seul bagage : « c’est tout ce que j’ai ».</span></li>
+      </ol>
+    </details>
+
+    <h3>Vrai ou faux ?</h3>
+    <audio class="ext-audio" controls preload="none" src="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission4-VF.mp3">
+      <a href="https://www.podcastfrancaisfacile.com/wp-content/uploads/2015/05/mission4-VF.mp3">Écouter le Vrai-Faux (MP3)</a>
+    </audio>
+    <ol>
+      <li>Le directeur de Suzuki Corporation s’appelle Sébastien Legendre.</li>
+      <li>Mlle Suzuki remplace Junichiro Suzuki.</li>
+      <li>Monsieur Suzuki ne pouvait pas venir en France.</li>
+      <li>Sébastien propose de rentrer en bus.</li>
+    </ol>
+    <details>
+      <summary>Contrôlez vos réponses</summary>
+      <ol>
+        <li><span class="answer">Faux</span> — Sébastien Legendre est l’employé qui accueille Mlle Suzuki ; Suzuki Corporation est l’entreprise cliente.</li>
+        <li><span class="answer">Vrai</span> — M. Suzuki a annulé son voyage ; Mlle Suzuki vient à sa place.</li>
+        <li><span class="answer">Vrai</span> — il a eu un empêchement de dernière minute.</li>
+        <li><span class="answer">Faux</span> — il propose de prendre un taxi jusqu’à l’hôtel.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<!--PART2-->
