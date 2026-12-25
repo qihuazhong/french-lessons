@@ -320,18 +320,18 @@ TEMPLATE = '''<!DOCTYPE html>
               text-shadow: 0 2px 0 rgba(8,24,60,.25); }
   header p { margin: 0; color: #e3edff; max-width: 64ch; font-size: .95rem; }
   header p a { color: #fff; font-weight: 700; }
-  .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .9rem; }
-  .head-btn { display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
-              font-family: var(--rond); font-weight: 800; font-size: .82rem; line-height: 1.2;
-              text-decoration: none; border: 2px solid var(--encre); border-radius: 12px;
-              padding: .42rem .85rem; min-height: 38px; white-space: nowrap;
-              transition: transform .08s ease, box-shadow .08s ease, background .12s ease, color .12s ease; }
-  .head-btn.ghost { background: #eef4ff; color: var(--bleu); box-shadow: 0 3px 0 #c8d4ea; }
-  .head-btn.ghost:hover { background: var(--jaune); color: var(--encre); transform: translateY(-1px); box-shadow: 0 4px 0 var(--jaune-fonce); }
-  .head-btn.primary { background: var(--jaune); color: var(--encre); box-shadow: 0 3px 0 var(--jaune-fonce); }
-  .head-btn.primary:hover { background: #ffd75e; transform: translateY(-1px); box-shadow: 0 4px 0 var(--jaune-fonce); }
-  .head-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--jaune-fonce); }
-  .head-btn:focus-visible { outline: 3px solid #ffd75e; outline-offset: 2px; }
+  .quests { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: .8rem; margin-bottom: 1.7rem; }
+  .review-banner { display: flex; align-items: center; gap: .75rem; background: var(--creme);
+    border: 2px solid var(--encre); border-radius: 16px; padding: .7rem .85rem; text-decoration: none;
+    color: var(--encre); box-shadow: 0 4px 0 rgba(28,39,66,.14); transition: transform .1s ease, box-shadow .1s ease; }
+  .review-banner:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(28,39,66,.16); }
+  .review-banner .b-ico { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; border: 2px solid var(--encre);
+    display: grid; place-items: center; background: var(--jaune); color: var(--encre);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 2px 0 rgba(28,39,66,.2); }
+  .review-banner.parcours .b-ico { background: #a9c8ff; }
+  .review-banner .b-ico svg { width: 22px; height: 22px; }
+  .review-banner .b-txt { flex: 1; font-size: .84rem; color: #4d5b73; font-weight: 500; line-height: 1.4; }
+  .review-banner strong { display: block; font-family: var(--rond); color: var(--encre); font-size: .9rem; margin-top: .12rem; }
   .head-bird { flex: 0 0 auto; width: 156px; text-align: center; position: relative; }
   .bird-bubble { display: inline-block; background: #fff; color: var(--encre); border: 2px solid var(--encre);
                  border-radius: 14px; padding: .25rem .65rem; font-size: .76rem; font-weight: 800;
@@ -847,7 +847,7 @@ TEMPLATE = '''<!DOCTYPE html>
     .boss-name { font-size: .75rem; }
     .boss-state { font-size: .62rem; }
     .g-pills { grid-template-columns: repeat(2, 1fr); max-width: none; }
-    .g-btn, .g-link, .me-btn, .where, .g-quiz-opt, .head-btn { min-height: 40px; }
+    .g-btn, .g-link, .me-btn, .where, .g-quiz-opt { min-height: 40px; }
     .g-link, .me-btn { display: inline-flex; align-items: center; justify-content: center; padding-left: .7rem; padding-right: .7rem; }
     .g-quiz-opt { padding-top: .55rem; padding-bottom: .55rem; }
     .g-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -889,10 +889,6 @@ TEMPLATE = '''<!DOCTYPE html>
       <p data-i18n-html="header.intro">{N} points de grammaire et de discours, niveau par niveau, selon le Cadre européen (CECRL).
       Pour chacun : ce qu'il faut savoir, ce qu'il faut voir avant, et la leçon où l'étudier.
       Gagnez de l’XP, débloquez des badges, affrontez les boss des mondes et suivez votre mission suivante.</p>
-      <div class="head-actions">
-        <a class="head-btn ghost" href="index.html" data-i18n="header.allLessons">← Toutes les leçons</a>
-        <a class="head-btn primary" href="progres.html" data-i18n="header.myProgress">Mes progrès →</a>
-      </div>
     </div>
     <div class="head-bird" aria-hidden="true">
       <span class="bird-bubble" data-i18n="header.bubble">Prêt pour l’aventure ?</span>
@@ -922,6 +918,16 @@ TEMPLATE = '''<!DOCTYPE html>
   </div>
 </nav>
 <main>
+  <div class="quests">
+    <a class="review-banner" href="progres.html">
+      <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="currentColor"/></svg></span>
+      <span class="b-txt"><span data-i18n="banner.review">Révisions espacées : vos mots et expressions reviennent au bon moment.</span><strong data-i18n="banner.reviewCta">Mes progrès →</strong></span>
+    </a>
+    <a class="review-banner parcours" href="index.html">
+      <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+      <span class="b-txt"><span data-i18n="banner.lessons">Leçons de français à partir de vraies vidéos et de vrais dialogues</span><strong data-i18n="banner.lessonsCta">← Toutes les leçons</strong></span>
+    </a>
+  </div>
   <section class="game" id="game" hidden aria-label="Votre aventure" data-i18n-attr="aria-label:game.aria">
     <div class="g-top">
       <div class="g-rank">
