@@ -165,9 +165,11 @@ def build_deck():
 
 
 def load_explanations(lang):
-    """Translated detailed explanations from content/explications/<lang>/*.json."""
+    """Detailed explanations from content/explications[/<lang>]/*.json."""
     out = {}
-    d = os.path.join('content', 'explications', lang)
+    d = os.path.join('content', 'explications')
+    if lang and lang != 'fr':
+        d = os.path.join(d, lang)
     if not os.path.isdir(d):
         return out
     for name in sorted(os.listdir(d)):
@@ -178,7 +180,7 @@ def load_explanations(lang):
 
 
 def grammar_explanations(deck):
-    """Only the translated concepts referenced by grammar cards in the deck."""
+    """Only the concepts referenced by grammar cards in the deck, in every language."""
     used = []
     for it in deck['items']:
         if it.get('ty') == 'grammaire':
@@ -186,7 +188,7 @@ def grammar_explanations(deck):
                 if cid not in used:
                     used.append(cid)
     out = {}
-    for lang in ('en', 'zh'):
+    for lang in ('fr', 'en', 'zh'):
         ex = load_explanations(lang)
         out[lang] = {cid: ex[cid] for cid in used if cid in ex}
     return out
@@ -242,6 +244,25 @@ TEMPLATE = '''<!DOCTYPE html>
   .back.gram .term { font-size: 1.05rem; color: var(--bleu); }
   .back .expl { text-align: left; white-space: pre-line; margin: .6rem auto 0; max-width: 560px;
                 font-size: .92rem; line-height: 1.55; color: #33415c; }
+  .back .expl.rich { white-space: normal; max-width: 640px; background: #fffdf7; border: 1.5px dashed #e5dcc3;
+                     border-radius: 10px; padding: .55rem .75rem; }
+  .back .expl.rich p { margin: .3rem 0; }
+  .back .expl.rich h5 { margin: .75rem 0 .25rem; font-family: var(--round); font-size: .68rem; font-weight: 800;
+                        text-transform: uppercase; letter-spacing: .08em; color: var(--bleu); }
+  .back .expl.rich ul { margin: .2rem 0; padding-left: 1.2rem; }
+  .back .expl.rich li { margin: .15rem 0; }
+  .back .expl.rich .ex-intro { font-size: .96rem; }
+  .back .expl.rich .ex-forme { background: #f3f6fc; border: 1.5px solid var(--bordure); border-radius: 8px;
+                               padding: .45rem .7rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                               font-size: .83rem; overflow-x: auto; }
+  .back .expl.rich .ex-forme div { margin: .1rem 0; }
+  .back .expl.rich .ex-ex { list-style: none; padding-left: 0; }
+  .back .expl.rich .ex-ex li { border-left: 3px solid #b9cdf0; padding: .1rem 0 .1rem .6rem; margin: .35rem 0; }
+  .back .expl.rich .ex-ex .fr { display: block; }
+  .back .expl.rich .ex-ex .en { display: block; color: var(--gris); font-size: .84rem; font-style: italic; }
+  .back .expl.rich .ex-pieges s { color: #b4372f; }
+  .back .expl.rich .ex-astuce { background: #fff6da; border-radius: 8px; padding: .4rem .7rem; }
+  .back .expl.rich .expl-block + .expl-block { margin-top: .9rem; padding-top: .85rem; border-top: 1.5px dashed var(--bordure); }
   .back .play { margin-top: .7rem; }
   .reveal { margin-top: 1.2rem; }
   .reveal .btn { padding: .6rem 2rem; font-size: .95rem; }
@@ -287,6 +308,39 @@ TEMPLATE = '''<!DOCTYPE html>
   .chart.hist .fbar-l { font-size: .64rem; }
   .chart.hist .fbar.today .fbar-n { color: var(--vert); }
   .chart.hist .fbar.today .fbar-track i { background: var(--vert); }
+  .cal { margin: 0 0 .9rem; }
+  .cal-head { display: flex; align-items: center; gap: .45rem; margin-bottom: .55rem; }
+  .cal-nav { font: inherit; font-family: var(--round); font-weight: 800; font-size: 1rem; line-height: 1;
+             width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--encre); background: #fff;
+             color: var(--bleu); cursor: pointer; box-shadow: 0 2px 0 #c8d4ea; }
+  .cal-nav:hover { background: #eef5ff; }
+  .cal-nav:active { transform: translateY(2px); box-shadow: 0 0 0 #c8d4ea; }
+  .cal-month { flex: 1; text-align: center; font-family: var(--round); font-weight: 800; color: var(--encre);
+               text-transform: capitalize; }
+  .cal-today { font: inherit; font-family: var(--round); font-size: .68rem; font-weight: 800; color: var(--bleu);
+               background: #fff; border: 2px solid var(--encre); border-radius: 999px; padding: .18rem .55rem;
+               cursor: pointer; box-shadow: 0 2px 0 #c8d4ea; }
+  .cal-today:hover { background: #eef5ff; }
+  .cal-today:disabled { opacity: .45; cursor: default; box-shadow: none; background: #fff; }
+  .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .28rem; }
+  .cal-dow { margin-bottom: .25rem; }
+  .cal-dow div { text-align: center; font-family: var(--round); font-size: .62rem; font-weight: 800;
+                 text-transform: uppercase; letter-spacing: .04em; color: var(--gris); }
+  .cal-day { position: relative; min-height: 50px; border: 1.5px solid var(--bordure); border-radius: 9px;
+             background: #fff; padding: .22rem .3rem; display: flex; flex-direction: column;
+             justify-content: space-between; font-size: .78rem; color: var(--encre); }
+  .cal-day.blank { visibility: hidden; }
+  .cal-day.today { border-color: var(--jaune-fonce); box-shadow: inset 0 0 0 1px var(--jaune); }
+  .cal-day.has { border-color: #9db9ff; }
+  .cal-day.l1 { background: #e8f0ff; }
+  .cal-day.l2 { background: #c8dcff; }
+  .cal-day.l3 { background: #7fa8eb; color: #fff; }
+  .cal-day.l4 { background: var(--bleu); color: #fff; }
+  .cal-num { font-family: var(--round); font-weight: 800; font-size: .72rem; line-height: 1; }
+  .cal-count { align-self: flex-end; font-family: var(--round); font-weight: 800; font-size: .72rem;
+               background: rgba(255,255,255,.75); color: var(--bleu); border-radius: 999px;
+               padding: 0 .32rem; line-height: 1.35; }
+  .cal-day.l3 .cal-count, .cal-day.l4 .cal-count { color: var(--encre); }
   h2 { font-family: Georgia, "Times New Roman", serif; color: var(--bleu); font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
   table.act { width: 100%; border-collapse: collapse; font-size: .88rem; }
   table.act td, table.act th { padding: .4rem .6rem; border-bottom: 1px solid var(--bordure); text-align: left; }
@@ -759,8 +813,9 @@ TEMPLATE = '''<!DOCTYPE html>
 
   <h2 data-i18n="history.title">Historique</h2>
   <div class="card">
+    <div class="cal" id="calendar"></div>
     <div class="chart hist" id="history"></div>
-    <p class="note" data-i18n="history.note">Révisions notées par jour (14 derniers jours) — le filtre de leçon s'applique.</p>
+    <p class="note" data-i18n="history.note">Calendrier des activités (révisions, jeux, exercices) et 14 derniers jours — le filtre de leçon s'applique.</p>
   </div>
 
   <h2 data-i18n="activity.title">Activité récente</h2>
@@ -813,49 +868,41 @@ TEMPLATE = '''<!DOCTYPE html>
   function lang() { return (typeof I18N !== 'undefined' && I18N) ? I18N.getLang() : 'fr'; }
   function langLocale() { var l = lang(); return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR'); }
 
-  function cleanMarkup(s) {
-    return String(s == null ? '' : s)
-      .replace(/\*\*(.+?)\*\*/g, '$1')
-      .replace(/~~(.+?)~~/g, '$1')
-      .replace(/\s+/g, ' ').trim();
+  function escHtml(str) {
+    return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function explanationText(e, lng) {
+  function inlineFmt(text) {
+    return escHtml(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/~~(.+?)~~/g, '<s>$1</s>');
+  }
+  function explanationHtml(e, lng) {
     if (!e) return '';
-    var out = [];
-    if (e.intro) out.push(cleanMarkup(e.intro));
-    if (e.regles && e.regles.length) {
-      out.push('', T('ex.rules'));
-      e.regles.forEach(function (r) { out.push('• ' + cleanMarkup(r)); });
-    }
+    var parts = ['<p class="ex-intro">' + inlineFmt(e.intro) + '</p>'];
+    parts.push('<h5>' + escHtml(T('ex.rules')) + '</h5><ul>' + (e.regles || []).map(function (r) {
+      return '<li>' + inlineFmt(r) + '</li>';
+    }).join('') + '</ul>');
     if (e.forme && e.forme.length) {
-      out.push('', T('ex.form'));
-      e.forme.forEach(function (f) { out.push('• ' + cleanMarkup(f)); });
+      parts.push('<h5>' + escHtml(T('ex.form')) + '</h5><div class="ex-forme">' + e.forme.map(function (f) {
+        return '<div>' + inlineFmt(f) + '</div>';
+      }).join('') + '</div>');
     }
-    if (e.exemples && e.exemples.length) {
-      out.push('', T('ex.examples'));
-      e.exemples.forEach(function (x) {
-        var tr = lng === 'zh' ? (x.zh || x.en || '') : (x.en || x.zh || '');
-        out.push('• ' + cleanMarkup(x.fr) + (tr ? ' — ' + cleanMarkup(tr) : ''));
-      });
-    }
-    if (e.pieges && e.pieges.length) {
-      out.push('', T('ex.pitfalls'));
-      e.pieges.forEach(function (p) { out.push('• ' + cleanMarkup(p)); });
-    }
-    if (e.astuce) out.push('', T('ex.tip') + ' ' + cleanMarkup(e.astuce));
-    return out.join('\\n').trim();
+    parts.push('<h5>' + escHtml(T('ex.examples')) + '</h5><ul class="ex-ex">' + (e.exemples || []).map(function (x) {
+      var tr = lng === 'zh' ? (x.zh || x.en || '') : (x.en || x.zh || '');
+      return '<li><span class="fr">' + inlineFmt(x.fr) + '</span><span class="en">' + inlineFmt(tr) + '</span></li>';
+    }).join('') + '</ul>');
+    parts.push('<h5>' + escHtml(T('ex.pitfalls')) + '</h5><ul class="ex-pieges">' + (e.pieges || []).map(function (p) {
+      return '<li>' + inlineFmt(p) + '</li>';
+    }).join('') + '</ul>');
+    if (e.astuce) parts.push('<p class="ex-astuce"><b>' + escHtml(T('ex.tip')) + '</b> ' + inlineFmt(e.astuce) + '</p>');
+    return '<div class="expl-block">' + parts.join('') + '</div>';
   }
-  function grammarExplanationText(m) {
+  function grammarExplanationHtml(m) {
     var lng = lang();
-    if (lng !== 'fr') {
-      var di = DECK_BY_KEY[(m.lesson || '') + '|' + (m.key || '')];
-      var gp = (m.gp && m.gp.length) ? m.gp : ((di && di.gp) || []);
-      var table = GRAM_EXPL[lng] || {};
-      var parts = [];
-      gp.forEach(function (id) { if (table[id]) parts.push(explanationText(table[id], lng)); });
-      if (parts.length) return parts.join('\\n\\n');
-    }
-    return m.example || '';
+    var di = DECK_BY_KEY[(m.lesson || '') + '|' + (m.key || '')];
+    var gp = (m.gp && m.gp.length) ? m.gp : ((di && di.gp) || []);
+    var table = GRAM_EXPL[lng] || {};
+    var parts = [];
+    gp.forEach(function (id) { if (table[id]) parts.push(explanationHtml(table[id], lng)); });
+    return parts.join('');
   }
   var GRADE_KEYS = ['grade.0', 'grade.1', 'grade.2', 'grade.3'];
   var DAY = 86400000;
@@ -1003,8 +1050,140 @@ TEMPLATE = '''<!DOCTYPE html>
     });
   }
 
+  var calView = null;
+
   function dateKey(d) {
     return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+  }
+
+  function isoDateKey(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+  }
+
+  function renderCalendar() {
+    var el = document.getElementById('calendar');
+    if (!el) return;
+    var today = new Date();
+    if (!calView) calView = { y: today.getFullYear(), m: today.getMonth() };
+    var counts = {};
+    doc.activity.forEach(function (e) {
+      if (!e || !e.t) return;
+      if (lessonFilter && e.lesson !== lessonFilter) return;
+      var d = new Date(e.t);
+      var k = dateKey(d);
+      var c = counts[k] || (counts[k] = { n: 0, rev: 0, game: 0, exo: 0 });
+      c.n++;
+      if (e.k === 'exo') c.exo++;
+      else if (e.game) c.game++;
+      else c.rev++;
+    });
+    var first = new Date(calView.y, calView.m, 1);
+    var daysInMonth = new Date(calView.y, calView.m + 1, 0).getDate();
+    var startDow = (first.getDay() + 6) % 7;
+    var isCurrent = calView.y === today.getFullYear() && calView.m === today.getMonth();
+    var monthMax = 1;
+    for (var day = 1; day <= daysInMonth; day++) {
+      var c0 = counts[dateKey(new Date(calView.y, calView.m, day))];
+      if (c0 && c0.n > monthMax) monthMax = c0.n;
+    }
+    el.innerHTML = '';
+
+    var head = document.createElement('div');
+    head.className = 'cal-head';
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'cal-nav cal-prev';
+    prev.textContent = '‹';
+    prev.title = T('calendar.prev');
+    prev.setAttribute('aria-label', T('calendar.prev'));
+    prev.addEventListener('click', function () {
+      var d = new Date(calView.y, calView.m - 1, 1);
+      calView = { y: d.getFullYear(), m: d.getMonth() };
+      renderCalendar();
+    });
+    var month = document.createElement('div');
+    month.className = 'cal-month';
+    month.textContent = first.toLocaleDateString(langLocale(), { month: 'long', year: 'numeric' });
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'cal-nav cal-next';
+    next.textContent = '›';
+    next.title = T('calendar.next');
+    next.setAttribute('aria-label', T('calendar.next'));
+    next.addEventListener('click', function () {
+      var d = new Date(calView.y, calView.m + 1, 1);
+      calView = { y: d.getFullYear(), m: d.getMonth() };
+      renderCalendar();
+    });
+    var todayBtn = document.createElement('button');
+    todayBtn.type = 'button';
+    todayBtn.className = 'cal-today';
+    todayBtn.textContent = T('calendar.today');
+    todayBtn.title = T('calendar.today');
+    if (isCurrent) todayBtn.disabled = true;
+    todayBtn.addEventListener('click', function () {
+      calView = { y: today.getFullYear(), m: today.getMonth() };
+      renderCalendar();
+    });
+    head.appendChild(prev);
+    head.appendChild(month);
+    head.appendChild(next);
+    head.appendChild(todayBtn);
+    el.appendChild(head);
+
+    var dow = document.createElement('div');
+    dow.className = 'cal-dow';
+    T('calendar.weekdays').split(' ').forEach(function (w) {
+      var c = document.createElement('div');
+      c.textContent = w;
+      dow.appendChild(c);
+    });
+    el.appendChild(dow);
+
+    var grid = document.createElement('div');
+    grid.className = 'cal-grid';
+    for (var b = 0; b < startDow; b++) {
+      var blank = document.createElement('div');
+      blank.className = 'cal-day blank';
+      grid.appendChild(blank);
+    }
+    for (var dayN = 1; dayN <= daysInMonth; dayN++) {
+      var date = new Date(calView.y, calView.m, dayN);
+      var key = dateKey(date);
+      var c = counts[key] || { n: 0, rev: 0, game: 0, exo: 0 };
+      var cell = document.createElement('div');
+      var level = c.n ? Math.max(1, Math.min(4, Math.ceil(4 * c.n / monthMax))) : 0;
+      cell.className = 'cal-day' + (c.n ? ' has l' + level : '') +
+        (dateKey(date) === dateKey(today) ? ' today' : '');
+      cell.setAttribute('data-date', isoDateKey(date));
+      cell.setAttribute('data-count', String(c.n));
+      var dateLabel = date.toLocaleDateString(langLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
+      var tip = c.n
+        ? T('calendar.tip', { date: dateLabel, n: c.n, rev: c.rev, game: c.game, exo: c.exo })
+        : T('calendar.tipZero', { date: dateLabel });
+      cell.title = tip;
+      cell.setAttribute('aria-label', tip);
+      var num = document.createElement('span');
+      num.className = 'cal-num';
+      num.textContent = dayN;
+      cell.appendChild(num);
+      if (c.n) {
+        var cnt = document.createElement('span');
+        cnt.className = 'cal-count';
+        cnt.textContent = c.n;
+        cell.appendChild(cnt);
+      }
+      grid.appendChild(cell);
+    }
+    var cells = startDow + daysInMonth;
+    while (cells % 7) {
+      var tail = document.createElement('div');
+      tail.className = 'cal-day blank';
+      grid.appendChild(tail);
+      cells++;
+    }
+    el.appendChild(grid);
   }
 
   function renderHistory() {
@@ -1130,11 +1309,16 @@ TEMPLATE = '''<!DOCTYPE html>
     term.className = 'term';
     term.textContent = m.term;
     back.appendChild(term);
-    var exText = m.type === 'grammaire' ? grammarExplanationText(m) : m.example;
-    if (exText) {
+    var gramHtml = m.type === 'grammaire' ? grammarExplanationHtml(m) : '';
+    if (gramHtml) {
+      var ex = document.createElement('div');
+      ex.className = 'expl rich';
+      ex.innerHTML = gramHtml;
+      back.appendChild(ex);
+    } else if (m.example) {
       var ex = document.createElement('div');
       ex.className = m.type === 'grammaire' ? 'expl' : 'ex';
-      ex.textContent = exText;
+      ex.textContent = m.example;
       back.appendChild(ex);
     }
     if (m.audio) {
@@ -1219,6 +1403,7 @@ TEMPLATE = '''<!DOCTYPE html>
     renderCard();
     renderForecast();
     renderHistory();
+    renderCalendar();
     renderQuests();
     renderArcade();
   }
@@ -2170,6 +2355,7 @@ TEMPLATE = '''<!DOCTYPE html>
         renderStats();
         renderForecast();
         renderHistory();
+        renderCalendar();
         renderLessonStatus();
         renderQuests();
       }
@@ -2186,6 +2372,7 @@ TEMPLATE = '''<!DOCTYPE html>
     renderCard();
     renderForecast();
     renderHistory();
+    renderCalendar();
     renderActivity();
     renderArcade();
   }

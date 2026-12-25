@@ -552,6 +552,15 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   ok(doc.querySelectorAll('.stat').length === 6, '6 cartes de stats');
   ok(doc.querySelectorAll('#forecast .fbar').length === 5, 'graphique « À venir » : 5 périodes');
   ok(doc.querySelectorAll('#history .fbar').length === 14, 'historique : 14 barres journalières');
+  const calDays = doc.querySelectorAll('#calendar .cal-day:not(.blank)');
+  ok(calDays.length >= 28 && calDays.length <= 31 && doc.querySelectorAll('#calendar .cal-dow div').length === 7 &&
+    !!doc.querySelector('#calendar .cal-month'), 'calendrier : grille du mois courant (7 colonnes, jours du mois)');
+  ok(doc.querySelectorAll('#calendar .cal-day.has').length === 0, 'calendrier : aucune activité au départ');
+  const calMonth0 = doc.querySelector('#calendar .cal-month').textContent;
+  doc.querySelector('#calendar .cal-next').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  ok(doc.querySelector('#calendar .cal-month').textContent !== calMonth0, 'calendrier : navigation au mois suivant');
+  doc.querySelector('#calendar .cal-today').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  ok(doc.querySelector('#calendar .cal-month').textContent === calMonth0, 'calendrier : retour au mois courant');
   ok(/non configurée/i.test(doc.getElementById('sync-note').textContent) && doc.getElementById('sync-note').style.display !== 'none', 'sync : note « non configurée » affichée sans config.js');
   ok(doc.getElementById('sync-out').style.display === 'none', 'sync : bouton Google masqué sans configuration');
   const progresSrc = fs.readFileSync(path.join(PROJ, 'progres.html'), 'utf8');
@@ -704,7 +713,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   ok(/pourquoi, comment/.test(doc.querySelector('#qbody .front').textContent), 'révision grammaire : le titre est au recto');
   doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
   const expl = doc.querySelector('#qbody .back .expl');
-  ok(!!expl && /Pourquoi \?/.test(expl.textContent), 'révision grammaire : explication au verso');
+  ok(!!expl && expl.classList.contains('rich') && /Pourquoi \?/.test(expl.textContent) &&
+    !!expl.querySelector('h5') && !!expl.querySelector('.ex-ex'),
+    'révision grammaire : explication formatée au verso (comme parcours.html)');
   ok(!doc.querySelector('#qbody .back .play'), 'révision grammaire : pas de bouton audio');
   dom.window.close();
 
@@ -722,20 +733,71 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   await delay(80);
   doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
   let gExpl = doc.querySelector('#qbody .back .expl');
-  ok(!!gExpl && /The present subjunctive is used after/.test(gExpl.textContent) &&
+  ok(!!gExpl && gExpl.classList.contains('rich') &&
+    /The present subjunctive is used after/.test(gExpl.textContent) &&
     /Triggers to know/.test(gExpl.textContent) && /You have to come with us tonight/.test(gExpl.textContent) &&
-    !/Pour exprimer une volonté/.test(gExpl.textContent),
-    'révision grammaire EN : explication traduite (règles et exemples)');
+    !/Pour exprimer une volonté/.test(gExpl.textContent) &&
+    gExpl.querySelectorAll('h5').length === 4 && !!gExpl.querySelector('.ex-forme') &&
+    !!gExpl.querySelector('.ex-ex .fr') && !!gExpl.querySelector('.ex-ex .en') &&
+    !!gExpl.querySelector('.ex-pieges s') && !!gExpl.querySelector('b'),
+    'révision grammaire EN : explication traduite et formatée (titres, forme, exemples, pièges)');
   doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
   gExpl = doc.querySelector('#qbody .back .expl');
-  ok(!!gExpl && /虚拟式现在时用在/.test(gExpl.textContent) &&
+  ok(!!gExpl && gExpl.classList.contains('rich') && /虚拟式现在时用在/.test(gExpl.textContent) &&
+    /你今晚必须和我们一起来/.test(gExpl.querySelector('.ex-ex .en').textContent) &&
     doc.querySelector('#qbody .back').style.display === 'block',
-    'révision grammaire 中文 : explication traduite, verso resté affiché');
+    'révision grammaire 中文 : explication traduite et formatée, verso resté affiché');
   doc.querySelector('[data-lang-btn="fr"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
   gExpl = doc.querySelector('#qbody .back .expl');
-  ok(!!gExpl && /Pour exprimer une volonté/.test(gExpl.textContent),
-    'révision grammaire FR : explication d’origine');
+  ok(!!gExpl && gExpl.classList.contains('rich') && /Le subjonctif présent s'emploie/.test(gExpl.textContent) &&
+    /Les règles/.test(gExpl.querySelector('h5').textContent) &&
+    !!gExpl.querySelector('.ex-forme') && !!gExpl.querySelector('.ex-pieges s'),
+    'révision grammaire FR : explication détaillée formatée');
   dom.window.close();
+
+  // ---- Calendrier des activités passées ----
+  {
+    const now = new Date();
+    const thisDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() === 10 ? 11 : 10, 12);
+    const prevDay = new Date(now.getFullYear(), now.getMonth() - 1, 15, 12);
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const L1 = 'lecon-france.html', L2 = 'lecon-ai.html';
+    dom = await loadPage('progres.html', w => {
+      const st = SRS.emptyDoc();
+      st.activity = [
+        { t: thisDay.getTime() + 1000, k: 'rev', lesson: L1, term: 'x', g: 2 },
+        { t: thisDay.getTime() + 2000, k: 'rev', lesson: L1, term: 'y', g: 2, game: 'quiz', ok: 1 },
+        { t: thisDay.getTime() + 3000, k: 'exo', lesson: L1, id: 'e1', score: 3, total: 4 },
+        { t: thisDay.getTime() + 4000, k: 'rev', lesson: L2, term: 'z', g: 2 },
+        { t: prevDay.getTime() + 1000, k: 'rev', lesson: L1, term: 'w', g: 2 }
+      ];
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    const cell = doc.querySelector('#calendar .cal-day[data-date="' + iso(thisDay) + '"]');
+    ok(!!cell && cell.classList.contains('has') && cell.getAttribute('data-count') === '4' &&
+      cell.querySelector('.cal-count').textContent === '4' &&
+      /4 activité/.test(cell.title) && /révision/.test(cell.title) && /exercice/.test(cell.title),
+      'calendrier : jour actif du mois, compteur et infobulle détaillée (' + (cell ? cell.title : 'absent') + ')');
+    ok(doc.querySelector('#calendar .cal-day[data-date="' + iso(thisDay) + '"]').classList.contains('today') === false,
+      'calendrier : jour actif non courant sans marque « aujourd’hui »');
+    doc.querySelector('#calendar .cal-prev').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const prevCell = doc.querySelector('#calendar .cal-day[data-date="' + iso(prevDay) + '"]');
+    ok(!!prevCell && prevCell.getAttribute('data-count') === '1' && prevCell.classList.contains('has'),
+      'calendrier : mois précédent consultable, activité passée affichée');
+    doc.querySelector('[data-lang-btn="en"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const prevCellEn = doc.querySelector('#calendar .cal-day[data-date="' + iso(prevDay) + '"]');
+    ok(!!prevCellEn && doc.querySelector('#calendar .cal-dow div').textContent === 'Mon' &&
+      /1 activity/.test(prevCellEn.title) && /review/.test(prevCellEn.title),
+      'calendrier EN : mois et infobulle traduits');
+    doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const prevCellZh = doc.querySelector('#calendar .cal-day[data-date="' + iso(prevDay) + '"]');
+    ok(doc.querySelector('#calendar .cal-dow div').textContent === '一' &&
+      !!prevCellZh && /1 次活动/.test(prevCellZh.title) && /复习/.test(prevCellZh.title),
+      'calendrier 中文 : mois et infobulle traduits');
+    dom.window.close();
+  }
 
   dom = await loadPage('progres.html', w => {
     const st = SRS.emptyDoc();

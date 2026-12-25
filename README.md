@@ -218,7 +218,7 @@ item so you can include/exclude before confirming (« Annuler » or Échap).
 space to flip), solid graded buttons in Anki colours each showing the simulated
 next interval (Encore 10 min · Difficile 15 min · Bien 1 j · Facile 4 j on new
 cards; keys 1-4, and R replays the audio once flipped), a due forecast chart (Auj. / Demain / 2-3 j / 4-7 j / +7 j),
-a 14-day review-history bar chart, due counts, streak, activity log, JSON
+a monthly activity calendar and 14-day review-history bar chart, due counts, streak, activity log, JSON
 export/import, and a reset button. The « Lecture auto à l’affichage » checkbox
 (localStorage `fr-review-autoplay`, off by default) auto-plays a card's audio
 when its answer is revealed; cards without audio stay silent, re-renders don't
@@ -241,7 +241,9 @@ categories, level descriptions, bosses, HUD/mission/quiz/badges, and the
 their English gloss in EN and get a Chinese translation in 中文). On
 `progres.html` it translates the dashboard, stats, quests, review card (including
 the revealed explanation of grammar cards, which follows the selected language
-from the same `content/explications` translations as `parcours.html`), private
+from the same `content/explications` translations as `parcours.html`, with the
+same formatted rules/forms/examples/pitfalls sections and a monthly activity
+calendar), private
 lessons, forecast/history/activity, backup/sync UI and the whole **Salle de jeux**
 (including live quiz prompts and feedback). UI dictionaries live in
 `content/i18n/ui-index.json`, `ui-parcours.json` and `ui-progres.json`; landing
