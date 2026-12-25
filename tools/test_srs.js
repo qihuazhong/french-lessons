@@ -861,20 +861,58 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       'calendrier : jour actif du mois, compteur et infobulle détaillée (' + (cell ? cell.title : 'absent') + ')');
     ok(doc.querySelector('#calendar .cal-day[data-date="' + iso(thisDay) + '"]').classList.contains('today') === false,
       'calendrier : jour actif non courant sans marque « aujourd’hui »');
+    ok(/4 activité\(s\) · 1 jour\(s\) actif/.test(doc.querySelector('.cal-meta').textContent) &&
+      /Survolez un jour pour le détail/.test(doc.querySelector('.cal-hint').textContent) &&
+      doc.querySelectorAll('.cal-legend .cal-sw').length === 4 &&
+      /Moins/.test(doc.querySelector('.cal-legend').textContent) &&
+      /Plus/.test(doc.querySelector('.cal-legend').textContent),
+      'calendrier : résumé du mois, aide au survol et légende d’intensité');
+    cell.dispatchEvent(new win.MouseEvent('mouseenter'));
+    const calPop = doc.querySelector('.cal-pop');
+    ok(!!calPop && !calPop.hidden &&
+      /4 activité/.test(calPop.querySelector('.cal-pop-total').textContent) &&
+      /2 révision/.test(calPop.querySelector('.cal-tag.rev').textContent) &&
+      /1 réponse\(s\) de jeu/.test(calPop.querySelector('.cal-tag.game').textContent) &&
+      /1 exercice/.test(calPop.querySelector('.cal-tag.exo').textContent) &&
+      calPop.querySelectorAll('.cal-pop-list li').length === 4 &&
+      /Révision · « x » — Bien/.test(calPop.textContent) &&
+      /Quiz éclair · « y » — juste/.test(calPop.textContent) &&
+      /Exercice e1 — 3\/4/.test(calPop.textContent) &&
+      /Révision · « z » — Bien/.test(calPop.textContent),
+      'calendrier : survol d’un jour actif → infobulle riche (répartition et activités)');
+    const idleCell = doc.querySelector('#calendar .cal-day[data-date="' +
+      iso(new Date(now.getFullYear(), now.getMonth(), 1, 12)) + '"]');
+    idleCell.dispatchEvent(new win.MouseEvent('mouseenter'));
+    ok(!!calPop && !calPop.hidden && /0 activité/.test(calPop.querySelector('.cal-pop-total').textContent) &&
+      /Aucune activité ce jour-là/.test(calPop.querySelector('.cal-pop-empty').textContent),
+      'calendrier : survol d’un jour sans activité → message dédié');
+    idleCell.dispatchEvent(new win.MouseEvent('mouseleave'));
+    ok(calPop.hidden, 'calendrier : l’infobulle disparaît à la sortie du jour');
     doc.querySelector('#calendar .cal-prev').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     const prevCell = doc.querySelector('#calendar .cal-day[data-date="' + iso(prevDay) + '"]');
-    ok(!!prevCell && prevCell.getAttribute('data-count') === '1' && prevCell.classList.contains('has'),
-      'calendrier : mois précédent consultable, activité passée affichée');
+    ok(!!prevCell && prevCell.getAttribute('data-count') === '1' && prevCell.classList.contains('has') &&
+      /1 activité\(s\) · 1 jour\(s\) actif/.test(doc.querySelector('.cal-meta').textContent),
+      'calendrier : mois précédent consultable, activité passée et résumé affichés');
     doc.querySelector('[data-lang-btn="en"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     const prevCellEn = doc.querySelector('#calendar .cal-day[data-date="' + iso(prevDay) + '"]');
     ok(!!prevCellEn && doc.querySelector('#calendar .cal-dow div').textContent === 'Mon' &&
-      /1 activity/.test(prevCellEn.title) && /review/.test(prevCellEn.title),
-      'calendrier EN : mois et infobulle traduits');
+      /1 activity/.test(prevCellEn.title) && /review/.test(prevCellEn.title) &&
+      /1 activity\(ies\) · 1 active day/.test(doc.querySelector('.cal-meta').textContent) &&
+      /Hover a day for details/.test(doc.querySelector('.cal-hint').textContent),
+      'calendrier EN : mois, résumé et infobulle traduits');
+    prevCellEn.dispatchEvent(new win.MouseEvent('mouseenter'));
+    const calPopEn = doc.querySelector('.cal-pop');
+    ok(!!calPopEn && !calPopEn.hidden && /1 activity/.test(calPopEn.querySelector('.cal-pop-total').textContent) &&
+      /1 review/.test(calPopEn.querySelector('.cal-tag.rev').textContent) &&
+      /Review · « w » — Good/.test(calPopEn.textContent),
+      'calendrier EN : détail au survol traduit');
     doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     const prevCellZh = doc.querySelector('#calendar .cal-day[data-date="' + iso(prevDay) + '"]');
     ok(doc.querySelector('#calendar .cal-dow div').textContent === '一' &&
-      !!prevCellZh && /1 次活动/.test(prevCellZh.title) && /复习/.test(prevCellZh.title),
-      'calendrier 中文 : mois et infobulle traduits');
+      !!prevCellZh && /1 次活动/.test(prevCellZh.title) && /复习/.test(prevCellZh.title) &&
+      /1 次活动 · 1 个活跃日/.test(doc.querySelector('.cal-meta').textContent) &&
+      /悬停日期查看详情/.test(doc.querySelector('.cal-hint').textContent),
+      'calendrier 中文 : mois, résumé et infobulle traduits');
     dom.window.close();
   }
 
