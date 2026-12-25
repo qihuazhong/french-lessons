@@ -671,17 +671,55 @@
     try {
       var raw = (typeof localStorage !== 'undefined') && localStorage.getItem(SESSION_KEY);
       var s = raw ? JSON.parse(raw) : null;
-      if (!s || !s.idToken) return null;
+      if (!s || !(s.token || s.idToken)) return null;
       return s;
     } catch (e) { return null; }
   }
 
+  // Legacy Google ID token session (kept for old sessions and direct callers).
   function setSession(idToken) {
     var payload = decodeJwt(idToken);
     if (!payload || !payload.sub) return null;
     var s = { idToken: idToken, sub: payload.sub, email: payload.email || '', exp: payload.exp || 0, picture: payload.picture || '' };
     try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
     return s;
+  }
+
+  // 30-day sliding Worker session returned by POST /session.
+  function setAppSession(data, payload) {
+    if (!data || !data.token) return null;
+    var exp = parseInt(data.exp, 10) || 0;
+    if (!exp) return null;
+    payload = payload || {};
+    var s = {
+      token: String(data.token), sub: data.sub || payload.sub || '', email: data.email || payload.email || '',
+      exp: exp, picture: payload.picture || '', touched: now()
+    };
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
+
+  function touchSession(exp, extra) {
+    exp = parseInt(exp, 10) || 0;
+    var s = session();
+    if (!exp || !s || !s.token) return false;
+    s.exp = exp;
+    if (extra) {
+      if (extra.sub) s.sub = extra.sub;
+      if (extra.email) s.email = extra.email;
+    }
+    s.touched = now();
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+    return true;
+  }
+
+  function sessionToken(s) { return (s && (s.token || s.idToken)) || ''; }
+
+  function touchFromResponse(r) {
+    try {
+      var h = r && r.headers && typeof r.headers.get === 'function' ? r.headers.get('X-Session-Expires') : null;
+      if (h) touchSession(h);
+    } catch (e) {}
   }
 
   function clearSession() {
@@ -691,9 +729,16 @@
   function auth() {
     var c = config();
     var s = session();
-    if (!c.url || !c.clientId || !s) return null;
+    var token = sessionToken(s);
+    if (!c.url || !c.clientId || !token) return null;
     if (s.exp && s.exp * 1000 <= now()) return null;
-    return { url: c.url, idToken: s.idToken, email: s.email };
+    return { url: c.url, token: token, email: s.email || '' };
+  }
+
+  function dispatchAuth(signedIn) {
+    try {
+      document.dispatchEvent(new CustomEvent('srs-auth', { detail: { signedIn: signedIn, session: signedIn ? session() : null } }));
+    } catch (e) {}
   }
 
   var syncState = 'idle'; // idle | pending | syncing | ok | error
@@ -805,7 +850,11 @@
       el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.5 4-7 8-7s7 2.5 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
       return;
     }
-    var pic = s.picture || (decodeJwt(s.idToken) || {}).picture || '';
+    var pic = s.picture || '';
+    if (!pic && s.idToken) {
+      var pl = decodeJwt(s.idToken);
+      if (pl && pl.picture) pic = pl.picture;
+    }
     if (!pic) { el.textContent = syncInitial(s); return; }
     var img = document.createElement('img');
     img.alt = '';
@@ -1053,22 +1102,93 @@
 
   function handleCredential(resp) {
     if (!resp || !resp.credential) return;
-    setSession(resp.credential);
+    var idToken = resp.credential;
+    var payload = decodeJwt(idToken) || {};
+    setSession(idToken); // temporary Google ID token while exchanging for a 30-day session
     syncState = 'syncing';
     renderAccountChip();
-    try {
-      document.dispatchEvent(new CustomEvent('srs-auth', { detail: { signedIn: true, session: session() } }));
-    } catch (e) {}
-    syncFromWidget();
+    var c = config();
+    if (typeof fetch !== 'function' || !c.url) {
+      dispatchAuth(true);
+      syncFromWidget();
+      return;
+    }
+    fetch(c.url + '/session', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + idToken }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('session');
+      return r.json();
+    }).then(function (data) {
+      var s = setAppSession(data, payload);
+      if (!s) throw new Error('session');
+      renderAccountChip();
+      dispatchAuth(true);
+      syncFromWidget();
+    }).catch(function () {
+      // Worker sans /session ou échec passager : repli sur le jeton Google (~1 h).
+      if (auth()) {
+        dispatchAuth(true);
+        syncFromWidget();
+      } else {
+        syncState = 'idle';
+        renderAccountChip();
+      }
+    });
+  }
+
+  // Renouvelle la session glissante (30 jours) sans échanger de progrès.
+  function renewSession(cb) {
+    var c = config();
+    var s = session();
+    if (!c.url || !c.clientId || !s || !s.token || typeof fetch !== 'function') {
+      if (cb) cb(false);
+      return;
+    }
+    if (s.exp && s.exp * 1000 <= now()) {
+      if (cb) cb(false);
+      return;
+    }
+    fetch(c.url + '/session', { headers: { 'Authorization': 'Bearer ' + s.token } })
+      .then(function (r) {
+        if (r.status === 401) {
+          clearSession();
+          renderAccountChip();
+          dispatchAuth(false);
+          return null;
+        }
+        if (!r.ok) return null;
+        return r.json();
+      })
+      .then(function (data) {
+        var updated = !!(data && data.exp && touchSession(data.exp, data));
+        if (cb) cb(updated);
+      })
+      .catch(function () {
+        if (cb) cb(false);
+      });
+  }
+
+  function signOut() {
+    var s = session();
+    var c = config();
+    if (s && s.token && c.url && typeof fetch === 'function') {
+      try {
+        var p = fetch(c.url + '/session', {
+          method: 'DELETE',
+          headers: { 'Authorization': 'Bearer ' + s.token }
+        });
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (e) {}
+    }
+    clearSession();
   }
 
   function signOutWidget() {
-    clearSession();
+    signOut();
     syncState = 'idle';
     renderAccountChip();
-    try {
-      document.dispatchEvent(new CustomEvent('srs-auth', { detail: { signedIn: false, session: null } }));
-    } catch (e) {}
+    dispatchAuth(false);
   }
 
   var syncTimer = null;
@@ -1100,8 +1220,9 @@
     syncing = true;
     syncState = 'syncing';
     renderAccountChip();
-    fetch(a.url + '/progress', { headers: { 'Authorization': 'Bearer ' + a.idToken } })
+    fetch(a.url + '/progress', { headers: { 'Authorization': 'Bearer ' + a.token } })
       .then(function (r) {
+        touchFromResponse(r);
         if (r.status === 401) throw { code: 'auth' };
         if (!r.ok) throw { code: 'http' };
         return r.json();
@@ -1120,9 +1241,10 @@
         persist(merged);
         return fetch(a.url + '/progress', {
           method: 'PUT',
-          headers: { 'Authorization': 'Bearer ' + a.idToken, 'Content-Type': 'application/json' },
+          headers: { 'Authorization': 'Bearer ' + a.token, 'Content-Type': 'application/json' },
           body: JSON.stringify(merged)
         }).then(function (r2) {
+          touchFromResponse(r2);
           if (r2.status === 401) throw { code: 'auth' };
           if (!r2.ok) throw { code: 'http' };
           setLastSync();
@@ -1154,8 +1276,8 @@
   function pull(cb) {
     var a = auth();
     if (!a || typeof fetch === 'undefined') { if (cb) cb(null); return; }
-    fetch(a.url + '/progress', { headers: { 'Authorization': 'Bearer ' + a.idToken } })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    fetch(a.url + '/progress', { headers: { 'Authorization': 'Bearer ' + a.token } })
+      .then(function (r) { touchFromResponse(r); return r.ok ? r.json() : null; })
       .then(function (remote) { if (cb) cb(remote); })
       .catch(function () { if (cb) cb(null); });
   }
@@ -1623,6 +1745,10 @@
       syncWidgetBooted = true;
       renderAccountChip();
       document.addEventListener('i18n-change', function () { renderAccountChip(); });
+      var s = session();
+      if (s && s.token && (!s.touched || now() - s.touched > 3600000)) {
+        renewSession(function () { renderAccountChip(); });
+      }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootSyncWidget);
     else bootSyncWidget();
@@ -1643,9 +1769,10 @@
     exoKey: exoKey, recordExo: recordExo, backfillExo: backfillExo, MAX_EXO: MAX_EXO, EXO_SESSION: EXO_SESSION,
     dueItems: dueItems, stats: stats, streak: streak, merge: merge,
     exportJSON: exportJSON, importJSON: importJSON,
-    config: config, session: session, setSession: setSession, clearSession: clearSession,
-    auth: auth, decodeJwt: decodeJwt, pull: pull, syncNow: syncNow, lastSync: lastSync,
-    mountGoogleButton: mountGoogleButton, renderAccountChip: renderAccountChip,
+    config: config, session: session, setSession: setSession, setAppSession: setAppSession,
+    clearSession: clearSession, auth: auth, decodeJwt: decodeJwt, pull: pull, syncNow: syncNow,
+    renewSession: renewSession, signOut: signOut, handleCredential: handleCredential,
+    lastSync: lastSync, mountGoogleButton: mountGoogleButton, renderAccountChip: renderAccountChip,
     itemFromButton: itemFromButton, elementsOfRoot: elementsOfRoot,
     collectFromRoot: collectFromRoot, collectFromDom: collectFromDom,
     initLessonPage: initLessonPage

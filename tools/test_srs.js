@@ -895,6 +895,153 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       doc.getElementById('sync-in').style.display !== 'none',
       'progres : widget en haut + panneau Sync de la page synchronisés');
     dom.window.close();
+
+    // ---- session Worker 30 jours glissants ----
+    const SESSION_TTL = 30 * 86400;
+    const sessionCalls = [];
+    const renewedExp = Math.floor(Date.now() / 1000) + SESSION_TTL;
+    dom = await loadPage('parcours.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({
+        token: 'sess-abc', sub: 's1', email: 'moi@example.com',
+        exp: Math.floor(Date.now() / 1000) + 60, picture: '', touched: Date.now()
+      }));
+      w.fetch = function (url, opts) {
+        const method = (opts && opts.method) || 'GET';
+        const auth = (opts && opts.headers && opts.headers.Authorization) || '';
+        sessionCalls.push(method + ' ' + url + ' ' + auth);
+        return Promise.resolve({
+          status: 200, ok: true,
+          headers: { get: function (h) { return h === 'X-Session-Expires' ? String(renewedExp) : null; } },
+          json: function () { return Promise.resolve({}); }
+        });
+      };
+    });
+    win = dom.window; doc = win.document;
+    await delay(160);
+    const sessStored = JSON.parse(win.localStorage.getItem('fr-lessons-session'));
+    ok(sessionCalls.length === 2 &&
+      sessionCalls[0] === 'GET https://w.example/progress Bearer sess-abc' &&
+      sessionCalls[1] === 'PUT https://w.example/progress Bearer sess-abc' &&
+      sessStored.token === 'sess-abc' && sessStored.exp === renewedExp &&
+      doc.getElementById('sync-widget-label').textContent === 'Synchronisé',
+      'session 30 j : GET/PUT utilisent le jeton de session et prolongent l’expiration depuis X-Session-Expires');
+    dom.window.close();
+
+    const exchangeCalls = [];
+    const exchangeExp = Math.floor(Date.now() / 1000) + SESSION_TTL;
+    const googleCred = mkJwt({
+      sub: 's1', email: 'moi@example.com', exp: Math.floor(Date.now() / 1000) + 3600, picture: PICTURE
+    });
+    dom = await loadPage('progres.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      w.fetch = function (url, opts) {
+        const method = (opts && opts.method) || 'GET';
+        const auth = (opts && opts.headers && opts.headers.Authorization) || '';
+        exchangeCalls.push(method + ' ' + url + ' ' + auth);
+        if (url === 'https://w.example/session' && method === 'POST') {
+          return Promise.resolve({
+            status: 200, ok: true,
+            json: function () {
+              return Promise.resolve({ token: 'sess-new', exp: exchangeExp, sub: 's1', email: 'moi@example.com' });
+            }
+          });
+        }
+        return Promise.resolve({
+          status: 200, ok: true,
+          headers: { get: function (h) { return h === 'X-Session-Expires' ? String(exchangeExp) : null; } },
+          json: function () { return Promise.resolve({}); }
+        });
+      };
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    win.SRS.handleCredential({ credential: googleCred });
+    await delay(220);
+    const exStored = JSON.parse(win.localStorage.getItem('fr-lessons-session'));
+    ok(exchangeCalls[0] === 'POST https://w.example/session Bearer ' + googleCred &&
+      exchangeCalls.length === 3 &&
+      exchangeCalls[1] === 'GET https://w.example/progress Bearer sess-new' &&
+      exchangeCalls[2] === 'PUT https://w.example/progress Bearer sess-new' &&
+      exStored.token === 'sess-new' && !exStored.idToken && exStored.sub === 's1' &&
+      exStored.email === 'moi@example.com' && exStored.exp === exchangeExp && exStored.picture === PICTURE &&
+      doc.getElementById('sync-widget-label').textContent === 'Synchronisé' &&
+      doc.getElementById('sync-in').style.display !== 'none',
+      'connexion : le jeton Google est échangé contre une session 30 jours, puis la synchro utilise ce jeton');
+    dom.window.close();
+
+    const touchCalls = [];
+    const oldTouch = Date.now() - 2 * 3600 * 1000;
+    const touchExp = Math.floor(Date.now() / 1000) + SESSION_TTL;
+    dom = await loadPage('index.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({
+        token: 'sess-touch', sub: 's1', email: 'moi@example.com',
+        exp: Math.floor(Date.now() / 1000) + 60, picture: '', touched: oldTouch
+      }));
+      w.fetch = function (url, opts) {
+        const method = (opts && opts.method) || 'GET';
+        const auth = (opts && opts.headers && opts.headers.Authorization) || '';
+        touchCalls.push(method + ' ' + url + ' ' + auth);
+        return Promise.resolve({
+          status: 200, ok: true,
+          json: function () { return Promise.resolve({ exp: touchExp, sub: 's1', email: 'moi@example.com' }); }
+        });
+      };
+    });
+    win = dom.window; doc = win.document;
+    await delay(120);
+    const touchedStored = JSON.parse(win.localStorage.getItem('fr-lessons-session'));
+    ok(touchCalls.length === 1 &&
+      touchCalls[0] === 'GET https://w.example/session Bearer sess-touch' &&
+      touchedStored.exp === touchExp && touchedStored.touched > oldTouch &&
+      doc.getElementById('sync-widget-label').textContent === 'Connecté',
+      'session glissante : ouverture d’une page > 1 h après le dernier renouvellement → GET /session prolonge 30 jours');
+    dom.window.close();
+
+    const signOutCalls = [];
+    dom = await loadPage('index.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({
+        token: 'sess-out', sub: 's1', email: 'moi@example.com',
+        exp: Math.floor(Date.now() / 1000) + SESSION_TTL, picture: '', touched: Date.now()
+      }));
+      w.fetch = function (url, opts) {
+        signOutCalls.push(((opts && opts.method) || 'GET') + ' ' + url);
+        return Promise.resolve({ status: 200, ok: true, json: function () { return Promise.resolve({ ok: true }); } });
+      };
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    doc.getElementById('sync-widget-btn').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    doc.querySelector('#sync-widget-panel [data-sync-action="logout"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(signOutCalls.length === 1 && signOutCalls[0] === 'DELETE https://w.example/session' &&
+      !win.localStorage.getItem('fr-lessons-session') &&
+      doc.getElementById('sync-widget-label').textContent === 'Se connecter',
+      'déconnexion : DELETE /session révoque la session côté Worker et efface le jeton local');
+    dom.window.close();
+
+    const expiredCalls = [];
+    dom = await loadPage('index.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({
+        token: 'sess-expired', sub: 's1', email: 'moi@example.com',
+        exp: Math.floor(Date.now() / 1000) + 60, picture: '', touched: Date.now()
+      }));
+      w.fetch = function (url, opts) {
+        expiredCalls.push(((opts && opts.method) || 'GET') + ' ' + url);
+        return Promise.resolve({ status: 401, ok: false, json: function () { return Promise.resolve({}); } });
+      };
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    win.SRS.renewSession();
+    await delay(80);
+    ok(expiredCalls.length === 1 && expiredCalls[0] === 'GET https://w.example/session' &&
+      !win.localStorage.getItem('fr-lessons-session') &&
+      doc.getElementById('sync-widget-label').textContent === 'Se connecter',
+      'session révoquée/expirée côté Worker (401) : le jeton local est effacé, retour à « Se connecter »');
+    dom.window.close();
   }
 
   console.log('== salle de jeux');

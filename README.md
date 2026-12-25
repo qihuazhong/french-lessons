@@ -277,7 +277,10 @@ the login / sync state: « Se connecter » when signed out (open it for the Goog
 sign-in button), or the avatar + « Synchronisé » / « Synchronisation… » /
 « À synchroniser » / « Synchro impossible » / « Connecté » when signed in. Its
 popover offers « Synchroniser maintenant », « Mes progrès → » and
-« Se déconnecter ». On `parcours.html` and `progres.html` it follows the
+« Se déconnecter ». Signing in exchanges the short-lived Google ID token for a
+**30-day sliding session** issued by the Worker (only its SHA-256 hash is stored
+in D1 `sessions`); each sync or page visit renews the 30-day window and logout
+revokes the session. On `parcours.html` and `progres.html` it follows the
 FR/EN/中文 switch. It needs a Worker + D1 (both free) and a public Google Client
 ID — ~15 minutes once; see `cloudflare/README.md`, then fill `config.js`
 (workerUrl + googleClientId).

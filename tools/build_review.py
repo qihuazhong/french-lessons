@@ -2139,7 +2139,7 @@ TEMPLATE = '''<!DOCTYPE html>
     try {
       if (typeof google !== 'undefined' && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
     } catch (e) {}
-    SRS.clearSession();
+    if (typeof SRS.signOut === 'function') SRS.signOut(); else SRS.clearSession();
     document.getElementById('sync-msg').textContent = T('sync.disconnected');
     if (SRS.renderAccountChip) SRS.renderAccountChip();
     renderAccount();

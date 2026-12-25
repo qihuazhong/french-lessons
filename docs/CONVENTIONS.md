@@ -258,31 +258,42 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
 - Lesson pages log `exo-graded` results into the activity log.
 - Optional sync, Google-account-based: `config.js` holds the public
   `workerUrl` + `googleClientId` (loaded before `srs.js` on every page,
-  including `index.html`); the page obtains a Google ID token (GIS) and
-  stores it in localStorage `fr-lessons-session` (`{idToken, sub, email, exp}`).
-  `SRS.auth()` = config + non-expired session. Every push is **GET → merge →
-  PUT** (a stale device can't clobber the server), with a busy queue and a
-  401 → `auth` result that clears the session and asks to reconnect; sync runs
-  on save (debounced 2.5s), on progres.html load, and on window focus (both
-  pages). **Top-corner widget:** `srs.js` injects `#sync-widget` on every page
-  (`position:absolute; top:10px; right:12px`, plus reserved header top padding
-  and compact mobile styling): signed out shows « Se connecter » (or
-  « Progrès locaux » when `config.js` is absent), signed in shows avatar +
-  status (`Connecté` / `À synchroniser` / `Synchronisation…` / `Synchronisé` /
-  `Synchro impossible`). Clicking opens `#sync-widget-panel` with the GSI button
-  (shared `SRS.mountGoogleButton`, singleton `google.accounts.id.initialize`),
-  or when signed in email, `Synchroniser maintenant`, `Mes progrès →` and
-  `Se déconnecter`. `handleCredential` sets the session, runs sync and fires
-  `srs-auth` / `srs-sync` on `document`; progres listens to those events (and
-  calls `SRS.renderAccountChip()` on logout) so the bottom sync panel and the
-  widget stay in sync. Widget strings use `ui-sync.json` through `I18N` on
-  parcours/progres (`i18n-change` re-renders it); elsewhere French fallback. `fr-lessons-sync-last` holds the last successful sync time.
+  including `index.html`); the page obtains a Google ID token (GIS) (~1 h),
+  exchanges it once via `POST /session` for a random **30-day sliding session**
+  token stored in localStorage `fr-lessons-session`
+  (`{token, sub, email, exp, picture, touched}`; legacy `{idToken, …}` sessions
+  are still accepted). The Worker stores only the SHA-256 hash in D1 `sessions`;
+  every authenticated `/progress` GET/PUT or `GET /session` moves `expires_at`
+  to now + 30 d and returns it in the exposed `X-Session-Expires` header, which
+  `srs.js` copies to `exp`/`touched`. On boot, a page with a session untouched
+  for > 1 h calls `GET /session` to renew it; `SRS.signOut()` / the widget
+  logout sends `DELETE /session` then clears local storage.
+  `SRS.auth()` = config + non-expired session (uses `token || idToken`). Every
+  push is **GET → merge → PUT** (a stale device can't clobber the server), with
+  a busy queue and a 401 → `auth` result that clears the session and asks to
+  reconnect; sync runs on save (debounced 2.5s), on progres.html load, and on
+  window focus (both pages). **Top-corner widget:** `srs.js` injects
+  `#sync-widget` on every page (`position:absolute; top:10px; right:12px`, plus
+  reserved header top padding and compact mobile styling): signed out shows
+  « Se connecter » (or « Progrès locaux » when `config.js` is absent), signed
+  in shows avatar + status (`Connecté` / `À synchroniser` / `Synchronisation…` /
+  `Synchronisé` / `Synchro impossible`). Clicking opens `#sync-widget-panel`
+  with the GSI button (shared `SRS.mountGoogleButton`, singleton
+  `google.accounts.id.initialize`), or when signed in email,
+  `Synchroniser maintenant`, `Mes progrès →` and `Se déconnecter`.
+  `handleCredential` exchanges the Google credential, sets the session, runs
+  sync and fires `srs-auth` / `srs-sync` on `document`; progres listens to
+  those events (and calls `SRS.renderAccountChip()` on logout) so the bottom
+  sync panel and the widget stay in sync. Widget strings use `ui-sync.json`
+  through `I18N` on parcours/progres (`i18n-change` re-renders it); elsewhere
+  French fallback. `fr-lessons-sync-last` holds the last successful sync time.
   Merge = latest `last` wins per item, activities are unioned then
   de-duplicated by event signature (t/k/lesson/term/g/id/score/total) — repeated
   GET→merge→PUT cycles are idempotent; `wipedAt`
   (set by « Réinitialiser ») drops items/activity older than the wipe on every
   device. The Worker (`cloudflare/worker.js`) verifies the Google JWT (JWKS
-  RS256, aud/iss/exp) and keys the D1 row by `sub`.
+  RS256, aud/iss/exp), issues/validates the 30-day sessions, and keys the D1
+  progress row by `sub`.
 - `progres.html` is generated (deck embedded as JSON) by
   `tools/build_review.py`; regenerate after any content edit (also run
   automatically at the end of `tools/add_lessons_nav.py`).
@@ -298,9 +309,11 @@ giving its first lesson a new `cat` value (and adding a description in `CAT_DESC
   quests/lesson status when a game finishes or the tab changes. Matching marks
   both pairs involved in a wrong attempt (`pairErr`) as non-first-try.
 - « Salle de jeux » (`#arcade` on `progres.html`): `getArcadePool()` prefers the
-  player's saved non-grammar cards (≥ 4, filtered by the active lesson chip),
-  else the matching catalog cards, else the deduplicated full catalog
-  (`term|gloss`); the pool label shows which source is active. Three client-side
+  player's saved non-grammar cards **due for review** (filtered by the active
+  lesson chip; label counts due cards and updates as cards are answered or
+  graded), else all saved cards (≥ 4, « Toutes tes cartes »), else the matching
+  catalog cards, else the deduplicated full catalog (`term|gloss`); the pool
+  label shows which source is active. Three client-side
   games share `#arcade-stage`: quiz (5 MC questions FR↔EN, 4 options, feedback,
   audio replay when available), association (5 term↔gloss pairs, live clock,
   errors counted, wrong pairs flash then reset) and chrono (configurable
