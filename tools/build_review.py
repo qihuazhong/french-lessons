@@ -1197,10 +1197,16 @@ TEMPLATE = '''<!DOCTYPE html>
     return SRS.registerItems(doc, lessonFile, catalogOf(lessonFile));
   }
 
+  function reviewInProgress() {
+    if (flipped) return true;
+    if (!drillState) return false;
+    return !!(drillState.finished || drillState.idx > 0 || drillState.results.length || drillState.input);
+  }
+
   function onSync(d, err, changed) {
     if (d) doc = d;
     if (changed) {
-      if (pos === 0) buildQueue();
+      if (pos === 0 && !reviewInProgress()) buildQueue();
       renderAll();
     }
     if (err === 'auth') {

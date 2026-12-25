@@ -834,6 +834,64 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     dom.window.close();
   }
 
+  // ---- Retour sur l'onglet pendant un drill de grammaire (sync au focus) ----
+  {
+    const click = (d, win, el) => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const optByText = (d, text) => [...d.querySelectorAll('.gd-opt')].find(b => b.textContent === text);
+    let fetchGets = 0;
+    dom = await loadPage('progres.html', w => {
+      w.FR_CONFIG = { workerUrl: 'https://w.example', googleClientId: 'c.apps.googleusercontent.com' };
+      w.localStorage.setItem('fr-lessons-session', JSON.stringify({
+        token: 'sess-drill', sub: 's1', email: 'moi@example.com',
+        exp: Math.floor(Date.now() / 1000) + 3600, touched: Date.now()
+      }));
+      const it = SRS.newItem({ lesson: 'lecon-ai.html', key: 'gram:a2:G2', type: 'grammaire',
+        term: 'G2 — Les négations : pas du tout, jamais, pas plus que ça', gloss: '',
+        example: '', audio: '', level: 'a2' });
+      it.last = Date.now();
+      const st = SRS.emptyDoc();
+      st.items['lecon-ai.html|gram:a2:G2'] = it;
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+      w.fetch = function (url, opts) {
+        const method = (opts && opts.method) || 'GET';
+        if (method === 'GET') {
+          fetchGets++;
+          // 1re synchro au chargement : rien ; synchro au focus : données distantes → changed = true
+          const remote = fetchGets > 1
+            ? { exo: { 'lecon-x.html|remote': [{ t: 1, last: 1, score: 1, total: 1 }] } }
+            : {};
+          return Promise.resolve({
+            status: 200, ok: true,
+            headers: { get: function () { return null; } },
+            json: function () { return Promise.resolve(remote); }
+          });
+        }
+        return Promise.resolve({
+          status: 200, ok: true,
+          headers: { get: function () { return null; } },
+          json: function () { return Promise.resolve({}); }
+        });
+      };
+    });
+    win = dom.window; doc = win.document;
+    await delay(160);
+    click(doc, win, optByText(doc, 'personne'));
+    click(doc, win, doc.querySelector('.gd-next'));
+    ok(/Question 2 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
+      /Je n'ai/.test(doc.querySelector('.gd-prompt').textContent),
+      'drill grammaire : question 2 atteinte avant de changer d’onglet');
+    win.dispatchEvent(new win.Event('focus'));
+    await delay(220);
+    ok(fetchGets >= 2 &&
+      /Question 2 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
+      /Je n'ai/.test(doc.querySelector('.gd-prompt').textContent) &&
+      doc.querySelectorAll('.gd-dot.ok').length === 1 &&
+      !!doc.querySelector('.gd-opt') &&
+      !doc.querySelector('.gd-fb'),
+      'drill grammaire : retour sur l’onglet (synchro au focus) → question 2 et progression conservées');
+    dom.window.close();
+  }
+
   // ---- Calendrier des activités passées ----
   {
     const now = new Date();
