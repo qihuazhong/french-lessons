@@ -377,6 +377,26 @@ const withSession = (w, session) => {
   w.localStorage.setItem('fr-lessons-session', JSON.stringify(session));
 };
 const delay = ms => new Promise(r => setTimeout(r, ms));
+const addSfxMock = w => {
+  w.__sfx = [];
+  w.AudioContext = function () {
+    this.currentTime = 0;
+    this.destination = {};
+    this.state = 'running';
+    this.resume = function () { return Promise.resolve(); };
+    this.createOscillator = function () {
+      const osc = { type: '', frequency: { value: 0 }, connect: function () {}, stop: function () {} };
+      osc.start = function () { w.__sfx.push(osc.frequency.value); };
+      return osc;
+    };
+    this.createGain = function () {
+      return {
+        gain: { value: 0, setValueAtTime: function () {}, exponentialRampToValueAtTime: function () {} },
+        connect: function () {}
+      };
+    };
+  };
+};
 
 (async () => {
   let dom = await loadPage('lecon-france.html');
@@ -711,6 +731,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     const click = (d, win, el) => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     const optByText = (d, text) => [...d.querySelectorAll('.gd-opt')].find(b => b.textContent === text);
     dom = await loadPage('progres.html', w => {
+      addSfxMock(w);
       const it = SRS.newItem({ lesson: 'lecon-ai.html', key: 'gram:a2:G2', type: 'grammaire',
         term: 'G2 — Les négations : pas du tout, jamais, pas plus que ça', gloss: '',
         example: 'Après ne… pas, d’autres négations permettent d’être plus précis.', audio: '', level: 'a2' });
@@ -731,13 +752,15 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     click(doc, win, optByText(doc, 'personne'));
     ok(!!doc.querySelector('.gd-fb.ok') && /Correct/.test(doc.querySelector('.gd-fb').textContent) &&
       !!doc.querySelector('.gd-opt.ok') && !!doc.querySelector('.gd-dot.ok') &&
-      /Question suivante/.test(doc.querySelector('.gd-next').textContent),
-      'drill grammaire : bonne réponse → retour immédiat et étape suivante');
+      /Question suivante/.test(doc.querySelector('.gd-next').textContent) &&
+      win.__sfx.length === 4 && win.__sfx.join(',') === '523.25,659.25,783.99,1046.5',
+      'drill grammaire : bonne réponse → retour immédiat, étape suivante et son encourageant');
     click(doc, win, doc.querySelector('.gd-next'));
     ok(/Question 2 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
       /Je n'ai/.test(doc.querySelector('.gd-prompt').textContent),
       'drill grammaire : question 2');
     click(doc, win, optByText(doc, 'rien'));
+    ok(win.__sfx.length === 8, 'drill grammaire : 2e bonne réponse → nouveau son');
     click(doc, win, doc.querySelector('.gd-next'));
     ok(/Question 3 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
       /Quelle phrase est correcte/.test(doc.querySelector('.gd-prompt').textContent),
@@ -746,8 +769,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     ok(!!doc.querySelector('.gd-fb.ko') && /Réponse attendue : Je ne vois personne/.test(doc.querySelector('.gd-fb').textContent) &&
       !!doc.querySelector('.gd-opt.ko') && !!doc.querySelector('.gd-opt.ok') &&
       /Après ne… pas/.test(doc.querySelector('.gd-why').textContent) &&
-      /Voir le bilan/.test(doc.querySelector('.gd-next').textContent),
-      'drill grammaire : mauvaise réponse → bonne option, explication et rappel');
+      /Voir le bilan/.test(doc.querySelector('.gd-next').textContent) &&
+      win.__sfx.length === 8,
+      'drill grammaire : mauvaise réponse → bonne option, explication et rappel, sans son');
     click(doc, win, doc.querySelector('.gd-next'));
     ok(doc.querySelector('.gd-score').textContent === '2/3' &&
       /Bien joué/.test(doc.querySelector('.gd-verdict').textContent) &&
@@ -773,6 +797,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
 
     dom = await loadPage('progres.html', w => {
       w.localStorage.setItem('fr-lang', 'en');
+      addSfxMock(w);
       const it = SRS.newItem({ lesson: 'lecon-accueil-client.html', key: 'gram:b1:G1', type: 'grammaire',
         term: 'G1 — Vouloir que + subjonctif', gloss: '',
         example: 'Pour exprimer une volonté, vouloir que et il faut que demandent le subjonctif.', audio: '', level: 'b1' });
@@ -793,8 +818,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     click(doc, win, doc.querySelector('.gd-check'));
     ok(!!doc.querySelector('.gd-fb.ko') && /Expected answer: garde/.test(doc.querySelector('.gd-fb').textContent) &&
       /The present subjunctive is used after/.test(doc.querySelector('.gd-why').textContent) &&
-      doc.querySelector('.gd-input').disabled,
-      'drill grammaire EN : mauvaise réponse → réponse attendue et rappel traduits');
+      doc.querySelector('.gd-input').disabled && win.__sfx.length === 0,
+      'drill grammaire EN : mauvaise réponse → réponse attendue et rappel traduits, sans son');
     click(doc, win, doc.querySelector('[data-lang-btn="zh"]'));
     ok(/第 1 \/ 3 题/.test(doc.querySelector('.gd-step').textContent) &&
       /正确答案：garde/.test(doc.querySelector('.gd-fb.ko').textContent) &&
@@ -807,13 +832,15 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     gInput.value = 'prépariez';
     gInput.dispatchEvent(new win.Event('input', { bubbles: true }));
     click(doc, win, doc.querySelector('.gd-check'));
-    ok(!!doc.querySelector('.gd-fb.ok') && /Correct/.test(doc.querySelector('.gd-fb').textContent),
-      'drill grammaire EN : bonne réponse à la question 2');
+    ok(!!doc.querySelector('.gd-fb.ok') && /Correct/.test(doc.querySelector('.gd-fb').textContent) &&
+      win.__sfx.length === 4,
+      'drill grammaire EN : bonne réponse à la question 2 → son encourageant');
     click(doc, win, doc.querySelector('.gd-next'));
     gInput = doc.querySelector('.gd-input');
     gInput.value = 'puisse';
     gInput.dispatchEvent(new win.Event('input', { bubbles: true }));
     click(doc, win, doc.querySelector('.gd-check'));
+    ok(win.__sfx.length === 8, 'drill grammaire EN : bonne réponse à la question 3 → nouveau son');
     click(doc, win, doc.querySelector('.gd-next'));
     ok(doc.querySelector('.gd-score').textContent === '2/3' &&
       /Well done/.test(doc.querySelector('.gd-verdict').textContent) &&
@@ -829,8 +856,37 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     click(doc, win, doc.querySelector('.gd-continue'));
     const stGEn = JSON.parse(win.localStorage.getItem(SRS.KEY));
     ok(stGEn.items['lecon-accueil-client.html|gram:b1:G1'].st === 2 &&
-      stGEn.activity.slice(-1)[0].g === 2,
-      'drill grammaire EN : bilan 2/3 → note Bien enregistrée');
+      stGEn.activity.slice(-1)[0].g === 2 && win.__sfx.length === 8,
+      'drill grammaire EN : bilan 2/3 → note Bien enregistrée, sans rejouer le son');
+    dom.window.close();
+  }
+
+  // ---- Son encourageant sur les cartes de révision classiques ----
+  {
+    const click = (d, win, el) => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    dom = await loadPage('progres.html', w => {
+      addSfxMock(w);
+      const st = SRS.emptyDoc();
+      [['a', 'bonjour', 'hello'], ['b', 'merci', 'thanks'], ['c', 'au revoir', 'goodbye']].forEach(function (c) {
+        const it = SRS.newItem({ lesson: 'lecon-x.html', key: c[0], type: 'mot',
+          term: c[1], gloss: c[2], example: '', audio: '', level: 'a1' });
+        it.last = Date.now();
+        st.items['lecon-x.html|' + c[0]] = it;
+      });
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    click(doc, win, doc.querySelector('#qbody .reveal button'));
+    click(doc, win, doc.querySelector('#qbody .grade button.g0'));
+    ok(win.__sfx.length === 0, 'carte révision : Encore → aucun son');
+    click(doc, win, doc.querySelector('#qbody .reveal button'));
+    click(doc, win, doc.querySelector('#qbody .grade button.g1'));
+    ok(win.__sfx.length === 4 && win.__sfx.join(',') === '523.25,659.25,783.99,1046.5',
+      'carte révision : Difficile (réponse retrouvée) → carillon encourageant');
+    click(doc, win, doc.querySelector('#qbody .reveal button'));
+    click(doc, win, doc.querySelector('#qbody .grade button.g2'));
+    ok(win.__sfx.length === 8, 'carte révision : Bien → nouveau carillon');
     dom.window.close();
   }
 
@@ -1312,7 +1368,7 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
 
   console.log('== salle de jeux');
   {
-    dom = await loadPage('progres.html');
+    dom = await loadPage('progres.html', w => addSfxMock(w));
     win = dom.window; doc = win.document;
     await delay(60);
     const DECK2 = JSON.parse(doc.getElementById('deck').textContent);
@@ -1348,7 +1404,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     const qFirst = answerArcade(true);
     ok(!!doc.querySelector('.arcade-fb.ok') && /Bonne réponse/.test(doc.querySelector('.arcade-fb').textContent) &&
       doc.querySelectorAll('.arcade-opt.correct').length === 1 &&
-      /1 bonne réponse/.test(doc.querySelector('.arcade-score').textContent), 'quiz : bonne réponse → feedback vert + score 1');
+      /1 bonne réponse/.test(doc.querySelector('.arcade-score').textContent) &&
+      win.__sfx.length === 4 && win.__sfx.join(',') === '523.25,659.25,783.99,1046.5',
+      'quiz : bonne réponse → feedback vert, score 1 et son encourageant');
     let gameDoc = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
     const firstKey = qFirst.l + '|' + (qFirst.k || qFirst.t);
     ok(!!gameDoc.items[firstKey] && gameDoc.items[firstKey].st === 2 && gameDoc.items[firstKey].reps === 1 &&
@@ -1375,8 +1433,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     clickA([...doc.querySelectorAll('.arcade-done .btn')].find(b => b.textContent === 'Rejouer'));
     const qWrong = answerArcade(false);
     ok(!!doc.querySelector('.arcade-fb.ko') && /La bonne réponse est/.test(doc.querySelector('.arcade-fb').textContent) &&
-      doc.querySelectorAll('.arcade-opt.wrong').length === 1 && doc.querySelectorAll('.arcade-opt.correct').length === 1,
-      'quiz : mauvaise réponse → bonne réponse révélée');
+      doc.querySelectorAll('.arcade-opt.wrong').length === 1 && doc.querySelectorAll('.arcade-opt.correct').length === 1 &&
+      win.__sfx.length === 20, 'quiz : mauvaise réponse → pas de son');
     gameDoc = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
     const wrongKey = qWrong.l + '|' + (qWrong.k || qWrong.t);
     ok(gameDoc.items[wrongKey].st === 1 && gameDoc.items[wrongKey].lapses === 1 && gameDoc.items[wrongKey].ivl === 1 &&
@@ -1390,6 +1448,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     ok(doc.querySelectorAll('#quests .quest')[0].classList.contains('done') &&
       JSON.parse(win.localStorage.getItem(SRS.KEY)).activity.filter(e => e.k === 'rev').length === 10,
       'jeu → quêtes : 10 réponses de quiz valident « Réviser 10 cartes »');
+    const sfxBeforeMatch = win.__sfx.length;
+    ok(sfxBeforeMatch === 36, 'quiz : seules les bonnes réponses ont joué le son (' + sfxBeforeMatch + ' oscillateurs)');
 
     clickA(doc.querySelector('#arcade-tabs .arcade-tab[data-game="match"]'));
     ok(doc.querySelector('.arcade-tab[data-game="match"]').classList.contains('on') &&
@@ -1410,7 +1470,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     let rightNow = [...doc.querySelectorAll('.match-col:last-child .match-card')];
     clickA(rightNow.find(b => b.textContent !== glossFor(term0, rightNow)));
     ok(!!doc.querySelector('.arcade-fb.ko') && doc.querySelectorAll('.match-card.bad').length === 2 &&
-      /1 erreur/.test(doc.querySelector('.arcade-status').textContent), 'association : mauvaise paire → erreur signalée');
+      /1 erreur/.test(doc.querySelector('.arcade-status').textContent) &&
+      win.__sfx.length === sfxBeforeMatch,
+      'association : mauvaise paire → erreur signalée, sans son');
     for (let k = 0; k < 5; k++) {
       const left = [...doc.querySelectorAll('.match-col:first-child .match-card:not(.ok)')];
       if (!left.length) break;
@@ -1422,7 +1484,9 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       clickA(rights.find(b => b.textContent === gloss));
     }
     ok(!!doc.querySelector('.arcade-done') && /Tout associé/.test(doc.querySelector('.arcade-done-title').textContent) &&
-      /1 erreur/.test(doc.querySelector('.arcade-done').textContent), 'association terminée : temps et erreurs affichés');
+      /1 erreur/.test(doc.querySelector('.arcade-done').textContent) &&
+      win.__sfx.length === sfxBeforeMatch + 20,
+      'association terminée : temps, erreurs et son à chaque paire réussie');
     ast = JSON.parse(win.localStorage.getItem('fr-salle-jeux-v1'));
     ok(typeof ast.best.match === 'number' && ast.best.match >= 0 && /🧩/.test(doc.getElementById('arcade-best').textContent),
       'association : meilleur temps enregistré');
@@ -1433,11 +1497,15 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     ok(/⏱/.test(doc.getElementById('arcade-time').textContent) &&
       doc.querySelectorAll('#arcade-stage .arcade-opt').length === 4 &&
       /0 pt/.test(doc.querySelector('.arcade-score').textContent), 'course au chrono : chrono, 4 propositions, score 0');
+    const sfxBeforeChrono = win.__sfx.length;
     answerArcade(true);
-    ok(/1 pt/.test(doc.querySelector('.arcade-score').textContent), 'course : bonne réponse → +1 point immédiat');
+    ok(/1 pt/.test(doc.querySelector('.arcade-score').textContent) &&
+      win.__sfx.length === sfxBeforeChrono + 4,
+      'course : bonne réponse → +1 point et son encourageant immédiats');
     answerArcade(false);
-    ok(!!doc.querySelector('.arcade-fb.ko') && /Continuer/.test(doc.querySelector('.arcade-next').textContent),
-      'course : mauvaise réponse → feedback et bouton Continuer');
+    ok(!!doc.querySelector('.arcade-fb.ko') && /Continuer/.test(doc.querySelector('.arcade-next').textContent) &&
+      win.__sfx.length === sfxBeforeChrono + 4,
+      'course : mauvaise réponse → feedback et bouton Continuer, sans son');
     clickA(doc.querySelector('.arcade-next'));
     await delay(450);
     ok(!!doc.querySelector('.arcade-done') && /Temps écoulé/.test(doc.querySelector('.arcade-done-title').textContent) &&

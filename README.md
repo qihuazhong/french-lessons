@@ -225,7 +225,11 @@ review-history bar chart, due counts, streak, activity log, JSON
 export/import, and a reset button. The « Lecture auto à l’affichage » checkbox
 (localStorage `fr-review-autoplay`, off by default) auto-plays a card's audio
 when its answer is revealed; cards without audio stay silent, re-renders don't
-replay, and R still replays manually. Grammar points can be added to the deck from
+replay, and R still replays manually. Correct answers also trigger a short
+Web-Audio encouragement chime (no audio asset): recalled review cards
+(Hard/Good/Easy), correct grammar-drill answers, and right answers in the quiz,
+matching pairs and Beat the Clock games; wrong answers stay silent. Grammar
+points can be added to the deck from
 each lesson (« + Ajouter ces N point(s) de grammaire »): each due grammar card
 opens a short auto-graded drill (3 atomic prompts — choice or typed fill — built
 from the lesson exercises attached to the point's concept ids, with curated

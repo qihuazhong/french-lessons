@@ -1650,6 +1650,38 @@ TEMPLATE = '''<!DOCTYPE html>
   }
 
   var audioEl = null;
+  var sfxCtx = null;
+  function playCorrectSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === 'suspended' && sfxCtx.resume) {
+        var resumed = sfxCtx.resume();
+        if (resumed && resumed.catch) resumed.catch(function () {});
+      }
+      var t0 = sfxCtx.currentTime || 0;
+      var notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach(function (freq, i) {
+        var osc = sfxCtx.createOscillator();
+        var gain = sfxCtx.createGain();
+        var start = t0 + i * 0.065;
+        osc.type = i === notes.length - 1 ? 'triangle' : 'sine';
+        osc.frequency.value = freq;
+        if (gain.gain.setValueAtTime) {
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.11, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+        } else {
+          gain.gain.value = 0.11;
+        }
+        osc.connect(gain);
+        gain.connect(sfxCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.32);
+      });
+    } catch (e) {}
+  }
   function playAudio(path) {
     if (!path) return;
     try {
@@ -1694,12 +1726,14 @@ TEMPLATE = '''<!DOCTYPE html>
     if (!drillState || drillState.results[drillState.idx]) return;
     var picked = (q.options || [])[i];
     var ok = (q.correct || []).indexOf(picked) >= 0;
+    if (ok) playCorrectSound();
     drillState.results[drillState.idx] = { ok: ok, given: i, answer: (q.correct || [])[0] || '' };
     renderCard();
   }
   function answerDrillFill(val, q) {
     if (!drillState || drillState.results[drillState.idx]) return;
     var v = fillVerdict(val, q.answers || []);
+    if (v.state === 'ok') playCorrectSound();
     drillState.results[drillState.idx] = {
       ok: v.state === 'ok', almost: v.state === 'almost',
       given: String(val == null ? '' : val), answer: v.correct
@@ -1722,7 +1756,7 @@ TEMPLATE = '''<!DOCTYPE html>
     if (!drillState) return;
     var g = drillGrade();
     drillState = null;
-    doGrade(g);
+    doGrade(g, true);
   }
   function removeCurrentCard(key, term) {
     if (!key || !doc.items[key]) return;
@@ -2100,9 +2134,10 @@ TEMPLATE = '''<!DOCTYPE html>
 
   function flip() { showBack(); }
 
-  function doGrade(g) {
+  function doGrade(g, silent) {
     var key = queue[pos];
     if (!key) return;
+    if (g >= 1 && !silent) playCorrectSound();
     SRS.grade(doc.items[key], g);
     SRS.recordActivity(doc, { k: 'rev', lesson: doc.items[key].meta.lesson, term: doc.items[key].meta.term, g: g });
     SRS.save(doc);
@@ -2681,7 +2716,7 @@ TEMPLATE = '''<!DOCTYPE html>
     st.answered = oi;
     var good = oi === q.correct;
     st.results[st.idx] = good;
-    if (good) st.score++;
+    if (good) { st.score++; playCorrectSound(); }
     arcadeOutcome(q.item, good);
     renderArcade();
   }
@@ -2725,6 +2760,7 @@ TEMPLATE = '''<!DOCTYPE html>
       st.matched[pair.id] = true;
       st.found++;
       st.sel = null;
+      playCorrectSound();
       arcadeOutcome(pair.item, !(st.pairErr && st.pairErr[pair.id]));
       if (st.found >= st.pairs.length) {
         st.elapsed = Date.now() - st.started;
@@ -2789,6 +2825,7 @@ TEMPLATE = '''<!DOCTYPE html>
     arcadeOutcome(st.q.item, good);
     if (good) {
       st.score++;
+      playCorrectSound();
       arcadeNextChronoQuestion();
     } else {
       st.mistakes++;
