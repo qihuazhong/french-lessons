@@ -1353,11 +1353,16 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
     clickL(doc.querySelector('[data-lang-btn="en"]'));
     ok(doc.documentElement.lang === 'en' && doc.title === 'A1 → C2 pathway — French grammar' &&
       doc.querySelector('header h1').textContent === 'The grammar to master, from A1 to C2' &&
-      /All lessons/.test(doc.querySelector('header p[data-i18n-html]').textContent) &&
+      doc.querySelectorAll('header .head-actions a.head-btn').length === 2 &&
+      doc.querySelector('header .head-btn.ghost').textContent === '← All lessons' &&
+      doc.querySelector('header .head-btn.ghost').getAttribute('href') === 'index.html' &&
+      doc.querySelector('header .head-btn.primary').textContent === 'My progress →' &&
+      doc.querySelector('header .head-btn.primary').getAttribute('href') === 'progres.html' &&
+      !/All lessons|My progress/.test(doc.querySelector('header p[data-i18n-html]').textContent) &&
       doc.querySelector('.cat h3').textContent === 'Verbs: tense and conjugation' &&
       doc.querySelector('#niveau-a1 h2').textContent.indexOf('Discovery') >= 0 &&
       doc.getElementById('sync-widget-label').textContent === 'Local progress',
-      'parcours EN : titre, en-tête, catégories, niveaux et widget sync traduits');
+      'parcours EN : titre, en-tête (2 boutons), catégories, niveaux et widget sync traduits');
     ok(doc.querySelector('#gp-nom-articles h4').textContent === 'Definite and indefinite articles' &&
       /and when to use which/.test(doc.querySelector('#gp-nom-articles .sum').textContent) &&
       doc.querySelector('#gp-nom-articles .gp-more summary').textContent === 'Detailed explanation' &&
@@ -1381,6 +1386,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       /我有一只猫/.test(doc.querySelector('#gp-nom-articles .ex-ex .en').textContent) &&
       doc.getElementById('gRank').textContent === '等级 1 · 好奇者' &&
       doc.querySelector('#gQuiz h3').textContent === '闪电挑战' &&
+      doc.querySelector('header .head-btn.ghost').textContent === '← 全部课程' &&
+      doc.querySelector('header .head-btn.primary').textContent === '我的进度 →' &&
       doc.querySelector('#niveau-a1 h2').textContent.indexOf('入门发现') >= 0 &&
       doc.getElementById('sync-widget-label').textContent === '本地进度' &&
       win.localStorage.getItem('fr-lang') === 'zh',
@@ -1390,6 +1397,8 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
       doc.querySelector('#gp-nom-articles h4').textContent === 'Articles définis et indéfinis' &&
       doc.querySelector('#gp-nom-articles .gp-more summary').textContent === 'Explication détaillée' &&
       /I have a cat/.test(doc.querySelector('#gp-nom-articles .ex-ex .en').textContent) &&
+      doc.querySelector('header .head-btn.ghost').textContent === '← Toutes les leçons' &&
+      doc.querySelector('header .head-btn.primary').textContent === 'Mes progrès →' &&
       doc.getElementById('gRank').textContent === 'Niveau 1 · Curieux',
       'parcours FR : retour à la version française d’origine');
     dom.window.close();

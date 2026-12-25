@@ -320,6 +320,18 @@ TEMPLATE = '''<!DOCTYPE html>
               text-shadow: 0 2px 0 rgba(8,24,60,.25); }
   header p { margin: 0; color: #e3edff; max-width: 64ch; font-size: .95rem; }
   header p a { color: #fff; font-weight: 700; }
+  .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .9rem; }
+  .head-btn { display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+              font-family: var(--rond); font-weight: 800; font-size: .82rem; line-height: 1.2;
+              text-decoration: none; border: 2px solid var(--encre); border-radius: 12px;
+              padding: .42rem .85rem; min-height: 38px; white-space: nowrap;
+              transition: transform .08s ease, box-shadow .08s ease, background .12s ease, color .12s ease; }
+  .head-btn.ghost { background: #eef4ff; color: var(--bleu); box-shadow: 0 3px 0 #c8d4ea; }
+  .head-btn.ghost:hover { background: var(--jaune); color: var(--encre); transform: translateY(-1px); box-shadow: 0 4px 0 var(--jaune-fonce); }
+  .head-btn.primary { background: var(--jaune); color: var(--encre); box-shadow: 0 3px 0 var(--jaune-fonce); }
+  .head-btn.primary:hover { background: #ffd75e; transform: translateY(-1px); box-shadow: 0 4px 0 var(--jaune-fonce); }
+  .head-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--jaune-fonce); }
+  .head-btn:focus-visible { outline: 3px solid #ffd75e; outline-offset: 2px; }
   .head-bird { flex: 0 0 auto; width: 156px; text-align: center; position: relative; }
   .bird-bubble { display: inline-block; background: #fff; color: var(--encre); border: 2px solid var(--encre);
                  border-radius: 14px; padding: .25rem .65rem; font-size: .76rem; font-weight: 800;
@@ -835,7 +847,7 @@ TEMPLATE = '''<!DOCTYPE html>
     .boss-name { font-size: .75rem; }
     .boss-state { font-size: .62rem; }
     .g-pills { grid-template-columns: repeat(2, 1fr); max-width: none; }
-    .g-btn, .g-link, .me-btn, .where, .g-quiz-opt { min-height: 40px; }
+    .g-btn, .g-link, .me-btn, .where, .g-quiz-opt, .head-btn { min-height: 40px; }
     .g-link, .me-btn { display: inline-flex; align-items: center; justify-content: center; padding-left: .7rem; padding-right: .7rem; }
     .g-quiz-opt { padding-top: .55rem; padding-bottom: .55rem; }
     .g-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -876,8 +888,11 @@ TEMPLATE = '''<!DOCTYPE html>
       <h1 data-i18n="header.h1">La grammaire à maîtriser, du A1 au C2</h1>
       <p data-i18n-html="header.intro">{N} points de grammaire et de discours, niveau par niveau, selon le Cadre européen (CECRL).
       Pour chacun : ce qu'il faut savoir, ce qu'il faut voir avant, et la leçon où l'étudier.
-      Gagnez de l’XP, débloquez des badges, affrontez les boss des mondes et suivez votre mission suivante.
-      <a href="index.html">← Toutes les leçons</a> · <a href="progres.html">Mes progrès</a></p>
+      Gagnez de l’XP, débloquez des badges, affrontez les boss des mondes et suivez votre mission suivante.</p>
+      <div class="head-actions">
+        <a class="head-btn ghost" href="index.html" data-i18n="header.allLessons">← Toutes les leçons</a>
+        <a class="head-btn primary" href="progres.html" data-i18n="header.myProgress">Mes progrès →</a>
+      </div>
     </div>
     <div class="head-bird" aria-hidden="true">
       <span class="bird-bubble" data-i18n="header.bubble">Prêt pour l’aventure ?</span>
