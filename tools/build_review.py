@@ -450,7 +450,6 @@ TEMPLATE = '''<!DOCTYPE html>
   .g1 { background: #cf7a22; } .g1:hover { background: #b26a1e; }
   .g2 { background: #2e8b57; } .g2:hover { background: #287a4c; }
   .g3 { background: #2c6fbb; } .g3:hover { background: #266199; }
-  .keys { font-size: .78rem; color: var(--gris); margin-top: .8rem; }
   .remove-row { display: none; margin-top: 1rem; }
   .remove-row .btn { font-size: .8rem; padding: .3rem .9rem; }
   .btn { font: inherit; font-weight: 700; font-size: .9rem; border-radius: 999px; padding: .45rem 1.1rem;
@@ -773,16 +772,11 @@ TEMPLATE = '''<!DOCTYPE html>
                 font-size: .86rem; font-weight: 700; color: var(--encre); background: #fff; border: 2px solid var(--encre);
                 border-radius: 12px; padding: .42rem .55rem; cursor: pointer; box-shadow: 0 3px 0 #c5d3ea;
                 transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
-  .arcade-opt::before { content: attr(data-letter); flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
-                        display: grid; place-items: center; font-family: var(--round); font-size: .7rem; font-weight: 800;
-                        color: var(--bleu); background: #e8f1ff; border: 1.5px solid var(--encre); }
   .arcade-opt:hover:not(:disabled) { background: #eef5ff; transform: translateY(-1px); box-shadow: 0 4px 0 #c5d3ea; }
   .arcade-opt:disabled { cursor: default; }
   .arcade-opt.correct { background: #e7f8ee; border-color: #18794e; color: #0e5a37; box-shadow: 0 3px 0 #9fd7b9; }
-  .arcade-opt.correct::before { background: #18794e; color: #fff; }
   .arcade-opt.correct::after { content: "✓"; margin-left: auto; font-weight: 800; color: #18794e; }
   .arcade-opt.wrong { background: #fff0f0; border-color: #d64253; color: #8a1c2a; box-shadow: 0 3px 0 #f2b8bf; }
-  .arcade-opt.wrong::before { background: #d64253; color: #fff; }
   .arcade-opt.wrong::after { content: "✕"; margin-left: auto; font-weight: 800; color: #d64253; }
   .arcade-opt.dim { opacity: .58; box-shadow: none; }
   .arcade-fb { margin: .55rem 0 .45rem; padding: .45rem .6rem; border-radius: 10px; font-size: .82rem;
@@ -871,7 +865,28 @@ TEMPLATE = '''<!DOCTYPE html>
   .g1 { background: #e08a2e; } .g1:hover { background: #cf7b20; }
   .g2 { background: #2f9e68; } .g2:hover { background: #278a5a; }
   .g3 { background: #3478c9; } .g3:hover { background: #2a6ab6; }
-  .keys { color: #66738a; font-weight: 600; }
+  .keycap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+            min-width: 21px; height: 21px; padding: 0 .32rem; border: 1.7px solid var(--encre); border-radius: 6px;
+            background: #fff; color: var(--encre); font-family: var(--round); font-size: .62rem; font-weight: 800;
+            line-height: 1; letter-spacing: .01em; white-space: nowrap; box-shadow: 0 2px 0 rgba(28,39,66,.28);
+            pointer-events: none; user-select: none; }
+  .keycap::before { content: attr(data-key); }
+  .reveal .btn, .gd-actions .btn, .gd-fill .btn, .arcade-actions .btn, .arcade-fb .play, .back .play {
+            display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
+  .grade button { position: relative; padding-top: 1.5rem; }
+  .grade .keycap { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); min-width: 20px; height: 18px;
+                   padding: 0 .28rem; font-size: .58rem; background: rgba(255,255,255,.2); color: #fff;
+                   border-color: rgba(255,255,255,.85); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+  .btn.arcade-btn .keycap { background: rgba(255,255,255,.18); color: #fff;
+                            border-color: rgba(255,255,255,.85); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+  .gd-opt { display: flex; align-items: center; gap: .5rem; }
+  .gd-opt .keycap { color: var(--bleu); }
+  .gd-opt.ok .keycap { background: #1e9e63; color: #fff; border-color: #0e5a37; box-shadow: 0 2px 0 #9fd7b9; }
+  .gd-opt.ko .keycap { background: #d64253; color: #fff; border-color: #8a1c2a; box-shadow: 0 2px 0 #f2b8bf; }
+  .arcade-opt .keycap { color: var(--bleu); }
+  .arcade-opt.correct .keycap { background: #18794e; color: #fff; border-color: #0e5a37; box-shadow: 0 2px 0 #9fd7b9; }
+  .arcade-opt.wrong .keycap { background: #d64253; color: #fff; border-color: #8a1c2a; box-shadow: 0 2px 0 #f2b8bf; }
+  @media (hover: none) and (pointer: coarse) { .keycap { display: none; } }
   .remove-row .btn { font-size: .76rem; padding: .28rem .85rem; }
   h2 { font-family: var(--round); font-weight: 800; color: var(--encre); display: flex; align-items: center; gap: .5rem; }
   h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--jaune);
@@ -1822,6 +1837,7 @@ TEMPLATE = '''<!DOCTYPE html>
     cont.type = 'button';
     cont.className = 'btn gd-continue';
     cont.textContent = T('drill.continue');
+    cont.appendChild(keycap(T('key.enter')));
     cont.addEventListener('click', finishDrill);
     actions.appendChild(cont);
     wrap.appendChild(actions);
@@ -1902,6 +1918,7 @@ TEMPLATE = '''<!DOCTYPE html>
         b.type = 'button';
         b.className = 'gd-opt';
         b.textContent = optText;
+        b.insertBefore(keycap(String(i + 1)), b.firstChild);
         var isCorrect = (q.correct || []).indexOf(optText) >= 0;
         if (res) {
           b.disabled = true;
@@ -1938,6 +1955,7 @@ TEMPLATE = '''<!DOCTYPE html>
         checkBtn.type = 'button';
         checkBtn.className = 'btn gd-check';
         checkBtn.textContent = T('drill.check');
+        checkBtn.appendChild(keycap(T('key.enter')));
         checkBtn.addEventListener('click', function () { answerDrillFill(input.value, q); });
         row.appendChild(checkBtn);
       }
@@ -1969,6 +1987,7 @@ TEMPLATE = '''<!DOCTYPE html>
       nextBtn.type = 'button';
       nextBtn.className = 'btn gd-next';
       nextBtn.textContent = T(d.idx + 1 >= total ? 'drill.finish' : 'drill.next');
+      nextBtn.appendChild(keycap(T('key.enter')));
       nextBtn.addEventListener('click', drillNext);
       actions.appendChild(nextBtn);
     }
@@ -2077,6 +2096,7 @@ TEMPLATE = '''<!DOCTYPE html>
       var pb = document.createElement('button');
       pb.className = 'play';
       pb.textContent = T('review.listen');
+      pb.appendChild(keycap('R'));
       pb.addEventListener('click', function () { playAudio(m.audio); });
       back.appendChild(pb);
     }
@@ -2086,6 +2106,7 @@ TEMPLATE = '''<!DOCTYPE html>
     var rv = document.createElement('button');
     rv.className = 'btn';
     rv.textContent = T('review.showAnswer');
+    rv.appendChild(keycap(T('key.space')));
     rv.addEventListener('click', function () { flip(); });
     reveal.appendChild(rv);
     body.appendChild(reveal);
@@ -2096,14 +2117,11 @@ TEMPLATE = '''<!DOCTYPE html>
       b.className = 'g' + i;
       b.title = T('grade.keyHint', { n: i + 1 });
       b.innerHTML = '<b>' + T(gk) + '</b><span class="ivl">' + previewIvl(item, i) + '</span>';
+      b.appendChild(keycap(String(i + 1)));
       b.addEventListener('click', function () { doGrade(i); });
       grade.appendChild(b);
     });
     body.appendChild(grade);
-    var keys = document.createElement('div');
-    keys.className = 'keys';
-    keys.textContent = T('review.keys');
-    body.appendChild(keys);
     var rmRow = document.createElement('div');
     rmRow.className = 'remove-row';
     rmRow.style.display = 'none';
@@ -2237,6 +2255,14 @@ TEMPLATE = '''<!DOCTYPE html>
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
+  }
+
+  function keycap(key) {
+    var k = document.createElement('kbd');
+    k.className = 'keycap';
+    k.setAttribute('data-key', key);
+    k.setAttribute('aria-hidden', 'true');
+    return k;
   }
 
   function smallBtn(label, cls, fn) {
@@ -2840,6 +2866,19 @@ TEMPLATE = '''<!DOCTYPE html>
     arcadeNextChronoQuestion();
     renderArcade();
   }
+  function startArcadeGame(game) {
+    if (game === 'quiz') startArcadeQuiz();
+    else if (game === 'match') startArcadeMatch();
+    else startArcadeChrono();
+  }
+  function changeArcadeGame(game) {
+    arcadeGame = game === 'quiz' ? 'match' : (game === 'match' ? 'chrono' : 'quiz');
+    arcadeStopTimer();
+    arcadeState = null;
+    renderArcade();
+    var sb = document.getElementById('arcade-start');
+    if (sb) { try { sb.focus(); } catch (err) {} }
+  }
   function arcadePromptEl(q) {
     var p = el('div', 'arcade-prompt');
     p.setAttribute('data-dir', q.dir);
@@ -2853,7 +2892,7 @@ TEMPLATE = '''<!DOCTYPE html>
     q.options.forEach(function (opt, oi) {
       var b = el('button', 'arcade-opt', opt);
       b.type = 'button';
-      b.setAttribute('data-letter', 'ABCD'.charAt(oi) || '?');
+      b.insertBefore(keycap('ABCD'.charAt(oi) || '?'), b.firstChild);
       b.disabled = answered !== null;
       if (answered !== null) {
         if (oi === q.correct) b.classList.add('correct');
@@ -2882,11 +2921,8 @@ TEMPLATE = '''<!DOCTYPE html>
       game === 'quiz' ? T('arcade.quiz.start') : (game === 'match' ? T('arcade.match.start') : T('arcade.chrono.start')));
     start.type = 'button';
     start.id = 'arcade-start';
-    start.addEventListener('click', function () {
-      if (game === 'quiz') startArcadeQuiz();
-      else if (game === 'match') startArcadeMatch();
-      else startArcadeChrono();
-    });
+    start.appendChild(keycap(T('key.enter')));
+    start.addEventListener('click', function () { startArcadeGame(game); });
     actions.appendChild(start);
     box.appendChild(actions);
     return box;
@@ -2923,20 +2959,14 @@ TEMPLATE = '''<!DOCTYPE html>
     var actions = el('div', 'arcade-actions');
     var replay = el('button', 'btn arcade-btn', T('arcade.done.replay'));
     replay.type = 'button';
-    replay.addEventListener('click', function () {
-      if (st.game === 'quiz') startArcadeQuiz();
-      else if (st.game === 'match') startArcadeMatch();
-      else startArcadeChrono();
-    });
+    replay.id = 'arcade-replay';
+    replay.appendChild(keycap(T('key.enter')));
+    replay.addEventListener('click', function () { startArcadeGame(st.game); });
     actions.appendChild(replay);
     var other = el('button', 'btn ghost', T('arcade.done.change'));
     other.type = 'button';
-    other.addEventListener('click', function () {
-      arcadeGame = st.game === 'quiz' ? 'match' : (st.game === 'match' ? 'chrono' : 'quiz');
-      arcadeStopTimer();
-      arcadeState = null;
-      renderArcade();
-    });
+    other.appendChild(keycap('C'));
+    other.addEventListener('click', function () { changeArcadeGame(st.game); });
     actions.appendChild(other);
     box.appendChild(actions);
     return box;
@@ -2966,6 +2996,7 @@ TEMPLATE = '''<!DOCTYPE html>
       if (q.item.audio) {
         var pb = el('button', 'play', T('arcade.quiz.listen'));
         pb.type = 'button';
+        pb.appendChild(keycap('R'));
         pb.addEventListener('click', function () { playAudio(q.item.audio); });
         fb.appendChild(pb);
       }
@@ -2974,6 +3005,7 @@ TEMPLATE = '''<!DOCTYPE html>
       var next = el('button', 'btn arcade-btn arcade-next',
         st.idx === st.qs.length - 1 ? T('arcade.quiz.seeScore') : T('arcade.quiz.next'));
       next.type = 'button';
+      next.appendChild(keycap(T('key.enter')));
       next.addEventListener('click', arcadeQuizNext);
       actions.appendChild(next);
       wrap.appendChild(actions);
@@ -3046,6 +3078,7 @@ TEMPLATE = '''<!DOCTYPE html>
       var actions = el('div', 'arcade-actions');
       var next = el('button', 'btn arcade-btn arcade-next', T('arcade.chrono.continue'));
       next.type = 'button';
+      next.appendChild(keycap(T('key.enter')));
       next.addEventListener('click', arcadeChronoContinue);
       actions.appendChild(next);
       wrap.appendChild(actions);
@@ -3099,6 +3132,8 @@ TEMPLATE = '''<!DOCTYPE html>
       arcadeState = null;
       arcadeGame = g;
       renderArcade();
+      var tabStart = document.getElementById('arcade-start');
+      if (tabStart) { try { tabStart.focus(); } catch (err) {} }
       if (hadOutcomes) {
         renderStats();
         renderForecast();
@@ -3166,20 +3201,133 @@ TEMPLATE = '''<!DOCTYPE html>
     renderAll();
   });
 
+  function isTypingTarget(t) {
+    return !!t && (t.isContentEditable === true || /INPUT|SELECT|TEXTAREA/.test(t.tagName || ''));
+  }
+  function isControlTarget(t) {
+    return !!(t && t.closest && t.closest('button, a, summary, input, select, textarea'));
+  }
+  function arcadeKeydown(e) {
+    var st = arcadeState;
+    var k = e.key || '';
+    var lower = k.length === 1 ? k.toLowerCase() : k;
+    var onControl = isControlTarget(e.target);
+    var onStart = !!(e.target && e.target.id === 'arcade-start');
+    var onReplay = !!(e.target && e.target.id === 'arcade-replay');
+    var optionIndex = -1;
+    if (k >= '1' && k <= '4') optionIndex = parseInt(k, 10) - 1;
+    else if (lower >= 'a' && lower <= 'd') optionIndex = lower.charCodeAt(0) - 97;
+    if (!st) {
+      if (k === 'Enter' && (!onControl || onStart)) {
+        e.preventDefault();
+        startArcadeGame(arcadeGame);
+        return true;
+      }
+      return false;
+    }
+    if (st.phase === 'done') {
+      if (k === 'Enter' && (!onControl || onReplay)) {
+        e.preventDefault();
+        startArcadeGame(st.game);
+        return true;
+      }
+      if (lower === 'c') {
+        e.preventDefault();
+        changeArcadeGame(st.game);
+        return true;
+      }
+      return false;
+    }
+    if (st.game === 'quiz') {
+      if (st.answered === null) {
+        if (optionIndex >= 0 && optionIndex < (st.qs[st.idx].options || []).length) {
+          e.preventDefault();
+          arcadeQuizAnswer(optionIndex);
+          return true;
+        }
+      } else {
+        if (lower === 'r') {
+          var qa = st.qs[st.idx].item.audio;
+          if (qa) { e.preventDefault(); playAudio(qa); return true; }
+        }
+        if (k === 'Enter' && !onControl) {
+          e.preventDefault();
+          arcadeQuizNext();
+          return true;
+        }
+      }
+      return false;
+    }
+    if (st.game === 'chrono') {
+      if (st.answered === null) {
+        if (optionIndex >= 0 && optionIndex < (st.q.options || []).length) {
+          e.preventDefault();
+          arcadeChronoAnswer(optionIndex);
+          return true;
+        }
+      } else if (k === 'Enter' && !onControl) {
+        e.preventDefault();
+        arcadeChronoContinue();
+        return true;
+      }
+      return false;
+    }
+    return false;
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-    if (e.target && e.target.closest && e.target.closest('#arcade')) return;
+    if (isTypingTarget(e.target)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var inArcade = !!(e.target && e.target.closest && e.target.closest('#arcade'));
+    var arcadeLive = !!(arcadeState && arcadeState.phase === 'play');
+    var arcadeDone = !!(arcadeState && arcadeState.phase === 'done');
+    if (!arcadeDone && (inArcade || arcadeLive)) {
+      arcadeKeydown(e);
+      return;
+    }
+    if (arcadeDone && arcadeKeydown(e)) return;
+    if (inArcade) return;
+    var k = e.key || '';
+    var lower = k.length === 1 ? k.toLowerCase() : k;
+    var onControl = isControlTarget(e.target);
     if (drillState) {
-      if (e.key === ' ' || e.key === 'Enter') {
-        if (drillState.finished) { e.preventDefault(); finishDrill(); }
-        else if (drillState.results[drillState.idx]) { e.preventDefault(); drillNext(); }
-        else if (e.key === ' ') e.preventDefault();
+      var d = drillState;
+      if (!d.finished && !d.results[d.idx]) {
+        var q = d.qs[d.idx];
+        if (q && q.type === 'choice') {
+          var oi = -1;
+          if (k >= '1' && k <= '9') oi = parseInt(k, 10) - 1;
+          else if (lower >= 'a' && lower <= 'h') oi = lower.charCodeAt(0) - 97;
+          if (oi >= 0 && oi < (q.options || []).length) {
+            e.preventDefault();
+            answerDrillChoice(oi, q);
+            return;
+          }
+        } else if (q && q.type === 'fill' && k === 'Enter' && !onControl) {
+          var inp = document.querySelector('#qbody .gd-input');
+          if (inp && !inp.disabled) {
+            e.preventDefault();
+            answerDrillFill(inp.value, q);
+            return;
+          }
+        }
+      }
+      if (k === ' ' || k === 'Enter') {
+        if (onControl) return;
+        if (d.finished) { e.preventDefault(); finishDrill(); }
+        else if (d.results[d.idx]) { e.preventDefault(); drillNext(); }
+        else if (k === ' ') e.preventDefault();
       }
       return;
     }
-    if (e.key === ' ' && !flipped) { e.preventDefault(); flip(); return; }
-    if (flipped && e.key >= '1' && e.key <= '4') { e.preventDefault(); doGrade(parseInt(e.key, 10) - 1); return; }
-    if (flipped && (e.key === 'r' || e.key === 'R')) {
+    if (k === ' ' && !flipped) {
+      if (onControl) return;
+      e.preventDefault();
+      flip();
+      return;
+    }
+    if (flipped && k >= '1' && k <= '4') { e.preventDefault(); doGrade(parseInt(k, 10) - 1); return; }
+    if (flipped && lower === 'r') {
       var key = queue[pos];
       if (key && doc.items[key] && doc.items[key].meta) playAudio(doc.items[key].meta.audio);
     }

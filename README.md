@@ -218,11 +218,16 @@ item so you can include/exclude before confirming (« Annuler » or Échap).
 **progres.html** is an Anki-style review page: a big centered card (click or
 space to flip), solid graded buttons in Anki colours each showing the simulated
 next interval (Encore 10 min · Difficile 15 min · Bien 1 j · Facile 4 j on new
-cards; keys 1-4, and R replays the audio once flipped), a due forecast chart (Auj. / Demain / 2-3 j / 4-7 j / +7 j),
+cards), a due forecast chart (Auj. / Demain / 2-3 j / 4-7 j / +7 j),
 a monthly activity calendar (month totals, intensity legend, click/hover day
 popovers listing reviews, game answers, exercises and grades) and 14-day
 review-history bar chart, due counts, streak, activity log, JSON
-export/import, and a reset button. The « Lecture auto à l’affichage » checkbox
+export/import, and a reset button. Every review and game action shows its
+keyboard shortcut as a small keycap badge on the button: « Afficher la
+réponse » [Espace], grade buttons [1]–[4], « Écouter » [R] once flipped (keys
+1-4 and R work as before); keycaps are localised
+(Espace/Space/空格, Entrée/Enter/回车) and hidden on touch-only screens.
+The « Lecture auto à l’affichage » checkbox
 (localStorage `fr-review-autoplay`, off by default) auto-plays a card's audio
 when its answer is revealed; cards without audio stay silent, re-renders don't
 replay, and R still replays manually. Correct answers also trigger a short
@@ -235,7 +240,10 @@ opens a short auto-graded drill (3 atomic prompts — choice or typed fill — b
 from the lesson exercises attached to the point's concept ids, with curated
 extras from `content/grammar-drills.json` where needed). Each answer gives
 immediate feedback and a short rule reminder; the final score maps to the SRS
-grade and keeps one scheduled item per grammar point. The full formatted
+grade and keeps one scheduled item per grammar point. Choice options show
+numbered keycaps [1]–[4] (keys 1–4 or A–D answer), and « Vérifier / Question
+suivante / Voir le bilan / Continuer » carry an [Entrée] keycap (Enter checks a
+typed answer and advances after feedback; Space still advances too). The full formatted
 explanation from `parcours.html` stays available on the summary under
 « Revoir la règle ». « Retirer du paquet » removes a card from the deck (confirm
 first; re-addable from the lesson — the removal syncs across devices).
@@ -274,7 +282,15 @@ translations FR↔EN with instant feedback and an audio replay; **🧩 Associati
 asks you to match 5 French terms with their translations against the clock;
 **⏱ Course au chrono** is a 45-second rapid-fire translation quiz (a correct
 answer moves straight to the next question, a mistake shows the answer and lets
-you continue while the clock keeps running). Best scores/records (quiz, best
+you continue while the clock keeps running). **Games are fully playable by
+keyboard** and every action shows its shortcut as a keycap badge: [Entrée]
+starts the current game (the start button is focused after picking a tab),
+[A]–[D] (or 1–4) answers quiz and chrono options, [Entrée] moves to the next
+question / Continue / Rejouer on the result screen, [R] replays the quiz
+feedback audio, and [C] switches to the next game from the result screen. While
+a game is live its keys take precedence, so review shortcuts (Space, 1–4, R)
+never grade a card behind the scenes; Association cards keep native Tab +
+Enter. Best scores/records (quiz, best
 time, chrono score) are stored locally in `fr-salle-jeux-v1`; changing the
 lesson filter resets a game in progress. **Games feed the spaced-repetition
 scheduler** (`SRS.gameReview`): played cards missing from the deck join it

@@ -10,6 +10,10 @@ function ok(cond, msg) {
   if (cond) { passed++; console.log('  pass:', msg); }
   else { failed++; console.log('  FAIL:', msg); }
 }
+const keycaps = els => Array.prototype.map.call(els, b => {
+  const k = b && b.querySelector ? b.querySelector('.keycap') : null;
+  return k ? k.getAttribute('data-key') : '';
+});
 const DAY = 86400000, MIN = 60000;
 
 console.log('== srs.js scheduler');
@@ -615,7 +619,13 @@ const addSfxMock = w => {
     const ivls = Array.prototype.map.call(doc.querySelectorAll('#qbody .grade .ivl'), e => e.textContent);
     ok(ivls.length === 4, '4 boutons de notation avec intervalle (' + ivls.join(', ') + ')');
     ok(ivls[0] === '10 min' && ivls[1] === '15 min' && ivls[2] === '1 j' && ivls[3] === '4 j', 'aperçus d’intervalle : ' + ivls.join(' / '));
-    ok(/R = écouter/.test(doc.querySelector('#qbody .keys').textContent), 'raccourci R = écouter affiché');
+    ok(keycaps([doc.querySelector('#qbody .reveal button')]).join(',') === 'Espace' &&
+      doc.querySelector('#qbody .reveal button').textContent === 'Afficher la réponse' &&
+      !doc.querySelector('#qbody .keys'), 'bouton « Afficher la réponse » : keycap Espace, plus de ligne de raccourcis');
+    const gradeKeys = keycaps(doc.querySelectorAll('#qbody .grade button'));
+    ok(gradeKeys.length === 4 && gradeKeys.join(',') === '1,2,3,4' &&
+      doc.querySelector('#qbody .grade button.g2').textContent === 'Bien' + doc.querySelector('#qbody .grade button.g2 .ivl').textContent,
+      'boutons de notation : keycaps 1-2-3-4 (' + gradeKeys.join(',') + ')');
     const posBefore = doc.getElementById('qcount').textContent;
     doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'r', bubbles: true }));
     ok(doc.getElementById('qcount').textContent === posBefore, 'R ne note pas la carte (position inchangée)');
@@ -679,6 +689,9 @@ const addSfxMock = w => {
     doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     ok(win.__plays.length === 0 && doc.querySelector('#qbody .back').style.display === 'block',
       'lecture auto désactivée : la réponse s’affiche sans jouer l’audio');
+    ok(keycaps([doc.querySelector('#qbody .back .play')]).join(',') === 'R' &&
+      doc.querySelector('#qbody .back .play').textContent === 'Écouter',
+      'bouton « Écouter » : keycap R');
     doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'r', bubbles: true }));
     ok(win.__plays.length === 1 && win.__plays[0] === audioPath, 'R rejoue l’audio de la carte');
     dom.window.close();
@@ -747,21 +760,27 @@ const addSfxMock = w => {
       'révision grammaire : drill affiché (pas de carte recto/verso)');
     ok(/Question 1 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
       /Je ne vois/.test(doc.querySelector('.gd-prompt').textContent) &&
-      doc.querySelectorAll('.gd-opt').length === 3 && doc.querySelectorAll('.gd-dot').length === 3,
-      'drill grammaire : question à choix, 3 options et 3 étapes');
+      doc.querySelectorAll('.gd-opt').length === 3 && doc.querySelectorAll('.gd-dot').length === 3 &&
+      keycaps(doc.querySelectorAll('.gd-opt')).join(',') === '1,2,3',
+      'drill grammaire : question à choix, 3 options numérotées (keycaps 1-2-3) et 3 étapes');
     click(doc, win, optByText(doc, 'personne'));
     ok(!!doc.querySelector('.gd-fb.ok') && /Correct/.test(doc.querySelector('.gd-fb').textContent) &&
       !!doc.querySelector('.gd-opt.ok') && !!doc.querySelector('.gd-dot.ok') &&
       /Question suivante/.test(doc.querySelector('.gd-next').textContent) &&
+      keycaps([doc.querySelector('.gd-next')]).join(',') === 'Entrée' &&
       win.__sfx.length === 4 && win.__sfx.join(',') === '523.25,659.25,783.99,1046.5',
-      'drill grammaire : bonne réponse → retour immédiat, étape suivante et son encourageant');
-    click(doc, win, doc.querySelector('.gd-next'));
+      'drill grammaire : bonne réponse → retour immédiat, étape suivante (keycap Entrée) et son encourageant');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
     ok(/Question 2 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
       /Je n'ai/.test(doc.querySelector('.gd-prompt').textContent),
-      'drill grammaire : question 2');
-    click(doc, win, optByText(doc, 'rien'));
-    ok(win.__sfx.length === 8, 'drill grammaire : 2e bonne réponse → nouveau son');
-    click(doc, win, doc.querySelector('.gd-next'));
+      'drill grammaire : Entrée passe à la question 2');
+    const opts2 = [...doc.querySelectorAll('.gd-opt')];
+    const idx2 = opts2.findIndex(b => b.textContent === 'rien');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: String(idx2 + 1), bubbles: true, cancelable: true }));
+    ok(idx2 >= 0 && win.__sfx.length === 8 && !!doc.querySelector('.gd-fb.ok') &&
+      keycaps(doc.querySelectorAll('.gd-opt.ok')).join(',') === String(idx2 + 1),
+      'drill grammaire : touche chiffre → bonne réponse à la question 2 et nouveau son');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
     ok(/Question 3 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
       /Quelle phrase est correcte/.test(doc.querySelector('.gd-prompt').textContent),
       'drill grammaire : question 3');
@@ -776,8 +795,9 @@ const addSfxMock = w => {
     ok(doc.querySelector('.gd-score').textContent === '2/3' &&
       /Bien joué/.test(doc.querySelector('.gd-verdict').textContent) &&
       /2 bonne\(s\) réponse\(s\) sur 3/.test(doc.querySelector('.gd-summary .note').textContent) &&
-      /Niveau : Bien/.test(doc.querySelector('.gd-summary .note').textContent),
-      'drill grammaire : bilan 2/3 → niveau « Bien »');
+      /Niveau : Bien/.test(doc.querySelector('.gd-summary .note').textContent) &&
+      keycaps([doc.querySelector('.gd-continue')]).join(',') === 'Entrée',
+      'drill grammaire : bilan 2/3 → niveau « Bien » et keycap Entrée sur Continuer');
     const fiche = doc.querySelector('.gd-fiche');
     ok(!!fiche && /Revoir la règle/.test(fiche.querySelector('summary').textContent),
       'drill grammaire : fiche complète repliable sur le bilan');
@@ -809,9 +829,10 @@ const addSfxMock = w => {
     win = dom.window; doc = win.document;
     await delay(80);
     ok(!!doc.querySelector('.gd-input') && doc.querySelector('.gd-check').textContent === 'Check' &&
+      keycaps([doc.querySelector('.gd-check')]).join(',') === 'Enter' &&
       /Question 1 \/ 3/.test(doc.querySelector('.gd-step').textContent) &&
       /Je veux qu’il ___ \(garder\)/.test(doc.querySelector('.gd-prompt').textContent),
-      'drill grammaire EN : question à saisir et interface traduite');
+      'drill grammaire EN : question à saisir, interface traduite et keycap Enter');
     let gInput = doc.querySelector('.gd-input');
     gInput.value = 'mange';
     gInput.dispatchEvent(new win.Event('input', { bubbles: true }));
@@ -831,10 +852,10 @@ const addSfxMock = w => {
     gInput = doc.querySelector('.gd-input');
     gInput.value = 'prépariez';
     gInput.dispatchEvent(new win.Event('input', { bubbles: true }));
-    click(doc, win, doc.querySelector('.gd-check'));
+    gInput.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
     ok(!!doc.querySelector('.gd-fb.ok') && /Correct/.test(doc.querySelector('.gd-fb').textContent) &&
       win.__sfx.length === 4,
-      'drill grammaire EN : bonne réponse à la question 2 → son encourageant');
+      'drill grammaire EN : bonne réponse à la question 2 (touche Entrée dans le champ) → son encourageant');
     click(doc, win, doc.querySelector('.gd-next'));
     gInput = doc.querySelector('.gd-input');
     gInput.value = 'puisse';
@@ -844,8 +865,9 @@ const addSfxMock = w => {
     click(doc, win, doc.querySelector('.gd-next'));
     ok(doc.querySelector('.gd-score').textContent === '2/3' &&
       /Well done/.test(doc.querySelector('.gd-verdict').textContent) &&
-      /Review the rule/.test(doc.querySelector('.gd-fiche summary').textContent),
-      'drill grammaire EN : bilan 2/3 et fiche « Review the rule »');
+      /Review the rule/.test(doc.querySelector('.gd-fiche summary').textContent) &&
+      keycaps([doc.querySelector('.gd-continue')]).join(',') === 'Enter',
+      'drill grammaire EN : bilan 2/3, fiche « Review the rule » et keycap Enter');
     doc.querySelector('.gd-fiche').open = true;
     const enExpl = doc.querySelector('.gd-fiche .expl.rich');
     ok(!!enExpl && /The present subjunctive is used after/.test(enExpl.textContent) &&
@@ -1588,6 +1610,139 @@ const addSfxMock = w => {
     ok(doc.getElementById('arcade-pool').textContent === 'Toutes tes cartes (6 cartes)',
       'salle de jeux : plus aucune carte due → « Toutes tes cartes » (' + doc.getElementById('arcade-pool').textContent + ')');
     dom.window.close();
+
+    // ---- Salle de jeux : raccourcis clavier et keycaps ----
+    dom = await loadPage('progres.html', w => {
+      addSfxMock(w);
+      w.__plays = [];
+      w.Audio = function (src) { this.src = src; this.play = function () { w.__plays.push(src); return Promise.resolve(); }; this.pause = function () {}; };
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    {
+      const DECK3 = JSON.parse(doc.getElementById('deck').textContent);
+      const kd = (key, target) => (target || doc).dispatchEvent(new win.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      const answerArc = good => {
+        const prompt = doc.querySelector('#arcade-stage .arcade-prompt');
+        const dir = prompt.getAttribute('data-dir');
+        const quoted = /« (.+) »/.exec(prompt.textContent)[1];
+        const opts = [...doc.querySelectorAll('#arcade-stage .arcade-opt')];
+        const optsTxt = opts.map(b => b.textContent);
+        const item = DECK3.items.find(x => (dir === 'fr' ? x.t === quoted && optsTxt.indexOf(x.g) >= 0
+                                                        : x.g === quoted && optsTxt.indexOf(x.t) >= 0));
+        const want = dir === 'fr' ? item.g : item.t;
+        const idx = good ? optsTxt.indexOf(want) : optsTxt.findIndex(t => t !== want);
+        kd('ABCD'.charAt(idx));
+        return item;
+      };
+      ok(keycaps(doc.querySelectorAll('#arcade-stage .arcade-actions .btn')).join(',') === 'Entrée' &&
+        doc.getElementById('arcade-start').textContent === 'Lancer le quiz',
+        'salle de jeux : keycap Entrée sur « Lancer le quiz »');
+      const tabMatch = doc.querySelector('#arcade-tabs .arcade-tab[data-game="match"]');
+      tabMatch.dispatchEvent(new win.MouseEvent('click', { bubbles: true, detail: 1 }));
+      ok(doc.querySelector('.arcade-tab[data-game="match"]').classList.contains('on') &&
+        doc.activeElement === doc.getElementById('arcade-start') &&
+        doc.getElementById('arcade-start').textContent === 'Lancer l’association',
+        'salle de jeux : clic sur un onglet → focus sur le bouton de départ');
+      kd('Enter', doc.getElementById('arcade-start'));
+      ok(!!doc.querySelector('.match-board'), 'association : Entrée sur le bouton focalisé lance la partie');
+      clickA(doc.querySelector('#arcade-tabs .arcade-tab[data-game="quiz"]'));
+      kd('Enter', doc.getElementById('arcade-start'));
+      ok(!!doc.querySelector('.arcade-quiz') && doc.querySelectorAll('#arcade-stage .arcade-opt').length === 4,
+        'quiz : Entrée lance le quiz');
+      ok(keycaps(doc.querySelectorAll('#arcade-stage .arcade-opt')).join(',') === 'A,B,C,D',
+        'quiz : keycaps A-B-C-D sur les propositions');
+      answerArc(true);
+      ok(!!doc.querySelector('.arcade-fb.ok') && /1 bonne réponse/.test(doc.querySelector('.arcade-score').textContent) &&
+        keycaps([doc.querySelector('.arcade-next')]).join(',') === 'Entrée' &&
+        keycaps(doc.querySelectorAll('.arcade-fb .play')).join(',') === 'R' &&
+        doc.querySelector('.arcade-next').textContent === 'Question suivante →',
+        'quiz : touche A-D → bonne réponse, keycaps Entrée (suivante) et R (écouter)');
+      const plays0 = win.__plays.length;
+      kd('r');
+      ok(win.__plays.length === plays0 + 1, 'quiz : R rejoue l’audio de la réponse');
+      kd('Enter');
+      ok(/Question 2 \/ 5/.test(doc.querySelector('.arcade-status').textContent), 'quiz : Entrée passe à la question suivante');
+      for (let k = 0; k < 4; k++) { answerArc(true); kd('Enter'); }
+      ok(!!doc.querySelector('.arcade-done') &&
+        keycaps(doc.querySelectorAll('.arcade-done .btn')).join(',') === 'Entrée,C' &&
+        doc.querySelector('.arcade-done .arcade-btn').textContent === 'Rejouer' &&
+        doc.querySelector('.arcade-done .btn.ghost').textContent === 'Changer de jeu',
+        'quiz terminé au clavier : écran de fin avec keycaps Entrée (Rejouer) et C (Changer de jeu)');
+      kd('c');
+      ok(!doc.querySelector('.arcade-done') && doc.querySelector('.arcade-tab[data-game="match"]').classList.contains('on') &&
+        doc.activeElement === doc.getElementById('arcade-start'),
+        'écran de fin : C change de jeu (Association) et focus sur le départ');
+      kd('Enter', doc.activeElement);
+      ok(!!doc.querySelector('.match-board'), 'association : Entrée relance après changement de jeu');
+      clickA(doc.querySelector('#arcade-tabs .arcade-tab[data-game="chrono"]'));
+      doc.getElementById('arcade').setAttribute('data-chrono-ms', '60000');
+      kd('Enter', doc.getElementById('arcade-start'));
+      ok(!!doc.querySelector('.arcade-chrono') && keycaps(doc.querySelectorAll('#arcade-stage .arcade-opt')).join(',') === 'A,B,C,D',
+        'course au chrono : Entrée lance la course, keycaps A-D');
+      answerArc(true);
+      ok(/1 pt/.test(doc.querySelector('.arcade-score').textContent), 'course : touche A-D → +1 point');
+      answerArc(false);
+      ok(!!doc.querySelector('.arcade-fb.ko') && keycaps([doc.querySelector('.arcade-next')]).join(',') === 'Entrée',
+        'course : mauvaise réponse → feedback et keycap Entrée sur Continuer');
+      kd('Enter');
+      ok(!doc.querySelector('.arcade-fb') && /1 pt/.test(doc.querySelector('.arcade-score').textContent),
+        'course : Entrée → question suivante');
+      dom.window.close();
+    }
+
+    // ---- Keycaps localisés (FR / EN / 中文) ----
+    dom = await loadPage('progres.html', w => {
+      const it = SRS.newItem({ lesson: 'lecon-x.html', key: 'un test', type: 'mot', term: 'un test', gloss: 'a test', example: '', audio: '', level: 'a1' });
+      it.last = Date.now();
+      const st = SRS.emptyDoc();
+      st.items['lecon-x.html|un test'] = it;
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+      w.localStorage.setItem('fr-lang', 'en');
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(keycaps([doc.querySelector('#qbody .reveal button')]).join(',') === 'Space' &&
+      doc.querySelector('#qbody .reveal button').textContent === 'Show answer',
+      'keycaps EN : « Show answer » + Space');
+    doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(keycaps([doc.querySelector('#qbody .reveal button')]).join(',') === '空格' &&
+      doc.querySelector('#qbody .reveal button').textContent === '显示答案',
+      'keycaps 中文 : « 显示答案 » + 空格');
+    dom.window.close();
+
+    // ---- Salle de jeux : les raccourcis de révision ne fuient pas pendant une partie ----
+    dom = await loadPage('progres.html', w => {
+      addSfxMock(w);
+      w.__plays = [];
+      w.Audio = function (src) { this.src = src; this.play = function () { w.__plays.push(src); return Promise.resolve(); }; this.pause = function () {}; };
+      const it = SRS.newItem({ lesson: 'lecon-x.html', key: 'un test', type: 'mot', term: 'un test', gloss: 'a test',
+        example: '', audio: 'audio/test.m4a', level: 'a1' });
+      it.last = Date.now();
+      const st = SRS.emptyDoc();
+      st.items['lecon-x.html|un test'] = it;
+      w.localStorage.setItem(SRS.KEY, JSON.stringify(st));
+    });
+    win = dom.window; doc = win.document;
+    await delay(80);
+    ok(/1 \/ 1/.test(doc.getElementById('qcount').textContent), 'isolation : une carte de révision due');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    ok(doc.querySelector('#qbody .back').style.display === 'block' && /Écouter/.test(doc.querySelector('#qbody .back .play').textContent),
+      'isolation : Espace révèle la carte de révision');
+    clickA(doc.getElementById('arcade-start'));
+    ok(!!doc.querySelector('.arcade-quiz'), 'isolation : quiz lancé');
+    const isoPlays = win.__plays.length;
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'r', bubbles: true, cancelable: true }));
+    ok(win.__plays.length === isoPlays,
+      'isolation : R pendant une question de quiz non répondue ne joue pas l’audio de la carte de révision');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: '2', bubbles: true, cancelable: true }));
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: '4', bubbles: true, cancelable: true }));
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    ok(!!doc.querySelector('.arcade-fb') && doc.getElementById('qcount').textContent === '1 / 1' &&
+      doc.querySelector('#qbody .back').style.display === 'block' &&
+      doc.querySelector('#qbody .remove-row').style.display === 'block',
+      'isolation : en pleine partie, 2 et 4 ne notent pas la carte de révision affichée');
+    dom.window.close();
   }
 
   console.log('== i18n FR / EN / 中文');
@@ -1756,6 +1911,7 @@ const addSfxMock = w => {
       /^Full catalogue/.test(doc.getElementById('arcade-pool').textContent) &&
       doc.querySelector('#arcade-tabs [data-game="quiz"] span').textContent === 'Quick Quiz' &&
       doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === 'Start the quiz' &&
+      keycaps(doc.querySelectorAll('#arcade-stage .arcade-intro .btn')).join(',') === 'Enter' &&
       doc.querySelector('#forecast .fbar-l').textContent === 'Today' &&
       doc.querySelector('h2[data-i18n="priv.title"]').textContent === 'My private lessons' &&
       doc.querySelector('#export').textContent === 'Export my progress (.json)' &&
@@ -1767,6 +1923,7 @@ const addSfxMock = w => {
       doc.querySelector('.q-label').textContent === '复习 10 张卡片' &&
       doc.querySelector('#arcade-tabs [data-game="quiz"] span').textContent === '闪电问答' &&
       doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === '开始问答' &&
+      keycaps(doc.querySelectorAll('#arcade-stage .arcade-intro .btn')).join(',') === '回车' &&
       doc.getElementById('sync-widget-label').textContent === '本地进度' &&
       win.localStorage.getItem('fr-lang') === 'zh',
       'progres 中文 : tableau de bord, quêtes, onglets Salle de jeux et widget traduits');
