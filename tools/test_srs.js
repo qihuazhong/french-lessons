@@ -574,8 +574,23 @@ const addSfxMock = w => {
   await delay(80);
   ok(doc.querySelectorAll('.chip').length === 12, 'filtres : toutes + 11 leçons');
   ok(doc.querySelectorAll('.stat').length === 6, '6 cartes de stats');
-  ok(doc.querySelectorAll('#forecast .fbar').length === 5, 'graphique « À venir » : 5 périodes');
-  ok(doc.querySelectorAll('#history .fbar').length === 14, 'historique : 14 barres journalières');
+  ok(!doc.getElementById('forecast') && doc.getElementById('suivi').getAttribute('data-i18n') === 'history.title' &&
+    doc.querySelectorAll('#history .fbar.act').length === 14 && doc.querySelectorAll('#history .fbar.due').length === 5 &&
+    !!doc.querySelector('#history .fsep') && doc.querySelectorAll('#history .fbar').length === 19,
+    'historique : un seul graphique en barres (14 jours d’activité + 5 périodes à venir, séparateur) ; section « À venir » fusionnée');
+  const h2Keys = [...doc.querySelectorAll('main > h2')].map(h => h.getAttribute('data-i18n') || h.id);
+  ok(h2Keys.indexOf('priv.title') === h2Keys.indexOf('activity.title') + 1 &&
+    h2Keys.indexOf('activity.title') === h2Keys.indexOf('history.title') + 1 &&
+    h2Keys.indexOf('save.title') === h2Keys.indexOf('priv.title') + 1,
+    'ordre des sections : Historique → Activité récente → Mes leçons privées → Sauvegarde (' + h2Keys.join(' → ') + ')');
+  const histBars = [...doc.querySelectorAll('#history .fbar')];
+  ok(histBars[13].classList.contains('today') && histBars[13].querySelector('.fbar-l').textContent === String(new Date().getDate()) &&
+    histBars[14].classList.contains('due') && histBars[14].querySelector('.fbar-l').textContent === 'Auj.' &&
+    !histBars[13].classList.contains('hot'),
+    'graphique : barre du jour d’activité (verte, date du jour) puis barre « Auj. » des cartes dues');
+  ok(/carte/.test(doc.querySelector('#history .fbar.due').title) &&
+    /révision/.test(doc.querySelector('#history .fbar.act').title),
+    'graphique : infobulles sur les barres d’activité et de cartes dues');
   const calDays = doc.querySelectorAll('#calendar .cal-day:not(.blank)');
   ok(calDays.length >= 28 && calDays.length <= 31 && doc.querySelectorAll('#calendar .cal-dow div').length === 7 &&
     !!doc.querySelector('#calendar .cal-month'), 'calendrier : grille du mois courant (7 colonnes, jours du mois)');
@@ -600,8 +615,8 @@ const addSfxMock = w => {
         q.correct.every(c => q.options.includes(c))) ||
        (q.type === 'fill' && q.prompt && q.answers.length > 0)))),
     'drills grammaire : 46 concepts, ≥3 questions valides par concept, toutes les cartes couvertes');
-  const fN = () => Array.prototype.map.call(doc.querySelectorAll('#forecast .fbar-n'), e => parseInt(e.textContent, 10));
-  ok(!doc.querySelector('#forecast .fbar').classList.contains('hot'), 'paquet vide : pas de pic « Auj. »');
+  const fN = () => Array.prototype.map.call(doc.querySelectorAll('#history .fbar.due .fbar-n'), e => parseInt(e.textContent, 10));
+  ok(!doc.querySelector('#history .fbar.due').classList.contains('hot'), 'paquet vide : pas de pic « Auj. »');
   const addAll = doc.getElementById('add-all');
   ok(!!addAll, 'paquet vide au chargement : message + bouton « ajouter tout le catalogue » (' + (addAll ? 'présent' : 'absent') + ')');
   const emptyStored = JSON.parse(win.localStorage.getItem(SRS.KEY) || '{}');
@@ -611,7 +626,7 @@ const addSfxMock = w => {
   const before = doc.getElementById('qcount').textContent;
   ok(/\d+ \/ \d+/.test(before), 'après « ajouter tout le catalogue » : file affichée (' + before + ')');
   ok(fN()[0] === 372 && fN()[1] === 0, 'prévision : 372 cartes dues aujourd’hui (' + fN().join('/') + ')');
-  ok(doc.querySelector('#forecast .fbar').classList.contains('hot'), 'barre « Auj. » mise en évidence');
+  ok(doc.querySelector('#history .fbar.due').classList.contains('hot'), 'barre « Auj. » mise en évidence');
   const reveal = doc.querySelector('#qbody .reveal button');
   if (reveal) {
     reveal.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
@@ -635,28 +650,70 @@ const addSfxMock = w => {
     ok(fN()[0] === 371 && fN()[1] === 1, 'après « Bien » : 371 aujourd’hui / 1 demain (' + fN().join('/') + ')');
     const st = JSON.parse(win.localStorage.getItem(SRS.KEY));
     ok(st.activity.some(e => e.k === 'rev' && e.g === 2), 'révision enregistrée (g=2)');
-    ok(doc.querySelectorAll('#history .fbar-n')[13].textContent === '1', 'historique : révision du jour comptée');
+    ok(doc.querySelectorAll('#history .fbar.act .fbar-n')[13].textContent === '1', 'historique : révision du jour comptée');
     let rmRow = doc.querySelector('#qbody .remove-row');
     ok(!!rmRow && rmRow.style.display === 'none', 'bouton « Retirer du paquet » masqué avant d’afficher la réponse');
     doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     ok(doc.querySelector('#qbody .remove-row').style.display === 'block', 'bouton « Retirer du paquet » visible après affichage');
-    win.confirm = function () { return true; };
-    const beforeRem = Object.keys(JSON.parse(win.localStorage.getItem(SRS.KEY)).items).length;
-    doc.querySelector('#qbody .remove-row button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const clickR = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const storedCount = () => Object.keys(JSON.parse(win.localStorage.getItem(SRS.KEY)).items).length;
+    const beforeRem = storedCount();
+    const rmBtn = doc.querySelector('#qbody .remove-row button');
+    rmBtn.focus();
+    clickR(rmBtn);
+    const modal = doc.querySelector('.modal-overlay');
+    ok(!!modal && !modal.hidden && doc.querySelector('.modal-title').textContent === 'Retirer du paquet' &&
+      /Retirer « /.test(doc.querySelector('.modal-msg').textContent) &&
+      doc.querySelector('.modal-cancel').textContent === 'Annuler' &&
+      doc.querySelector('.modal-ok').textContent === 'Retirer' &&
+      modal.querySelector('.modal').getAttribute('role') === 'dialog' &&
+      modal.querySelector('.modal').getAttribute('aria-modal') === 'true' &&
+      doc.activeElement === doc.querySelector('.modal-cancel'),
+      'retrait : modale intégrée (titre, message, boutons, role dialog, focus sur Annuler) au lieu de window.confirm');
+    ok(storedCount() === beforeRem && doc.querySelector('#qbody .remove-row').style.display === 'block',
+      'retrait : la carte reste tant que la modale est ouverte');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+    const tabFocus1 = doc.activeElement;
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+    const tabFocus2 = doc.activeElement;
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+    ok(tabFocus1 === doc.querySelector('.modal-ok') && tabFocus2 === doc.querySelector('.modal-cancel') &&
+      doc.activeElement === doc.querySelector('.modal-ok'),
+      'retrait : Tab / Maj+Tab bouclent entre Annuler et Retirer');
+    const qcountBefore = doc.getElementById('qcount').textContent;
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: '4', bubbles: true, cancelable: true }));
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    ok(!modal.hidden && doc.getElementById('qcount').textContent === qcountBefore && storedCount() === beforeRem,
+      'retrait : les raccourcis de révision (4, Espace) sont inactifs tant que la modale est ouverte');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    ok(modal.hidden && doc.activeElement === rmBtn && storedCount() === beforeRem,
+      'retrait : Échap ferme la modale, carte conservée et focus rendu au bouton');
+    clickR(rmBtn);
+    ok(!modal.hidden, 'retrait : la modale se rouvre');
+    clickR(doc.querySelector('.modal-cancel'));
+    ok(modal.hidden && storedCount() === beforeRem && doc.querySelector('#qbody .remove-row').style.display === 'block',
+      'retrait : Annuler ferme la modale sans retirer la carte');
+    clickR(rmBtn);
+    modal.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(modal.hidden && storedCount() === beforeRem, 'retrait : clic sur le fond ferme la modale');
+    clickR(rmBtn);
+    clickR(doc.querySelector('.modal-ok'));
     const remStored = JSON.parse(win.localStorage.getItem(SRS.KEY));
-    ok(Object.keys(remStored.items).length === beforeRem - 1, 'carte retirée du paquet (' + beforeRem + ' → ' + Object.keys(remStored.items).length + ')');
+    ok(modal.hidden && storedCount() === beforeRem - 1, 'carte retirée du paquet après clic sur Retirer (' + beforeRem + ' → ' + storedCount() + ')');
     ok(Object.keys(remStored.removed || {}).length === 1, 'tombstone « removed » enregistré');
     ok(fN()[0] === 370 && fN()[1] === 1, 'prévision après retrait : 370 aujourd’hui (' + fN().join('/') + ')');
-    ok(doc.querySelectorAll('#history .fbar-n')[13].textContent === '1', 'historique : un retrait n’ajoute pas de révision');
+    ok(doc.querySelectorAll('#history .fbar.act .fbar-n')[13].textContent === '1', 'historique : un retrait n’ajoute pas de révision');
     const cancStored = JSON.parse(win.localStorage.getItem(SRS.KEY));
-    win.confirm = function () { return false; };
     if (doc.querySelector('#qbody .reveal button')) {
       doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-      doc.querySelector('#qbody .remove-row button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+      clickR(doc.querySelector('#qbody .remove-row button'));
+      ok(!modal.hidden, 'retrait suivant : la modale se rouvre');
+      clickR(doc.querySelector('.modal-cancel'));
       const after = JSON.parse(win.localStorage.getItem(SRS.KEY));
-      ok(Object.keys(after.items).length === Object.keys(cancStored.items).length, 'annulation du confirm : carte conservée');
+      ok(Object.keys(after.items).length === Object.keys(cancStored.items).length && modal.hidden,
+        'annulation via la modale : carte conservée');
     } else {
-      ok(true, 'annulation du confirm : (session terminée, rien à annuler)');
+      ok(true, 'annulation via la modale : (session terminée, rien à annuler)');
     }
   } else {
     ok(false, 'carte de révision introuvable');
@@ -1705,10 +1762,27 @@ const addSfxMock = w => {
     ok(keycaps([doc.querySelector('#qbody .reveal button')]).join(',') === 'Space' &&
       doc.querySelector('#qbody .reveal button').textContent === 'Show answer',
       'keycaps EN : « Show answer » + Space');
+    doc.querySelector('#qbody .reveal button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    doc.querySelector('#qbody .remove-row button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    const enModal = doc.querySelector('.modal-overlay');
+    ok(!!enModal && !enModal.hidden && doc.querySelector('.modal-title').textContent === 'Remove from deck' &&
+      /Remove « un test » from the deck\?/.test(doc.querySelector('.modal-msg').textContent) &&
+      doc.querySelector('.modal-cancel').textContent === 'Cancel' &&
+      doc.querySelector('.modal-ok').textContent === 'Remove',
+      'modale de retrait EN : titre, message et boutons traduits');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    ok(enModal.hidden, 'modale de retrait EN : Échap referme');
     doc.querySelector('[data-lang-btn="zh"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
     ok(keycaps([doc.querySelector('#qbody .reveal button')]).join(',') === '空格' &&
       doc.querySelector('#qbody .reveal button').textContent === '显示答案',
       'keycaps 中文 : « 显示答案 » + 空格');
+    doc.querySelector('#qbody .remove-row button').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+    ok(!enModal.hidden && doc.querySelector('.modal-title').textContent === '从卡组移除' &&
+      /将「un test」从卡组移除？/.test(doc.querySelector('.modal-msg').textContent) &&
+      doc.querySelector('.modal-cancel').textContent === '取消' &&
+      doc.querySelector('.modal-ok').textContent === '移除',
+      'modale de retrait 中文 : titre, message et boutons traduits');
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     dom.window.close();
 
     // ---- Salle de jeux : les raccourcis de révision ne fuient pas pendant une partie ----
@@ -1912,7 +1986,7 @@ const addSfxMock = w => {
       doc.querySelector('#arcade-tabs [data-game="quiz"] span').textContent === 'Quick Quiz' &&
       doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === 'Start the quiz' &&
       keycaps(doc.querySelectorAll('#arcade-stage .arcade-intro .btn')).join(',') === 'Enter' &&
-      doc.querySelector('#forecast .fbar-l').textContent === 'Today' &&
+      doc.querySelector('#history .fbar.due .fbar-l').textContent === 'Today' &&
       doc.querySelector('h2[data-i18n="priv.title"]').textContent === 'My private lessons' &&
       doc.querySelector('#export').textContent === 'Export my progress (.json)' &&
       doc.getElementById('sync-widget-label').textContent === 'Local progress',

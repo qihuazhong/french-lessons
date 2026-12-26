@@ -913,6 +913,35 @@ TEMPLATE = '''<!DOCTYPE html>
   .chart.hist .fbar-track { border-radius: 8px; }
   .chart.hist .fbar-track i { border-radius: 4px 4px 0 0; }
   .chart.hist .fbar.today .fbar-track i { background: linear-gradient(180deg, #86e0b6, #2f9e68); }
+  .chart.timeline { gap: .18rem; overflow-x: auto; padding-bottom: .25rem; scrollbar-width: thin; }
+  .chart.timeline .fbar { flex: 1 0 33px; min-width: 33px; }
+  @media (max-width: 560px) { .chart.timeline .fbar { flex-basis: 40px; min-width: 40px; } }
+  .chart.timeline .fbar.due .fbar-l { font-size: .58rem; white-space: nowrap; letter-spacing: -.02em; }
+  @media (min-width: 561px) and (max-width: 880px) {
+    .chart.timeline .fbar.due .fbar-l { font-size: .52rem; }
+  }
+  .chart.timeline .fsep { flex: 0 0 2px; align-self: stretch; margin: 0 .14rem; border-left: 2px dashed #b9c9e6; }
+  .modal-overlay { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+                   padding: 1.1rem; background: rgba(14, 26, 54, .55);
+                   backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .modal-overlay[hidden] { display: none !important; }
+  .modal { width: 100%; max-width: 430px; background: var(--creme); border: 2px solid var(--encre); border-radius: 20px;
+           padding: 1.25rem 1.25rem 1.15rem; box-shadow: 0 8px 0 rgba(8, 20, 46, .35);
+           animation: modal-pop .16s ease-out; }
+  .modal-title { margin: 0 0 .55rem; font-family: var(--round); font-weight: 800; font-size: 1.12rem; color: var(--encre);
+                 display: flex; align-items: center; gap: .55rem; }
+  .modal-title::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--jaune);
+                         border: 2px solid var(--encre); transform: rotate(45deg); flex: 0 0 auto; }
+  .modal-msg { margin: 0 0 1.1rem; font-size: .92rem; line-height: 1.5; color: #33415c; font-weight: 600; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: .55rem; flex-wrap: wrap; }
+  .modal-actions .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+                        padding: .42rem 1.1rem; }
+  .modal .btn.danger { background: #e0483e; color: #fff; box-shadow: 0 4px 0 #972a23; }
+  .modal .btn.danger:hover { background: #cc3b31; box-shadow: 0 5px 0 #9c2a24; }
+  .modal .btn.danger:active { box-shadow: 0 1px 0 #972a23; }
+  .modal .btn.ghost { background: #fff; box-shadow: 0 4px 0 #bfd0ea; }
+  @keyframes modal-pop { from { transform: translateY(10px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .modal { animation: none; } }
   .empty { color: var(--gris); }
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #5b8def; outline-offset: 2px; }
   @media (max-width: 560px) {
@@ -1004,6 +1033,16 @@ TEMPLATE = '''<!DOCTYPE html>
   <h2 id="parcours" data-i18n="lessonStatus.title">Parcours des leçons</h2>
   <div class="card" id="lesson-status"></div>
 
+  <h2 id="suivi" data-i18n="history.title">Historique</h2>
+  <div class="card">
+    <div class="cal" id="calendar"></div>
+    <div class="chart hist timeline" id="history"></div>
+    <p class="note" data-i18n="history.note">Calendrier des activités (révisions, jeux, exercices), 14 derniers jours d’activité puis cartes à réviser par période — les retards comptent dans « Auj. » ; le filtre de leçon s’applique.</p>
+  </div>
+
+  <h2 data-i18n="activity.title">Activité récente</h2>
+  <div class="card"><table class="act" id="activity"><tbody></tbody></table></div>
+
   <h2 data-i18n="priv.title">Mes leçons privées</h2>
   <div class="card" id="priv">
     <p class="note" style="margin-top:0;" data-i18n="priv.desc">Vos cours particuliers (tuteur, visio…) : donnez-leur un nom et un lien
@@ -1028,22 +1067,6 @@ TEMPLATE = '''<!DOCTYPE html>
       </div>
     </form>
   </div>
-
-  <h2 id="suivi" data-i18n="forecast.title">À venir</h2>
-  <div class="card">
-    <div class="chart" id="forecast"></div>
-    <p class="note" data-i18n="forecast.note">Cartes dues dans chaque période — les retards comptent dans « Auj. ».</p>
-  </div>
-
-  <h2 data-i18n="history.title">Historique</h2>
-  <div class="card">
-    <div class="cal" id="calendar"></div>
-    <div class="chart hist" id="history"></div>
-    <p class="note" data-i18n="history.note">Calendrier des activités (révisions, jeux, exercices) et 14 derniers jours — le filtre de leçon s'applique.</p>
-  </div>
-
-  <h2 data-i18n="activity.title">Activité récente</h2>
-  <div class="card"><table class="act" id="activity"><tbody></tbody></table></div>
 
   <h2 id="sauvegarde" data-i18n="save.title">Sauvegarde</h2>
   <div class="card">
@@ -1318,38 +1341,6 @@ TEMPLATE = '''<!DOCTYPE html>
     for (var k in item) c[k] = item[k];
     SRS.grade(c, g);
     return fmtIvl(c.due - Date.now());
-  }
-
-  function renderForecast() {
-    var el = document.getElementById('forecast');
-    var eod = new Date();
-    eod.setHours(23, 59, 59, 999);
-    var bounds = [
-      [T('forecast.today'), eod.getTime(), 0],
-      [T('forecast.tomorrow'), eod.getTime() + DAY, 0],
-      [T('forecast.d23'), eod.getTime() + 3 * DAY, 0],
-      [T('forecast.d47'), eod.getTime() + 7 * DAY, 0],
-      [T('forecast.d7'), Infinity, 0]
-    ];
-    Object.keys(doc.items).forEach(function (k) {
-      var it = doc.items[k];
-      if (lessonFilter && it.meta && it.meta.lesson !== lessonFilter) return;
-      for (var i = 0; i < bounds.length; i++) {
-        if (it.due <= bounds[i][1]) { bounds[i][2]++; break; }
-      }
-    });
-    var max = 1;
-    bounds.forEach(function (b) { if (b[2] > max) max = b[2]; });
-    el.innerHTML = '';
-    bounds.forEach(function (b, i) {
-      var d = document.createElement('div');
-      d.className = 'fbar' + (i === 0 && b[2] > 0 ? ' hot' : '');
-      var pct = b[2] ? Math.max(6, Math.round(100 * b[2] / max)) : 0;
-      d.innerHTML = '<div class="fbar-n">' + b[2] + '</div>'
-        + '<div class="fbar-track"><i style="height:' + pct + '%"></i></div>'
-        + '<div class="fbar-l">' + b[0] + '</div>';
-      el.appendChild(d);
-    });
   }
 
   var calView = null;
@@ -1630,6 +1621,7 @@ TEMPLATE = '''<!DOCTYPE html>
 
   function renderHistory() {
     var el = document.getElementById('history');
+    if (!el) return;
     var DAYS = 14;
     var nowD = new Date();
     var buckets = [];
@@ -1637,7 +1629,7 @@ TEMPLATE = '''<!DOCTYPE html>
     for (var i = DAYS - 1; i >= 0; i--) {
       var d = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - i);
       idx[dateKey(d)] = buckets.length;
-      buckets.push({ d: d, label: i === 0 ? T('forecast.today') : String(d.getDate()), count: 0 });
+      buckets.push({ d: d, label: String(d.getDate()), count: 0 });
     }
     var since = buckets[0].d.getTime();
     doc.activity.forEach(function (e) {
@@ -1648,10 +1640,30 @@ TEMPLATE = '''<!DOCTYPE html>
     });
     var max = 1;
     buckets.forEach(function (b) { if (b.count > max) max = b.count; });
+
+    var eod = new Date();
+    eod.setHours(23, 59, 59, 999);
+    var due = [
+      [T('forecast.today'), eod.getTime(), 0],
+      [T('forecast.tomorrow'), eod.getTime() + DAY, 0],
+      [T('forecast.d23'), eod.getTime() + 3 * DAY, 0],
+      [T('forecast.d47'), eod.getTime() + 7 * DAY, 0],
+      [T('forecast.d7'), Infinity, 0]
+    ];
+    Object.keys(doc.items).forEach(function (k) {
+      var it = doc.items[k];
+      if (lessonFilter && it.meta && it.meta.lesson !== lessonFilter) return;
+      for (var j = 0; j < due.length; j++) {
+        if (it.due <= due[j][1]) { due[j][2]++; break; }
+      }
+    });
+    var maxDue = 1;
+    due.forEach(function (b) { if (b[2] > maxDue) maxDue = b[2]; });
+
     el.innerHTML = '';
-    buckets.forEach(function (b, i) {
+    buckets.forEach(function (b, bi) {
       var w = document.createElement('div');
-      w.className = 'fbar' + (i === buckets.length - 1 ? ' today' : '');
+      w.className = 'fbar act' + (bi === buckets.length - 1 ? ' today' : '');
       w.title = T('history.tooltip', {
         date: b.d.toLocaleDateString(langLocale(), { weekday: 'long', day: 'numeric', month: 'long' }),
         n: b.count
@@ -1660,6 +1672,20 @@ TEMPLATE = '''<!DOCTYPE html>
       w.innerHTML = '<div class="fbar-n">' + b.count + '</div>'
         + '<div class="fbar-track"><i style="height:' + pct + '%"></i></div>'
         + '<div class="fbar-l">' + b.label + '</div>';
+      el.appendChild(w);
+    });
+    var sep = document.createElement('div');
+    sep.className = 'fsep';
+    sep.setAttribute('aria-hidden', 'true');
+    el.appendChild(sep);
+    due.forEach(function (b, di) {
+      var w = document.createElement('div');
+      w.className = 'fbar due' + (di === 0 && b[2] > 0 ? ' hot' : '');
+      w.title = T('forecast.tooltip', { label: b[0], n: b[2] });
+      var pct = b[2] ? Math.max(6, Math.round(100 * b[2] / maxDue)) : 0;
+      w.innerHTML = '<div class="fbar-n">' + b[2] + '</div>'
+        + '<div class="fbar-track"><i style="height:' + pct + '%"></i></div>'
+        + '<div class="fbar-l">' + b[0] + '</div>';
       el.appendChild(w);
     });
   }
@@ -1775,7 +1801,16 @@ TEMPLATE = '''<!DOCTYPE html>
   }
   function removeCurrentCard(key, term) {
     if (!key || !doc.items[key]) return;
-    if (!window.confirm(T('review.removeConfirm', { term: term }))) return;
+    openConfirmModal({
+      title: T('review.remove'),
+      message: T('review.removeConfirm', { term: term }),
+      confirmLabel: T('modal.remove'),
+      cancelLabel: T('modal.cancel'),
+      onConfirm: function () { confirmRemoveCard(key, term); }
+    });
+  }
+  function confirmRemoveCard(key, term) {
+    if (!key || !doc.items[key]) return;
     SRS.removeItem(doc, key);
     SRS.save(doc);
     pos++;
@@ -1783,7 +1818,6 @@ TEMPLATE = '''<!DOCTYPE html>
     drillState = null;
     renderStats();
     renderCard();
-    renderForecast();
     renderCalendar();
     renderHistory();
   }
@@ -2165,7 +2199,6 @@ TEMPLATE = '''<!DOCTYPE html>
     drillState = null;
     renderStats();
     renderCard();
-    renderForecast();
     renderHistory();
     renderCalendar();
     renderQuests();
@@ -2263,6 +2296,78 @@ TEMPLATE = '''<!DOCTYPE html>
     k.setAttribute('data-key', key);
     k.setAttribute('aria-hidden', 'true');
     return k;
+  }
+
+  var modalUI = null;
+  var modalPrevFocus = null;
+  var modalConfirmFn = null;
+  function ensureModal() {
+    if (modalUI) return modalUI;
+    var overlay = el('div', 'modal-overlay');
+    overlay.hidden = true;
+    var box = el('div', 'modal');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'modal-title');
+    box.setAttribute('aria-describedby', 'modal-msg');
+    var title = el('h3', 'modal-title');
+    title.id = 'modal-title';
+    var msg = el('p', 'modal-msg');
+    msg.id = 'modal-msg';
+    var actions = el('div', 'modal-actions');
+    var cancel = el('button', 'btn ghost modal-cancel', T('modal.cancel'));
+    cancel.type = 'button';
+    var ok = el('button', 'btn danger modal-ok', T('modal.remove'));
+    ok.type = 'button';
+    actions.appendChild(cancel);
+    actions.appendChild(ok);
+    box.appendChild(title);
+    box.appendChild(msg);
+    box.appendChild(actions);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    cancel.addEventListener('click', function () { closeModal(); });
+    ok.addEventListener('click', function () {
+      var fn = modalConfirmFn;
+      closeModal(true);
+      if (fn) fn();
+    });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+    modalUI = { overlay: overlay, title: title, msg: msg, cancel: cancel, ok: ok };
+    return modalUI;
+  }
+  function modalOpen() { return !!(modalUI && !modalUI.overlay.hidden); }
+  function closeModal(skipRestore) {
+    if (!modalOpen()) return;
+    modalUI.overlay.hidden = true;
+    modalConfirmFn = null;
+    var pf = modalPrevFocus;
+    modalPrevFocus = null;
+    if (!skipRestore && pf && pf.focus && document.body.contains(pf)) {
+      try { pf.focus(); } catch (e) {}
+    }
+  }
+  function openConfirmModal(opts) {
+    var m = ensureModal();
+    if (!modalOpen()) modalPrevFocus = document.activeElement;
+    m.title.textContent = opts.title || '';
+    m.msg.textContent = opts.message || '';
+    m.cancel.textContent = opts.cancelLabel || T('modal.cancel');
+    m.ok.textContent = opts.confirmLabel || T('modal.remove');
+    modalConfirmFn = opts.onConfirm || null;
+    m.overlay.hidden = false;
+    try { m.cancel.focus(); } catch (e) {}
+  }
+  function modalKeydown(e) {
+    if (!modalOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') {
+      var f = [modalUI.cancel, modalUI.ok];
+      var cur = f.indexOf(document.activeElement);
+      e.preventDefault();
+      var nxt = cur < 0 ? (e.shiftKey ? 1 : 0) : (cur + (e.shiftKey ? -1 : 1) + 2) % 2;
+      try { f[nxt].focus(); } catch (err) {}
+    }
   }
 
   function smallBtn(label, cls, fn) {
@@ -3136,7 +3241,6 @@ TEMPLATE = '''<!DOCTYPE html>
       if (tabStart) { try { tabStart.focus(); } catch (err) {} }
       if (hadOutcomes) {
         renderStats();
-        renderForecast();
         renderHistory();
         renderCalendar();
         renderLessonStatus();
@@ -3153,7 +3257,6 @@ TEMPLATE = '''<!DOCTYPE html>
     renderLessonStatus();
     renderPriv();
     renderCard();
-    renderForecast();
     renderHistory();
     renderCalendar();
     renderActivity();
@@ -3276,6 +3379,7 @@ TEMPLATE = '''<!DOCTYPE html>
   }
 
   document.addEventListener('keydown', function (e) {
+    if (modalOpen()) { modalKeydown(e); return; }
     if (isTypingTarget(e.target)) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var inArcade = !!(e.target && e.target.closest && e.target.closest('#arcade'));

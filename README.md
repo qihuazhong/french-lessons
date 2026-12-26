@@ -218,11 +218,16 @@ item so you can include/exclude before confirming (« Annuler » or Échap).
 **progres.html** is an Anki-style review page: a big centered card (click or
 space to flip), solid graded buttons in Anki colours each showing the simulated
 next interval (Encore 10 min · Difficile 15 min · Bien 1 j · Facile 4 j on new
-cards), a due forecast chart (Auj. / Demain / 2-3 j / 4-7 j / +7 j),
-a monthly activity calendar (month totals, intensity legend, click/hover day
-popovers listing reviews, game answers, exercises and grades) and 14-day
-review-history bar chart, due counts, streak, activity log, JSON
-export/import, and a reset button. Every review and game action shows its
+cards), a monthly activity calendar (month totals, intensity legend, click/hover day
+popovers listing reviews, game answers, exercises and grades) and a single
+history bar chart combining the last 14 days of activity with the upcoming due
+buckets (Auj. / Demain / 2-3 j / 4-7 j / +7 j, separated by a dashed line; today's
+activity bar is green, today's due bar red when cards are due, both with
+tooltips) — the separate « À venir » card is gone and the sticky nav « Suivi »
+now scrolls to « Historique » — due counts, streak, activity log, JSON
+export/import, and a reset button. Sections under the arcade: « Parcours des
+leçons », « Historique », « Activité récente », « Mes leçons privées », « Sauvegarde ».
+Every review and game action shows its
 keyboard shortcut as a small keycap badge on the button: « Afficher la
 réponse » [Espace], grade buttons [1]–[4], « Écouter » [R] once flipped (keys
 1-4 and R work as before); keycaps are localised
@@ -245,8 +250,11 @@ numbered keycaps [1]–[4] (keys 1–4 or A–D answer), and « Vérifier / Ques
 suivante / Voir le bilan / Continuer » carry an [Entrée] keycap (Enter checks a
 typed answer and advances after feedback; Space still advances too). The full formatted
 explanation from `parcours.html` stays available on the summary under
-« Revoir la règle ». « Retirer du paquet » removes a card from the deck (confirm
-first; re-addable from the lesson — the removal syncs across devices).
+« Revoir la règle ». « Retirer du paquet » removes a card from the deck through a
+styled in-page confirmation modal (title, term message, Annuler / Retirer,
+focus trapped on the buttons, Échap or backdrop click cancels, review shortcuts
+paused while open; re-addable from the lesson — the removal syncs across
+devices).
 
 **Multi-language (FR / EN / 中文)** — `index.html`, `parcours.html` and
 `progres.html` share the `i18n.js` runtime and a compact **FR · EN · 中文** switch
@@ -264,7 +272,7 @@ cards are auto-graded drills whose interface, feedback and rule reminders follow
 the selected language; the full explanation is available on the summary and uses
 the same `content/explications` translations and formatted
 rules/forms/examples/pitfalls sections as `parcours.html`), a monthly activity
-calendar, private lessons, forecast/history/activity, backup/sync UI and the
+calendar, the unified activity + upcoming history chart, private lessons, recent activity, backup/sync UI and the
 whole **Salle de jeux** (including live quiz prompts and feedback). UI
 dictionaries live in `content/i18n/ui-index.json`, `ui-parcours.json` and
 `ui-progres.json`; landing
@@ -306,7 +314,8 @@ forecast / lesson progress refresh when a game ends. The page also has a sticky 
 cards, and a blue « Reprendre » hero card with progress bar on both `index.html`
 and `progres.html`.
 
-**Private lessons** (« Mes leçons privées » on progres.html) record your own
+**Private lessons** (« Mes leçons privées » on progres.html, placed below
+« Activité récente » and above « Sauvegarde ») record your own
 tutoring sessions: a name, a link (video call, shared doc, recording), a date
 and notes. Add the words seen in class one per line (`français = traduction`,
 optionally `= exemple`; tab or `;` also work): they become review cards under
