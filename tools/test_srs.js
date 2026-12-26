@@ -574,6 +574,19 @@ const addSfxMock = w => {
   await delay(80);
   ok(doc.querySelectorAll('.chip').length === 12, 'filtres : toutes + 11 leçons');
   ok(doc.querySelectorAll('.stat').length === 6, '6 cartes de stats');
+  const headerLinks = doc.querySelectorAll('header a');
+  const progLinks = [...doc.querySelectorAll('main > .prog-links > a.review-banner')];
+  ok(headerLinks.length === 0 && !/Toutes les leçons|Parcours|Salle de jeux/.test(doc.querySelector('header p[data-i18n="header.intro"]').textContent) &&
+    progLinks.length === 3 &&
+    progLinks[0].getAttribute('href') === 'index.html' && progLinks[0].querySelector('strong').textContent === '← Toutes les leçons' &&
+    progLinks[1].getAttribute('href') === 'parcours.html' && progLinks[1].querySelector('strong').textContent === 'Parcours A1 → C2 →' &&
+    progLinks[2].getAttribute('href') === '#jeux' && progLinks[2].querySelector('strong').textContent === 'Salle de jeux →' &&
+    progLinks.every(a => !!a.querySelector('.b-ico svg')) && !!doc.getElementById('jeux'),
+    'liens d’en-tête remplacés par 3 boutons dans le corps (← Toutes les leçons, Parcours A1 → C2, Salle de jeux → #jeux)');
+  ok(!!(progLinks[0].compareDocumentPosition(progLinks[1]) & win.Node.DOCUMENT_POSITION_FOLLOWING) &&
+    !!(doc.querySelector('.prog-links').compareDocumentPosition(doc.getElementById('stats')) & win.Node.DOCUMENT_POSITION_FOLLOWING) &&
+    doc.querySelector('main').contains(doc.querySelector('.prog-links')),
+    'boutons de navigation placés en tête de main, avant les statistiques');
   ok(!doc.getElementById('forecast') && doc.getElementById('suivi').getAttribute('data-i18n') === 'history.title' &&
     doc.querySelectorAll('#history .fbar.act').length === 14 && doc.querySelectorAll('#history .fbar.due').length === 5 &&
     !!doc.querySelector('#history .fsep') && doc.querySelectorAll('#history .fbar').length === 19,
@@ -1987,6 +2000,10 @@ const addSfxMock = w => {
       doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === 'Start the quiz' &&
       keycaps(doc.querySelectorAll('#arcade-stage .arcade-intro .btn')).join(',') === 'Enter' &&
       doc.querySelector('#history .fbar.due .fbar-l').textContent === 'Today' &&
+      doc.querySelectorAll('.prog-links .review-banner strong')[0].textContent === '← All lessons' &&
+      doc.querySelectorAll('.prog-links .review-banner strong')[1].textContent === 'A1 → C2 pathway →' &&
+      doc.querySelectorAll('.prog-links .review-banner strong')[2].textContent === 'Game room →' &&
+      /Quick Quiz/.test(doc.querySelector('.prog-links .review-banner[href="#jeux"] .b-txt').textContent) &&
       doc.querySelector('h2[data-i18n="priv.title"]').textContent === 'My private lessons' &&
       doc.querySelector('#export').textContent === 'Export my progress (.json)' &&
       doc.getElementById('sync-widget-label').textContent === 'Local progress',
@@ -1995,6 +2012,9 @@ const addSfxMock = w => {
     ok(doc.querySelector('header h1').textContent === '我的进度' &&
       doc.querySelectorAll('.stat .l')[0].textContent === '待复习' &&
       doc.querySelector('.q-label').textContent === '复习 10 张卡片' &&
+      doc.querySelectorAll('.prog-links .review-banner strong')[0].textContent === '← 全部课程' &&
+      doc.querySelectorAll('.prog-links .review-banner strong')[1].textContent === 'A1 → C2 学习路径 →' &&
+      doc.querySelectorAll('.prog-links .review-banner strong')[2].textContent === '游戏厅 →' &&
       doc.querySelector('#arcade-tabs [data-game="quiz"] span').textContent === '闪电问答' &&
       doc.querySelector('#arcade-stage .arcade-intro .btn').textContent === '开始问答' &&
       keycaps(doc.querySelectorAll('#arcade-stage .arcade-intro .btn')).join(',') === '回车' &&

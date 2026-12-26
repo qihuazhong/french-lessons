@@ -726,6 +726,19 @@ TEMPLATE = '''<!DOCTYPE html>
   .quests-week b { color: var(--encre); }
   .quests-week-bar { flex: 1 1 80px; height: 7px; border-radius: 999px; background: #edf1f8; border: 1.5px solid #d7e1f2; overflow: hidden; }
   .quests-week-bar i { display: block; height: 100%; background: repeating-linear-gradient(115deg, #ffd95a 0 8px, #ffc93c 8px 16px); }
+  .prog-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .7rem; margin-bottom: 1.1rem; }
+  .review-banner { display: flex; align-items: center; gap: .7rem; background: var(--creme); border: 2px solid var(--encre);
+    border-radius: 16px; padding: .65rem .8rem; text-decoration: none; color: var(--encre);
+    box-shadow: 0 4px 0 rgba(28,39,66,.14); transition: transform .1s ease, box-shadow .1s ease; }
+  .review-banner:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(28,39,66,.16); }
+  .review-banner .b-ico { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; border: 2px solid var(--encre);
+    display: grid; place-items: center; background: var(--jaune); color: var(--encre);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 2px 0 rgba(28,39,66,.2); }
+  .review-banner.parcours .b-ico { background: #a9c8ff; }
+  .review-banner.games .b-ico { background: #b7e8cc; }
+  .review-banner .b-ico svg { width: 22px; height: 22px; display: block; }
+  .review-banner .b-txt { flex: 1; min-width: 0; font-size: .78rem; color: #4d5b73; font-weight: 600; line-height: 1.35; }
+  .review-banner strong { display: block; font-family: var(--round); color: var(--encre); font-size: .86rem; margin-top: .14rem; }
 
   /* ---- Salle de jeux ---- */
   .arcade { background: #f7fbff; position: relative; overflow: hidden; }
@@ -966,8 +979,8 @@ TEMPLATE = '''<!DOCTYPE html>
   <div class="head-inner">
     <p class="kicker" data-i18n="header.kicker">Français avec un tuteur · Révisions</p>
     <h1 data-i18n="header.h1">Mes progrès</h1>
-    <p data-i18n-html="header.intro">Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l'oubliez.
-    Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous). <a href="index.html">← Toutes les leçons</a> · <a href="parcours.html">Parcours A1 → C2</a> · <a href="#jeux">Salle de jeux</a></p>
+    <p data-i18n="header.intro">Vos mots et expressions passent en révision espacée : chaque carte revient juste avant que vous ne l’oubliiez.
+    Vos données restent dans ce navigateur (et peuvent se synchroniser, ci-dessous).</p>
   </div>
 </header>
 <nav class="prog-nav" id="prog-nav" aria-label="Sections de Mes progrès" data-i18n-attr="aria-label:nav.aria">
@@ -987,6 +1000,20 @@ TEMPLATE = '''<!DOCTYPE html>
   </div>
 </nav>
 <main>
+  <div class="prog-links" role="navigation" aria-label="Raccourcis" data-i18n-attr="aria-label:nav.shortcutsAria">
+    <a class="review-banner lessons" href="index.html">
+      <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6.5C10 5 7 4.4 4 4.4V18c3 0 6 .6 8 2 2-1.4 5-2 8-2V4.4c-3 0-6 .6-8 2.1z"/><path d="M12 6.5V20"/></svg></span>
+      <span class="b-txt"><span data-i18n="banner.lessons">Toutes les leçons : vidéos, dialogues et exercices.</span><strong data-i18n="banner.lessonsCta">← Toutes les leçons</strong></span>
+    </a>
+    <a class="review-banner parcours" href="parcours.html">
+      <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+      <span class="b-txt"><span data-i18n="banner.parcours">Le parcours de grammaire, du A1 au C2.</span><strong data-i18n="banner.parcoursCta">Parcours A1 → C2 →</strong></span>
+    </a>
+    <a class="review-banner games" href="#jeux">
+      <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+      <span class="b-txt"><span data-i18n="banner.arcade">Quiz éclair, association, course au chrono.</span><strong data-i18n="banner.arcadeCta">Salle de jeux →</strong></span>
+    </a>
+  </div>
   <div class="stats" id="stats"></div>
   <div id="resume" class="resume-banner" hidden></div>
 

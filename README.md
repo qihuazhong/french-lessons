@@ -225,7 +225,11 @@ buckets (Auj. / Demain / 2-3 j / 4-7 j / +7 j, separated by a dashed line; today
 activity bar is green, today's due bar red when cards are due, both with
 tooltips) — the separate « À venir » card is gone and the sticky nav « Suivi »
 now scrolls to « Historique » — due counts, streak, activity log, JSON
-export/import, and a reset button. Sections under the arcade: « Parcours des
+export/import, and a reset button. The header paragraph carries no links: at the
+top of `<main>`, three `review-banner` buttons (same style as `parcours.html`)
+link to « ← Toutes les leçons » (`index.html`), « Parcours A1 → C2 → »
+(`parcours.html`) and « Salle de jeux → » (`#jeux`), with localised labels in
+FR/EN/中文. Sections under the arcade: « Parcours des
 leçons », « Historique », « Activité récente », « Mes leçons privées », « Sauvegarde ».
 Every review and game action shows its
 keyboard shortcut as a small keycap badge on the button: « Afficher la
@@ -280,8 +284,8 @@ card metadata in `content/i18n/index-en.json` / `index-zh.json`; curriculum
 metadata in `content/i18n/curriculum-en.json` / `curriculum-zh.json`; explanation
 translations in `content/explications/en/<LEVEL>.json` and `zh/<LEVEL>.json`.
 
-**Salle de jeux** (on progres.html, just after the review card; also linked in
-the header): three arcade mini-games built from the words and expressions of
+**Salle de jeux** (on progres.html, just after the review card; also linked by
+the « Salle de jeux → » button at the top of main and the sticky nav): three arcade mini-games built from the words and expressions of
 your deck that are **due for review** — the pool label counts due cards and
 drops live as you answer in a game or grade cards in the review card. When no
 saved card is due it falls back to all your saved cards, and to the full catalog
